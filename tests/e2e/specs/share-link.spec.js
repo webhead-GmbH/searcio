@@ -209,4 +209,71 @@ test.describe( 'a search as an address', () => {
 		await expect( widget.input ).toHaveValue( 'guide' );
 		await expect( widget.cards.first() ).toBeVisible();
 	} );
+
+	/**
+	 * A page with the plain search block and a second one, `second`, that has a
+	 * text of its own in its field: the way to tell which of the two a window is.
+	 */
+	const createTwoSearchesPost = async ( requestUtils ) => {
+		const post = await requestUtils.createPost( {
+			title: 'Two searches',
+			content: '<!-- wp:searcio/search {"mode":"icon"} /--><!-- wp:searcio/search {"mode":"icon","instanceId":"second","placeholder":"Search the second one"} /-->',
+			status: 'publish',
+		} );
+
+		return post.link;
+	};
+
+	test( 'names the window the search was made in, and a page that has it opens that one', async ( { page, requestUtils } ) => {
+		await mockSearchCloud( page );
+
+		const start = await createTwoSearchesPost( requestUtils );
+		const widget = new SearchWidget( page );
+		const second = page.locator( '[data-whsc-trigger]' ).nth( 1 );
+
+		await page.goto( start );
+		await second.waitFor( { state: 'visible' } );
+		await second.locator( 'button, input' ).first().click();
+		await widget.modal.waitFor( { state: 'visible' } );
+		await expect( widget.input ).toHaveAttribute( 'placeholder', 'Search the second one' );
+
+		await widget.search( 'guide' );
+		await expect.poll( () => hashOf( page ) ).toBe( '#searcio?q=guide&w=second' );
+
+		// The link, opened afresh: the window with the look of the second search,
+		// not the first one's, which is what a link without a name opens.
+		const link = page.url();
+
+		await page.goto( 'about:blank' );
+		await page.goto( link );
+
+		await expect( widget.modal ).toBeVisible();
+		await expect( widget.input ).toHaveValue( 'guide' );
+		await expect( widget.input ).toHaveAttribute( 'placeholder', 'Search the second one' );
+	} );
+
+	test( 'opens the default window where the page does not have the window a link names', async ( { page, requestUtils } ) => {
+		await mockSearchCloud( page );
+
+		const start = await createTwoSearchesPost( requestUtils );
+		const widget = new SearchWidget( page );
+
+		await page.goto( `${ start }#searcio?q=guide&w=missing` );
+
+		await expect( widget.modal ).toBeVisible();
+		await expect( widget.input ).toHaveValue( 'guide' );
+		await expect( widget.input ).not.toHaveAttribute( 'placeholder', 'Search the second one' );
+	} );
+
+	test( 'a link without a name opens the default window, as it did', async ( { page, requestUtils } ) => {
+		await mockSearchCloud( page );
+
+		const start = await createTwoSearchesPost( requestUtils );
+		const widget = new SearchWidget( page );
+
+		await page.goto( `${ start }#searcio?q=guide` );
+
+		await expect( widget.modal ).toBeVisible();
+		await expect( widget.input ).not.toHaveAttribute( 'placeholder', 'Search the second one' );
+	} );
 } );

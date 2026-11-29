@@ -8,7 +8,7 @@ import Button from './Button';
 import {currentLangFilter, fetchCardTemplates, fetchHighlights, fetchPopularSearches, fetchStorefrontConfig, getConfig, isConfigured, isLanguageSupported, isPreview, search, suggest, trackClick, visualSearch} from '../../../utils/api';
 import {addRecentSearch, clearRecentSearches, getRecentSearches, removeRecentSearch} from '../../../utils/storage';
 import {activeFilterCount, appendHits, buildFilterParams, buildRangeParams, buildTypeParam, detectFacetDisplay, extractFieldFacets, extractRangeFields, facetCoverage, facetValueLabel, filterButtonLabel, freezeValueOrder, hasBound, hasMorePages, humanizeFieldLabel, mergeFieldFacets, mergeRangeFields, orderFacetGroups, rangeLabel, selectType, summarizeSelection, toggleSelection, totalIsExact} from '../../../utils/facets';
-import {buildShareHash, restoreShareHash, writeShareHash} from '../../../utils/shareLink';
+import {buildShareHash, restoreShareHash, shareWidget, writeShareHash} from '../../../utils/shareLink';
 import {formatPrice, PRICE_FIELDS} from '../../../utils/currency';
 import {redirectTarget} from '../../../utils/redirect';
 import {trackScrollEnd} from '../../../utils/scrollEnd';
@@ -1087,12 +1087,14 @@ const SearchModal = ({
 
 	// The address shows the search on screen, so that copying it shares the
 	// search: the words that were searched for, with the type and the filters
-	// picked, once they have settled. Nothing is written for what is no search
+	// picked, once they have settled, and the window it was made in (`widget`,
+	// from the instance class: a page that has it opens that one, with the look
+	// it was given). Nothing is written for what is no search
 	// to share (the assistant, the product finder, a search by photo), nor in a
 	// page builder's editor, whose address is the editor's.
 	const sharedType = scopeType || activeTypes[0] || '';
 	const shareHash = 'search' === activeTab && !visualActive && null !== results
-		? buildShareHash({query: results.searchedQuery || '', types: sharedType ? [sharedType] : [], facets: activeFacets, ranges: activeRanges})
+		? buildShareHash({query: results.searchedQuery || '', types: sharedType ? [sharedType] : [], facets: activeFacets, ranges: activeRanges, widget: shareWidget(instanceClass)})
 		: '';
 
 	useEffect(() => {

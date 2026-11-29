@@ -99,7 +99,9 @@ While the window shows a search, the address of the page holds it behind a `#`:
 https://shop.example/#searcio?q=steppjacke&type=product&f.farbe=rot&f.farbe=blau&r.price=20,100
 ```
 
-`q` is the words, `type` the one type of result, `f.<field>` a picked value of a filter (repeated for more of them) and `r.<field>` the bounds of a number filter as `min,max`, either side empty. Copying the address shares the search. A page opened on one opens the window of the site's own trigger on that search, also when the link is pasted into the address of a page that is open.
+`q` is the words, `type` the one type of result, `f.<field>` a picked value of a filter (repeated for more of them) and `r.<field>` the bounds of a number filter as `min,max`, either side empty, and `w` the window the search was made in. Copying the address shares the search. A page opened on one opens the window on that search, also when the link is pasted into the address of a page that is open.
+
+- **The window.** A search made in a search widget, a block or a placement that has a look of its own carries its id in `w` (the Elementor widget's id, a block's instance id, or for what the Placement tab or a shortcode sets up a short hash of its look), so a link opens the window the sharer saw, with its look and its settings: a search widget customised in the header opens as that widget. A page that does not have that window, because the widget is not on it or was removed, opens the site's own window, as a link without `w` does. The id is only compared with what the page holds; it is never written into the page. A window limited to one type is its own type, so a link into it does not press that type again.
 
 - The part behind the `#` never reaches the server: it is in no log, no page cache key and no `Referer` of a link followed from the page, which is why a visitor's search words may live there.
 - The address is changed in place, with no entry in the browser's history. A Back from an opened result lands on the page with the search, which opens the window as it was. Closing the window gives the address back as the page had it, an anchor such as `#pricing` included.

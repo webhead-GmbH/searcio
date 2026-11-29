@@ -130,7 +130,7 @@ Yes. The block and the Elementor widget let you style the search box, the window
 
 = Can I share a search with its filters as a link? =
 
-Yes. While the search window is open, the address of the page holds what it shows - the words, the type of result and the filters - behind a "#". Copy the address, or send it with your browser's share button, and whoever opens it gets the search window on the same search. The part behind the "#" never reaches your server, so nobody's search words land in your logs, and the Back button brings the search back after a visitor has opened a result.
+Yes. While the search window is open, the address of the page holds what it shows - the words, the type of result and the filters - behind a "#". Copy the address, or send it with your browser's share button, and whoever opens it gets the search window on the same search, in the search widget you placed and styled when the page has it. The part behind the "#" never reaches your server, so nobody's search words land in your logs, and the Back button brings the search back after a visitor has opened a result.
 
 = Does it support multilingual sites? =
 

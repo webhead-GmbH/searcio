@@ -1,4 +1,5 @@
 import {
+	INSTANCE_PREFIX,
 	SHARE_LIMITS,
 	SHARE_PREFIX,
 	buildShareHash,
@@ -7,6 +8,8 @@ import {
 	parseShareHash,
 	restoreShareHash,
 	shareFields,
+	shareTriggerIndex,
+	shareWidget,
 	writeShareHash,
 } from './shareLink';
 
@@ -68,6 +71,7 @@ describe( 'parseShareHash', () => {
 			types: [ 'product' ],
 			facets: state.facets,
 			ranges: { price: { min: '19.5', max: '' } },
+			widget: '',
 		} );
 	} );
 
@@ -77,6 +81,7 @@ describe( 'parseShareHash', () => {
 			types: [ 'post' ],
 			facets: { farbe: [ 'rot' ] },
 			ranges: { price: { min: '', max: '99' } },
+			widget: '',
 		} );
 	} );
 
@@ -86,6 +91,7 @@ describe( 'parseShareHash', () => {
 			types: [],
 			facets: {},
 			ranges: {},
+			widget: '',
 		} );
 	} );
 
@@ -144,6 +150,70 @@ describe( 'parseShareHash', () => {
 
 	it( 'never turns words into markup: they come back as the text they are', () => {
 		expect( parseShareHash( '#searcio?q=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E', fields ).query ).toBe( '<img src=x onerror=alert(1)>' );
+	} );
+} );
+
+describe( 'the window a link names', () => {
+	it( 'writes the id last, and only for a search', () => {
+		expect( buildShareHash( { query: 'jacke', facets: { farbe: [ 'rot' ] }, widget: 'a1b2c3d' } ) ).toBe( '#searcio?q=jacke&f.farbe=rot&w=a1b2c3d' );
+		expect( buildShareHash( { widget: 'a1b2c3d' } ) ).toBe( '' );
+		expect( buildShareHash( { query: 'jacke', widget: '' } ) ).toBe( '#searcio?q=jacke' );
+	} );
+
+	it( 'writes no id that a link could not read back', () => {
+		expect( buildShareHash( { query: 'jacke', widget: 'a b' } ) ).toBe( '#searcio?q=jacke' );
+		expect( buildShareHash( { query: 'jacke', widget: '<x>' } ) ).toBe( '#searcio?q=jacke' );
+		expect( buildShareHash( { query: 'jacke', widget: 'x'.repeat( SHARE_LIMITS.widget + 1 ) } ) ).toBe( '#searcio?q=jacke' );
+	} );
+
+	it( 'reads the id, of a safe name', () => {
+		expect( parseShareHash( '#searcio?q=jacke&w=a1b2c3d' ).widget ).toBe( 'a1b2c3d' );
+		expect( parseShareHash( '#searcio?q=jacke&w=p3f9a1c2' ).widget ).toBe( 'p3f9a1c2' );
+		expect( parseShareHash( '#searcio?q=jacke&w=a b' ).widget ).toBe( '' );
+		expect( parseShareHash( '#searcio?q=jacke&w=%3Cscript%3E' ).widget ).toBe( '' );
+		expect( parseShareHash( '#searcio?q=jacke&w=a%00b' ).widget ).toBe( '' );
+		expect( parseShareHash( `#searcio?q=jacke&w=${ 'x'.repeat( SHARE_LIMITS.widget + 1 ) }` ).widget ).toBe( '' );
+		expect( parseShareHash( '#searcio?q=jacke&w=one&w=two' ).widget ).toBe( 'one' );
+	} );
+
+	it( 'is no link when a window is all it names', () => {
+		expect( parseShareHash( '#searcio?w=a1b2c3d' ) ).toBeNull();
+	} );
+
+	it( 'reads what it wrote, the id included', () => {
+		const state = { query: 'Größe', types: [ 'product' ], facets: { farbe: [ 'rot' ] }, ranges: {}, widget: 'a1b2c3d' };
+
+		expect( parseShareHash( buildShareHash( state ), fields ) ).toEqual( state );
+	} );
+
+	it( 'takes the id of a window from its instance class', () => {
+		expect( shareWidget( `${ INSTANCE_PREFIX }a1b2c3d` ) ).toBe( 'a1b2c3d' );
+		expect( shareWidget( `${ INSTANCE_PREFIX }p3f9a1c2` ) ).toBe( 'p3f9a1c2' );
+		expect( shareWidget( '' ) ).toBe( '' );
+		expect( shareWidget( INSTANCE_PREFIX ) ).toBe( '' );
+		expect( shareWidget( 'something-else' ) ).toBe( '' );
+		expect( shareWidget( `${ INSTANCE_PREFIX }a b` ) ).toBe( '' );
+		expect( shareWidget( undefined ) ).toBe( '' );
+	} );
+
+	it( 'opens the trigger of the window it names, else the one it is told to', () => {
+		const triggers = [
+			{ dataset: { instanceClass: '' } },
+			{ dataset: { instanceClass: `${ INSTANCE_PREFIX }a1b2c3d` } },
+			{ dataset: { instanceClass: `${ INSTANCE_PREFIX }p3f9a1c2`, whscSite: 'hidden' } },
+		];
+
+		expect( shareTriggerIndex( triggers, 'a1b2c3d', 2 ) ).toBe( 1 );
+		expect( shareTriggerIndex( triggers, 'p3f9a1c2', 0 ) ).toBe( 2 );
+		// A window the page does not have: the site's own.
+		expect( shareTriggerIndex( triggers, 'missing', 2 ) ).toBe( 2 );
+		// None named.
+		expect( shareTriggerIndex( triggers, '', 2 ) ).toBe( 2 );
+		// An id is the whole of a class and not a part of it.
+		expect( shareTriggerIndex( triggers, 'a1b2c3', 2 ) ).toBe( 2 );
+		// An unstyled trigger has no class, so no id ever names it.
+		expect( shareTriggerIndex( triggers, '', 0 ) ).toBe( 0 );
+		expect( shareTriggerIndex( [], 'a1b2c3d', 0 ) ).toBe( 0 );
 	} );
 } );
 

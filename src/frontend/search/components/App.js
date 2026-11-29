@@ -7,7 +7,7 @@ import SearchModal from './SearchModal';
 import { documentType } from '../../../utils/documentType';
 import { liftAboveBottomBars } from '../../../utils/bottomBars';
 import { getConfig, isConfigured, isLanguageSupported } from '../../../utils/api';
-import { isShareHash, isWrittenShareHash, parseShareHash, shareFields } from '../../../utils/shareLink';
+import { isShareHash, isWrittenShareHash, parseShareHash, shareFields, shareTriggerIndex } from '../../../utils/shareLink';
 
 /**
  * The trigger whose window a request to open the search opens: the site's own,
@@ -76,11 +76,13 @@ const App = ( { triggerElements, listElements = [] } ) => {
 	}, [ triggerElements ] );
 
 	// A link to a search (`#searcio?q=...`, see `utils/shareLink.js`) opens the
-	// window of the site's own trigger on that search: when the page loads, and
-	// when a link is pasted into the address of a page that is open. What the
-	// window wrote into the address itself is no news. Where Searcio does not
-	// search the page the link is left alone: opening it would hand the visitor
-	// to WordPress's own search, away from the page the link names.
+	// window it names on that search (`w`: a widget or a block the visitor made
+	// the search in, with the look they gave it), or the site's own where the
+	// page has no such window: when the page loads, and when a link is pasted
+	// into the address of a page that is open. What the window wrote into the
+	// address itself is no news. Where Searcio does not search the page the link
+	// is left alone: opening it would hand the visitor to WordPress's own search,
+	// away from the page the link names.
 	useEffect( () => {
 		const openShared = () => {
 			const { hash } = window.location;
@@ -90,14 +92,18 @@ const App = ( { triggerElements, listElements = [] } ) => {
 			}
 
 			const shared = parseShareHash( hash, shareFields( getConfig() ) );
-			const index = ownTriggerIndex( triggerElements );
+			const index = shareTriggerIndex( triggerElements, shared?.widget ?? '', ownTriggerIndex( triggerElements ) );
 
 			if ( ! shared || ! triggerElements[ index ] ) {
 				return;
 			}
 
+			// A window limited to one type searches that type already; the type of
+			// the link is the one the window it came from was limited to.
+			const limited = '' !== documentType( triggerElements[ index ].dataset.type );
+
 			setQuery( shared.query );
-			setShare( { types: shared.types, facets: shared.facets, ranges: shared.ranges } );
+			setShare( { types: limited ? [] : shared.types, facets: shared.facets, ranges: shared.ranges } );
 			setShareRun( ( run ) => run + 1 );
 			setActiveIndex( index );
 		};

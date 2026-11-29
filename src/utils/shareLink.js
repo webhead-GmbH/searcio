@@ -7,7 +7,10 @@
  *
  * - `q` the words searched for, `type` the one type of result shown,
  * - `f.<field>` one picked value of a filter (repeated for more of them),
- * - `r.<field>` the bounds of a number filter as `min,max`, either side empty.
+ * - `r.<field>` the bounds of a number filter as `min,max`, either side empty,
+ * - `w` the window the search was made in: the id of the search widget, block or
+ *   placement whose look the visitor saw. A page that has it opens that one, and
+ *   the site's own window where it has not.
  *
  * The part behind the `#` never reaches a server: it is in no log, no cache key
  * and no `Referer` of a link the visitor follows from the page, which is why a
@@ -35,12 +38,23 @@ export const SHARE_LIMITS = {
 	value: 120,
 	ranges: 6,
 	bound: 24,
+	widget: 64,
 };
+
+/**
+ * What every search window's instance class starts with (`whsc-instance-<id>`):
+ * the Elementor widget's id, a block's `instanceId`, or, for what is set up on
+ * the Placement tab or by a shortcode, a short hash of its look. It is on the
+ * trigger as `data-instance-class` and on the window, and is empty for one whose
+ * look is the plugin's own.
+ */
+export const INSTANCE_PREFIX = 'whsc-instance-';
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/; // eslint-disable-line no-control-regex -- what the check is for.
 const FIELD_NAME = /^[A-Za-z0-9_.-]+$/;
 const TYPE_NAME = /^[A-Za-z0-9_-]+$/;
 const NUMBER = /^-?\d+(\.\d+)?$/;
+const WIDGET_ID = /^[A-Za-z0-9_-]+$/;
 
 /**
  * Whether an address is one of a shared search, whether it reads well or not.
@@ -67,6 +81,35 @@ export const shareFields = ( config ) => {
 };
 
 /**
+ * The id of the window an instance class names, empty for one that has none or
+ * none a link may carry.
+ *
+ * @param {string} instanceClass `whsc-instance-<id>`, as the trigger holds it.
+ * @return {string} The id.
+ */
+export const shareWidget = ( instanceClass ) => {
+	const id = 'string' === typeof instanceClass && instanceClass.startsWith( INSTANCE_PREFIX ) ? instanceClass.slice( INSTANCE_PREFIX.length ) : '';
+
+	return '' !== id && id.length <= SHARE_LIMITS.widget && WIDGET_ID.test( id ) ? id : '';
+};
+
+/**
+ * The trigger a link opens: the one whose window is the one named, else the
+ * `fallback`. The id is only ever compared with what the page holds, never
+ * written anywhere.
+ *
+ * @param {Array<{dataset?: Object}>} triggers  The triggers of the page.
+ * @param {string}                    widget    `w` of the link.
+ * @param {number}                    fallback  The trigger to open where none matches: the site's own.
+ * @return {number} Its index.
+ */
+export const shareTriggerIndex = ( triggers, widget, fallback ) => {
+	const index = '' === widget ? -1 : triggers.findIndex( ( trigger ) => INSTANCE_PREFIX + widget === trigger?.dataset?.instanceClass );
+
+	return index >= 0 ? index : fallback;
+};
+
+/**
  * The address of a search, empty when there is nothing to share.
  *
  * @param {Object}                                       [state]
@@ -74,9 +117,10 @@ export const shareFields = ( config ) => {
  * @param {string[]}                                     [state.types]  The type shown: its first is written.
  * @param {Object<string,string[]>}                      [state.facets] The values picked, by field.
  * @param {Object<string,{min?: string, max?: string}>}  [state.ranges] The bounds set, by field.
+ * @param {string}                                       [state.widget] The id of the window, from {@see shareWidget}.
  * @return {string} `#searcio?…`, or an empty string.
  */
-export const buildShareHash = ( { query = '', types = [], facets = {}, ranges = {} } = {} ) => {
+export const buildShareHash = ( { query = '', types = [], facets = {}, ranges = {}, widget = '' } = {} ) => {
 	const params = new URLSearchParams();
 	const words = String( query ?? '' ).trim();
 	const type = ( types || [] ).find( ( value ) => 'string' === typeof value && '' !== value );
@@ -106,6 +150,11 @@ export const buildShareHash = ( { query = '', types = [], facets = {}, ranges = 
 		}
 	} );
 
+	// Last, and only with a search to name it for.
+	if ( '' !== params.toString() && 'string' === typeof widget && '' !== widget && widget.length <= SHARE_LIMITS.widget && WIDGET_ID.test( widget ) ) {
+		params.set( 'w', widget );
+	}
+
 	const text = params.toString();
 
 	// A search too long for an address is shared as no search, not as another one.
@@ -126,7 +175,7 @@ const clean = ( value, limit ) => {
  * @param {Object}   [fields]              What the site has set up, from {@see shareFields}.
  * @param {string[]} [fields.facetFields]  The filters of values.
  * @param {string[]} [fields.rangeFields]  The filters of numbers. With both empty, nothing is set up and any field of a safe name is taken.
- * @return {?{query: string, types: string[], facets: Object<string,string[]>, ranges: Object<string,{min: string, max: string}>}} Null when it is not one, or nothing in it can be used.
+ * @return {?{query: string, types: string[], facets: Object<string,string[]>, ranges: Object<string,{min: string, max: string}>, widget: string}} Null when it is not one, or nothing in it can be used. `widget` is empty without a window named.
  */
 export const parseShareHash = ( hash, { facetFields = [], rangeFields = [] } = {} ) => {
 	if ( ! isShareHash( hash ) || hash.length > SHARE_LIMITS.hash ) {
@@ -171,10 +220,12 @@ export const parseShareHash = ( hash, { facetFields = [], rangeFields = [] } = {
 	} );
 
 	const types = type && TYPE_NAME.test( type ) ? [ type ] : [];
+	const named = clean( params.get( 'w' ), SHARE_LIMITS.widget );
+	const widget = named && WIDGET_ID.test( named ) ? named : '';
 
 	return '' === query && 0 === types.length && 0 === Object.keys( facets ).length && 0 === Object.keys( ranges ).length
 		? null
-		: { query, types, facets, ranges };
+		: { query, types, facets, ranges, widget };
 };
 
 /*
