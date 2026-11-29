@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from '@wordpress/element';
 import {__experimentalConfirmDialog as ConfirmDialog, Button, ProgressBar} from '@wordpress/components';
-import {Badge, Card, Notice, Stack, Text} from '@wordpress/ui';
+import {Badge, Card, Link, Notice, Stack, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -9,6 +9,7 @@ import {Grid} from '../../../../components/Layout';
 import {statusIntent, statusLabels} from '../../syncStatus';
 import {formatNumber} from '../../../../utils/number';
 import TabIntro from '../TabIntro';
+import {tabDocsUrl} from '../../docs';
 import SyncSkeleton from './SyncSkeleton';
 import SyncHistory from './SyncHistory';
 import {useAnnounce} from '../../../../utils/announce';
@@ -16,6 +17,9 @@ import {useAnnounce} from '../../../../utils/announce';
 const pluginData = window.searcioData || {};
 const SYNC_BASE = pluginData?.api?.syncBase || '/searcio/v1/sync';
 const CAN_RUN_SYNC = pluginData?.caps?.runSync !== false;
+const CAN_MANAGE_SETTINGS = pluginData?.caps?.manageSettings !== false;
+const SUMMARY_PATH = pluginData?.api?.indexingSummaryPath || '/searcio/v1/indexing/summary';
+const STARTER_PATH = pluginData?.api?.indexingStarterPath || '/searcio/v1/indexing/starter';
 
 const tabUrl = (tab) => {
 	const url = new URL(window.location.href);
@@ -57,6 +61,9 @@ const SyncTab = () => {
 	const [busy, setBusy] = useState(false);
 	const [historyKey, setHistoryKey] = useState(0);
 	const [confirmAction, setConfirmAction] = useState(null);
+	// What a sync would send: the types switched on with how many items each has,
+	// and the names of the types a site with none on could be given.
+	const [summary, setSummary] = useState(null);
 
 	const activeRef = useRef(false);
 	const prevActiveId = useRef(null);
@@ -80,6 +87,19 @@ const SyncTab = () => {
 			setLoading(false);
 		}
 	}, []);
+
+	const loadSummary = useCallback(async () => {
+		try {
+			setSummary(await apiFetch({path: SUMMARY_PATH}));
+		} catch (error) {
+			// The tab works without it: it only says how big the sync will be.
+			setSummary({types: [], starter: []});
+		}
+	}, []);
+
+	useEffect(() => {
+		void loadSummary();
+	}, [loadSummary]);
 
 	useEffect(() => {
 		let timer;
@@ -128,6 +148,27 @@ const SyncTab = () => {
 		}
 	};
 
+	// Posts, and products where WooCommerce is there, for a site that has chosen
+	// nothing yet. A sync is not started: that is the next click, and the admin's.
+	const switchOnStarter = async () => {
+		setBusy(true);
+
+		try {
+			const result = await apiFetch({path: STARTER_PATH, method: 'POST'});
+
+			await Promise.all([fetchStatus(), loadSummary()]);
+
+			// Somebody else chose in the meantime: the tab shows what they chose.
+			if (result?.applied) {
+				showToast(__('Switched on. Start the sync when you are ready.', 'searcio'), 'success');
+			}
+		} catch (error) {
+			showToast(error?.message || __('That action could not be completed.', 'searcio'), 'error');
+		} finally {
+			setBusy(false);
+		}
+	};
+
 	// Start / Re-sync everything / Cancel only run after the user confirms in
 	// the dialog below - `confirmAction` holds which one is pending.
 	const runConfirmedAction = async () => {
@@ -161,7 +202,8 @@ const SyncTab = () => {
 		'running' === status?.active?.status && status?.active?.cursor?.retries > 0 ? 'polite' : 'assertive'
 	);
 
-	if (loading || !status) {
+	// The summary is part of what the tab draws: the parts a tour points at arrive together.
+	if (loading || !status || null === summary) {
 		return <SyncSkeleton/>;
 	}
 
@@ -182,6 +224,7 @@ const SyncTab = () => {
 			<Stack direction="column" gap="lg" className="searcio-sync">
 				<TabIntro
 					title={__('Sync', 'searcio')}
+					docs={tabDocsUrl('sync')}
 					description={__(
 						'Send your content to Searcio. Only new and changed items are sent on each run, so repeat syncs are fast.',
 						'searcio'
@@ -207,11 +250,47 @@ const SyncTab = () => {
 							{__('No content types are enabled for indexing yet.', 'searcio')}
 						</Notice.Description>
 						<Notice.Actions>
+							{CAN_MANAGE_SETTINGS && summary?.starter?.length > 0 && (
+								<Notice.ActionButton disabled={busy} onClick={switchOnStarter}>
+									{1 === summary.starter.length
+										? sprintf(
+											/* translators: %s: a content type, such as Posts. */
+											__('Switch on %s', 'searcio'),
+											summary.starter[0]
+										)
+										: sprintf(
+											/* translators: 1: a content type, such as Posts. 2: another, such as Products. */
+											__('Switch on %1$s and %2$s', 'searcio'),
+											summary.starter.slice(0, -1).join(', '),
+											summary.starter[summary.starter.length - 1]
+										)}
+								</Notice.ActionButton>
+							)}
 							<Notice.ActionLink href={tabUrl('indexing')}>
 								{__('Go to Indexing', 'searcio')}
 							</Notice.ActionLink>
 						</Notice.Actions>
 					</Notice.Root>
+				)}
+
+				{configured && hasTypes && summary?.types?.length > 0 && (
+					<Stack direction="row" gap="sm" align="center" wrap="wrap" className="whsc-sync-content" data-tour="sync-content">
+						<Text variant="body-md">
+							{sprintf(
+								/* translators: %s: the content types switched on for indexing, each with how many items it has, such as "Posts (120), Products (340)". */
+								__('Content that will be sent: %s.', 'searcio'),
+								summary.types
+									.map((type) => sprintf(
+										/* translators: 1: a content type, such as Posts. 2: how many items of it there are. */
+										__('%1$s (%2$s)', 'searcio'),
+										type.label,
+										formatNumber(type.count)
+									))
+									.join(', ')
+							)}
+						</Text>
+						{CAN_MANAGE_SETTINGS && <Link href={tabUrl('indexing')}>{__('Change what is sent', 'searcio')}</Link>}
+					</Stack>
 				)}
 
 				{active ? (
@@ -312,7 +391,7 @@ const SyncTab = () => {
 						</Card.Content>
 					</Card.Root>
 				) : (
-					<Stack direction="row" gap="sm" align="center" wrap="wrap" className="whsc-sync-start">
+					<Stack direction="row" gap="sm" align="center" wrap="wrap" className="whsc-sync-start" data-tour="sync-start">
 						<Button
 							variant="primary"
 							__next40pxDefaultSize

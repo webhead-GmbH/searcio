@@ -11,6 +11,7 @@ namespace Webhead\WP\SearchCloud\Admin;
 use Webhead\WP\SearchCloud\Capabilities\Plugin_Capabilities;
 use Webhead\WP\SearchCloud\Connection\Connection_State;
 use Webhead\WP\SearchCloud\Connection\Search_Cloud_Client;
+use Webhead\WP\SearchCloud\Indexing\Index_Config;
 use Webhead\WP\SearchCloud\Routing\Connection_Endpoint;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Admin\Page;
 
@@ -22,7 +23,9 @@ defined( 'ABSPATH' ) || exit;
 final class Settings_Page extends Page {
 	public function __construct(
 		private Search_Cloud_Client $client,
-		private Connection_State $connection_state
+		private Connection_State $connection_state,
+		private Tours $tours,
+		private Index_Config $index_config
 	) {}
 	protected function get_menu_slug(): string {
 		return \Webhead\WP\SearchCloud\PLUGIN_SLUG;
@@ -87,6 +90,17 @@ final class Settings_Page extends Page {
 		return 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OCIgaGVpZ2h0PSI4OCIgdmlld0JveD0iMjYgMzEgODggODgiPjxwYXRoIGZpbGw9IiMwMDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQ0IDQyaDUyYTE0IDE0IDAgMCAxIDE0IDE0djM4YTE0IDE0IDAgMCAxLTE0IDE0SDQ0YTE0IDE0IDAgMCAxLTE0LTE0VjU2YTE0IDE0IDAgMCAxIDE0LTE0Wk03MC4zMSA5Ny4wOHEtOC44MyAwLTEzLjg2LTMuNjgtNS4wMi0zLjY3LTUuMzUtMTAuMjloMTAuODNxLjI3IDIuMDIgMi4zNyAzLjU3dDYuMjQgMS41NHEzLjIxIDAgNS4zMS0xLjA4dDIuMS0zLjE1cTAtMS44My0xLjYxLTIuOTUtMS42Mi0xLjEyLTUuNy0xLjUybC0zLjI3LS4zNHEtNy40OS0uNzgtMTEuMjUtNC4xNy0zLjc2LTMuNC0zLjc2LTguNzMgMC00LjQ1IDIuMi03LjQgMi4yLTIuOTQgNi4xLTQuNDUgMy45LTEuNSA4LjkxLTEuNSA4LjA0IDAgMTIuOTggMy41MnQ1LjIgMTAuMkg3Ni45NHEtLjI1LTIuMDItMi4xLTMuNDUtMS44Ni0xLjQyLTUuMzctMS40Mi0yLjgzIDAtNC41IDEuMDYtMS42NiAxLjA2LTEuNjYgMi44NyAwIDEuNzcgMS40NSAyLjY4IDEuNDQuOTEgNC42NyAxLjI5bDMuMjcuMzRxNy42Ny44IDExLjk0IDQuMjR0NC4yNyA5LjE2cTAgNC4yLTIuMjggNy4yNi0yLjI4IDMuMDctNi40NiA0Ljc0LTQuMTcgMS42Ni05Ljg1IDEuNjYiLz48L3N2Zz4=';
 	}
 
+	/**
+	 * Where the plugin's documentation is, in the language of a person's
+	 * WordPress: the pages are written in German and in English, and the
+	 * English ones are the others' as well.
+	 */
+	public static function docs_base( string $locale ): string {
+		return str_starts_with( strtolower( $locale ), 'de' )
+			? 'https://searcio.com/docs/wordpress/'
+			: 'https://searcio.com/en/docs/wordpress/';
+	}
+
 	protected function get_position(): ?int {
 		return 90;
 	}
@@ -111,6 +125,9 @@ final class Settings_Page extends Page {
 				'searchConfigPath'    => '/searcio/v1/search-config',
 				'quizzesPath'         => '/searcio/v1/quizzes',
 				'placementPath'       => '/searcio/v1/placement',
+				'toursPath'           => '/searcio/v1/tours/seen',
+				'indexingSummaryPath' => '/searcio/v1/indexing/summary',
+				'indexingStarterPath' => '/searcio/v1/indexing/starter',
 				'nonce'               => wp_create_nonce( 'wp_rest' ),
 			],
 			'caps' => [
@@ -124,6 +141,12 @@ final class Settings_Page extends Page {
 				'write_secret',
 				'connect_pending_claim',
 				'connect_pending_email',
+			],
+			// The guided tours: which this person has been shown already.
+			'tours' => $this->tours->for_reader(),
+			// The documentation, in German for a person who works in German and in English for everybody else.
+			'docs' => [
+				'base' => self::docs_base( get_user_locale() ),
 			],
 			'popularSearchesKeys' => [ 'popular_searches', 'category_filter', 'category_filter_depth', 'category_filter_order' ],
 			'plugin' => [

@@ -4006,6 +4006,7 @@ msgstr "para «%s»"
 msgid "Previous"
 msgstr "Anterior"
 
+#: src/components/Tour.js:290
 #: src/frontend/search/components/Carousel.js:216
 msgid "Next"
 msgstr "Siguiente"
@@ -4149,8 +4150,9 @@ msgstr "Empezar el cuestionario"
 msgid "Question %1$d of %2$d"
 msgstr "Pregunta %1$d de %2$d"
 
-#: src/frontend/search/components/QuizPane.js:330
-#: src/frontend/search/components/QuizPane.js:388
+#: src/components/Tour.js:285
+#: src/frontend/search/components/QuizPane.js:343
+#: src/frontend/search/components/QuizPane.js:401
 msgid "Back"
 msgstr "Atrás"
 
@@ -4272,7 +4274,8 @@ msgid "Reset filters"
 msgstr "Restablecer los filtros"
 
 #: src/admin/settings/components/look/LookEditor.js:306
-#: src/frontend/search/components/SearchModal.js:1651
+#: src/components/Tour.js:290
+#: src/frontend/search/components/SearchModal.js:1813
 msgid "Done"
 msgstr "Listo"
 
@@ -5732,3 +5735,129 @@ msgid "The group %s is listed twice, with the same words. The second one changes
 msgid_plural "These groups are listed twice, with the same words: %s. The second of each changes nothing: remove it."
 msgstr[0] "El grupo %s aparece dos veces, con las mismas palabras. El segundo no cambia nada: elimínalo."
 msgstr[1] "Estos grupos aparecen dos veces, con las mismas palabras: %s. El segundo de cada uno no cambia nada: elimina los repetidos."
+
+#: includes/Routing/Tours_Endpoint.php:41
+msgid "That is not the name of a tour."
+msgstr "Ese no es el nombre de un recorrido."
+
+#: src/admin/settings/components/SettingsPanel.js:107
+msgid "Guided tour"
+msgstr "Recorrido guiado"
+
+#: src/admin/settings/components/SettingsPanel.js:115
+msgid "Documentation"
+msgstr "Documentación"
+
+#: src/admin/settings/components/TabIntro.js:32
+msgid "Read about this tab in the documentation"
+msgstr "Leer sobre esta pestaña en la documentación"
+
+#: src/admin/settings/components/tabs/SyncTab.js:159
+msgid "Switched on. Start the sync when you are ready."
+msgstr "Activado. Inicia la sincronización cuando quieras."
+
+#. translators: %s: a content type, such as Posts.
+#: src/admin/settings/components/tabs/SyncTab.js:253
+#, js-format
+msgid "Switch on %s"
+msgstr "Activar %s"
+
+#. translators: 1: a content type, such as Posts. 2: another, such as Products.
+#: src/admin/settings/components/tabs/SyncTab.js:258
+#, js-format
+msgid "Switch on %1$s and %2$s"
+msgstr "Activar %1$s y %2$s"
+
+#. translators: %s: the content types switched on for indexing, each with how many items it has, such as "Posts (120), Products (340)".
+#: src/admin/settings/components/tabs/SyncTab.js:276
+#, js-format
+msgid "Content that will be sent: %s."
+msgstr "Contenido que se enviará: %s."
+
+#. translators: 1: a content type, such as Posts. 2: how many items of it there are.
+#: src/admin/settings/components/tabs/SyncTab.js:280
+#, js-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: src/admin/settings/components/tabs/SyncTab.js:287
+msgid "Change what is sent"
+msgstr "Cambiar lo que se envía"
+
+#: src/admin/settings/tours.js:22
+msgid "The email this site connects with"
+msgstr "El correo con el que se conecta este sitio"
+
+#: src/admin/settings/tours.js:23
+msgid "This address is used for your Searcio account. If it has no account yet, a free one is created for it at once. If it has, Searcio sends you a confirmation email first."
+msgstr "Esta dirección se usa para tu cuenta de Searcio. Si aún no tiene cuenta, se crea una gratuita al instante. Si ya la tiene, Searcio te envía primero un correo de confirmación."
+
+#: src/admin/settings/tours.js:28
+msgid "Not the right email?"
+msgstr "¿No es el correo correcto?"
+
+#: src/admin/settings/tours.js:29
+msgid "Click here to connect with another address instead. You can also enter your name and a company name, which becomes the name of the Searcio account."
+msgstr "Haz clic aquí para conectarte con otra dirección. También puedes escribir tu nombre y el de una empresa, que pasa a ser el nombre de la cuenta de Searcio."
+
+#: src/admin/settings/tours.js:35
+msgid "Accept the terms"
+msgstr "Acepta los términos"
+
+#: src/admin/settings/tours.js:36
+msgid "The Terms of Service and the Privacy Policy are needed to connect. The data processing agreement is optional."
+msgstr "Para conectar hacen falta los Términos del servicio y la Política de privacidad. El acuerdo de tratamiento de datos es opcional."
+
+#: src/admin/settings/tours.js:41
+msgid "Connect with one click"
+msgstr "Conecta con un clic"
+
+#: src/admin/settings/tours.js:42
+msgid "This connects the site in a few seconds. Searcio then switches on your posts, and your products if you run WooCommerce, and takes you to the Sync tab, where you start the first sync."
+msgstr "Esto conecta el sitio en unos segundos. Después Searcio activa tus entradas, y tus productos si usas WooCommerce, y te lleva a la pestaña Sincronización, donde inicias la primera sincronización."
+
+#: src/admin/settings/tours.js:46
+msgid "Already have an account for this site?"
+msgstr "¿Ya tienes una cuenta para este sitio?"
+
+#: src/admin/settings/tours.js:47
+msgid "If Searcio says this site is connected already, or sends a confirmation email, open this section and paste the keys from your Searcio dashboard."
+msgstr "Si Searcio dice que este sitio ya está conectado, o envía un correo de confirmación, abre esta sección y pega las claves de tu panel de Searcio."
+
+#: src/admin/settings/tours.js:56
+msgid "What will be sent"
+msgstr "Lo que se enviará"
+
+#: src/admin/settings/tours.js:57
+msgid "These are the content types that were switched on for you, with how many items each has. You can change them on the Indexing tab at any time."
+msgstr "Estos son los tipos de contenido que se activaron para ti, con cuántos elementos tiene cada uno. Puedes cambiarlos en cualquier momento en la pestaña Indexación."
+
+#: src/admin/settings/tours.js:62
+msgid "Send your content to Searcio"
+msgstr "Envía tu contenido a Searcio"
+
+#: src/admin/settings/tours.js:63
+msgid "Click Start sync and confirm. Searcio reads your content in the background: about a minute for a small site, longer for a big one. You can leave this page, it keeps going. Later syncs only send what changed."
+msgstr "Haz clic en Iniciar la sincronización y confirma. Searcio lee tu contenido en segundo plano: cerca de un minuto en un sitio pequeño, más en uno grande. Puedes salir de esta página, sigue en marcha. Las siguientes sincronizaciones solo envían lo que ha cambiado."
+
+#: src/admin/settings/tours.js:69
+msgid "Then put the search on your site"
+msgstr "Después, pon la búsqueda en tu sitio"
+
+#: src/admin/settings/tours.js:70
+msgid "When the sync has finished, open Placement to add the search to your header, a page or a menu. Until you do, your visitors still see the search WordPress comes with."
+msgstr "Cuando termine la sincronización, abre Integración para añadir la búsqueda a tu cabecera, a una página o a un menú. Hasta entonces, tus visitantes siguen viendo la búsqueda que trae WordPress."
+
+#: src/components/Tour.js:262
+msgid "Read more in the documentation"
+msgstr "Más información en la documentación"
+
+#. translators: 1: which step of a tour this is, 2: how many steps the tour has.
+#: src/components/Tour.js:271
+#, js-format
+msgid "%1$d of %2$d"
+msgstr "%1$d de %2$d"
+
+#: src/components/Tour.js:279
+msgid "Skip the tour"
+msgstr "Omitir el recorrido"

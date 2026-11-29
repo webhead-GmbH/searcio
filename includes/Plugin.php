@@ -42,6 +42,7 @@ use Webhead\WP\SearchCloud\Jobs\Scheduled_Sync_Job;
 use Webhead\WP\SearchCloud\Jobs\Sync_Tick_Job;
 use Webhead\WP\SearchCloud\Jobs\Change_Drain_Job;
 use Webhead\WP\SearchCloud\Admin\Settings_Page;
+use Webhead\WP\SearchCloud\Admin\Tours;
 use Webhead\WP\SearchCloud\Admin\Menu_Item;
 use Webhead\WP\SearchCloud\Settings\Plugin_Settings;
 use Webhead\WP\SearchCloud\Database\Tables\Sync_Runs_Table;
@@ -49,6 +50,7 @@ use Webhead\WP\SearchCloud\Database\Tables\Change_Queue_Table;
 use Webhead\WP\SearchCloud\Routing\Connection_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Verify_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Indexing_Endpoint;
+use Webhead\WP\SearchCloud\Routing\Tours_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Sync_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Settings_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Cache_Endpoint;
@@ -150,8 +152,22 @@ final class Plugin extends Base_Plugin {
 			static function () use ( $container ): Settings_Page {
 				return new Settings_Page(
 					$container->get( 'search_cloud_client' ),
-					$container->get( 'connection_state' )
+					$container->get( 'connection_state' ),
+					$container->get( 'tours' ),
+					$container->get( 'index_config' )
 				);
+			}
+		);
+		$container->add(
+			'tours',
+			static function (): Tours {
+				return new Tours();
+			}
+		);
+		$container->add(
+			'tours_endpoint',
+			static function () use ( $container ): Tours_Endpoint {
+				return new Tours_Endpoint( $container->get( 'tours' ) );
 			}
 		);
 		$container->add(
@@ -484,6 +500,7 @@ final class Plugin extends Base_Plugin {
 		$hooks_manager->register( $container->get( 'connection_endpoint' ) );
 		$hooks_manager->register( $container->get( 'verify_endpoint' ) );
 		$hooks_manager->register( $container->get( 'indexing_endpoint' ) );
+		$hooks_manager->register( $container->get( 'tours_endpoint' ) );
 		$hooks_manager->register( $container->get( 'woo_compatibility' ) );
 		$hooks_manager->register( $container->get( 'sync_endpoint' ) );
 		$hooks_manager->register( $container->get( 'cache_endpoint' ) );
@@ -595,6 +612,15 @@ final class Plugin extends Base_Plugin {
 			static function (): void {
 				delete_option( 'widget_' . Classic_Search_Widget::ID_BASE );
 				delete_option( 'widget_' . Classic_Products_Widget::ID_BASE );
+			},
+			Uninstall_Manager::GROUP_DATA
+		);
+
+		// Which tours of the settings screen a person has been shown.
+		$uninstall_manager->register_cleanup(
+			'searcio_tours_seen',
+			static function (): void {
+				Tours::forget_everyone();
 			},
 			Uninstall_Manager::GROUP_DATA
 		);

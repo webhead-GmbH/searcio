@@ -69,8 +69,8 @@ AI search and similar products come with every paid plan, and the AI shopping as
 
 1. Install the plugin and open **Searcio** in your WordPress admin.
 2. Accept the terms and click **Connect to Searcio**. Your free Searcio account is set up for you in one click. If your email already has one, Searcio emails you a link to confirm it instead.
-3. Choose what should be searchable on the **Indexing** tab.
-4. Start your first sync on the **Sync** tab.
+3. Posts, and products if you run WooCommerce, are switched on for you. Change what is searchable on the **Indexing** tab.
+4. Start your first sync on the **Sync** tab, where a short tour points the way.
 5. Add the **Searcio Search** block or Elementor widget where your visitors look for search, or, with any other theme or builder, turn on a way on the **Placement** tab.
 
 = Support Searcio =
@@ -205,6 +205,8 @@ Legal notice: https://searcio.com/impressum
 = 1.5.0 =
 - Share a search: the address of the page holds the words, the type and the filters of the search window, so copying it shares the search and a link opens the window on it. Nothing of it reaches your server, and a Back from a result brings the search back.
 - The type buttons of the search window pick one type at a time, or all, where a second type was added to the first.
+- Guided tour: the Connection tab walks a new site through connecting and the Sync tab through the first sync, and every tab links to its page of the documentation.
+- Connecting a site switches on its posts, and its products with WooCommerce, and opens the Sync tab, so the first sync is one click away.
 
 = 1.4.2 =
 - AI assistant: the comparison counts the products it shows, leaves out rows that read as nothing (the list of variations, a rating of 0, a row nobody has a value in) and shows two fields that say the same as one row.

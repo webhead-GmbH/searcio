@@ -3,6 +3,8 @@
 // The Elevation component is not-recommended for the same reason and points here:
 // @wordpress/base-styles still ships the four documented levels as SASS variables.
 @use "@wordpress/base-styles/variables" as wp-base;
+// The note of the guided tour, which is drawn at the end of the document.
+@use "tour";
 
 :root {
 	// Black is the brand. Every control, every fill and every button takes it,

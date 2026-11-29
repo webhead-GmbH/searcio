@@ -1,0 +1,61 @@
+// `Tour`: a note beside the part of a tab it is about, and the line drawn around
+// that part. The note's own parts carry classes of the plugin's, and nothing of
+// the Popover is restyled through its internal names: the width and the room
+// round the words belong to the body inside it.
+.searcio-tour__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wpds-dimension-gap-sm);
+	// As wide as a few sentences read well at, and never wider than the window it is in.
+	box-sizing: border-box;
+	width: min(360px, calc(100vw - 2 * var(--wpds-dimension-padding-lg)));
+	padding: var(--wpds-dimension-padding-lg);
+}
+
+// Through two classes, with the spacing zeroed: wp-admin styles a bare heading,
+// and one class loses to it.
+.searcio-tour__body .searcio-tour__title {
+	margin: 0;
+	padding: 0;
+	font-size: var(--wpds-typography-font-size-lg);
+	line-height: var(--wpds-typography-line-height-lg);
+	font-weight: var(--wpds-typography-font-weight-emphasis);
+	color: var(--wpds-color-foreground-content-neutral);
+}
+
+.searcio-tour__body .searcio-tour__text {
+	margin: 0;
+	font-size: var(--wpds-typography-font-size-md);
+	line-height: var(--wpds-typography-line-height-md);
+	color: var(--wpds-color-foreground-content-neutral);
+}
+
+.searcio-tour__body .searcio-tour__docs {
+	margin: 0;
+	font-size: var(--wpds-typography-font-size-sm);
+	line-height: var(--wpds-typography-line-height-sm);
+}
+
+.searcio-tour__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--wpds-dimension-gap-sm);
+	margin-top: var(--wpds-dimension-gap-sm);
+}
+
+// How far along, at the other end of the row from the way on.
+.searcio-tour__count {
+	margin-inline-end: auto;
+	font-size: var(--wpds-typography-font-size-sm);
+	line-height: var(--wpds-typography-line-height-sm);
+	color: var(--wpds-color-foreground-content-neutral-weak);
+}
+
+// The part a step is about. Kept clear of the admin bar when it is scrolled to.
+.searcio-tour-target {
+	outline: 2px solid var(--wpds-color-stroke-focus);
+	outline-offset: 4px;
+	scroll-margin-block: 96px;
+}

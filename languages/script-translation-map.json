@@ -175,5 +175,14 @@
     ],
     "src/admin/settings/searchKeyCheck.js": [
         "public/bundle.settings.js"
+    ],
+    "src/components/Tour.js": [
+        "public/bundle.settings.js"
+    ],
+    "src/admin/settings/tours.js": [
+        "public/bundle.settings.js"
+    ],
+    "src/admin/settings/components/TabIntro.js": [
+        "public/bundle.settings.js"
     ]
 }

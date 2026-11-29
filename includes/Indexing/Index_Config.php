@@ -349,6 +349,118 @@ final class Index_Config {
 	}
 
 	/**
+	 * The post types a site that has just been connected starts with: posts,
+	 * and products where WooCommerce is active and new enough to be indexed.
+	 *
+	 * @return array<int,string>
+	 */
+	public function starter_types(): array {
+		$types = [];
+
+		foreach ( [ 'post', Woo::POST_TYPE ] as $post_type ) {
+			if ( Woo::POST_TYPE === $post_type && ( ! $this->woo->is_active() || ! $this->woo->meets_minimum() ) ) {
+				continue;
+			}
+
+			if ( post_type_exists( $post_type ) ) {
+				$types[] = $post_type;
+			}
+		}
+
+		return $types;
+	}
+
+	/**
+	 * Whether the admin has chosen what to index: a mapping is stored.
+	 *
+	 * "Nothing enabled" is a choice too, an admin who switched every type off
+	 * has made one, so this asks for what is stored and not for what is on.
+	 */
+	public function has_chosen(): bool {
+		$stored = $this->settings->get( Plugin_Settings::INDEX_CONFIG );
+
+		return is_array( $stored ) && [] !== $stored;
+	}
+
+	/**
+	 * The starter types by their plural names, as the Indexing tab names them,
+	 * for a site that has chosen nothing yet. A site that has chosen is offered
+	 * nothing, since the starter would not touch it.
+	 *
+	 * @return array<int,string>
+	 */
+	public function starter_labels(): array {
+		$labels = [];
+
+		if ( $this->has_chosen() ) {
+			return $labels;
+		}
+
+		foreach ( $this->starter_types() as $post_type ) {
+			$object   = get_post_type_object( $post_type );
+			$labels[] = $object instanceof \WP_Post_Type ? $this->post_type_label( $object ) : $post_type;
+		}
+
+		return $labels;
+	}
+
+	/**
+	 * Switch on the starter types, for a site that has stored no mapping yet.
+	 *
+	 * "Nothing stored" is the test, not "nothing enabled": an admin who switched
+	 * every type off, or who kept only pages, has made a choice, and connecting
+	 * again must not undo it. Each type is the Indexing tab's own default with
+	 * `enabled` on, so a product carries the price, the stock and the rest of
+	 * what that tab switches on. A sync is not started: that is the next step,
+	 * and the admin's to take.
+	 *
+	 * @return bool Whether it switched anything on.
+	 */
+	public function apply_starter(): bool {
+		if ( $this->has_chosen() ) {
+			return false;
+		}
+
+		$config = [];
+
+		foreach ( $this->starter_types() as $post_type ) {
+			$config[ $post_type ] = array_merge( $this->defaults_for( $post_type ), [ 'enabled' => true ] );
+		}
+
+		if ( [] === $config ) {
+			return false;
+		}
+
+		$this->save( $config );
+
+		return true;
+	}
+
+	/**
+	 * What a sync would send: each type switched on, with its name and how many
+	 * published items of it there are, so an admin sees the size of it before
+	 * starting.
+	 *
+	 * @return array<int,array{slug:string,label:string,count:int}>
+	 */
+	public function summary(): array {
+		$out = [];
+
+		foreach ( $this->indexable_post_type_labels() as $slug => $label ) {
+			$counts = wp_count_posts( $slug );
+			$count  = is_object( $counts ) ? (int) ( $counts->publish ?? $counts->inherit ?? 0 ) : 0;
+
+			$out[] = [
+				'slug'  => $slug,
+				'label' => $label,
+				'count' => $count,
+			];
+		}
+
+		return $out;
+	}
+
+	/**
 	 * Default block for a post type (used by the UI when nothing is stored yet).
 	 *
 	 * @return array<string,mixed>

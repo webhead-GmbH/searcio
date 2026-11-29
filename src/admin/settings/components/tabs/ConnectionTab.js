@@ -1,4 +1,4 @@
-import {useContext, useEffect, useState} from '@wordpress/element';
+import {useContext, useEffect, useRef, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
 import {Card, CheckboxControl, CollapsibleCard, InputControl, Notice, Stack, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
@@ -17,6 +17,7 @@ import ManualConnectionEntry from './ManualConnectionEntry';
 import {useAnnounce} from '../../../../utils/announce';
 import {forgetAll, readOnce} from '../../remote';
 import {checkSearchKey} from '../../searchKeyCheck';
+import {tabDocsUrl} from '../../docs';
 
 const pluginData = window.searcioData || {};
 const CONNECT_PATH = pluginData?.api?.connectPath || '/searcio/v1/connection/connect';
@@ -36,8 +37,11 @@ const GENERIC_CONNECT_ERROR = __('The connection request failed.', 'searcio');
  * Connection tab: zero-friction Connect (docs/api/building-a-plugin.md
  * "Zero-friction connect") as the primary path, with manual key entry
  * collapsed underneath for the `pending_claim` follow-up and key rotation.
+ *
+ * @param {Object}   props
+ * @param {Function} [props.onConnected] Called once when this page has taken a site that was not connected to one that is, by either path.
  */
-const ConnectionTab = () => {
+const ConnectionTab = ({onConnected}) => {
 	const {settings, isLoading, reloadSettings} = useContext(SettingsContext);
 
 	const [termsPrivacy, setTermsPrivacy] = useState(false);
@@ -92,6 +96,29 @@ const ConnectionTab = () => {
 			cancelled = true;
 		};
 	}, [isLoading, isConnected, connectedResult]);
+
+	// A site that was not connected when this page opened, and now is and has
+	// been checked: connected by the button or by keys pasted in. Said once, to
+	// the screen, which takes the person on to the next step. A page that opens
+	// on a connected site says nothing: it was not connected here.
+	const sawDisconnected = useRef(false);
+
+	useEffect(() => {
+		if (isLoading) {
+			return;
+		}
+
+		if (!isConnected) {
+			sawDisconnected.current = true;
+
+			return;
+		}
+
+		if (sawDisconnected.current && connectedResult?.ok) {
+			sawDisconnected.current = false;
+			onConnected?.();
+		}
+	}, [isLoading, isConnected, connectedResult, onConnected]);
 
 	// Keys saved by hand are checked at once, from Searcio and not from what
 	// the page or the server kept: the first check's answer stayed, and wrong
@@ -240,6 +267,7 @@ const ConnectionTab = () => {
 			open={manualEntryExpanded}
 			onOpenChange={setManualEntryExpanded}
 			className="whsc-card whsc-card--dotted searcio-manual-entry-card"
+			data-tour="connect-manual"
 		>
 			<CollapsibleCard.Header render={<h3/>}>
 				{isConnected
@@ -256,6 +284,7 @@ const ConnectionTab = () => {
 		<Stack direction="column" gap="lg" className="searcio-connection">
 			<TabIntro
 				title={__('Searcio connection', 'searcio')}
+				docs={tabDocsUrl('connection', isConnected)}
 				description={__(
 					'Connect this site to Searcio to start syncing content and enable search.',
 					'searcio'
@@ -331,11 +360,12 @@ const ConnectionTab = () => {
 							showTooltip={!termsPrivacy}
 							onClick={onConnect}
 							className="searcio-connect-cta"
+							data-tour="connect-button"
 						>
 							{connectLabel}
 						</Button>
 
-						<Stack direction="column" gap="md" className="searcio-connect-consents">
+						<Stack direction="column" gap="md" className="searcio-connect-consents" data-tour="connect-consent">
 							<CheckboxControl
 								label={__('I accept the Terms of Service and Privacy Policy (required)', 'searcio')}
 								details={
@@ -363,7 +393,7 @@ const ConnectionTab = () => {
 							/>
 						</Stack>
 
-						<Text render={<p/>} variant="body-sm" className="searcio-connection-hint">
+						<Text render={<p/>} variant="body-sm" className="searcio-connection-hint" data-tour="connect-email">
 							{effectiveEmail
 								? sprintf(
 									/* translators: %s: the email address used to connect. */
@@ -377,6 +407,7 @@ const ConnectionTab = () => {
 							<Button
 								variant="link"
 								className="searcio-email-override-toggle"
+								data-tour="connect-change-email"
 								aria-expanded={showEmailOverride}
 								onClick={() => setShowEmailOverride((open) => !open)}
 							>

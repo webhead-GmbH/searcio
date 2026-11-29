@@ -9,6 +9,7 @@ import {showToast} from '../../../../toast';
 import {selectProps} from '../../../../utils/select';
 import RowRemove from '../RowRemove';
 import TabIntro from '../TabIntro';
+import {tabDocsUrl} from '../../docs';
 import IndexingSkeleton from './IndexingSkeleton';
 import {useAnnounce} from '../../../../utils/announce';
 import {forget, readOnce} from '../../remote';
@@ -683,6 +684,7 @@ const IndexingTab = () => {
 		<Stack direction="column" gap="lg" className="searcio-indexing">
 			<TabIntro
 				title={__('What to index', 'searcio')}
+				docs={tabDocsUrl('indexing')}
 				description={__(
 					'Turn on the content you want to be searchable and choose which information is sent for each. Changes take effect after the next sync.',
 					'searcio'
