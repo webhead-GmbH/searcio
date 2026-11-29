@@ -5894,3 +5894,35 @@ msgstr "%1$d z %2$d"
 #: src/components/Tour.js:279
 msgid "Skip the tour"
 msgstr "Pomiń przewodnik"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is used up"
+msgstr "Twoje środki na AI zostały wyczerpane"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is low"
+msgstr "Twoje środki na AI się kończą"
+
+#: src/admin/settings/components/BillingNotice.js:45
+msgid "AI answers stop at your plan's allowance until credit is added. The account owner can top it up."
+msgstr "Odpowiedzi AI zatrzymują się na limicie Twojego planu, dopóki nie zostaną dodane środki. Właściciel konta może je doładować."
+
+#: src/admin/settings/components/BillingNotice.js:46
+msgid "At the monthly spend you set, the credit will not last the month. The account owner can top it up."
+msgstr "Przy ustawionym przez Ciebie miesięcznym limicie wydatków środki nie wystarczą na cały miesiąc. Właściciel konta może je doładować."
+
+#: src/admin/settings/components/BillingNotice.js:51
+msgid "Top up AI credit"
+msgstr "Doładuj środki na AI"
+
+#: src/admin/settings/components/tabs/UsageCard.js:113
+msgid "Spent for this month. The account owner can add capacity to keep this working."
+msgstr "Wyczerpano w tym miesiącu. Właściciel konta może dodać pojemność, aby funkcja nadal działała."
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Add capacity"
+msgstr "Dodaj pojemność"
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Upgrade your plan"
+msgstr "Ulepsz swój plan"

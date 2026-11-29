@@ -184,5 +184,8 @@
     ],
     "src/admin/settings/components/TabIntro.js": [
         "public/bundle.settings.js"
+    ],
+    "src/admin/settings/components/BillingNotice.js": [
+        "public/bundle.settings.js"
     ]
 }

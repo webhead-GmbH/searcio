@@ -5861,3 +5861,35 @@ msgstr "%1$d von %2$d"
 #: src/components/Tour.js:279
 msgid "Skip the tour"
 msgstr "Tour überspringen"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is used up"
+msgstr "Ihr KI-Guthaben ist aufgebraucht"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is low"
+msgstr "Ihr KI-Guthaben wird knapp"
+
+#: src/admin/settings/components/BillingNotice.js:45
+msgid "AI answers stop at your plan's allowance until credit is added. The account owner can top it up."
+msgstr "KI-Antworten enden beim Kontingent Ihres Tarifs, bis Guthaben hinzugefügt wird. Der Kontoinhaber kann es aufladen."
+
+#: src/admin/settings/components/BillingNotice.js:46
+msgid "At the monthly spend you set, the credit will not last the month. The account owner can top it up."
+msgstr "Bei den monatlichen Ausgaben, die Sie erlaubt haben, reicht das Guthaben nicht bis zum Monatsende. Der Kontoinhaber kann es aufladen."
+
+#: src/admin/settings/components/BillingNotice.js:51
+msgid "Top up AI credit"
+msgstr "KI-Guthaben aufladen"
+
+#: src/admin/settings/components/tabs/UsageCard.js:113
+msgid "Spent for this month. The account owner can add capacity to keep this working."
+msgstr "Für diesen Monat aufgebraucht. Der Kontoinhaber kann Kapazität hinzufügen, damit es weiter funktioniert."
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Add capacity"
+msgstr "Kapazität hinzufügen"
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Upgrade your plan"
+msgstr "Ihren Tarif upgraden"

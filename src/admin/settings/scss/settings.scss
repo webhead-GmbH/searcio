@@ -429,7 +429,8 @@
 }
 
 // wp-admin gives a bare `p` margins of its own inside `.wrap`.
-.whsc-usage__statistics {
+.whsc-usage__statistics,
+.whsc-usage__action {
   margin: 0;
 }
 

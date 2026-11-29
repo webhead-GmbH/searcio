@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T11:29:58+00:00\n"
+"POT-Creation-Date: 2026-11-29T11:45:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: searcio\n"
@@ -1494,7 +1494,7 @@ msgid "This row shows the products like the product being viewed, and this page 
 msgstr ""
 
 #: includes/Health/Health_Tests.php:94
-#: src/admin/settings/components/tabs/ConnectionTab.js:286
+#: src/admin/settings/components/tabs/ConnectionTab.js:287
 msgid "Searcio connection"
 msgstr ""
 
@@ -1660,87 +1660,87 @@ msgstr ""
 msgid "Connection, indexing, and sync state for support and debugging. Credentials are never included."
 msgstr ""
 
-#: includes/Indexing/Index_Config.php:649
+#: includes/Indexing/Index_Config.php:665
 msgid "Post title"
 msgstr ""
 
-#: includes/Indexing/Index_Config.php:653
+#: includes/Indexing/Index_Config.php:669
 msgid "Post content"
 msgstr ""
 
-#: includes/Indexing/Index_Config.php:657
+#: includes/Indexing/Index_Config.php:673
 #: src/admin/settings/components/tabs/IndexingTab.js:33
 msgid "Excerpt"
 msgstr ""
 
-#: includes/Indexing/Index_Config.php:661
+#: includes/Indexing/Index_Config.php:677
 msgid "Permalink (URL)"
 msgstr ""
 
-#: includes/Indexing/Index_Config.php:665
+#: includes/Indexing/Index_Config.php:681
 msgid "Featured image"
 msgstr ""
 
-#: includes/Indexing/Index_Config.php:669
+#: includes/Indexing/Index_Config.php:685
 #: src/admin/settings/components/tabs/IndexingTab.js:31
 msgid "Published date"
 msgstr ""
 
-#: includes/Indexing/Index_Config.php:673
+#: includes/Indexing/Index_Config.php:689
 #: src/admin/settings/components/tabs/IndexingTab.js:30
 msgid "Author"
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:118
+#: includes/Routing/Connection_Endpoint.php:119
 msgid "You must accept the Terms of Service and Privacy Policy to connect."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:175
+#: includes/Routing/Connection_Endpoint.php:176
 msgid "Could not reach Searcio. Try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:182
+#: includes/Routing/Connection_Endpoint.php:183
 msgid "Could not disconnect from Searcio. Try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:209
-#: includes/Routing/Connection_Endpoint.php:320
+#: includes/Routing/Connection_Endpoint.php:210
+#: includes/Routing/Connection_Endpoint.php:357
 #: includes/Routing/Quizzes_Endpoint.php:172
 #: includes/Routing/Search_Config_Endpoint.php:139
 msgid "Could not reach Searcio."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:370
+#: includes/Routing/Connection_Endpoint.php:407
 msgid "This domain is already connected. Log into the Searcio dashboard to retrieve your keys and paste them below."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:374
+#: includes/Routing/Connection_Endpoint.php:411
 msgid "Too many connect attempts. Wait a while and try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:378
+#: includes/Routing/Connection_Endpoint.php:415
 msgid "Searcio cannot provision new accounts right now. Try again later."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:386
-#: includes/Routing/Connection_Endpoint.php:425
+#: includes/Routing/Connection_Endpoint.php:423
+#: includes/Routing/Connection_Endpoint.php:462
 #: src/admin/settings/components/tabs/ConnectionResultNotice.js:84
 msgid "Connection failed."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:422
+#: includes/Routing/Connection_Endpoint.php:459
 msgid "Invalid write credentials. Check the write key and secret."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:423
+#: includes/Routing/Connection_Endpoint.php:460
 msgid "Site is disabled in Searcio."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:424
+#: includes/Routing/Connection_Endpoint.php:461
 msgid "No site found for these credentials."
 msgstr ""
 
-#: includes/Routing/Indexing_Endpoint.php:98
+#: includes/Routing/Indexing_Endpoint.php:100
 msgid "Invalid indexing configuration payload."
 msgstr ""
 
@@ -1858,7 +1858,7 @@ msgid "Add and save your Searcio credentials before syncing."
 msgstr ""
 
 #: includes/Sync/Sync_Service.php:130
-#: src/admin/settings/components/tabs/SyncTab.js:245
+#: src/admin/settings/components/tabs/SyncTab.js:253
 msgid "No content types are enabled for indexing yet."
 msgstr ""
 
@@ -1973,7 +1973,7 @@ msgid "Sync completed."
 msgstr ""
 
 #: includes/WP_CLI/Sync_Command.php:202
-#: src/admin/settings/components/tabs/SyncTab.js:189
+#: src/admin/settings/components/tabs/SyncTab.js:195
 msgid "Sync started."
 msgstr ""
 
@@ -1991,6 +1991,26 @@ msgstr ""
 
 #: includes/WP_CLI/Sync_Command.php:245
 msgid "There is no active sync."
+msgstr ""
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is used up"
+msgstr ""
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is low"
+msgstr ""
+
+#: src/admin/settings/components/BillingNotice.js:45
+msgid "AI answers stop at your plan's allowance until credit is added. The account owner can top it up."
+msgstr ""
+
+#: src/admin/settings/components/BillingNotice.js:46
+msgid "At the monthly spend you set, the credit will not last the month. The account owner can top it up."
+msgstr ""
+
+#: src/admin/settings/components/BillingNotice.js:51
+msgid "Top up AI credit"
 msgstr ""
 
 #: src/admin/settings/components/look/ColorField.js:28
@@ -2379,10 +2399,10 @@ msgstr ""
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:78
 #: src/admin/settings/components/quiz/QuizList.js:269
-#: src/admin/settings/components/tabs/ConnectionTab.js:465
+#: src/admin/settings/components/tabs/ConnectionTab.js:473
 #: src/admin/settings/components/tabs/SyncHistory.js:295
 #: src/admin/settings/components/tabs/SyncHistory.js:400
-#: src/admin/settings/components/tabs/SyncTab.js:382
+#: src/admin/settings/components/tabs/SyncTab.js:390
 msgid "Cancel"
 msgstr ""
 
@@ -2841,7 +2861,7 @@ msgid "Documentation"
 msgstr ""
 
 #: src/admin/settings/components/SettingsPanel.js:146
-#: src/admin/settings/components/tabs/SyncTab.js:221
+#: src/admin/settings/components/tabs/SyncTab.js:227
 msgid "Sync"
 msgstr ""
 
@@ -2933,17 +2953,17 @@ msgid "Clear cache"
 msgstr ""
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:20
-#: src/admin/settings/components/tabs/ConnectionTab.js:374
+#: src/admin/settings/components/tabs/ConnectionTab.js:382
 msgid "Terms of Service"
 msgstr ""
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:21
-#: src/admin/settings/components/tabs/ConnectionTab.js:375
+#: src/admin/settings/components/tabs/ConnectionTab.js:383
 msgid "Privacy Policy"
 msgstr ""
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:22
-#: src/admin/settings/components/tabs/ConnectionTab.js:387
+#: src/admin/settings/components/tabs/ConnectionTab.js:395
 msgid "Data Processing Agreement"
 msgstr ""
 
@@ -2995,110 +3015,110 @@ msgstr ""
 msgid "The search index of this site is empty, so every search finds nothing. Run a full sync on the Sync tab to fill it again."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:34
+#: src/admin/settings/components/tabs/ConnectionTab.js:35
 msgid "The connection request failed."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:89
-#: src/admin/settings/components/tabs/ConnectionTab.js:134
+#: src/admin/settings/components/tabs/ConnectionTab.js:90
+#: src/admin/settings/components/tabs/ConnectionTab.js:135
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:92
 msgid "The test request failed."
 msgstr ""
 
 #. translators: %s: the email address a confirmation link was sent to.
-#: src/admin/settings/components/tabs/ConnectionTab.js:144
-#: src/admin/settings/components/tabs/ConnectionTab.js:329
+#: src/admin/settings/components/tabs/ConnectionTab.js:145
+#: src/admin/settings/components/tabs/ConnectionTab.js:337
 #, js-format
 msgid "An account already exists for %s. Check that inbox for a confirmation link, finish connecting on the Searcio dashboard, then paste the resulting keys below."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:248
+#: src/admin/settings/components/tabs/ConnectionTab.js:249
 msgid "Disconnected from Searcio."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:251
+#: src/admin/settings/components/tabs/ConnectionTab.js:252
 msgid "Could not disconnect."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:261
+#: src/admin/settings/components/tabs/ConnectionTab.js:262
 msgid "Connecting…"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:262
+#: src/admin/settings/components/tabs/ConnectionTab.js:263
 msgid "Connect to Searcio"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:274
+#: src/admin/settings/components/tabs/ConnectionTab.js:275
 msgid "Advanced: manual key entry / rotate keys"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:275
+#: src/admin/settings/components/tabs/ConnectionTab.js:276
 msgid "Advanced: manual key entry"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:288
+#: src/admin/settings/components/tabs/ConnectionTab.js:289
 msgid "Connect this site to Searcio to start syncing content and enable search."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:316
+#: src/admin/settings/components/tabs/ConnectionTab.js:324
 msgid "Disconnect"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:357
+#: src/admin/settings/components/tabs/ConnectionTab.js:365
 msgid "Accept the Terms of Service and Privacy Policy to continue."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:370
+#: src/admin/settings/components/tabs/ConnectionTab.js:378
 msgid "I accept the Terms of Service and Privacy Policy (required)"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:383
+#: src/admin/settings/components/tabs/ConnectionTab.js:391
 msgid "I accept the Data Processing Agreement (optional)"
 msgstr ""
 
 #. translators: %s: the email address used to connect.
-#: src/admin/settings/components/tabs/ConnectionTab.js:400
+#: src/admin/settings/components/tabs/ConnectionTab.js:408
 #, js-format
 msgid "You'll connect using %s. A new Searcio account is created if it doesn't have one yet; otherwise this site connects to its existing account."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:403
+#: src/admin/settings/components/tabs/ConnectionTab.js:411
 msgid "An admin email is required to connect."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:415
+#: src/admin/settings/components/tabs/ConnectionTab.js:423
 msgid "Use the default email instead"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:416
+#: src/admin/settings/components/tabs/ConnectionTab.js:424
 msgid "Not this email?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:428
+#: src/admin/settings/components/tabs/ConnectionTab.js:436
 msgid "Email"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:433
+#: src/admin/settings/components/tabs/ConnectionTab.js:441
 msgid "Your name (optional)"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:438
+#: src/admin/settings/components/tabs/ConnectionTab.js:446
 msgid "Company name (optional)"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:439
+#: src/admin/settings/components/tabs/ConnectionTab.js:447
 msgid "Used as the Searcio account name."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:458
+#: src/admin/settings/components/tabs/ConnectionTab.js:466
 msgid "Disconnect from Searcio?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:469
+#: src/admin/settings/components/tabs/ConnectionTab.js:477
 msgid "Disconnect and delete the index"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:477
+#: src/admin/settings/components/tabs/ConnectionTab.js:485
 msgid "This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted."
 msgstr ""
 
@@ -4035,7 +4055,7 @@ msgid "Ready"
 msgstr ""
 
 #: src/admin/settings/components/tabs/SearchConfigTab.js:217
-#: src/admin/settings/components/tabs/SyncTab.js:331
+#: src/admin/settings/components/tabs/SyncTab.js:339
 #: src/admin/settings/syncStatus.js:12
 msgid "Failed"
 msgstr ""
@@ -4681,12 +4701,12 @@ msgid "Processed"
 msgstr ""
 
 #: src/admin/settings/components/tabs/SyncHistory.js:242
-#: src/admin/settings/components/tabs/SyncTab.js:328
+#: src/admin/settings/components/tabs/SyncTab.js:336
 msgid "Pushed"
 msgstr ""
 
 #: src/admin/settings/components/tabs/SyncHistory.js:249
-#: src/admin/settings/components/tabs/SyncTab.js:330
+#: src/admin/settings/components/tabs/SyncTab.js:338
 msgid "Deleted"
 msgstr ""
 
@@ -4749,200 +4769,212 @@ msgstr ""
 msgid "Loading the sync status"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:42
+#: src/admin/settings/components/tabs/SyncTab.js:43
 msgid "Start sync?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:43
+#: src/admin/settings/components/tabs/SyncTab.js:44
 msgid "This sends new and changed content to Searcio. Continue?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:44
-#: src/admin/settings/components/tabs/SyncTab.js:397
+#: src/admin/settings/components/tabs/SyncTab.js:45
+#: src/admin/settings/components/tabs/SyncTab.js:405
 msgid "Start sync"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:47
+#: src/admin/settings/components/tabs/SyncTab.js:48
 msgid "Re-sync everything?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:48
+#: src/admin/settings/components/tabs/SyncTab.js:49
 msgid "This re-sends your entire catalog to Searcio, ignoring what’s already indexed. It can take a while and uses more of your document quota. Continue?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:49
-#: src/admin/settings/components/tabs/SyncTab.js:406
+#: src/admin/settings/components/tabs/SyncTab.js:50
+#: src/admin/settings/components/tabs/SyncTab.js:414
 msgid "Re-sync everything"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:52
+#: src/admin/settings/components/tabs/SyncTab.js:53
 msgid "Cancel this sync?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:53
+#: src/admin/settings/components/tabs/SyncTab.js:54
 msgid "This stops the current run. Progress made so far is kept, and you can start a new sync anytime. Continue?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:54
+#: src/admin/settings/components/tabs/SyncTab.js:55
 msgid "Cancel sync"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:141
-#: src/admin/settings/components/tabs/SyncTab.js:161
+#: src/admin/settings/components/tabs/SyncTab.js:142
+#: src/admin/settings/components/tabs/SyncTab.js:167
 msgid "That action could not be completed."
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:159
+#: src/admin/settings/components/tabs/SyncTab.js:164
 msgid "Switched on. Start the sync when you are ready."
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:188
+#: src/admin/settings/components/tabs/SyncTab.js:194
 msgid "Full re-sync started."
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:223
+#: src/admin/settings/components/tabs/SyncTab.js:229
 msgid "Send your content to Searcio. Only new and changed items are sent on each run, so repeat syncs are fast."
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:232
+#: src/admin/settings/components/tabs/SyncTab.js:240
 msgid "Add and save your Searcio credentials first."
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:236
+#: src/admin/settings/components/tabs/SyncTab.js:244
 msgid "Go to Connection"
 msgstr ""
 
 #. translators: %s: a content type, such as Posts.
-#: src/admin/settings/components/tabs/SyncTab.js:253
+#: src/admin/settings/components/tabs/SyncTab.js:261
 #, js-format
 msgid "Switch on %s"
 msgstr ""
 
 #. translators: 1: a content type, such as Posts. 2: another, such as Products.
-#: src/admin/settings/components/tabs/SyncTab.js:258
+#: src/admin/settings/components/tabs/SyncTab.js:266
 #, js-format
 msgid "Switch on %1$s and %2$s"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:265
+#: src/admin/settings/components/tabs/SyncTab.js:273
 msgid "Go to Indexing"
 msgstr ""
 
 #. translators: %s: the content types switched on for indexing, each with how many items it has, such as "Posts (120), Products (340)".
-#: src/admin/settings/components/tabs/SyncTab.js:276
+#: src/admin/settings/components/tabs/SyncTab.js:284
 #, js-format
 msgid "Content that will be sent: %s."
 msgstr ""
 
 #. translators: 1: a content type, such as Posts. 2: how many items of it there are.
-#: src/admin/settings/components/tabs/SyncTab.js:280
+#: src/admin/settings/components/tabs/SyncTab.js:288
 #, js-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:287
+#: src/admin/settings/components/tabs/SyncTab.js:295
 msgid "Change what is sent"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:295
+#: src/admin/settings/components/tabs/SyncTab.js:303
 msgid "Current run"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:301
+#: src/admin/settings/components/tabs/SyncTab.js:309
 msgid "Full re-sync"
 msgstr ""
 
 #. translators: %d: processed item count.
-#: src/admin/settings/components/tabs/SyncTab.js:314
+#: src/admin/settings/components/tabs/SyncTab.js:322
 #, js-format
 msgid "%d items processed…"
 msgstr ""
 
 #. translators: 1: processed, 2: estimated total, 3: percentage.
-#: src/admin/settings/components/tabs/SyncTab.js:319
+#: src/admin/settings/components/tabs/SyncTab.js:327
 #, js-format
 msgid "%1$s of ~%2$s processed (%3$d%%)"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:329
+#: src/admin/settings/components/tabs/SyncTab.js:337
 msgid "Skipped"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:346
+#: src/admin/settings/components/tabs/SyncTab.js:354
 msgid "While a sync is paused, changes in your shop are not sent to Searcio. The next scheduled sync continues it, if nobody resumes it before."
 msgstr ""
 
 #. translators: %d: how many minutes the sync has not moved.
-#: src/admin/settings/components/tabs/SyncTab.js:357
+#: src/admin/settings/components/tabs/SyncTab.js:365
 #, js-format
 msgid "This sync has not moved for %d minutes. WordPress runs it through WP-Cron, which only works while the site is visited, or when the server calls it. Run the next step here, or ask your host to call \"wp cron event run --due-now\" from the server every minute."
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:367
+#: src/admin/settings/components/tabs/SyncTab.js:375
 msgid "Run the next step now"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:372
+#: src/admin/settings/components/tabs/SyncTab.js:380
 msgid "Pause"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:377
+#: src/admin/settings/components/tabs/SyncTab.js:385
 msgid "Resume"
 msgstr ""
 
-#: src/admin/settings/components/tabs/SyncTab.js:423
+#: src/admin/settings/components/tabs/SyncTab.js:431
 msgid "Not now"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:24
+#: src/admin/settings/components/tabs/UsageCard.js:25
 msgid "Searches"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:25
+#: src/admin/settings/components/tabs/UsageCard.js:26
 msgid "Indexed documents"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:26
+#: src/admin/settings/components/tabs/UsageCard.js:27
 msgid "AI assistant messages"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:27
+#: src/admin/settings/components/tabs/UsageCard.js:28
 msgid "Photo searches"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:28
+#: src/admin/settings/components/tabs/UsageCard.js:29
 msgid "AI image tagging"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:63
+#: src/admin/settings/components/tabs/UsageCard.js:64
 msgid "This month"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:65
+#: src/admin/settings/components/tabs/UsageCard.js:66
 msgid "What your plan has used of each allowance. A spent allowance stops the thing it meters - searches stop returning results, and shoppers fall back to WordPress search."
 msgstr ""
 
 #. translators: 1: amount used. 2: the plan's allowance.
-#: src/admin/settings/components/tabs/UsageCard.js:85
+#: src/admin/settings/components/tabs/UsageCard.js:88
 #, js-format
 msgid "%1$s of %2$s"
 msgstr ""
 
 #. translators: 1: allowance name. 2: percentage used.
-#: src/admin/settings/components/tabs/UsageCard.js:100
+#: src/admin/settings/components/tabs/UsageCard.js:103
 #, js-format
 msgid "%1$s: %2$d%% used"
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:109
-msgid "Spent for this month. Upgrade to keep this working."
+#: src/admin/settings/components/tabs/UsageCard.js:113
+msgid "Spent for this month. The account owner can add capacity to keep this working."
 msgstr ""
 
 #: src/admin/settings/components/tabs/UsageCard.js:114
+msgid "Spent for this month. Upgrade to keep this working."
+msgstr ""
+
+#: src/admin/settings/components/tabs/UsageCard.js:119
 msgid "Close to the limit."
 msgstr ""
 
-#: src/admin/settings/components/tabs/UsageCard.js:123
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Add capacity"
+msgstr ""
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Upgrade your plan"
+msgstr ""
+
+#: src/admin/settings/components/tabs/UsageCard.js:135
 msgid "See what visitors searched for"
 msgstr ""
 

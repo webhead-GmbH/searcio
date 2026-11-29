@@ -5861,3 +5861,35 @@ msgstr "%1$d di %2$d"
 #: src/components/Tour.js:279
 msgid "Skip the tour"
 msgstr "Salta il tour"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is used up"
+msgstr "Il tuo credito IA è esaurito"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is low"
+msgstr "Il tuo credito IA sta per finire"
+
+#: src/admin/settings/components/BillingNotice.js:45
+msgid "AI answers stop at your plan's allowance until credit is added. The account owner can top it up."
+msgstr "Le risposte dell'IA si fermano alla quota del tuo piano finché non viene aggiunto credito. Il titolare dell'account può ricaricarlo."
+
+#: src/admin/settings/components/BillingNotice.js:46
+msgid "At the monthly spend you set, the credit will not last the month. The account owner can top it up."
+msgstr "Con la spesa mensile che hai impostato, il credito non basterà per tutto il mese. Il titolare dell'account può ricaricarlo."
+
+#: src/admin/settings/components/BillingNotice.js:51
+msgid "Top up AI credit"
+msgstr "Ricarica il credito IA"
+
+#: src/admin/settings/components/tabs/UsageCard.js:113
+msgid "Spent for this month. The account owner can add capacity to keep this working."
+msgstr "Esaurito per questo mese. Il titolare dell'account può aggiungere capacità per continuare a usarlo."
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Add capacity"
+msgstr "Aggiungi capacità"
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Upgrade your plan"
+msgstr "Passa a un piano superiore"

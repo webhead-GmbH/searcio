@@ -266,6 +266,78 @@ final class Connection_Endpoint_Test extends Integration_Test_Case {
 		$this->assertSame( '', $data['plan']['upgrade_url'] );
 	}
 
+	/**
+	 * Where an owner adds capacity or tops up the AI credit, and how the credit
+	 * stands: links and states the screen turns into a way out of a limit.
+	 */
+	public function test_test_connection_passes_on_where_to_add_capacity_and_top_up_the_ai_credit(): void {
+		$this->login_admin();
+		$this->fake_http( fn (): array => $this->http_ok(
+			[
+				'site'    => [ 'id' => 1, 'status' => 'connected' ],
+				'usage'   => [ 'documents' => [ 'used' => 1000, 'limit' => 1000, 'exceeded' => true ] ],
+				'billing' => [
+					'add_ons_url'       => 'https://searcio.test/acme/billing?tab=add-ons',
+					'add_ons_available' => true,
+					'wallet_url'        => 'https://searcio.test/acme/billing?tab=wallet',
+					'ai_credit'         => 'low',
+				],
+			]
+		) );
+
+		$data = $this->server->dispatch( new WP_REST_Request( 'POST', '/searcio/v1/connection/test' ) )->get_data();
+
+		$this->assertSame(
+			[
+				'add_ons_available' => true,
+				'add_ons_url'       => 'https://searcio.test/acme/billing?tab=add-ons',
+				'wallet_url'        => 'https://searcio.test/acme/billing?tab=wallet',
+				'ai_credit'         => 'low',
+			],
+			$data['billing']
+		);
+	}
+
+	/** An older service sends no `billing`: no link, no credit state, nothing to show. */
+	public function test_test_connection_gives_no_billing_links_when_the_service_sends_none(): void {
+		$this->login_admin();
+		$this->fake_http( fn (): array => $this->http_ok(
+			[
+				'site'  => [ 'id' => 1, 'status' => 'connected' ],
+				'usage' => [ 'documents' => [ 'used' => 0, 'limit' => 1000 ] ],
+			]
+		) );
+
+		$data = $this->server->dispatch( new WP_REST_Request( 'POST', '/searcio/v1/connection/test' ) )->get_data();
+
+		$this->assertSame(
+			[ 'add_ons_available' => false, 'add_ons_url' => '', 'wallet_url' => '', 'ai_credit' => 'off' ],
+			$data['billing']
+		);
+	}
+
+	/**
+	 * Add-ons are offered only while the service says they can be bought and
+	 * says where; an address that is not http(s) is no link; a credit state this
+	 * plugin does not know reads as off.
+	 */
+	public function test_test_connection_reads_the_billing_of_the_service_strictly(): void {
+		$this->login_admin();
+		$run = function ( array $billing ): array {
+			$this->fake_http( fn (): array => $this->http_ok( [ 'site' => [ 'id' => 1, 'status' => 'connected' ], 'billing' => $billing ] ) );
+
+			return $this->server->dispatch( new WP_REST_Request( 'POST', '/searcio/v1/connection/test' ) )->get_data()['billing'];
+		};
+
+		$this->assertFalse( $run( [ 'add_ons_available' => true ] )['add_ons_available'], 'Available, and nowhere to go.' );
+		$this->assertFalse( $run( [ 'add_ons_available' => 'yes', 'add_ons_url' => 'https://searcio.test/acme/billing' ] )['add_ons_available'], 'Only true counts.' );
+		$this->assertFalse( $run( [ 'add_ons_available' => false, 'add_ons_url' => 'https://searcio.test/acme/billing' ] )['add_ons_available'], 'A plan with none to buy.' );
+		$this->assertSame( '', $run( [ 'add_ons_url' => 'javascript:alert(1)' ] )['add_ons_url'], 'Not an http(s) address.' );
+		$this->assertSame( '', $run( [ 'wallet_url' => 42 ] )['wallet_url'], 'Not a string.' );
+		$this->assertSame( 'off', $run( [ 'ai_credit' => 'critical' ] )['ai_credit'], 'A state it does not know.' );
+		$this->assertSame( 'empty', $run( [ 'ai_credit' => 'empty' ] )['ai_credit'] );
+	}
+
 	public function test_connect_rejects_a_missing_terms_privacy_consent_without_calling_the_api(): void {
 		$this->login_admin();
 

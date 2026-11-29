@@ -5861,3 +5861,35 @@ msgstr "%1$d sur %2$d"
 #: src/components/Tour.js:279
 msgid "Skip the tour"
 msgstr "Passer la visite"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is used up"
+msgstr "Votre crédit IA est épuisé"
+
+#: src/admin/settings/components/BillingNotice.js:41
+msgid "Your AI credit is low"
+msgstr "Votre crédit IA est faible"
+
+#: src/admin/settings/components/BillingNotice.js:45
+msgid "AI answers stop at your plan's allowance until credit is added. The account owner can top it up."
+msgstr "Les réponses de l’IA s’arrêtent au quota de votre forfait tant que du crédit n’est pas ajouté. Le propriétaire du compte peut le recharger."
+
+#: src/admin/settings/components/BillingNotice.js:46
+msgid "At the monthly spend you set, the credit will not last the month. The account owner can top it up."
+msgstr "Au rythme de dépenses mensuel que vous avez fixé, le crédit ne durera pas tout le mois. Le propriétaire du compte peut le recharger."
+
+#: src/admin/settings/components/BillingNotice.js:51
+msgid "Top up AI credit"
+msgstr "Recharger le crédit IA"
+
+#: src/admin/settings/components/tabs/UsageCard.js:113
+msgid "Spent for this month. The account owner can add capacity to keep this working."
+msgstr "Épuisé pour ce mois-ci. Le propriétaire du compte peut ajouter de la capacité pour que cela continue de fonctionner."
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Add capacity"
+msgstr "Ajouter de la capacité"
+
+#: src/admin/settings/components/tabs/UsageCard.js:125
+msgid "Upgrade your plan"
+msgstr "Passer à un forfait supérieur"

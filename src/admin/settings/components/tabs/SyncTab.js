@@ -9,6 +9,7 @@ import {Grid} from '../../../../components/Layout';
 import {statusIntent, statusLabels} from '../../syncStatus';
 import {formatNumber} from '../../../../utils/number';
 import TabIntro from '../TabIntro';
+import BillingNotice from '../BillingNotice';
 import {tabDocsUrl} from '../../docs';
 import SyncSkeleton from './SyncSkeleton';
 import SyncHistory from './SyncHistory';
@@ -230,6 +231,8 @@ const SyncTab = () => {
 						'searcio'
 					)}
 				/>
+
+				<BillingNotice/>
 
 				{!configured && (
 					<Notice.Root intent="warning">

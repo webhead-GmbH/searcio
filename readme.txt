@@ -114,7 +114,7 @@ No. It searches posts, pages and custom post types on any WordPress site. With W
 
 = What happens when my plan's searches run out? =
 
-Your visitors can still search: a search they send with Enter opens WordPress's own search results until your allowance renews or you upgrade. Searcio emails you before you reach a limit, and the Connection tab shows what your plan has used this month.
+Your visitors can still search: a search they send with Enter opens WordPress's own search results until your allowance renews or you upgrade. Searcio emails you before you reach a limit, and the Connection tab shows what your plan has used this month, with a link to add capacity or to upgrade, which the account owner follows on the Searcio dashboard.
 
 = Does it work with my theme and page builder? =
 
@@ -207,6 +207,7 @@ Legal notice: https://searcio.com/impressum
 - The type buttons of the search window pick one type at a time, or all, where a second type was added to the first.
 - Guided tour: the Connection tab walks a new site through connecting and the Sync tab through the first sync, and every tab links to its page of the documentation.
 - Connecting a site switches on its posts, and its products with WooCommerce, and opens the Sync tab, so the first sync is one click away.
+- Usage: a spent or nearly spent allowance links to adding capacity or to your plan, and a low or used-up AI credit is said on the Sync and Connection tabs with a link to top it up. Buying stays on the Searcio dashboard.
 
 = 1.4.2 =
 - AI assistant: the comparison counts the products it shows, leaves out rows that read as nothing (the list of variations, a rating of 0, a row nobody has a value in) and shows two fields that say the same as one row.

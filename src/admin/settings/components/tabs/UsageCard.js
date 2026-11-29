@@ -2,6 +2,7 @@ import { Card, Link, Stack, Text } from '@wordpress/ui';
 import { __, sprintf } from '@wordpress/i18n';
 
 import { formatNumber } from '../../../../utils/number';
+import { limitAction } from '../../billing';
 
 /**
  * What this account has spent of each metered allowance this month.
@@ -36,7 +37,7 @@ const NOT_SITE_SCOPED = [ 'sites', 'members' ];
 const humanize = ( key ) =>
 	key.replace( /_/g, ' ' ).replace( /^./, ( character ) => character.toUpperCase() );
 
-const UsageCard = ( { usage, statisticsUrl } ) => {
+const UsageCard = ( { usage, statisticsUrl, billing, upgradeUrl } ) => {
 	const labels = LABELS();
 	const entries = Object.entries( usage || {} )
 		.filter( ( [ key, metric ] ) => ! NOT_SITE_SCOPED.includes( key ) && null !== metric?.limit && undefined !== metric?.limit )
@@ -74,6 +75,8 @@ const UsageCard = ( { usage, statisticsUrl } ) => {
 					{ entries.map( ( [ key, metric ] ) => {
 						const percent = Math.max( 0, Math.min( 100, Number( metric.percent ) || 0 ) );
 						const state = metric.exceeded ? 'spent' : ( metric.near_limit ? 'near' : 'ok' );
+						// Capacity to add where the plan sells it, the plan's own page otherwise.
+						const action = metric.exceeded || metric.near_limit ? limitAction( key, billing, upgradeUrl ) : null;
 
 						return (
 							<Stack direction="column" gap="xs" className={ `whsc-usage__row whsc-usage__row--${ state }` } key={ key }>
@@ -106,12 +109,21 @@ const UsageCard = ( { usage, statisticsUrl } ) => {
 								</div>
 								{ metric.exceeded && (
 									<Text variant="body-sm" className="whsc-usage__note">
-										{ __( 'Spent for this month. Upgrade to keep this working.', 'searcio' ) }
+										{ 'add-ons' === action?.kind
+											? __( 'Spent for this month. The account owner can add capacity to keep this working.', 'searcio' )
+											: __( 'Spent for this month. Upgrade to keep this working.', 'searcio' ) }
 									</Text>
 								) }
 								{ ! metric.exceeded && metric.near_limit && (
 									<Text variant="body-sm" className="whsc-usage__note">
 										{ __( 'Close to the limit.', 'searcio' ) }
+									</Text>
+								) }
+								{ action && (
+									<Text render={ <p /> } variant="body-sm" className="whsc-usage__action">
+										<Link href={ action.url } openInNewTab>
+											{ 'add-ons' === action.kind ? __( 'Add capacity', 'searcio' ) : __( 'Upgrade your plan', 'searcio' ) }
+										</Link>
 									</Text>
 								) }
 							</Stack>
