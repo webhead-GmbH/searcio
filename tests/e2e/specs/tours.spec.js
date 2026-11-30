@@ -9,7 +9,7 @@
  * the Sync tab that opens afterwards has what it needs.
  */
 
-import { test, expect, setConnected, forgetTours } from '../utils';
+import { test, expect, setConnected, forgetTours, clearIndexConfig } from '../utils';
 
 const CONNECTION_URL = '/wp-admin/admin.php?page=searcio&tab=connection';
 const SYNC_URL = '/wp-admin/admin.php?page=searcio&tab=sync';
@@ -28,6 +28,40 @@ const quietLegal = ( page ) => page.route(
 	( url ) => decodeURIComponent( url.href ).includes( '/connection/legal' ),
 	( route ) => route.fulfill( { status: 200, headers: JSON_HEADERS, body: '{}' } )
 );
+
+/**
+ * The Search Config tab draws nothing, its intro included, until Searcio has
+ * answered the three things it asks: its configuration, the catalogue of what is
+ * indexed and the status of the connection. The test site's keys are not
+ * Searcio's, so each is answered here.
+ */
+const answerSearchConfig = async ( page ) => {
+	const answer = ( part, body ) => page.route(
+		( url ) => decodeURIComponent( url.href ).includes( part ),
+		( route ) => route.fulfill( { status: 200, headers: JSON_HEADERS, body: JSON.stringify( body ) } )
+	);
+
+	await answer( '/searcio/v1/search-config', {
+		searchable_fields: [ { field: 'title', weight: 5 } ],
+		type_boosts: [],
+		facet_fields: [],
+		suggest_fields: [ 'title' ],
+		synonyms: [],
+		languages: [],
+		merchandising: [],
+		redirects: [],
+		features: {},
+	} );
+	await answer( '/searcio/v1/connection/test', { ok: true, status: 200, site_id: 1, documents: { used: 0, limit: 1000 }, usage: {}, plan: { name: 'Free', is_free: true, upgrade_url: '' } } );
+	await answer( '/searcio/v1/indexing/config', {
+		post_types: [ { slug: 'post', label: 'Posts', is_product: false, taxonomies: [], config: { enabled: true, type: 'post', fields: [] } } ],
+		sources: [],
+		woo: { active: false, attributes: [] },
+		languages: { active: false, available: [] },
+		indexed_fields: [ 'title', 'content', 'type', 'url' ],
+		config_version: 1,
+	} );
+};
 
 /** Walk a tour to its end, answering what each note says. */
 const walk = async ( page, expected ) => {
@@ -81,8 +115,14 @@ test.describe( 'the tour of connecting', () => {
 		await page.goto( CONNECTION_URL );
 
 		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
+
+		// What was seen is noted on the server, and the page that loads next is told it:
+		// a reload that does not wait for the note is a race the test would lose on a slow server.
+		const noted = page.waitForResponse( ( response ) => decodeURIComponent( response.url() ).includes( '/searcio/v1/tours/seen' ) );
+
 		await foot( page, 'Skip the tour' ).click();
 		await expect( title( page ) ).toHaveCount( 0 );
+		await noted;
 
 		await page.reload();
 		await expect( page.getByRole( 'button', { name: 'Connect to Searcio' } ) ).toBeVisible( LOADED );
@@ -111,6 +151,11 @@ test.describe( 'the tour of connecting', () => {
 test.describe( 'the tour of the first sync', () => {
 	test.beforeAll( () => {
 		setConnected( true );
+	} );
+
+	// The starter has stored a mapping by now, and the site is shared with every other spec.
+	test.afterAll( () => {
+		clearIndexConfig();
 	} );
 
 	test.beforeEach( async ( { requestUtils } ) => {
@@ -172,6 +217,11 @@ test.describe( 'right after a site has been connected', () => {
 	test.beforeAll( () => {
 		// The site is connected on its side: the screen is told it is not, until the connect has been answered.
 		setConnected( true );
+	} );
+
+	// The connect switched on posts and products, which is a mapping the site did not have.
+	test.afterAll( () => {
+		clearIndexConfig();
 	} );
 
 	test( 'switches on the posts, opens the Sync tab and starts its tour', async ( { page, requestUtils } ) => {
@@ -255,6 +305,10 @@ test.describe( 'the documentation', () => {
 		[ 'connection', 'connection' ],
 	] ) {
 		test( `links the ${ tab } tab to its page`, async ( { page: screen } ) => {
+			if ( 'search-config' === tab ) {
+				await answerSearchConfig( screen );
+			}
+
 			await screen.goto( `/wp-admin/admin.php?page=searcio&tab=${ tab }` );
 
 			await expect( screen.getByRole( 'link', { name: /Read about this tab in the documentation/ } ) )

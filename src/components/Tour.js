@@ -5,6 +5,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import { getQueryArg, removeQueryArgs } from '@wordpress/url';
 import apiFetch from '@wordpress/api-fetch';
 
+import { NARROW, useMediaQuery } from '../utils/mediaQuery';
+
 const pluginData = window.searcioData || {};
 
 // What this person finished or skipped since the page loaded; the page only
@@ -97,6 +99,8 @@ function Tour( { name, steps, auto = false, ask = 0, onFinish } ) {
 	const onward = useRef( null );
 	const asks = useRef( ask );
 	const dialogOpen = useDialogOpen();
+	// Beside a part there is no room for a note on a phone: it goes under the part there.
+	const narrow = useMediaQuery( NARROW );
 
 	// Somebody asked for it again, from the header: from its first step.
 	useEffect( () => {
@@ -233,7 +237,7 @@ function Tour( { name, steps, auto = false, ask = 0, onFinish } ) {
 	return (
 		<Popover
 			anchor={ anchor }
-			placement={ step.placement || 'bottom-start' }
+			placement={ narrow ? 'bottom' : ( step.placement || 'bottom-start' ) }
 			offset={ 12 }
 			noArrow={ false }
 			// Moved to where there is room, never squeezed into what is left: a note cut short says nothing.
