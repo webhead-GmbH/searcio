@@ -175,9 +175,8 @@ By default your settings and sync history stay in WordPress. Turn on **Delete pl
 11. The look editor: colors, fonts, sizes and spacing of every part of the search, for desktops, tablets and phones, with a live preview.
 12. Search Config: its sections down the side, each with its state, here AI search, visual tagging, search by photo and click ranking.
 13. Indexing: choose which content and which WooCommerce details are searchable.
-14. Sync: start a sync and see the history of past ones.
+14. Sync: what will be sent, a button to start a sync and the history of past ones.
 15. Profitable products first: the price you paid in WooCommerce, the margin you want on the Search Config tab, and the search in the shop, which lifts the products that earn more among results that match about equally well.
-
 == External services ==
 
 This plugin sends data to Searcio, the hosted service that powers the search. Search does not work without it.
