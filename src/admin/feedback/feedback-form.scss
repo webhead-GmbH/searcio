@@ -1,0 +1,10 @@
+// The question asked before somebody switches the plugin off. The list, the
+// comment field and the buttons are the design system's own; only the two
+// lines of small print are named here. The stylesheet comes with the form
+// because the form is drawn in two bundles: the Plugins screen's and the
+// settings screen's.
+.searcio-feedback-form__note,
+.searcio-feedback-form__support {
+	margin: 0;
+	color: var(--wpds-color-foreground-content-neutral-weak);
+}

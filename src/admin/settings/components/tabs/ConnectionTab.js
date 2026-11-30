@@ -1,4 +1,4 @@
-import {useContext, useEffect, useState} from '@wordpress/element';
+import {useCallback, useContext, useEffect, useRef, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
 import {Card, CheckboxControl, CollapsibleCard, InputControl, Notice, Stack, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
@@ -13,10 +13,13 @@ import ConnectionExplainer from './ConnectionExplainer';
 import ConnectionResultNotice, {accountRefusal} from './ConnectionResultNotice';
 import LegalLinks from './LegalLinks';
 import UsageCard from './UsageCard';
+import BillingNotice from '../BillingNotice';
 import ManualConnectionEntry from './ManualConnectionEntry';
+import FeedbackForm from '../../../feedback/FeedbackForm';
 import {useAnnounce} from '../../../../utils/announce';
 import {forgetAll, readOnce} from '../../remote';
 import {checkSearchKey} from '../../searchKeyCheck';
+import {tabDocsUrl} from '../../docs';
 
 const pluginData = window.searcioData || {};
 const CONNECT_PATH = pluginData?.api?.connectPath || '/searcio/v1/connection/connect';
@@ -30,14 +33,19 @@ const FALLBACK_LEGAL_LINKS = {
 	dpaUrl: pluginData?.legal?.dpaUrl || '',
 };
 
+const FEEDBACK_REASONS = pluginData?.feedback?.reasons || [];
+
 const GENERIC_CONNECT_ERROR = __('The connection request failed.', 'searcio');
 
 /**
  * Connection tab: zero-friction Connect (docs/api/building-a-plugin.md
  * "Zero-friction connect") as the primary path, with manual key entry
  * collapsed underneath for the `pending_claim` follow-up and key rotation.
+ *
+ * @param {Object}   props
+ * @param {Function} [props.onConnected] Called once when this page has taken a site that was not connected to one that is, by either path.
  */
-const ConnectionTab = () => {
+const ConnectionTab = ({onConnected}) => {
 	const {settings, isLoading, reloadSettings} = useContext(SettingsContext);
 
 	const [termsPrivacy, setTermsPrivacy] = useState(false);
@@ -52,6 +60,11 @@ const ConnectionTab = () => {
 	const [manualEntryExpanded, setManualEntryExpanded] = useState(false);
 	const [isDisconnecting, setIsDisconnecting] = useState(false);
 	const [disconnectConfirmOpen, setDisconnectConfirmOpen] = useState(false);
+	const [leaveReason, setLeaveReason] = useState('');
+	const [leaveComment, setLeaveComment] = useState('');
+	// Stable: the dialog moves focus to its first control whenever this changes,
+	// which would take it out of the comment field with every letter typed there.
+	const closeDisconnectConfirm = useCallback(() => setDisconnectConfirmOpen(false), []);
 	const [legalLinks, setLegalLinks] = useState(FALLBACK_LEGAL_LINKS);
 
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
@@ -92,6 +105,29 @@ const ConnectionTab = () => {
 			cancelled = true;
 		};
 	}, [isLoading, isConnected, connectedResult]);
+
+	// A site that was not connected when this page opened, and now is and has
+	// been checked: connected by the button or by keys pasted in. Said once, to
+	// the screen, which takes the person on to the next step. A page that opens
+	// on a connected site says nothing: it was not connected here.
+	const sawDisconnected = useRef(false);
+
+	useEffect(() => {
+		if (isLoading) {
+			return;
+		}
+
+		if (!isConnected) {
+			sawDisconnected.current = true;
+
+			return;
+		}
+
+		if (sawDisconnected.current && connectedResult?.ok) {
+			sawDisconnected.current = false;
+			onConnected?.();
+		}
+	}, [isLoading, isConnected, connectedResult, onConnected]);
 
 	// Keys saved by hand are checked at once, from Searcio and not from what
 	// the page or the server kept: the first check's answer stayed, and wrong
@@ -204,11 +240,18 @@ const ConnectionTab = () => {
 		}
 	};
 
-	const onDisconnect = async () => {
+	// The answer to "why are you disconnecting" goes with the request that
+	// disconnects, so the server sends it before the site and its keys are gone.
+	// Skipping sends no reason, and the request is the one it always was.
+	const onDisconnect = async (withAnswer) => {
 		setIsDisconnecting(true);
 
 		try {
-			await apiFetch({path: DISCONNECT_PATH, method: 'POST'});
+			await apiFetch({
+				path: DISCONNECT_PATH,
+				method: 'POST',
+				data: withAnswer && leaveReason ? {reason: leaveReason, comment: leaveComment} : {},
+			});
 			forgetAll();
 			await reloadSettings();
 
@@ -240,6 +283,7 @@ const ConnectionTab = () => {
 			open={manualEntryExpanded}
 			onOpenChange={setManualEntryExpanded}
 			className="whsc-card whsc-card--dotted searcio-manual-entry-card"
+			data-tour="connect-manual"
 		>
 			<CollapsibleCard.Header render={<h3/>}>
 				{isConnected
@@ -256,6 +300,7 @@ const ConnectionTab = () => {
 		<Stack direction="column" gap="lg" className="searcio-connection">
 			<TabIntro
 				title={__('Searcio connection', 'searcio')}
+				docs={tabDocsUrl('connection', isConnected)}
 				description={__(
 					'Connect this site to Searcio to start syncing content and enable search.',
 					'searcio'
@@ -266,13 +311,20 @@ const ConnectionTab = () => {
 				<>
 					<ConnectionResultNotice result={connectedResult}/>
 
+					<BillingNotice/>
+
 					{/* The same health response the notice above reads. A spent
 					    allowance is why a storefront stops returning results, so it
 					    belongs where an admin looks when search "breaks". An account
 					    that is refused altogether has no allowance to spend: without
 					    a plan every limit reads 0, and the notice says why. */}
 					{!accountRefusal(connectedResult) && (
-						<UsageCard usage={connectedResult?.usage} statisticsUrl={connectedResult?.statistics_url}/>
+						<UsageCard
+							usage={connectedResult?.usage}
+							statisticsUrl={connectedResult?.statistics_url}
+							billing={connectedResult?.billing}
+							upgradeUrl={connectedResult?.plan?.upgrade_url}
+						/>
 					)}
 
 					<Stack direction="row" gap="sm" align="center" wrap="wrap">
@@ -282,7 +334,11 @@ const ConnectionTab = () => {
 							isDestructive
 							isBusy={isDisconnecting}
 							disabled={isDisconnecting}
-							onClick={() => setDisconnectConfirmOpen(true)}
+							onClick={() => {
+								setLeaveReason('');
+								setLeaveComment('');
+								setDisconnectConfirmOpen(true);
+							}}
 						>
 							{__('Disconnect', 'searcio')}
 						</Button>
@@ -331,11 +387,12 @@ const ConnectionTab = () => {
 							showTooltip={!termsPrivacy}
 							onClick={onConnect}
 							className="searcio-connect-cta"
+							data-tour="connect-button"
 						>
 							{connectLabel}
 						</Button>
 
-						<Stack direction="column" gap="md" className="searcio-connect-consents">
+						<Stack direction="column" gap="md" className="searcio-connect-consents" data-tour="connect-consent">
 							<CheckboxControl
 								label={__('I accept the Terms of Service and Privacy Policy (required)', 'searcio')}
 								details={
@@ -363,7 +420,7 @@ const ConnectionTab = () => {
 							/>
 						</Stack>
 
-						<Text render={<p/>} variant="body-sm" className="searcio-connection-hint">
+						<Text render={<p/>} variant="body-sm" className="searcio-connection-hint" data-tour="connect-email">
 							{effectiveEmail
 								? sprintf(
 									/* translators: %s: the email address used to connect. */
@@ -377,6 +434,7 @@ const ConnectionTab = () => {
 							<Button
 								variant="link"
 								className="searcio-email-override-toggle"
+								data-tour="connect-change-email"
 								aria-expanded={showEmailOverride}
 								onClick={() => setShowEmailOverride((open) => !open)}
 							>
@@ -423,9 +481,9 @@ const ConnectionTab = () => {
 			    buttons close, and the one that goes ahead says what it deletes. */}
 			<Modal
 				isOpen={disconnectConfirmOpen}
-				onClose={() => setDisconnectConfirmOpen(false)}
+				onClose={closeDisconnectConfirm}
 				title={__('Disconnect from Searcio?', 'searcio')}
-				size="small"
+				size="medium"
 				showCloseButton={false}
 				closeOnEscape={false}
 				closeOnBackdropClick={false}
@@ -435,19 +493,39 @@ const ConnectionTab = () => {
 						variant: 'tertiary',
 					},
 					{
-						label: __('Disconnect and delete the index', 'searcio'),
+						key: 'skip',
+						label: __('Skip and disconnect', 'searcio'),
+						variant: 'secondary',
+						isDestructive: true,
+						onClick: () => onDisconnect(false),
+					},
+					{
+						key: 'send',
+						label: __('Send and disconnect', 'searcio'),
 						variant: 'primary',
 						isDestructive: true,
-						onClick: onDisconnect,
+						onClick: () => onDisconnect(true),
+						buttonProps: {disabled: '' === leaveReason},
 					},
 				]}
 			>
-				<Text>
-					{__(
-						"This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted.",
-						'searcio'
-					)}
-				</Text>
+				<Stack direction="column" gap="lg">
+					<Text>
+						{__(
+							"This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted.",
+							'searcio'
+						)}
+					</Text>
+					<FeedbackForm
+						prompt={__('If you have a moment, tell us why you are disconnecting Searcio.', 'searcio')}
+						reasons={FEEDBACK_REASONS}
+						reason={leaveReason}
+						onReasonChange={setLeaveReason}
+						comment={leaveComment}
+						onCommentChange={setLeaveComment}
+						supportUrl={connectedResult?.account?.support_url || ''}
+					/>
+				</Stack>
 			</Modal>
 		</Stack>
 	);

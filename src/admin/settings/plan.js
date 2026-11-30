@@ -66,6 +66,16 @@ export const usePlan = () => {
 };
 
 /**
+ * Where an owner adds capacity and tops up the AI credit, and how that credit
+ * stands: `billing` of the health check, `{ add_ons_available, add_ons_url,
+ * wallet_url, ai_credit }`, with links and states and no amount. Never kept
+ * beyond the health check: a plan gains and loses add-ons without anyone acting.
+ *
+ * @return {Object|null} The billing, or null for a site that is not connected and until the check answers.
+ */
+export const useBilling = () => useHealthValue( ( answer ) => answer.billing || null, null );
+
+/**
  * Where this site's search statistics are on Searcio's dashboard: the
  * dashboard at once, and the site's own statistics page once the health check
  * names it (`Connection_Endpoint::statistics_url()`).

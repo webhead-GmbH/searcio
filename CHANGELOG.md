@@ -4,15 +4,24 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
-## [1.5.0] - Unreleased
+## [1.5.0] - 2026-11-30
 
 ### Added
 
 - **A search as a link.** While the search window shows a search, the address of the page holds it behind a `#` (`#searcio?q=steppjacke&type=product&f.farbe=rot&r.price=20,100`: the words, the type of result, the filters picked and the bounds of a number filter), so copying the address shares the search, and a page opened on such an address opens the window on that search, also when the link is pasted into the address of a page that is open. The link names the window the search was made in (`w`: the id of a search widget, a block or a placement), so a search widget customised in the header opens as that widget, with its look; a page that does not have it opens the site's own window. The address is changed in place, with no entry in the browser's history: a Back from an opened result lands on the search again, and closing the window gives the address back as the page had it. The part behind the `#` never reaches the server, so it is in no log, no page cache key and no `Referer`. A link is read as the input it is: only known keys, only the filters the site has set up, numbers for bounds, fixed limits on every part, and what does not pass is left out. It never starts the AI assistant, the product finder or a search by photo, never sends the visitor away through a redirect rule or to WordPress's own search, and its searches are not saved among the visitor's recent searches and stay out of the search statistics until a result is clicked.
 
+- **A guided tour of the settings.** A site that is not connected yet is walked through the Connection tab, note by note: the email the site connects with, the link that changes it, the terms, the Connect button and the section for keys you already have. Right after the first connection the Sync tab has a tour of its own: what will be sent, how to start the sync and what comes after it. A tour is shown once to each user, stands aside while a dialog is open, and **Guided tour** in the header (behind the three dots, beside **Documentation**) shows it again, as `&tour=1` on the address of the tab does.
+- **The documentation from every tab.** Each settings tab links to its page of the documentation, in German for a user whose language is German and in English for everyone else, and the header has a link to the front page of the documentation.
+- **A way out of a spent allowance, and a word on the AI credit.** An allowance on the Connection tab that is spent or close to its limit links to Searcio's Add-ons page, for the allowances an add-on raises (searches and documents) on a plan that sells add-ons that can be bought right now, and to the plan's page otherwise; the note says the account owner can add capacity, since the person reading it may not be the owner. When the AI credit is low or used up, a notice on the Sync and Connection tabs says so, what stops when it is used up (AI answers stop at the plan's allowance) and links to where the owner tops it up. The notice can be dismissed, stays away until the credit gets worse or has been fine in between, and is shown on the plugin's own screens only. Nothing is bought in WordPress and no amount is shown: payment stays on the Searcio dashboard, and a service that sends no such links shows nothing extra.
+
+- **A question when the plugin is switched off.** Pressing **Deactivate** on the plugin's row of the Plugins screen, and **Disconnect** on the Connection tab, asks why: a short list of reasons and room for a comment. **Send and deactivate** (or **disconnect**) sends the reason, the comment and the plugin's version to Searcio, linked to the site by its keys; **Skip** sends nothing, not even an empty request, and closing the dialog leaves the plugin as it was. It is asked for that click only: not for a bulk action, WP-CLI, a deactivation by WordPress or by the host, on a site that is not connected, or in the network admin. The answer waits for Searcio three seconds at most and no failure ever stops the switch-off; a Disconnect sends it before the request that deletes the site. For **Does not work for me** the dialog says where help is before the person leaves.
+
+- **Technical diagnostics, opt-in.** A card on the General tab, off until the site turns it on and not part of any other agreement. Once a day, from WP-Cron, it sends the versions of the plugin, WordPress, PHP, the database and WooCommerce, the site's language and memory limit, and the problems the plugin itself met: calls to Searcio that failed, sync runs that ended in failure and exceptions thrown by its own code, the same problem as one line with a count. It is linked to the site by its keys, so it is not anonymous and does not say it is; no content, customer, order or search data is sent, no global error handler is installed, and nothing is recorded of other plugins or of the theme. The switch tells Searcio first and keeps the choice only as Searcio confirmed it, so it stays where it was when Searcio cannot be reached; new keys, and a disconnect, undo it. Turning it off deletes what was sent.
+
 ### Changed
 
 - The type buttons of the search window pick one type at a time, or all of them. A type replaces the one pressed before it, where it was added to it and "posts only" took pressing "products" off first; "All" is the way back.
+- Connecting a site that has chosen nothing to index yet switches on its posts, and its products when WooCommerce is active, and opens the Sync tab, which says what will be sent and how many items there are of each type. The sync is not started for you: **Start sync** is the next click. A site that has saved an Indexing configuration keeps it, also when every type is switched off, and a connected site that has chosen nothing is offered the same switch-on as a button on the Sync tab.
 
 ## [1.4.2] - 2026-11-25
 
@@ -314,7 +323,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Language restriction for indexing and search with WPML and Polylang.
 - WP-CLI commands for running and monitoring syncs.
 
-[1.5.0]: https://github.com/webhead-GmbH/searcio/compare/1.4.2...1.x
+[1.5.0]: https://github.com/webhead-GmbH/searcio/compare/1.4.2...1.5.0
 [1.4.2]: https://github.com/webhead-GmbH/searcio/compare/1.4.1...1.4.2
 [1.4.1]: https://github.com/webhead-GmbH/searcio/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/webhead-GmbH/searcio/compare/1.3.1...1.4.0

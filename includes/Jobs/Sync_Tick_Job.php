@@ -16,6 +16,7 @@ declare( strict_types=1 );
 
 namespace Webhead\WP\SearchCloud\Jobs;
 
+use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
 use Webhead\WP\SearchCloud\Sync\Sync_Service;
 
 defined( 'ABSPATH' ) || exit;
@@ -25,10 +26,11 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Sync_Tick_Job {
 	public function __construct(
-		private Sync_Service $service
+		private Sync_Service $service,
+		private Error_Log $errors
 	) {}
 
 	public function __invoke( mixed ...$args ): void {
-		$this->service->tick();
+		$this->errors->watch( fn () => $this->service->tick() );
 	}
 }

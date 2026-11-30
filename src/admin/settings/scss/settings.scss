@@ -190,6 +190,21 @@
   width: 1px;
 }
 
+// What technical diagnostics sends, as a plain list under the card's title row.
+.searcio-diagnostics__lead {
+  margin: 0;
+  font-weight: var(--wpds-typography-font-weight-emphasis);
+}
+
+.searcio-diagnostics__list {
+  margin: 0;
+  padding-inline-start: var(--wpds-dimension-padding-2xl);
+  list-style: disc;
+  color: var(--wpds-color-foreground-content-neutral-weak);
+  font-size: var(--wpds-typography-font-size-sm);
+  line-height: var(--wpds-typography-line-height-sm);
+}
+
 .whsc-dataviews-field-header-with-icon {
   display: inline-flex;
   align-items: center;
@@ -429,7 +444,8 @@
 }
 
 // wp-admin gives a bare `p` margins of its own inside `.wrap`.
-.whsc-usage__statistics {
+.whsc-usage__statistics,
+.whsc-usage__action {
   margin: 0;
 }
 

@@ -17,6 +17,8 @@ namespace Webhead\WP\SearchCloud\Connection;
 
 use Closure;
 use WP_Error;
+use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
+use Webhead\WP\SearchCloud\Enums\Diagnostic_Kind;
 use Webhead\WP\SearchCloud\Settings\Plugin_Settings;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Cache\Cache_Key;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Cache\Cache_Manager;
@@ -32,6 +34,9 @@ final class Search_Cloud_Client {
 	private const TIMEOUT         = 15;
 	private const MAX_BACKOFF     = 8;
 	private const LEGAL_LINKS_TTL = 6 * HOUR_IN_SECONDS;
+
+	/** What a person's answer to "why are you leaving" may take: a switch-off never waits for it. */
+	private const FEEDBACK_TIMEOUT = 3;
 
 	/**
 	 * How long a read for the settings screen is kept. What it shows changes
@@ -49,7 +54,8 @@ final class Search_Cloud_Client {
 
 	public function __construct(
 		private Settings_Manager $settings,
-		private Cache_Manager $cache_manager
+		private Cache_Manager $cache_manager,
+		private Error_Log $errors
 	) {}
 
 	public function is_configured(): bool {
@@ -80,6 +86,49 @@ final class Search_Cloud_Client {
 	 */
 	public function health( bool $fresh = false ): Api_Response {
 		return $this->kept( 'health', self::HEALTH_TTL, fn (): Api_Response => $this->request( 'GET', '/health' ), $fresh );
+	}
+
+	/**
+	 * The health answer that is kept, or null when none is. For a screen that
+	 * must not wait for Searcio, as the Plugins screen must not.
+	 */
+	public function kept_health(): ?Api_Response {
+		$kept = $this->cache_manager->transients()->get( $this->read_key( 'health' ) );
+
+		return is_array( $kept ) && isset( $kept['status'] ) && is_array( $kept['body'] ?? null )
+			? Api_Response::kept( (int) $kept['status'], $kept['body'] )
+			: null;
+	}
+
+	/**
+	 * `POST /feedback`: the answer somebody gave when they switched the plugin
+	 * off. It waits three seconds at most and is asked once, and a failure is
+	 * nobody's to see: switching the plugin off never depends on it.
+	 *
+	 * @param  array<string,string>  $payload  `event`, `reason`, and optionally `comment` and `plugin_version`.
+	 */
+	public function send_feedback( array $payload ): Api_Response {
+		return $this->request( 'POST', '/feedback', $payload, true, false, self::FEEDBACK_TIMEOUT, false );
+	}
+
+	/**
+	 * `PUT /diagnostics/consent`: tells Searcio that the site turned technical
+	 * diagnostics on or off. Searcio answers with the state it holds, which is
+	 * the one that counts.
+	 */
+	public function set_diagnostics_consent( bool $enabled ): Api_Response {
+		return $this->request( 'PUT', '/diagnostics/consent', [ 'enabled' => $enabled ], true, false, null, false );
+	}
+
+	/**
+	 * `POST /diagnostics`: the environment of the site and the problems the
+	 * plugin met, once the site has consented. It is asked once: the report
+	 * goes again at the next scheduled run.
+	 *
+	 * @param  array<string,mixed>  $payload  `environment` and/or `errors`.
+	 */
+	public function send_diagnostics( array $payload ): Api_Response {
+		return $this->request( 'POST', '/diagnostics', $payload, true, false, null, false );
 	}
 
 	/**
@@ -371,9 +420,68 @@ final class Search_Cloud_Client {
 	 * visitor's browser on the site, so the storefront's are the browser's.
 	 *
 	 * @param  array<string,mixed>|null  $body
-	 * @param  bool                      $retry  Whether a failure that may pass is asked again. Not in a request somebody waits for, see {@see self::is_waited_for()}.
+	 * @param  bool                      $retry    Whether a failure that may pass is asked again. Not in a request somebody waits for, see {@see self::is_waited_for()}.
+	 * @param  int|null                  $timeout  Seconds to wait for each try, the usual {@see self::TIMEOUT} when null.
+	 * @param  bool                      $observe  Whether a failure is noted for technical diagnostics. Not for the calls that carry the diagnostics themselves.
 	 */
-	private function request( string $method, string $path, ?array $body = null, bool $authenticated = true, bool $retry = true ): Api_Response {
+	private function request( string $method, string $path, ?array $body = null, bool $authenticated = true, bool $retry = true, ?int $timeout = null, bool $observe = true ): Api_Response {
+		$result = $this->perform( $method, $path, $body, $authenticated, $retry, $timeout ?? self::TIMEOUT );
+
+		if ( $observe ) {
+			$this->observe( $method, $path, $result );
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Notes a call that failed for a reason on this side or on Searcio's, for
+	 * technical diagnostics: a call that did not get through, a server error,
+	 * and a request Searcio found invalid. What the answer says about the
+	 * account (refused, over a limit, not found) is not a defect and is not
+	 * noted. The message holds the method, the first part of the path, the
+	 * status and Searcio's reason code or message: never a body, never an id.
+	 */
+	private function observe( string $method, string $path, Api_Response $response ): void {
+		if ( $response->ok() || ! $this->errors->is_enabled() ) {
+			return;
+		}
+
+		$where = $method . ' /' . strtok( ltrim( $path, '/' ), '/' );
+
+		if ( $response->transport_error ) {
+			$message = $where . ' did not get through: ' . $response->error_message;
+		} elseif ( $response->status >= 500 || in_array( $response->status, [ 400, 422 ], true ) ) {
+			$message = $where . ' answered ' . $response->status . self::reason( $response->body );
+		} else {
+			return;
+		}
+
+		$this->errors->record( Diagnostic_Kind::ApiError, $message, Error_Log::location( __FILE__, __LINE__ ) );
+	}
+
+	/**
+	 * The reason a failed answer gives, as `: code` or `: a short sentence`,
+	 * or nothing.
+	 *
+	 * @param  array<string,mixed>  $body
+	 */
+	private static function reason( array $body ): string {
+		foreach ( [ 'reason', 'message' ] as $field ) {
+			$value = $body[ $field ] ?? null;
+
+			if ( is_string( $value ) && '' !== trim( $value ) ) {
+				return ': ' . mb_substr( trim( $value ), 0, 200 );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * @param  array<string,mixed>|null  $body
+	 */
+	private function perform( string $method, string $path, ?array $body, bool $authenticated, bool $retry, int $timeout ): Api_Response {
 		$url   = $this->endpoint() . $path;
 		$retry = $retry && ! $this->is_waited_for();
 
@@ -397,7 +505,7 @@ final class Search_Cloud_Client {
 		// its own host with the `http_request_args` filter.
 		$args = [
 			'method'  => $method,
-			'timeout' => self::TIMEOUT,
+			'timeout' => $timeout,
 			'headers' => $headers,
 		];
 

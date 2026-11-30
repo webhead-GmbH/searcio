@@ -410,6 +410,23 @@ export function setConnected( connected = true ) {
 }
 
 /**
+ * Forget which guided tours anybody has been shown, so the next visit to a tab
+ * starts its tour by itself. See `seed-tours.php`.
+ */
+export function forgetTours() {
+	wpEvalFile( 'seed-tours.php' );
+}
+
+/**
+ * Put the site back to one that has chosen nothing to index, as it was before a
+ * spec saved a mapping or let the starter switch types on. See
+ * `seed-index-config.php`.
+ */
+export function clearIndexConfig() {
+	wpEvalFile( 'seed-index-config.php' );
+}
+
+/**
  * Set the plan tier the site keeps - 'free', 'paid', or 'clear' for none - which
  * the storefront decides on the Searcio logo from. See `seed-plan.php`.
  *

@@ -22,7 +22,7 @@ The test is under **Advanced: manual key entry** on the Connection tab and check
 
 ### What does Disconnect do?
 
-It removes the site from Searcio, not only from WordPress: the service deletes the site and its index, the keys stop working and the saved credentials are cleared. Nothing on the WordPress side is deleted. To use search again, connect again and run a sync, which fills a new index.
+It asks why first (you can skip that), and then it removes the site from Searcio, not only from WordPress: the service deletes the site and its index, the keys stop working and the saved credentials are cleared. Nothing on the WordPress side is deleted. To use search again, connect again and run a sync, which fills a new index.
 
 ### Product indexing options are missing / grayed out
 
@@ -47,6 +47,13 @@ The window writes its search into the address as `#searcio?q=...` (see **Sharing
 ### A sync run shows "Failed" or content is being skipped
 
 Open the sync history row for the failed run - the last error message is shown there. Common causes: the Searcio plan's document limit was reached (upgrade your plan or reduce what you index), your Searcio account has no active plan, has an overdue payment or is suspended (the Connection tab says which, with a link to choose a plan, to pay on the billing page or to contact support; such a sync stops at once), or Searcio could not be reached for over an hour. A sync that cannot write stays *Running* and tries again by itself, waiting longer each time; only when the last of those tries fails does it end as *Failed*. Nothing has to be done then: changes made in the shop are sent as soon as Searcio answers again, and the next scheduled sync runs a full one.
+
+### What are Technical diagnostics, and what happens when I deactivate the plugin?
+
+Two optional things, both off unless you choose them, and both described under **External services** in the plugin's readme.
+
+- **The question on deactivation.** Pressing **Deactivate** on the plugin's row of the Plugins screen opens a dialog that asks why. **Send and deactivate** sends the reason you picked, your comment if you wrote one, and the plugin's version, with the site's keys that say which site it is from. **Skip and deactivate** sends nothing, and closing the dialog leaves the plugin active. It is asked only on a connected site, and only for that click: not for a bulk action, WP-CLI, a deactivation by WordPress itself or by your host, or in the network admin. If Searcio does not answer within a few seconds the plugin is deactivated all the same.
+- **Technical diagnostics** (Searcio > General). Sends the versions of the plugin, WordPress, PHP, your database and WooCommerce, the site's language and memory limit, and the errors this plugin raised, once a day, linked to your site by its keys. It is not anonymous, and it sends no content, customer, order or search data. Turn it off and what was sent is deleted. Searcio keeps the reports for 90 days.
 
 ### How do I stop the plugin from deleting my data if I uninstall it?
 

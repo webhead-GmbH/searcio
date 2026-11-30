@@ -1,21 +1,27 @@
-import {useContext, useEffect, useState} from '@wordpress/element';
+import {useCallback, useContext, useEffect, useMemo, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
 import {Notice, Skeleton, Stack, Tabs} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
 import {addQueryArgs} from '@wordpress/url';
+import apiFetch from '@wordpress/api-fetch';
+import {external, help} from '@wordpress/icons';
 import {motion} from 'motion/react';
 
 import AdminPage from '../../../components/AdminPage';
+import Tour from '../../../components/Tour';
 import {showToast} from '../../../toast';
 import {renderAnimatedTabTitle, useFadeInUpProps} from '../../../utils/animation';
 import SettingsContext from '../../../settings/store/context';
 import {useUpgradeAction} from '../upgradeAction';
 import {useStatisticsAction} from '../statisticsAction';
 import searcioIcon from '../searcioIcon';
+import {docsHome} from '../docs';
+import {tourFor, tours} from '../tours';
 import SettingsSkeleton from './SettingsSkeleton';
 import SettingsGroupTab from './tabs/SettingsGroupTab';
 import CacheClearCard from './tabs/CacheClearCard';
 import SupportSearcioCard from './tabs/SupportSearcioCard';
+import DiagnosticsCard from './tabs/DiagnosticsCard';
 import ConnectionTab from './tabs/ConnectionTab';
 import IndexingTab from './tabs/IndexingTab';
 import SyncTab from './tabs/SyncTab';
@@ -25,6 +31,8 @@ import PlacementTab from './tabs/PlacementTab';
 import {useAnnounce} from '../../../utils/announce';
 
 const pluginData = window.searcioData || {};
+
+const STARTER_PATH = pluginData?.api?.indexingStarterPath || '/searcio/v1/indexing/starter';
 
 const SYNC_TAB = 'sync';
 const INDEXING_TAB = 'indexing';
@@ -77,14 +85,44 @@ const SettingsPanel = () => {
 		updateSetting,
 	} = useContext(SettingsContext);
 	const [activeTab, setActiveTab] = useState(getInitialTabName);
+	// The guided tours: asked for again from the header, which of them this
+	// person has been shown, and whether the site was connected a moment ago, which
+	// is when the tour of the Sync tab is owed.
+	const [tourAsk, setTourAsk] = useState(0);
+	const [seenTours, setSeenTours] = useState(pluginData?.tours?.seen || []);
+	const [justConnected, setJustConnected] = useState(false);
 	// A hook, so it can ask for the reduced-motion preference: called once here
 	// rather than inline, since one of the panels renders inside a map.
 	const panelMotion = useFadeInUpProps(0.04);
 	const upgradeAction = useUpgradeAction();
 	const statisticsAction = useStatisticsAction();
-	// The shell draws the first outlined and the second solid: the statistics
-	// sit beside the upgrade, which stays the stronger of the two.
-	const headerActions = [statisticsAction, upgradeAction].filter(Boolean);
+	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
+	const tourName = tourFor(activeTab, isConnected);
+	const tourSteps = useMemo(() => (tourName ? tours()[tourName] : []), [tourName]);
+	// The tour of how to connect is owed to a person who has not seen it, on a
+	// site that is not connected; the tour of the Sync tab is owed once, right
+	// after the site was connected. Each is shown again whenever it is asked for.
+	const tourAuto = ('connect' === tourName && !seenTours.includes('connect')) || ('sync' === tourName && justConnected);
+	const tourAction = tourName ? {
+		key: 'tour',
+		label: __('Guided tour', 'searcio'),
+		icon: help,
+		onClick: () => setTourAsk((count) => count + 1),
+	} : null;
+	// Every tab links to its own page in its intro; this one is the front page, for
+	// a person who wants more than the tab in front of them.
+	const docsAction = {
+		key: 'docs',
+		label: __('Documentation', 'searcio'),
+		icon: external,
+		onClick: () => window.open(docsHome(), '_blank', 'noopener,noreferrer'),
+	};
+	// The shell draws the first two outlined and solid, the statistics beside the
+	// upgrade, which stays the stronger of the two, and puts the rest behind the
+	// three dots. The documentation comes before the tour, which needs no place in
+	// view: it sits in the menu where the statistics and the upgrade take the two
+	// places, and on a site that is not connected, where neither exists, both fit.
+	const headerActions = [statisticsAction, upgradeAction, docsAction, tourAction].filter(Boolean);
 
 	// All settings tabs require manage-settings; a view/run-sync-only user
 	// (e.g. a shop manager granted only "run sync") only sees the Sync tab.
@@ -180,6 +218,30 @@ const SettingsPanel = () => {
 		__('The settings could not be saved: %s', 'searcio'),
 		saveError
 	) : '', 'assertive');
+
+	// The site was just connected. Posts, and products where WooCommerce is
+	// there, are switched on first, so that the Sync tab opens with something to
+	// send and its button ready, and then the tab opens with its tour. The
+	// starter is awaited: the tab reads what is switched on when it opens, and a
+	// failure of it is the tab's to say, with a button that tries again.
+	const handleConnected = useCallback(async () => {
+		try {
+			await apiFetch({path: STARTER_PATH, method: 'POST'});
+		} catch (error) {
+			// Said on the Sync tab.
+		}
+
+		setJustConnected(true);
+		setActiveTab(SYNC_TAB);
+	}, []);
+
+	const handleTourFinished = useCallback((name) => {
+		setSeenTours((seen) => (seen.includes(name) ? seen : [...seen, name]));
+
+		if ('sync' === name) {
+			setJustConnected(false);
+		}
+	}, []);
 
 	const handleSave = async () => {
 		const success = await saveSettings();
@@ -310,7 +372,7 @@ const SettingsPanel = () => {
 					{canManageSettings && (
 						<Tabs.Panel value={CONNECTION_TAB} className="tab-content">
 							<motion.div {...panelMotion}>
-								<ConnectionTab/>
+								<ConnectionTab onConnected={handleConnected}/>
 							</motion.div>
 						</Tabs.Panel>
 					)}
@@ -326,6 +388,7 @@ const SettingsPanel = () => {
 									{'general' === group.name && (
 										<>
 											<SupportSearcioCard settings={settings} updateSetting={updateSetting}/>
+											<DiagnosticsCard isConnected={isConnected}/>
 											<CacheClearCard/>
 										</>
 									)}
@@ -334,6 +397,17 @@ const SettingsPanel = () => {
 						</Tabs.Panel>
 					))}
 				</Tabs.Root>
+			)}
+			{/* The note of the tour is drawn at the end of the document, outside the surface, which clips what leaves it. */}
+			{tourName && !isLoading && !loadError && isKnownTab && (
+				<Tour
+					key={tourName}
+					name={tourName}
+					steps={tourSteps}
+					auto={tourAuto}
+					ask={tourAsk}
+					onFinish={handleTourFinished}
+				/>
 			)}
 			{/*
 			  * A failed save is one inline error Notice beside the button that
