@@ -152,6 +152,10 @@ Yes: `wp searcio sync run` runs a sync and waits for it, and `status`, `start`, 
 
 Your search data is hosted in the EU. Visitors' IP addresses are never stored in plain text, a [Data Processing Agreement](https://searcio.com/data-processing-agreement) is available, and when you ask for your data to be deleted, the search index goes with it. Only when you turn on AI features does the AI provider named in the agreement process content and searches. See **External services** below for everything the plugin sends.
 
+= What does the plugin send when I deactivate it, and what are Technical diagnostics? =
+
+Both are optional and off unless you choose them. When you press Deactivate, a dialog asks why; it sends your answer only if you press "Send", and "Skip" sends nothing. Technical diagnostics (Searcio > General) send versions and the errors this plugin raised, linked to your site, once a day, and you can turn them off at any time. See **External services** below for exactly what goes.
+
 = What happens if I uninstall the plugin? =
 
 By default your settings and sync history stay in WordPress. Turn on **Delete plugin data on uninstall** under Searcio > General to remove them when you delete the plugin. Uninstalling never deletes documents already sent to Searcio; disconnecting does.
@@ -185,6 +189,8 @@ This plugin sends data to Searcio, the hosted service that powers the search. Se
 * **When you save the Search Config tab:** the search configuration you set there - weights, filters, synonyms, the searches never offered as popular searches, merchandising rules and redirects - and the shop's currency, which Searcio stores and applies.
 * **While you are connected:** the Connection and Search Config tabs, Site Health and the daily sync ask Searcio for the site's status, its search configuration and what your plan has used this month. These requests carry the site's keys and nothing else, except that the daily sync also sends the shop's currency, which the AI shopping assistant writes prices in.
 * **When you disconnect:** a request to remove the site, after which Searcio deletes its search index.
+* **When you deactivate or disconnect the plugin** (a question you may skip): a dialog asks why. Only if you press "Send" are the reason you picked, the comment you wrote if any, the plugin's version and whether you deactivated or disconnected sent to Searcio, with the site's keys, which say which site the answer is from. "Skip" sends nothing, and a Disconnect sends the answer before the request that removes the site.
+* **If you turn on Technical diagnostics** (off unless you turn it on, under Searcio > General): once a day, the versions of this plugin, WordPress, PHP, your database and WooCommerce, the language of the site and its memory limit, and error messages raised by this plugin, with the plugin file they came from. They are sent with the site's keys, so Searcio can tell which site sent them: this is not anonymous. No content, customer, order or search data is sent. Turning it off deletes what was sent.
 * **On the pages that show the search:** the visitor's browser opens its connection to Searcio as the page loads, and as the pointer reaches the search, or the search takes focus, it asks Searcio for the search window's settings, the popular searches and the products the window opens on, so the window is ready when it opens. No search term is sent, but their IP address is visible to Searcio.
 * **When a visitor searches:** the search term, the filters they pick or the answers they give in the product finder, the language of the page, how the search was started and where its results are shown, and which result they open. A product row asks for the products similar to the product on the page. Their browser contacts the service directly, so their IP address is visible to it. The list of a visitor's recent searches stays in their own browser.
 * **When a visitor uses the AI shopping assistant** (off unless you turn it on): the message they type, and the language of the page.
@@ -203,6 +209,8 @@ Legal notice: https://searcio.com/impressum
 == Changelog ==
 
 = 1.5.0 =
+- A short question when you deactivate or disconnect the plugin: your answer is sent only if you press Send, and Skip sends nothing.
+- Technical diagnostics (Searcio > General), off until you turn them on: versions and the errors this plugin raised, once a day, linked to your site, not anonymous. Turning them off deletes what was sent.
 - Share a search: the address of the page holds the words, the type and the filters of the search window, so copying it shares the search and a link opens the window on it. Nothing of it reaches your server, and a Back from a result brings the search back.
 - The type buttons of the search window pick one type at a time, or all, where a second type was added to the first.
 - Guided tour: the Connection tab walks a new site through connecting and the Sync tab through the first sync, and every tab links to its page of the documentation.

@@ -95,6 +95,19 @@ final class Plugin_Settings_Test extends TestCase {
 		$this->assertSame( [ '', 'free', 'paid' ], $instance->schema['enum'] );
 	}
 
+	/**
+	 * Off until the site turns it on, and written only after Searcio confirmed
+	 * the choice: a settings form could otherwise switch it on without Searcio
+	 * having been asked, and Searcio refuses a report from such a site.
+	 */
+	public function test_technical_diagnostics_are_off_by_default_and_kept_out_of_rest(): void {
+		$instance = $this->setting( 'DIAGNOSTICS_ENABLED' );
+
+		$this->assertSame( 'boolean', $instance->type );
+		$this->assertFalse( $instance->default );
+		$this->assertFalse( $instance->show_in_rest );
+	}
+
 	public function test_translated_schema_overrides_covers_every_setting_without_its_own_tab_component(): void {
 		$overrides = Plugin_Settings::translated_schema_overrides();
 

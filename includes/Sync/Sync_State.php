@@ -17,6 +17,8 @@ declare( strict_types=1 );
 namespace Webhead\WP\SearchCloud\Sync;
 
 use Webhead\WP\SearchCloud\Database\Tables\Sync_Runs_Table;
+use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
+use Webhead\WP\SearchCloud\Enums\Diagnostic_Kind;
 use Webhead\WP\SearchCloud\Enums\Sync_Control;
 use Webhead\WP\SearchCloud\Enums\Sync_Status;
 use Webhead\WP\SearchCloud\Enums\Sync_Trigger;
@@ -28,7 +30,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Sync_State {
 	public function __construct(
-		private Sync_Runs_Table $table
+		private Sync_Runs_Table $table,
+		private Error_Log $errors
 	) {}
 
 	/**
@@ -69,6 +72,10 @@ final class Sync_State {
 	public function record_incremental( int $pushed, int $deleted, int $failed, ?string $error = null ): int {
 		$now    = gmdate( 'Y-m-d H:i:s' );
 		$status = ( $failed > 0 && 0 === $pushed && 0 === $deleted ) ? Sync_Status::Failed : Sync_Status::Completed;
+
+		if ( Sync_Status::Failed === $status ) {
+			$this->note_failure( 'An incremental sync ended in failure' );
+		}
 
 		return $this->table->insert_row(
 			[
@@ -121,6 +128,10 @@ final class Sync_State {
 	}
 
 	public function finish( int $id, Sync_Status $status, ?string $error = null ): void {
+		if ( Sync_Status::Failed === $status ) {
+			$this->note_failure( 'A full sync run ended in failure' );
+		}
+
 		$this->table->update_row(
 			$id,
 			[
@@ -131,6 +142,15 @@ final class Sync_State {
 				'last_error'  => $error,
 			]
 		);
+	}
+
+	/**
+	 * Notes a run that ended in failure for technical diagnostics. The words
+	 * are the plugin's own and say nothing about the site; why the run failed
+	 * is in the failed calls to Searcio that are noted beside it.
+	 */
+	private function note_failure( string $message ): void {
+		$this->errors->record( Diagnostic_Kind::SyncError, $message, Error_Log::location( __FILE__, __LINE__ ) );
 	}
 
 	public function request_control( int $id, Sync_Control $signal ): void {

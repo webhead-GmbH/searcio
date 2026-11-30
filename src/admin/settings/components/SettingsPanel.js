@@ -21,6 +21,7 @@ import SettingsSkeleton from './SettingsSkeleton';
 import SettingsGroupTab from './tabs/SettingsGroupTab';
 import CacheClearCard from './tabs/CacheClearCard';
 import SupportSearcioCard from './tabs/SupportSearcioCard';
+import DiagnosticsCard from './tabs/DiagnosticsCard';
 import ConnectionTab from './tabs/ConnectionTab';
 import IndexingTab from './tabs/IndexingTab';
 import SyncTab from './tabs/SyncTab';
@@ -387,6 +388,7 @@ const SettingsPanel = () => {
 									{'general' === group.name && (
 										<>
 											<SupportSearcioCard settings={settings} updateSetting={updateSetting}/>
+											<DiagnosticsCard isConnected={isConnected}/>
 											<CacheClearCard/>
 										</>
 									)}

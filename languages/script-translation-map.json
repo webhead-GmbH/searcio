@@ -1,4 +1,11 @@
 {
+    "src/admin/deactivation/DeactivationFeedback.js": [
+        "public/bundle.deactivation.js"
+    ],
+    "src/admin/feedback/FeedbackForm.js": [
+        "public/bundle.deactivation.js",
+        "public/bundle.settings.js"
+    ],
     "src/admin/settings/components/quiz/AnswerEditor.js": [
         "public/bundle.settings.js"
     ],
@@ -51,6 +58,9 @@
         "public/bundle.settings.js"
     ],
     "src/admin/settings/components/tabs/ConnectionTab.js": [
+        "public/bundle.settings.js"
+    ],
+    "src/admin/settings/components/tabs/DiagnosticsCard.js": [
         "public/bundle.settings.js"
     ],
     "src/admin/settings/components/tabs/IndexingSkeleton.js": [
@@ -108,6 +118,7 @@
         "public/bundle.settings.js"
     ],
     "src/components/Modal.js": [
+        "public/bundle.deactivation.js",
         "public/bundle.settings.js"
     ],
     "src/frontend/search/components/ActiveFilters.js": [

@@ -26,6 +26,8 @@ use Webhead\WP\SearchCloud\Connection\Connection_State;
 use Webhead\WP\SearchCloud\Connection\Search_Cloud_Client;
 use Webhead\WP\SearchCloud\Enums\Account_Refusal;
 use Webhead\WP\SearchCloud\Enums\Ai_Credit;
+use Webhead\WP\SearchCloud\Enums\Feedback_Event;
+use Webhead\WP\SearchCloud\Feedback\Feedback_Sender;
 use Webhead\WP\SearchCloud\Indexing\Term_Names;
 use Webhead\WP\SearchCloud\Indexing\Woo;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Attributes\Route;
@@ -40,7 +42,8 @@ final class Connection_Endpoint extends Rest_API {
 	public function __construct(
 		private Search_Cloud_Client $client,
 		private Connection_State $connection_state,
-		private Woo $woo
+		private Woo $woo,
+		private Feedback_Sender $feedback
 	) {}
 
 	protected function get_rest_namespace(): string {
@@ -166,9 +169,28 @@ final class Connection_Endpoint extends Rest_API {
 	 * credentials so the admin can retry instead of ending up with an orphaned
 	 * server-side site and no way to reach it.
 	 */
-	#[Route( '/connection/disconnect', methods: 'POST', permission_callback: 'can_manage_settings' )]
-	public function disconnect(): WP_REST_Response {
+	#[Route(
+		'/connection/disconnect',
+		methods: 'POST',
+		permission_callback: 'can_manage_settings',
+		args: [
+			'reason'  => [ 'type' => 'string' ],
+			'comment' => [ 'type' => 'string' ],
+		]
+	)]
+	public function disconnect( WP_REST_Request $request ): WP_REST_Response {
 		if ( $this->client->is_configured() ) {
+			// The answer to "why are you disconnecting" goes first: the site and
+			// its keys are gone once the next call has been made, and the answer is
+			// kept after them. Whatever becomes of it, the disconnect goes on. A
+			// request without a reason from the list, as the one a person who
+			// skipped the question makes, sends nothing.
+			$answer = $this->feedback->answer( Feedback_Event::Disconnected, $request->get_param( 'reason' ), $request->get_param( 'comment' ) );
+
+			if ( null !== $answer ) {
+				$this->feedback->send( $answer );
+			}
+
 			$response = $this->client->disconnect();
 
 			if ( $response->transport_error ) {

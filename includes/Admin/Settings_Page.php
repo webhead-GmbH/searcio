@@ -11,6 +11,8 @@ namespace Webhead\WP\SearchCloud\Admin;
 use Webhead\WP\SearchCloud\Capabilities\Plugin_Capabilities;
 use Webhead\WP\SearchCloud\Connection\Connection_State;
 use Webhead\WP\SearchCloud\Connection\Search_Cloud_Client;
+use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
+use Webhead\WP\SearchCloud\Enums\Feedback_Reason;
 use Webhead\WP\SearchCloud\Indexing\Index_Config;
 use Webhead\WP\SearchCloud\Routing\Connection_Endpoint;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Admin\Page;
@@ -25,7 +27,8 @@ final class Settings_Page extends Page {
 		private Search_Cloud_Client $client,
 		private Connection_State $connection_state,
 		private Tours $tours,
-		private Index_Config $index_config
+		private Index_Config $index_config,
+		private Error_Log $errors
 	) {}
 	protected function get_menu_slug(): string {
 		return \Webhead\WP\SearchCloud\PLUGIN_SLUG;
@@ -128,6 +131,7 @@ final class Settings_Page extends Page {
 				'toursPath'           => '/searcio/v1/tours/seen',
 				'indexingSummaryPath' => '/searcio/v1/indexing/summary',
 				'indexingStarterPath' => '/searcio/v1/indexing/starter',
+				'diagnosticsPath'     => '/searcio/v1/diagnostics/consent',
 				'nonce'               => wp_create_nonce( 'wp_rest' ),
 			],
 			'caps' => [
@@ -147,6 +151,16 @@ final class Settings_Page extends Page {
 			// The documentation, in German for a person who works in German and in English for everybody else.
 			'docs' => [
 				'base' => self::docs_base( get_user_locale() ),
+			],
+			// Technical diagnostics, as Searcio confirmed the choice: off until the
+			// site turns them on.
+			'diagnostics' => [
+				'enabled' => $this->errors->is_enabled(),
+			],
+			// The reasons the question "why are you disconnecting" lists, in the
+			// language of the reader.
+			'feedback' => [
+				'reasons' => Feedback_Reason::options(),
 			],
 			'popularSearchesKeys' => [ 'popular_searches', 'category_filter', 'category_filter_depth', 'category_filter_order' ],
 			'plugin' => [

@@ -326,7 +326,12 @@ final class Connection_Endpoint_Test extends Integration_Test_Case {
 		$run = function ( array $billing ): array {
 			$this->fake_http( fn (): array => $this->http_ok( [ 'site' => [ 'id' => 1, 'status' => 'connected' ], 'billing' => $billing ] ) );
 
-			return $this->server->dispatch( new WP_REST_Request( 'POST', '/searcio/v1/connection/test' ) )->get_data()['billing'];
+			// Asked afresh: the health answer is kept for a few minutes, and the
+			// second of these would otherwise read what the first was answered.
+			$request = new WP_REST_Request( 'POST', '/searcio/v1/connection/test' );
+			$request->set_param( 'fresh', true );
+
+			return $this->server->dispatch( $request )->get_data()['billing'];
 		};
 
 		$this->assertFalse( $run( [ 'add_ons_available' => true ] )['add_ons_available'], 'Available, and nowhere to go.' );
@@ -586,6 +591,110 @@ final class Connection_Endpoint_Test extends Integration_Test_Case {
 		$this->assertSame( 502, $response->get_status() );
 		$this->assertFalse( $response->get_data()['ok'] );
 		$this->assertNotSame( '', $this->settings()->get( Plugin_Settings::WRITE_KEY ) );
+	}
+
+	/**
+	 * The site and its keys are gone once the delete has been made, and the answer
+	 * is kept after them, so it is sent first.
+	 */
+	public function test_disconnect_sends_the_answer_first_and_then_deletes_the_site(): void {
+		$this->login_admin();
+		$this->connect_client();
+
+		$calls = [];
+		$this->fake_http( function ( string $url, array $args ) use ( &$calls ): array {
+			$calls[] = [ $args['method'] ?? '', $url, (array) json_decode( (string) ( $args['body'] ?? '[]' ), true ), $args['timeout'] ?? null ];
+
+			return $this->http_ok( [ 'status' => 'received' ], 201 );
+		} );
+
+		$request = new WP_REST_Request( 'POST', '/searcio/v1/connection/disconnect' );
+		$request->set_body_params( [ 'reason' => 'too_expensive', 'comment' => 'More than I need.' ] );
+
+		$response = $this->server->dispatch( $request );
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertCount( 2, $calls );
+
+		$this->assertSame( 'POST', $calls[0][0] );
+		$this->assertStringEndsWith( '/api/v1/feedback', $calls[0][1] );
+		$this->assertSame(
+			[
+				'event'          => 'disconnected',
+				'reason'         => 'too_expensive',
+				'comment'        => 'More than I need.',
+				'plugin_version' => \Webhead\WP\SearchCloud\VERSION,
+			],
+			$calls[0][2]
+		);
+		$this->assertSame( 3, $calls[0][3] );
+
+		$this->assertSame( 'DELETE', $calls[1][0] );
+		$this->assertStringEndsWith( '/api/v1/disconnect', $calls[1][1] );
+		$this->assertSame( '', $this->settings()->get( Plugin_Settings::WRITE_KEY ) );
+	}
+
+	/** Skipping the question sends no request for it, not an empty one. */
+	public function test_disconnect_without_an_answer_sends_nothing_but_the_delete(): void {
+		$this->login_admin();
+		$this->connect_client();
+
+		$methods = [];
+		$this->fake_http( function ( string $url, array $args ) use ( &$methods ): array {
+			$methods[] = ( $args['method'] ?? '' ) . ' ' . $url;
+
+			return $this->http_ok( [ 'status' => 'disconnected' ] );
+		} );
+
+		$request = new WP_REST_Request( 'POST', '/searcio/v1/connection/disconnect' );
+		$request->set_body_params( [ 'comment' => 'A comment without a reason sends nothing either.' ] );
+		$this->server->dispatch( $request );
+
+		$this->assertCount( 1, $methods );
+		$this->assertStringStartsWith( 'DELETE ', $methods[0] );
+	}
+
+	public function test_disconnect_goes_on_without_an_answer_when_the_reason_is_not_on_the_list(): void {
+		$this->login_admin();
+		$this->connect_client();
+
+		$methods = [];
+		$this->fake_http( function ( string $url, array $args ) use ( &$methods ): array {
+			$methods[] = $args['method'] ?? '';
+
+			return $this->http_ok( [ 'status' => 'disconnected' ] );
+		} );
+
+		$request = new WP_REST_Request( 'POST', '/searcio/v1/connection/disconnect' );
+		$request->set_body_params( [ 'reason' => 'because' ] );
+		$response = $this->server->dispatch( $request );
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( [ 'DELETE' ], $methods );
+	}
+
+	/** An answer that Searcio does not take never stops somebody from disconnecting. */
+	public function test_disconnect_goes_on_when_the_answer_could_not_be_sent(): void {
+		$this->login_admin();
+		$this->connect_client();
+
+		$methods = [];
+		$this->fake_http( function ( string $url, array $args ) use ( &$methods ) {
+			$methods[] = $args['method'] ?? '';
+
+			return 'POST' === ( $args['method'] ?? '' )
+				? new \WP_Error( 'http_request_failed', 'cURL error 28: Operation timed out' )
+				: $this->http_ok( [ 'status' => 'disconnected' ] );
+		} );
+
+		$request = new WP_REST_Request( 'POST', '/searcio/v1/connection/disconnect' );
+		$request->set_body_params( [ 'reason' => 'other' ] );
+		$response = $this->server->dispatch( $request );
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertTrue( $response->get_data()['ok'] );
+		$this->assertSame( [ 'POST', 'DELETE' ], $methods );
+		$this->assertSame( '', $this->settings()->get( Plugin_Settings::WRITE_KEY ) );
 	}
 
 	public function test_legal_requires_the_view_capability(): void {

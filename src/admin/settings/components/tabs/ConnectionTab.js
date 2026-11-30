@@ -1,4 +1,4 @@
-import {useContext, useEffect, useRef, useState} from '@wordpress/element';
+import {useCallback, useContext, useEffect, useRef, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
 import {Card, CheckboxControl, CollapsibleCard, InputControl, Notice, Stack, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
@@ -15,6 +15,7 @@ import LegalLinks from './LegalLinks';
 import UsageCard from './UsageCard';
 import BillingNotice from '../BillingNotice';
 import ManualConnectionEntry from './ManualConnectionEntry';
+import FeedbackForm from '../../../feedback/FeedbackForm';
 import {useAnnounce} from '../../../../utils/announce';
 import {forgetAll, readOnce} from '../../remote';
 import {checkSearchKey} from '../../searchKeyCheck';
@@ -31,6 +32,8 @@ const FALLBACK_LEGAL_LINKS = {
 	privacyUrl: pluginData?.legal?.privacyUrl || '',
 	dpaUrl: pluginData?.legal?.dpaUrl || '',
 };
+
+const FEEDBACK_REASONS = pluginData?.feedback?.reasons || [];
 
 const GENERIC_CONNECT_ERROR = __('The connection request failed.', 'searcio');
 
@@ -57,6 +60,11 @@ const ConnectionTab = ({onConnected}) => {
 	const [manualEntryExpanded, setManualEntryExpanded] = useState(false);
 	const [isDisconnecting, setIsDisconnecting] = useState(false);
 	const [disconnectConfirmOpen, setDisconnectConfirmOpen] = useState(false);
+	const [leaveReason, setLeaveReason] = useState('');
+	const [leaveComment, setLeaveComment] = useState('');
+	// Stable: the dialog moves focus to its first control whenever this changes,
+	// which would take it out of the comment field with every letter typed there.
+	const closeDisconnectConfirm = useCallback(() => setDisconnectConfirmOpen(false), []);
 	const [legalLinks, setLegalLinks] = useState(FALLBACK_LEGAL_LINKS);
 
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
@@ -232,11 +240,18 @@ const ConnectionTab = ({onConnected}) => {
 		}
 	};
 
-	const onDisconnect = async () => {
+	// The answer to "why are you disconnecting" goes with the request that
+	// disconnects, so the server sends it before the site and its keys are gone.
+	// Skipping sends no reason, and the request is the one it always was.
+	const onDisconnect = async (withAnswer) => {
 		setIsDisconnecting(true);
 
 		try {
-			await apiFetch({path: DISCONNECT_PATH, method: 'POST'});
+			await apiFetch({
+				path: DISCONNECT_PATH,
+				method: 'POST',
+				data: withAnswer && leaveReason ? {reason: leaveReason, comment: leaveComment} : {},
+			});
 			forgetAll();
 			await reloadSettings();
 
@@ -319,7 +334,11 @@ const ConnectionTab = ({onConnected}) => {
 							isDestructive
 							isBusy={isDisconnecting}
 							disabled={isDisconnecting}
-							onClick={() => setDisconnectConfirmOpen(true)}
+							onClick={() => {
+								setLeaveReason('');
+								setLeaveComment('');
+								setDisconnectConfirmOpen(true);
+							}}
 						>
 							{__('Disconnect', 'searcio')}
 						</Button>
@@ -462,9 +481,9 @@ const ConnectionTab = ({onConnected}) => {
 			    buttons close, and the one that goes ahead says what it deletes. */}
 			<Modal
 				isOpen={disconnectConfirmOpen}
-				onClose={() => setDisconnectConfirmOpen(false)}
+				onClose={closeDisconnectConfirm}
 				title={__('Disconnect from Searcio?', 'searcio')}
-				size="small"
+				size="medium"
 				showCloseButton={false}
 				closeOnEscape={false}
 				closeOnBackdropClick={false}
@@ -474,19 +493,39 @@ const ConnectionTab = ({onConnected}) => {
 						variant: 'tertiary',
 					},
 					{
-						label: __('Disconnect and delete the index', 'searcio'),
+						key: 'skip',
+						label: __('Skip and disconnect', 'searcio'),
+						variant: 'secondary',
+						isDestructive: true,
+						onClick: () => onDisconnect(false),
+					},
+					{
+						key: 'send',
+						label: __('Send and disconnect', 'searcio'),
 						variant: 'primary',
 						isDestructive: true,
-						onClick: onDisconnect,
+						onClick: () => onDisconnect(true),
+						buttonProps: {disabled: '' === leaveReason},
 					},
 				]}
 			>
-				<Text>
-					{__(
-						"This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted.",
-						'searcio'
-					)}
-				</Text>
+				<Stack direction="column" gap="lg">
+					<Text>
+						{__(
+							"This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted.",
+							'searcio'
+						)}
+					</Text>
+					<FeedbackForm
+						prompt={__('If you have a moment, tell us why you are disconnecting Searcio.', 'searcio')}
+						reasons={FEEDBACK_REASONS}
+						reason={leaveReason}
+						onReasonChange={setLeaveReason}
+						comment={leaveComment}
+						onCommentChange={setLeaveComment}
+						supportUrl={connectedResult?.account?.support_url || ''}
+					/>
+				</Stack>
 			</Modal>
 		</Stack>
 	);
