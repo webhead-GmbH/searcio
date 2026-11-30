@@ -29,8 +29,10 @@ abstract class Integration_Test_Case extends Framework_Test_Case {
 	 * WooCommerce bundles the MCP adapter, and since 5 November 2026 the
 	 * latest releases report it as deprecated the first time a test fires
 	 * `rest_api_init`; whichever test does that first failed on it. It is
-	 * WooCommerce's notice, so it is not counted. Every other deprecation
-	 * still fails the test that raises it.
+	 * WooCommerce's notice, so it is not counted. The same goes for
+	 * `wpmu_new_blog`, which WordPress reports when a plugin still listens to
+	 * it as a test makes a site of a network, and which a companion plugin
+	 * does. Every other deprecation still fails the test that raises it.
 	 *
 	 * @param string $function_name
 	 * @param string $replacement
@@ -38,7 +40,7 @@ abstract class Integration_Test_Case extends Framework_Test_Case {
 	 * @param string $message
 	 */
 	public function deprecated_function_run( $function_name, $replacement, $version, $message = '' ) {
-		if ( is_string( $function_name ) && str_starts_with( $function_name, 'WP\\MCP\\' ) ) {
+		if ( is_string( $function_name ) && ( str_starts_with( $function_name, 'WP\\MCP\\' ) || 'wpmu_new_blog' === $function_name ) ) {
 			return;
 		}
 

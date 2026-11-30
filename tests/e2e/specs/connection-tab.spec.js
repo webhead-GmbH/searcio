@@ -185,17 +185,61 @@ test.describe( 'Connection tab allowances', () => {
 		await page.keyboard.press( 'Escape' );
 		await expect( dialog ).toBeVisible();
 
-		// What is lost, what search does meanwhile and what is kept - and the
-		// button that goes ahead is named for what it deletes.
+		// What is lost, what search does meanwhile and what is kept, and the two
+		// ways ahead: with the answer to why, which needs a reason, and without it.
 		await expect( dialog ).toContainText( 'removes the site from Searcio and permanently deletes its search index there' );
 		await expect( dialog ).toContainText( "falls back to WordPress's own search until you connect again and run a sync" );
 		await expect( dialog ).toContainText( 'Nothing in WordPress is deleted.' );
-		await expect( dialog.getByRole( 'button', { name: 'Disconnect and delete the index' } ) ).toBeVisible();
+		await expect( dialog.getByRole( 'button', { name: 'Skip and disconnect' } ) ).toBeEnabled();
+		await expect( dialog.getByRole( 'button', { name: 'Send and disconnect' } ) ).toBeDisabled();
 
 		await dialog.getByRole( 'button', { name: 'Cancel' } ).click();
 
 		await expect( dialog ).toHaveCount( 0 );
 		expect( disconnected ).toBe( false );
+	} );
+
+	/**
+	 * The answer to "why are you disconnecting" goes with the request that
+	 * disconnects, which sends it on before the site is deleted; skipping it sends
+	 * the request it always was.
+	 */
+	test( 'sends the answer with the disconnect, and none when it is skipped', async ( { page } ) => {
+		const bodies = [];
+
+		await mockHealth( page );
+		await page.route(
+			( url ) => decodeURIComponent( url.href ).includes( '/connection/disconnect' ),
+			( route ) => {
+				bodies.push( route.request().postDataJSON() );
+
+				return route.fulfill( { status: 200, headers: { 'Content-Type': 'application/json' }, body: '{"ok":true}' } );
+			}
+		);
+
+		const open = async () => {
+			await page.goto( CONNECTION_URL );
+			await page.getByRole( 'button', { name: 'Disconnect' } ).click( LOADED );
+
+			return page.getByRole( 'dialog', { name: 'Disconnect from Searcio?' } );
+		};
+
+		let dialog = await open();
+
+		await dialog.getByRole( 'radio', { name: 'It costs too much' } ).click();
+		await dialog.getByRole( 'textbox', { name: /Anything you want to add/ } ).fill( 'More than I need.' );
+		await dialog.getByRole( 'button', { name: 'Send and disconnect' } ).click();
+
+		await expect.poll( () => bodies.length ).toBe( 1 );
+		expect( bodies[ 0 ] ).toEqual( { reason: 'too_expensive', comment: 'More than I need.' } );
+
+		dialog = await open();
+
+		await dialog.getByRole( 'radio', { name: 'It costs too much' } ).click();
+		await dialog.getByRole( 'button', { name: 'Skip and disconnect' } ).click();
+
+		await expect.poll( () => bodies.length ).toBe( 2 );
+		expect( bodies[ 1 ] ).toEqual( {} );
 	} );
 
 	/**
