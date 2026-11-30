@@ -25,6 +25,10 @@ What happens next depends on the email address:
 - **It has no Searcio account yet.** One is created, the site is connected at once and its keys are stored for you. The tab shows *Connected* with your document count and this month's usage.
 - **It already has a Searcio account.** Nothing is created or changed. Searcio emails a confirmation link to that address; its owner clicks it and chooses which account the site belongs to. Then come back to the tab and paste the keys the dashboard shows under **Advanced: manual key entry**.
 
+A tour walks a site that is not connected yet through the tab: the email the site connects with, **Not this email?**, the terms, the button and the section for keys you already have. It starts by itself once, and **Guided tour** in the header shows it again.
+
+When the site is connected, and has not saved an Indexing configuration yet, Searcio switches on your posts, and your products if WooCommerce is active, and opens the **Sync** tab. Nothing is sent before you click **Start sync**.
+
 ### Entering keys by hand
 
 If the site already exists in your Searcio account, skip the button: open **Advanced: manual key entry** on the same tab, paste the **search key** (`sk_...`), **write key** (`wk_...`) and **write secret** from the site's page in the dashboard, and click **Save connection**. **Test connection** then checks the saved credentials and shows your site ID and document usage. A domain that is already connected is not connected a second time by the button; the tab says so and opens this section.
@@ -32,6 +36,8 @@ If the site already exists in your Searcio account, skip the button: open **Adva
 The write key and secret are encrypted at rest and are never sent back to the browser once saved - the field shows a masked placeholder. Leave a masked field blank to keep its current value, or type a new one to rotate it.
 
 ## 3. Choose what to index
+
+You do not have to start here: connecting a site that has chosen nothing switches on posts, and products when WooCommerce is active and new enough, with the defaults of this tab, so the first sync below can go ahead. Come here to change what is sent.
 
 Go to **Searcio → Indexing** and turn on each post type (and WooCommerce products, if active) you want to be searchable. For each enabled type you can:
 
@@ -42,6 +48,8 @@ Go to **Searcio → Indexing** and turn on each post type (and WooCommerce produ
 Sending a field here makes its data available to Searcio. To let visitors actually search *by* a field, also enable it (with a weight) on the **Search Config** tab - see [`configuration.md`](configuration.md).
 
 ## 4. Run the first sync
+
+The tab opens by itself right after connecting. It says which content will be sent and how many items there are of each type (*Content that will be sent: Posts (120), Products (340)*), with a link to the Indexing tab, and a short tour points at **Start sync** and at the Placement tab, which comes next.
 
 Go to **Searcio → Sync** and click **Start sync**. This sends your currently-enabled content to Searcio. The sync runs in the background in resumable batches; you can pause, resume, or cancel it, and watch live progress on the same screen.
 

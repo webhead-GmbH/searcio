@@ -25,6 +25,9 @@ use Webhead\WP\SearchCloud\Connection\Connect_Request;
 use Webhead\WP\SearchCloud\Connection\Connection_State;
 use Webhead\WP\SearchCloud\Connection\Search_Cloud_Client;
 use Webhead\WP\SearchCloud\Enums\Account_Refusal;
+use Webhead\WP\SearchCloud\Enums\Ai_Credit;
+use Webhead\WP\SearchCloud\Enums\Feedback_Event;
+use Webhead\WP\SearchCloud\Feedback\Feedback_Sender;
 use Webhead\WP\SearchCloud\Indexing\Term_Names;
 use Webhead\WP\SearchCloud\Indexing\Woo;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Attributes\Route;
@@ -39,7 +42,8 @@ final class Connection_Endpoint extends Rest_API {
 	public function __construct(
 		private Search_Cloud_Client $client,
 		private Connection_State $connection_state,
-		private Woo $woo
+		private Woo $woo,
+		private Feedback_Sender $feedback
 	) {}
 
 	protected function get_rest_namespace(): string {
@@ -165,9 +169,28 @@ final class Connection_Endpoint extends Rest_API {
 	 * credentials so the admin can retry instead of ending up with an orphaned
 	 * server-side site and no way to reach it.
 	 */
-	#[Route( '/connection/disconnect', methods: 'POST', permission_callback: 'can_manage_settings' )]
-	public function disconnect(): WP_REST_Response {
+	#[Route(
+		'/connection/disconnect',
+		methods: 'POST',
+		permission_callback: 'can_manage_settings',
+		args: [
+			'reason'  => [ 'type' => 'string' ],
+			'comment' => [ 'type' => 'string' ],
+		]
+	)]
+	public function disconnect( WP_REST_Request $request ): WP_REST_Response {
 		if ( $this->client->is_configured() ) {
+			// The answer to "why are you disconnecting" goes first: the site and
+			// its keys are gone once the next call has been made, and the answer is
+			// kept after them. Whatever becomes of it, the disconnect goes on. A
+			// request without a reason from the list, as the one a person who
+			// skipped the question makes, sends nothing.
+			$answer = $this->feedback->answer( Feedback_Event::Disconnected, $request->get_param( 'reason' ), $request->get_param( 'comment' ) );
+
+			if ( null !== $answer ) {
+				$this->feedback->send( $answer );
+			}
+
 			$response = $this->client->disconnect();
 
 			if ( $response->transport_error ) {
@@ -272,6 +295,9 @@ final class Connection_Endpoint extends Rest_API {
 			],
 			// Where the header's "Search statistics" and the usage card's link go.
 			'statistics_url'   => self::statistics_url( $body['site']['statistics_url'] ?? null ),
+			// Where the owner adds capacity or tops up the AI credit when the plan's
+			// allowance or the credit runs short: links and states, never an amount.
+			'billing'          => self::billing( $body ),
 		];
 	}
 
@@ -303,9 +329,42 @@ final class Connection_Endpoint extends Rest_API {
 	 * sign-in when it gives no link.
 	 */
 	private static function dashboard_link( mixed $from_service ): string {
-		$url = is_string( $from_service ) ? esc_url_raw( $from_service, [ 'https', 'http' ] ) : '';
+		$url = self::link( $from_service );
 
 		return '' !== $url ? $url : untrailingslashit( \Webhead\WP\SearchCloud\SERVICE_URL ) . '/login';
+	}
+
+	/**
+	 * A link the health check gives, or '' when it gives none or one that is
+	 * not an http(s) address.
+	 */
+	private static function link( mixed $from_service ): string {
+		return is_string( $from_service ) ? esc_url_raw( $from_service, [ 'https', 'http' ] ) : '';
+	}
+
+	/**
+	 * `billing` of `GET /health`: where an owner adds capacity (`add_ons_url`,
+	 * offered only while the plan has add-ons that can be bought right now)
+	 * and tops up the AI credit (`wallet_url`), and how that credit stands.
+	 * It carries no price and no balance, on purpose: buying is the owner's,
+	 * on the dashboard, and the key this plugin holds may be a team member's.
+	 * A body without `billing`, an older service, gives no link and an `off`
+	 * credit, so the screen shows nothing extra. What a plan may add changes
+	 * without anyone acting, so none of it is stored.
+	 *
+	 * @param  array<string,mixed>  $body  The `/health` body.
+	 * @return array{add_ons_available:bool,add_ons_url:string,wallet_url:string,ai_credit:string}
+	 */
+	private static function billing( array $body ): array {
+		$billing     = is_array( $body['billing'] ?? null ) ? $body['billing'] : [];
+		$add_ons_url = self::link( $billing['add_ons_url'] ?? null );
+
+		return [
+			'add_ons_available' => true === ( $billing['add_ons_available'] ?? null ) && '' !== $add_ons_url,
+			'add_ons_url'       => $add_ons_url,
+			'wallet_url'        => self::link( $billing['wallet_url'] ?? null ),
+			'ai_credit'         => Ai_Credit::from_health( $body )->value,
+		];
 	}
 
 	/**

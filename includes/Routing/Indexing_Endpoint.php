@@ -51,6 +51,46 @@ final class Indexing_Endpoint extends Rest_API {
 		return new WP_REST_Response( $this->config->catalog() );
 	}
 
+	/**
+	 * What a sync would send, for the Sync tab: the types switched on and how
+	 * many items there are of each.
+	 */
+	#[Route( '/indexing/summary', methods: 'GET', permission_callback: 'can_view' )]
+	public function summary(): WP_REST_Response {
+		return new WP_REST_Response(
+			[
+				'types'   => $this->config->summary(),
+				// What the button of a site that has chosen nothing would switch on.
+				// Empty once a mapping is stored, switched off or not: the button
+				// would change nothing there, so it is not offered.
+				'starter' => $this->config->starter_labels(),
+			]
+		);
+	}
+
+	/**
+	 * Switch on posts, and products where WooCommerce is there, for a site that
+	 * has chosen nothing yet: what a site that has just been connected is given,
+	 * and what the Sync tab offers a site that is connected with nothing on.
+	 * No sync is started, because starting it is the next step and the admin's.
+	 */
+	#[Route( '/indexing/starter', methods: 'POST', permission_callback: 'can_manage_settings' )]
+	public function starter(): WP_REST_Response {
+		$applied = $this->config->apply_starter();
+
+		if ( $applied ) {
+			// What the fields are called follows the mapping, as it does on a save.
+			$this->field_labels->push();
+		}
+
+		return new WP_REST_Response(
+			[
+				'applied' => $applied,
+				'types'   => $this->config->summary(),
+			]
+		);
+	}
+
 	#[Route( '/indexing/config', methods: 'POST', permission_callback: 'can_manage_settings', args: [ 'config' => [ 'type' => 'object' ] ] )]
 	public function save_config( WP_REST_Request $request ): WP_REST_Response {
 		$incoming = $request->get_param( 'config' );

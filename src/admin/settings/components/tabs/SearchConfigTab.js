@@ -44,6 +44,7 @@ import { Grid } from '../../../../components/Layout';
 import SectionList from '../../../../components/SectionList';
 import { showToast } from '../../../../toast';
 import TabIntro from '../TabIntro';
+import {tabDocsUrl} from '../../docs';
 import PlainSection from '../PlainSection';
 import RowRemove from '../RowRemove';
 import IndexingSkeleton from './IndexingSkeleton';
@@ -1676,6 +1677,7 @@ const SearchConfigTab = () => {
 		<Stack direction="column" gap="lg" className="searcio-search-config">
 			<TabIntro
 				title={ __( 'Search configuration', 'searcio' ) }
+				docs={tabDocsUrl('search-config')}
 				description={ __(
 					"Controls how Searcio itself ranks and filters your content - which fields it searches and how heavily, per-type ranking boosts, which fields power facets and suggestions, and synonyms. Most of this lives on Searcio's side, not in this plugin's own settings, so changes take effect on the very next search.",
 					'searcio'

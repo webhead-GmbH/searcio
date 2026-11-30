@@ -397,6 +397,27 @@ final class Plugin_Settings {
 	public const SUPPORT_SEARCIO = 'support_searcio';
 
 	/**
+	 * Whether this site sends technical diagnostics to Searcio: the versions of
+	 * the plugin, WordPress, PHP and the database, and the errors the plugin
+	 * itself raised. Off until the site turns it on, never part of another
+	 * agreement and never switched on by an update.
+	 *
+	 * Kept out of REST on purpose. Searcio is the authority on the choice and
+	 * refuses a report from a site that has not made it, so the value is
+	 * written only by {@see \Webhead\WP\SearchCloud\Routing\Diagnostics_Endpoint}
+	 * after Searcio confirmed it, and not by the generic settings screen.
+	 */
+	#[Setting(
+		type: 'boolean',
+		default: false,
+		option_key: 'searcio_diagnostics_enabled',
+		show_in_rest: false,
+		label: 'Technical diagnostics',
+		description: 'Whether this site sends technical diagnostics to Searcio, as Searcio confirmed.'
+	)]
+	public const DIAGNOSTICS_ENABLED = 'diagnostics_enabled';
+
+	/**
 	 * The plan tier Searcio last named in `/health`, `free` or `paid`, so a
 	 * storefront page can tell without asking the service. Empty until the
 	 * first health check after connecting, and again after disconnecting.

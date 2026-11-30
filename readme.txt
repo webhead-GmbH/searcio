@@ -4,7 +4,7 @@ Tags: search, woocommerce search, product search, ajax search, ai search
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.4.2
+Stable tag: 1.5.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -54,6 +54,7 @@ AI search and similar products come with every paid plan, and the AI shopping as
 * **Any theme, any builder** - Searcio can take over your theme's own search, open from its search icon, sit in a floating button, or go anywhere as the `[searcio]` shortcode, a classic widget or a menu item.
 * **Your look, no code** - style colors, corners, spacing and every part of the search window from the block editor or Elementor. For the shortcode, the classic widgets, a search form Searcio takes over and the floating button, the look editor on the Placement tab does the same, fonts included, set apart for desktops, tablets and phones. Until you pick others, the search follows your site's font and text color.
 * **Not just products** - posts, pages and custom post types, with custom fields and taxonomies.
+* **Shareable searches** - the address of a search holds its words, its type and its filters, so a link to it opens the search window on the same results.
 * **Multilingual** - works with WPML and Polylang, so visitors only see results in their language. How many languages are searched depends on your plan.
 * **In your language** - translated into German (Germany with "du" or "Sie", Austria, and Switzerland with "Sie" or "du"), French, Spanish, Italian and Polish. A site in another variant of these languages, such as Canadian French or Mexican Spanish, gets the plugin in that language too.
 * **Accessible** - full keyboard support, screen-reader labels and right-to-left languages.
@@ -68,8 +69,8 @@ AI search and similar products come with every paid plan, and the AI shopping as
 
 1. Install the plugin and open **Searcio** in your WordPress admin.
 2. Accept the terms and click **Connect to Searcio**. Your free Searcio account is set up for you in one click. If your email already has one, Searcio emails you a link to confirm it instead.
-3. Choose what should be searchable on the **Indexing** tab.
-4. Start your first sync on the **Sync** tab.
+3. Posts, and products if you run WooCommerce, are switched on for you. Change what is searchable on the **Indexing** tab.
+4. Start your first sync on the **Sync** tab, where a short tour points the way.
 5. Add the **Searcio Search** block or Elementor widget where your visitors look for search, or, with any other theme or builder, turn on a way on the **Placement** tab.
 
 = Support Searcio =
@@ -113,7 +114,7 @@ No. It searches posts, pages and custom post types on any WordPress site. With W
 
 = What happens when my plan's searches run out? =
 
-Your visitors can still search: a search they send with Enter opens WordPress's own search results until your allowance renews or you upgrade. Searcio emails you before you reach a limit, and the Connection tab shows what your plan has used this month.
+Your visitors can still search: a search they send with Enter opens WordPress's own search results until your allowance renews or you upgrade. Searcio emails you before you reach a limit, and the Connection tab shows what your plan has used this month, with a link to add capacity or to upgrade, which the account owner follows on the Searcio dashboard.
 
 = Does it work with my theme and page builder? =
 
@@ -126,6 +127,10 @@ Yes. Under Searcio > Placement, let Searcio take over your theme's search forms 
 = Can I change how it looks? =
 
 Yes. The block and the Elementor widget let you style the search box, the window, the filters, the result cards, the AI assistant and more. For the shortcode, the classic widgets, a search form Searcio takes over and the floating button, open the look editor on the Placement tab: it has the Elementor widget's style settings, fonts included, for desktops, tablets and phones, with a large preview. Developers can also theme it with `--whsc-*` CSS custom properties.
+
+= Can I share a search with its filters as a link? =
+
+Yes. While the search window is open, the address of the page holds what it shows - the words, the type of result and the filters - behind a "#". Copy the address, or send it with your browser's share button, and whoever opens it gets the search window on the same search, in the search widget you placed and styled when the page has it. The part behind the "#" never reaches your server, so nobody's search words land in your logs, and the Back button brings the search back after a visitor has opened a result.
 
 = Does it support multilingual sites? =
 
@@ -147,6 +152,10 @@ Yes: `wp searcio sync run` runs a sync and waits for it, and `status`, `start`, 
 
 Your search data is hosted in the EU. Visitors' IP addresses are never stored in plain text, a [Data Processing Agreement](https://searcio.com/data-processing-agreement) is available, and when you ask for your data to be deleted, the search index goes with it. Only when you turn on AI features does the AI provider named in the agreement process content and searches. See **External services** below for everything the plugin sends.
 
+= What does the plugin send when I deactivate it, and what are Technical diagnostics? =
+
+Both are optional and off unless you choose them. When you press Deactivate, a dialog asks why; it sends your answer only if you press "Send", and "Skip" sends nothing. Technical diagnostics (Searcio > General) send versions and the errors this plugin raised, linked to your site, once a day, and you can turn them off at any time. See **External services** below for exactly what goes.
+
 = What happens if I uninstall the plugin? =
 
 By default your settings and sync history stay in WordPress. Turn on **Delete plugin data on uninstall** under Searcio > General to remove them when you delete the plugin. Uninstalling never deletes documents already sent to Searcio; disconnecting does.
@@ -166,9 +175,8 @@ By default your settings and sync history stay in WordPress. Turn on **Delete pl
 11. The look editor: colors, fonts, sizes and spacing of every part of the search, for desktops, tablets and phones, with a live preview.
 12. Search Config: its sections down the side, each with its state, here AI search, visual tagging, search by photo and click ranking.
 13. Indexing: choose which content and which WooCommerce details are searchable.
-14. Sync: start a sync and see the history of past ones.
+14. Sync: what will be sent, a button to start a sync and the history of past ones.
 15. Profitable products first: the price you paid in WooCommerce, the margin you want on the Search Config tab, and the search in the shop, which lifts the products that earn more among results that match about equally well.
-
 == External services ==
 
 This plugin sends data to Searcio, the hosted service that powers the search. Search does not work without it.
@@ -180,6 +188,8 @@ This plugin sends data to Searcio, the hosted service that powers the search. Se
 * **When you save the Search Config tab:** the search configuration you set there - weights, filters, synonyms, the searches never offered as popular searches, merchandising rules and redirects - and the shop's currency, which Searcio stores and applies.
 * **While you are connected:** the Connection and Search Config tabs, Site Health and the daily sync ask Searcio for the site's status, its search configuration and what your plan has used this month. These requests carry the site's keys and nothing else, except that the daily sync also sends the shop's currency, which the AI shopping assistant writes prices in.
 * **When you disconnect:** a request to remove the site, after which Searcio deletes its search index.
+* **When you deactivate or disconnect the plugin** (a question you may skip): a dialog asks why. Only if you press "Send" are the reason you picked, the comment you wrote if any, the plugin's version and whether you deactivated or disconnected sent to Searcio, with the site's keys, which say which site the answer is from. "Skip" sends nothing, and a Disconnect sends the answer before the request that removes the site.
+* **If you turn on Technical diagnostics** (off unless you turn it on, under Searcio > General): once a day, the versions of this plugin, WordPress, PHP, your database and WooCommerce, the language of the site and its memory limit, and error messages raised by this plugin, with the plugin file they came from. They are sent with the site's keys, so Searcio can tell which site sent them: this is not anonymous. No content, customer, order or search data is sent. Turning it off deletes what was sent.
 * **On the pages that show the search:** the visitor's browser opens its connection to Searcio as the page loads, and as the pointer reaches the search, or the search takes focus, it asks Searcio for the search window's settings, the popular searches and the products the window opens on, so the window is ready when it opens. No search term is sent, but their IP address is visible to Searcio.
 * **When a visitor searches:** the search term, the filters they pick or the answers they give in the product finder, the language of the page, how the search was started and where its results are shown, and which result they open. A product row asks for the products similar to the product on the page. Their browser contacts the service directly, so their IP address is visible to it. The list of a visitor's recent searches stays in their own browser.
 * **When a visitor uses the AI shopping assistant** (off unless you turn it on): the message they type, and the language of the page.
@@ -196,6 +206,15 @@ Data Processing Agreement: https://searcio.com/data-processing-agreement
 Legal notice: https://searcio.com/impressum
 
 == Changelog ==
+
+= 1.5.0 =
+- A short question when you deactivate or disconnect the plugin: your answer is sent only if you press Send, and Skip sends nothing.
+- Technical diagnostics (Searcio > General), off until you turn them on: versions and the errors this plugin raised, once a day, linked to your site, not anonymous. Turning them off deletes what was sent.
+- Share a search: the address of the page holds the words, the type and the filters of the search window, so copying it shares the search and a link opens the window on it. Nothing of it reaches your server, and a Back from a result brings the search back.
+- The type buttons of the search window pick one type at a time, or all, where a second type was added to the first.
+- Guided tour: the Connection tab walks a new site through connecting and the Sync tab through the first sync, and every tab links to its page of the documentation.
+- Connecting a site switches on its posts, and its products with WooCommerce, and opens the Sync tab, so the first sync is one click away.
+- Usage: a spent or nearly spent allowance links to adding capacity or to your plan, and a low or used-up AI credit is said on the Sync and Connection tabs with a link to top it up. Buying stays on the Searcio dashboard.
 
 = 1.4.2 =
 - AI assistant: the comparison counts the products it shows, leaves out rows that read as nothing (the list of variations, a rating of 0, a row nobody has a value in) and shows two fields that say the same as one row.

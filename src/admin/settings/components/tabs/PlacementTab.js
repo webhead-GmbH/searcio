@@ -28,6 +28,7 @@ import SectionList from '../../../../components/SectionList';
 import { showToast } from '../../../../toast';
 import { useAnnounce } from '../../../../utils/announce';
 import TabIntro from '../TabIntro';
+import {tabDocsUrl} from '../../docs';
 import PlainSection from '../PlainSection';
 import IndexingSkeleton from './IndexingSkeleton';
 import { forget, readOnce } from '../../remote';
@@ -921,6 +922,7 @@ const PlacementTab = () => {
 		<Stack direction="column" gap="lg" className="searcio-placement-tab">
 			<TabIntro
 				title={ __( 'Placement', 'searcio' ) }
+				docs={tabDocsUrl('placement')}
 				description={ __(
 					'Puts the search where a block or an Elementor widget cannot go: into the theme\'s own search, a floating button, shortcodes and classic widgets. Every way here is off until you turn it on.',
 					'searcio'

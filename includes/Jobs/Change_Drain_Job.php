@@ -15,6 +15,7 @@ declare( strict_types=1 );
 
 namespace Webhead\WP\SearchCloud\Jobs;
 
+use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
 use Webhead\WP\SearchCloud\Sync\Incremental_Service;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,10 +25,11 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Change_Drain_Job {
 	public function __construct(
-		private Incremental_Service $service
+		private Incremental_Service $service,
+		private Error_Log $errors
 	) {}
 
 	public function __invoke( mixed ...$args ): void {
-		$this->service->drain();
+		$this->errors->watch( fn () => $this->service->drain() );
 	}
 }

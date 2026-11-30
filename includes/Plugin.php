@@ -41,14 +41,20 @@ use Webhead\WP\SearchCloud\Lifecycle\Upgrade_Steps\Unindex_Shop_Pages;
 use Webhead\WP\SearchCloud\Jobs\Scheduled_Sync_Job;
 use Webhead\WP\SearchCloud\Jobs\Sync_Tick_Job;
 use Webhead\WP\SearchCloud\Jobs\Change_Drain_Job;
+use Webhead\WP\SearchCloud\Jobs\Diagnostics_Report_Job;
+use Webhead\WP\SearchCloud\Admin\Deactivation_Feedback;
 use Webhead\WP\SearchCloud\Admin\Settings_Page;
+use Webhead\WP\SearchCloud\Admin\Tours;
 use Webhead\WP\SearchCloud\Admin\Menu_Item;
 use Webhead\WP\SearchCloud\Settings\Plugin_Settings;
 use Webhead\WP\SearchCloud\Database\Tables\Sync_Runs_Table;
 use Webhead\WP\SearchCloud\Database\Tables\Change_Queue_Table;
 use Webhead\WP\SearchCloud\Routing\Connection_Endpoint;
+use Webhead\WP\SearchCloud\Routing\Diagnostics_Endpoint;
+use Webhead\WP\SearchCloud\Routing\Feedback_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Verify_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Indexing_Endpoint;
+use Webhead\WP\SearchCloud\Routing\Tours_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Sync_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Settings_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Cache_Endpoint;
@@ -57,6 +63,11 @@ use Webhead\WP\SearchCloud\Routing\Search_Config_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Placement_Endpoint;
 use Webhead\WP\SearchCloud\Connection\Search_Cloud_Client;
 use Webhead\WP\SearchCloud\Connection\Connection_State;
+use Webhead\WP\SearchCloud\Diagnostics\Environment;
+use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
+use Webhead\WP\SearchCloud\Diagnostics\Reporter;
+use Webhead\WP\SearchCloud\Diagnostics\Rest_Observer;
+use Webhead\WP\SearchCloud\Feedback\Feedback_Sender;
 use Webhead\WP\SearchCloud\Indexing\Swatch_Reader;
 use Webhead\WP\SearchCloud\Indexing\Woo;
 use Webhead\WP\SearchCloud\Indexing\Field_Source_Resolver;
@@ -121,6 +132,7 @@ final class Plugin extends Base_Plugin {
 
 	protected function register_jobs( Jobs_Manager $jobs_manager, Container $container ): void {
 		$jobs_manager->register_provider( $container->get( 'scheduled_sync_job' ) );
+		$jobs_manager->register_provider( $container->get( 'diagnostics_report_job' ) );
 
 		// One-off, self-rescheduling job: sync service drives the cadence via
 		// Jobs_Manager::schedule_single(), framework owns the lock.
@@ -150,8 +162,23 @@ final class Plugin extends Base_Plugin {
 			static function () use ( $container ): Settings_Page {
 				return new Settings_Page(
 					$container->get( 'search_cloud_client' ),
-					$container->get( 'connection_state' )
+					$container->get( 'connection_state' ),
+					$container->get( 'tours' ),
+					$container->get( 'index_config' ),
+					$container->get( 'error_log' )
 				);
+			}
+		);
+		$container->add(
+			'tours',
+			static function (): Tours {
+				return new Tours();
+			}
+		);
+		$container->add(
+			'tours_endpoint',
+			static function () use ( $container ): Tours_Endpoint {
+				return new Tours_Endpoint( $container->get( 'tours' ) );
 			}
 		);
 		$container->add(
@@ -165,7 +192,8 @@ final class Plugin extends Base_Plugin {
 			static function () use ( $container ): Search_Cloud_Client {
 				return new Search_Cloud_Client(
 					$container->get( Settings_Manager::class ),
-					$container->get( Cache_Manager::class )
+					$container->get( Cache_Manager::class ),
+					$container->get( 'error_log' )
 				);
 			}
 		);
@@ -183,7 +211,8 @@ final class Plugin extends Base_Plugin {
 				return new Connection_Endpoint(
 					$container->get( 'search_cloud_client' ),
 					$container->get( 'connection_state' ),
-					$container->get( 'woo' )
+					$container->get( 'woo' ),
+					$container->get( 'feedback_sender' )
 				);
 			}
 		);
@@ -194,6 +223,66 @@ final class Plugin extends Base_Plugin {
 					$container->get( 'search_cloud_client' ),
 					$container->get( 'connection_state' )
 				);
+			}
+		);
+		// Shared: the one place the choice of technical diagnostics and the problems
+		// kept for the next report are read and written.
+		$container->addShared(
+			'error_log',
+			static function () use ( $container ): Error_Log {
+				return new Error_Log( $container->get( Settings_Manager::class ) );
+			}
+		);
+		$container->add( 'environment', Environment::class );
+		$container->add(
+			'reporter',
+			static function () use ( $container ): Reporter {
+				return new Reporter(
+					$container->get( 'search_cloud_client' ),
+					$container->get( 'error_log' ),
+					$container->get( 'environment' ),
+					$container->get( Jobs_Manager::class )
+				);
+			}
+		);
+		$container->add(
+			'diagnostics_report_job',
+			static function () use ( $container ): Diagnostics_Report_Job {
+				return new Diagnostics_Report_Job( $container->get( 'reporter' ) );
+			}
+		);
+		$container->add(
+			'diagnostics_endpoint',
+			static function () use ( $container ): Diagnostics_Endpoint {
+				return new Diagnostics_Endpoint(
+					$container->get( 'search_cloud_client' ),
+					$container->get( 'error_log' ),
+					$container->get( 'reporter' )
+				);
+			}
+		);
+		$container->add(
+			'rest_observer',
+			static function () use ( $container ): Rest_Observer {
+				return new Rest_Observer( $container->get( 'error_log' ) );
+			}
+		);
+		$container->add(
+			'feedback_sender',
+			static function () use ( $container ): Feedback_Sender {
+				return new Feedback_Sender( $container->get( 'search_cloud_client' ) );
+			}
+		);
+		$container->add(
+			'feedback_endpoint',
+			static function () use ( $container ): Feedback_Endpoint {
+				return new Feedback_Endpoint( $container->get( 'feedback_sender' ) );
+			}
+		);
+		$container->add(
+			'deactivation_feedback',
+			static function () use ( $container ): Deactivation_Feedback {
+				return new Deactivation_Feedback( $container->get( Asset_Registry::class ), $container->get( 'search_cloud_client' ) );
 			}
 		);
 		$container->add( 'field_source_resolver', Field_Source_Resolver::class );
@@ -268,7 +357,7 @@ final class Plugin extends Base_Plugin {
 		$container->add(
 			'sync_state',
 			static function () use ( $container ): Sync_State {
-				return new Sync_State( $container->get( 'sync_runs_table' ) );
+				return new Sync_State( $container->get( 'sync_runs_table' ), $container->get( 'error_log' ) );
 			}
 		);
 		$container->add(
@@ -322,7 +411,7 @@ final class Plugin extends Base_Plugin {
 		$container->add(
 			'change_drain_job',
 			static function () use ( $container ): Change_Drain_Job {
-				return new Change_Drain_Job( $container->get( 'incremental_service' ) );
+				return new Change_Drain_Job( $container->get( 'incremental_service' ), $container->get( 'error_log' ) );
 			}
 		);
 		$container->add(
@@ -333,14 +422,15 @@ final class Plugin extends Base_Plugin {
 					$container->get( 'search_cloud_client' ),
 					$container->get( 'connection_state' ),
 					$container->get( 'woo' ),
-					$container->get( 'field_label_sync' )
+					$container->get( 'field_label_sync' ),
+					$container->get( 'error_log' )
 				);
 			}
 		);
 		$container->add(
 			'sync_tick_job',
 			static function () use ( $container ): Sync_Tick_Job {
-				return new Sync_Tick_Job( $container->get( 'sync_service' ) );
+				return new Sync_Tick_Job( $container->get( 'sync_service' ), $container->get( 'error_log' ) );
 			}
 		);
 		$container->add(
@@ -467,11 +557,16 @@ final class Plugin extends Base_Plugin {
 		// it. The configuration is a callback: it is built when a block or a
 		// widget on the page enqueues the entry, and on no other request.
 		$this->get_assets()
+			->localize(
+				Deactivation_Feedback::ENTRY,
+				Deactivation_Feedback::OBJECT_NAME,
+				static fn (): array => $container->get( 'deactivation_feedback' )->to_array()
+			)
 			->configure( Frontend_Config::ENTRY, [ 'style_dependencies' => [ 'wp-components' ] ] )
 			->localize(
 				Frontend_Config::ENTRY,
 				Frontend_Config::OBJECT_NAME,
-				static fn (): array => $container->get( 'frontend_config' )->to_array()
+				static fn (): array => $container->get( 'error_log' )->watch( static fn (): array => $container->get( 'frontend_config' )->to_array() )
 			);
 	}
 
@@ -484,6 +579,12 @@ final class Plugin extends Base_Plugin {
 		$hooks_manager->register( $container->get( 'connection_endpoint' ) );
 		$hooks_manager->register( $container->get( 'verify_endpoint' ) );
 		$hooks_manager->register( $container->get( 'indexing_endpoint' ) );
+		$hooks_manager->register( $container->get( 'tours_endpoint' ) );
+		$hooks_manager->register( $container->get( 'feedback_endpoint' ) );
+		$hooks_manager->register( $container->get( 'diagnostics_endpoint' ) );
+		$hooks_manager->register( $container->get( 'error_log' ) );
+		$hooks_manager->register( $container->get( 'rest_observer' ) );
+		$hooks_manager->register( $container->get( 'deactivation_feedback' ) );
 		$hooks_manager->register( $container->get( 'woo_compatibility' ) );
 		$hooks_manager->register( $container->get( 'sync_endpoint' ) );
 		$hooks_manager->register( $container->get( 'cache_endpoint' ) );
@@ -551,6 +652,9 @@ final class Plugin extends Base_Plugin {
 			static function (): void {
 				wp_clear_scheduled_hook( Sync_Keys::HOOK_TICK );
 				wp_clear_scheduled_hook( Sync_Keys::HOOK_DRAIN );
+			wp_clear_scheduled_hook( Reporter::HOOK );
+			// The problems kept for a report are ephemeral: gone under either uninstall policy.
+			Error_Log::clear();
 			},
 			Uninstall_Manager::GROUP_CACHE
 		);
@@ -595,6 +699,15 @@ final class Plugin extends Base_Plugin {
 			static function (): void {
 				delete_option( 'widget_' . Classic_Search_Widget::ID_BASE );
 				delete_option( 'widget_' . Classic_Products_Widget::ID_BASE );
+			},
+			Uninstall_Manager::GROUP_DATA
+		);
+
+		// Which tours of the settings screen a person has been shown.
+		$uninstall_manager->register_cleanup(
+			'searcio_tours_seen',
+			static function (): void {
+				Tours::forget_everyone();
 			},
 			Uninstall_Manager::GROUP_DATA
 		);

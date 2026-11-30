@@ -21,6 +21,7 @@ namespace Webhead\WP\SearchCloud\Jobs;
 
 use Webhead\WP\SearchCloud\Connection\Connection_State;
 use Webhead\WP\SearchCloud\Connection\Search_Cloud_Client;
+use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
 use Webhead\WP\SearchCloud\Indexing\Woo;
 use Webhead\WP\SearchCloud\Sync\Field_Label_Sync;
 use Webhead\WP\SearchCloud\Sync\Sync_Keys;
@@ -41,10 +42,15 @@ final class Scheduled_Sync_Job implements Job {
 		private Search_Cloud_Client $client,
 		private Connection_State $connection_state,
 		private Woo $woo,
-		private Field_Label_Sync $field_labels
+		private Field_Label_Sync $field_labels,
+		private Error_Log $errors
 	) {}
 
 	public function __invoke( mixed ...$args ): void {
+		$this->errors->watch( fn () => $this->run() );
+	}
+
+	private function run(): void {
 		// The plan tier decides whether the storefront shows the Searcio
 		// logo, and an admin screen is not opened every day: a plan that
 		// changed is noticed here within a day.

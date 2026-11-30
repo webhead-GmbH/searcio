@@ -4,6 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { addQueryArgs, removeQueryArgs } from '@wordpress/url';
 
 import TabIntro from '../TabIntro';
+import {tabDocsUrl} from '../../docs';
 import QuizList from '../quiz/QuizList';
 import QuizEditor from '../quiz/QuizEditor';
 import NewQuizModal from '../quiz/NewQuizModal';
@@ -62,6 +63,7 @@ const QuizzesTab = () => {
 		<Stack direction="column" gap="lg" className="searcio-quizzes-tab">
 			<TabIntro
 				title={ __( 'Product finder', 'searcio' ) }
+				docs={tabDocsUrl('quizzes')}
 				description={ __(
 					'Quizzes ask shoppers a few questions and show the products that fit their answers, in the search window\'s Product finder tab. They are the same quizzes as in the Searcio panel.',
 					'searcio'

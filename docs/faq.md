@@ -22,7 +22,7 @@ The test is under **Advanced: manual key entry** on the Connection tab and check
 
 ### What does Disconnect do?
 
-It removes the site from Searcio, not only from WordPress: the service deletes the site and its index, the keys stop working and the saved credentials are cleared. Nothing on the WordPress side is deleted. To use search again, connect again and run a sync, which fills a new index.
+It asks why first (you can skip that), and then it removes the site from Searcio, not only from WordPress: the service deletes the site and its index, the keys stop working and the saved credentials are cleared. Nothing on the WordPress side is deleted. To use search again, connect again and run a sync, which fills a new index.
 
 ### Product indexing options are missing / grayed out
 
@@ -40,9 +40,20 @@ The **Languages** section is always on the Search Config tab. With WPML or Polyl
 
 The plugin follows the site's language: *Deutsch*, *Deutsch (Österreich)* and *Deutsch (Schweiz, Du)* say "du", *Deutsch (Sie)* and *Deutsch (Schweiz)* say "Sie". WordPress has no formal Austrian German, so a shop in Austria or Germany that wants "Sie" chooses *Deutsch (Sie)* under **Settings > General > Site Language**, or, with Polylang or WPML, gives its German language the locale `de_DE_formal` (see [`multilingual.md`](multilingual.md)). The texts a shop writes itself, such as a product finder's questions, stay as they were written.
 
+### The address does not show my search, or a link to a search opens nothing
+
+The window writes its search into the address as `#searcio?q=...` (see **Sharing a search** in [`configuration.md`](configuration.md)): copy the address from the browser, or send it with its share button. A link opens the search only on a page that loads Searcio's search (a search button, the site-wide search or the floating button), where Searcio searches the page (connected, and in a language the site indexes), and when what is behind the `#` can be read: a typing mistake, a filter the site has not set up or a very long search is left out. A theme or a plugin that rewrites the address of a page with a script can remove it again.
+
 ### A sync run shows "Failed" or content is being skipped
 
 Open the sync history row for the failed run - the last error message is shown there. Common causes: the Searcio plan's document limit was reached (upgrade your plan or reduce what you index), your Searcio account has no active plan, has an overdue payment or is suspended (the Connection tab says which, with a link to choose a plan, to pay on the billing page or to contact support; such a sync stops at once), or Searcio could not be reached for over an hour. A sync that cannot write stays *Running* and tries again by itself, waiting longer each time; only when the last of those tries fails does it end as *Failed*. Nothing has to be done then: changes made in the shop are sent as soon as Searcio answers again, and the next scheduled sync runs a full one.
+
+### What are Technical diagnostics, and what happens when I deactivate the plugin?
+
+Two optional things, both off unless you choose them, and both described under **External services** in the plugin's readme.
+
+- **The question on deactivation.** Pressing **Deactivate** on the plugin's row of the Plugins screen opens a dialog that asks why. **Send and deactivate** sends the reason you picked, your comment if you wrote one, and the plugin's version, with the site's keys that say which site it is from. **Skip and deactivate** sends nothing, and closing the dialog leaves the plugin active. It is asked only on a connected site, and only for that click: not for a bulk action, WP-CLI, a deactivation by WordPress itself or by your host, or in the network admin. If Searcio does not answer within a few seconds the plugin is deactivated all the same.
+- **Technical diagnostics** (Searcio > General). Sends the versions of the plugin, WordPress, PHP, your database and WooCommerce, the site's language and memory limit, and the errors this plugin raised, once a day, linked to your site by its keys. It is not anonymous, and it sends no content, customer, order or search data. Turn it off and what was sent is deleted. Searcio keeps the reports for 90 days.
 
 ### How do I stop the plugin from deleting my data if I uninstall it?
 
