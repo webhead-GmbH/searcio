@@ -12,6 +12,7 @@ import {
 	mockSearchCloud,
 	configureSearchKey,
 	createBlockPost,
+	tabKey,
 } from '../utils';
 
 test.use( { storageState: { cookies: [], origins: [] } } );
@@ -72,14 +73,14 @@ test.describe( 'Accessibility', () => {
 	 * `[role="tab"]`, and the mode tabs never put one back: Tab landed on them
 	 * with nothing on screen to say so.
 	 */
-	test( 'the mode tabs show where keyboard focus is', async ( { page, requestUtils } ) => {
+	test( 'the mode tabs show where keyboard focus is', async ( { page, requestUtils, browserName } ) => {
 		await mockSearchCloud( page, { assistant: true } );
 		await page.goto( await createBlockPost( requestUtils, { mode: 'icon' } ) );
 
 		const widget = new SearchWidget( page );
 		await widget.openModal();
 		await widget.input.focus();
-		await page.keyboard.press( 'Shift+Tab' );
+		await page.keyboard.press( tabKey( browserName, true ) );
 
 		const tab = widget.modal.getByRole( 'tab', { name: 'AI Assistant' } );
 		await expect( tab ).toBeFocused();

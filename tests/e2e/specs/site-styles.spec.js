@@ -165,8 +165,11 @@ const read = ( page, popovers = false ) => page.evaluate( ( [ props, withPopover
 	// observer sets those once the content is as tall as it will be, and on a
 	// slow runner the two walks are not at the same point of that, which read
 	// as every element under the content being "not drawn". They change what a
-	// focused content area looks like, which no state of this walk is.
-	const passing = /^(css-|e[0-9a-z]{5,}\d+$|whsc-instance-|is-busy$|is-scrollable$|has-scrolled-content$)/;
+	// focused content area looks like, which no state of this walk is. The
+	// header's `is-stuck` says the same of the scroll: WebKit on a phone
+	// scrolled the two walks to a focused control differently, and the header
+	// and all under it read as "not drawn".
+	const passing = /^(css-|e[0-9a-z]{5,}\d+$|whsc-instance-|is-busy$|is-scrollable$|has-scrolled-content$|is-stuck$)/;
 	const label = ( node ) => {
 		const classes = [ ...node.classList ].filter( ( name ) => ! passing.test( name ) ).sort().join( '.' );
 		const twins = node.parentElement ? [ ...node.parentElement.children ].filter( ( sibling ) => sibling.tagName === node.tagName ) : [ node ];

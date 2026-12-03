@@ -157,9 +157,26 @@ jobs:
           if: always()
           run: npm run wp-env -- stop
 
+  # One job per browser engine, side by side: Chrome (a desktop and a phone),
+  # Firefox (a desktop) and WebKit, the engine of Safari (a desktop and an
+  # iPhone). The Chrome job keeps the name it has always had, which the
+  # branch's required checks name.
   e2e-tests:
-    name: Playwright E2E (WP latest)
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: Playwright E2E (WP latest)
+            browser: chromium
+            projects: --project=desktop-chrome --project=mobile-chrome
+          - name: Playwright E2E (WP latest, Firefox)
+            browser: firefox
+            projects: --project=desktop-firefox
+          - name: Playwright E2E (WP latest, WebKit)
+            browser: webkit
+            projects: --project=desktop-webkit --project=mobile-safari
+      fail-fast: false
     # The repository is named searcio, and wp-env mounts a plugin under the
     # name of the folder it is checked out in. The plugin's scripts, tests and
     # seeds name it by its slug, searcio, so it is checked out
@@ -254,11 +271,15 @@ jobs:
       -   name: Activate the plugin
           run: npm run wp-env -- run tests-cli wp plugin activate searcio
 
-      -   name: Install Playwright browser
-          run: npx playwright install chromium --with-deps
+      -   name: Install Playwright browser (${{ matrix.browser }})
+          run: npx playwright install ${{ matrix.browser }} --with-deps
 
-      -   name: Run Playwright E2E suite
-          run: npm run test:e2e
+      # The browser this job needs is installed above with its system
+      # libraries; `wp-scripts` would otherwise download every browser again.
+      -   name: Run Playwright E2E suite (${{ matrix.browser }})
+          env:
+            PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+          run: npm run test:e2e -- ${{ matrix.projects }}
 
       # `wp-scripts test-playwright` writes the screenshots, traces and error
       # contexts of a failed spec to `artifacts/` under GITHUB_WORKSPACE, the
@@ -267,7 +288,7 @@ jobs:
           if: ${{ failure() }}
           uses: actions/upload-artifact@v7
           with:
-            name: playwright-artifacts
+            name: playwright-artifacts-${{ matrix.browser }}
             path: artifacts/
             retention-days: 7
 

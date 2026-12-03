@@ -18,6 +18,48 @@ import { test as base, expect } from '@wordpress/e2e-test-utils-playwright';
 export { expect };
 export const test = base;
 
+/**
+ * Whether a project draws the storefront on a phone: by the device of its
+ * profile (a Pixel, an iPhone), not by its name, so every phone project gets
+ * the phone's expectations.
+ *
+ * @param {import('@playwright/test').TestInfo} testInfo
+ * @return {boolean} Whether its device is a phone.
+ */
+export const isPhoneProject = ( testInfo ) => Boolean( testInfo.project.use?.isMobile );
+
+/**
+ * The key that moves the focus to the next control, or with `Shift` the one
+ * before. Safari's Tab stops on fields only, unless its user turned on "Press
+ * Tab to highlight each item"; Option-Tab stops on every control, as Tab does
+ * in the other browsers.
+ *
+ * @param {string}  browserName The `browserName` fixture.
+ * @param {boolean} [back]      Whether it goes back.
+ * @return {string} The key, as `keyboard.press()` takes it.
+ */
+export const tabKey = ( browserName, back = false ) => `${ back ? 'Shift+' : '' }${ 'webkit' === browserName ? 'Alt+' : '' }Tab`;
+
+/**
+ * Lets the page believe the browser can listen. The microphone is drawn only
+ * where speech recognition exists, which Chrome has and the Firefox and WebKit
+ * that Playwright runs do not; a spec about the microphone's looks needs it
+ * drawn in every browser. Nothing here listens.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+export async function canListen( page ) {
+	await page.addInitScript( () => {
+		if ( ! ( 'SpeechRecognition' in window ) && ! ( 'webkitSpeechRecognition' in window ) ) {
+			window.webkitSpeechRecognition = class {
+				start() {}
+				stop() {}
+				abort() {}
+			};
+		}
+	} );
+}
+
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 const PREFLIGHT_CORS = {
 	'Access-Control-Allow-Origin': '*',

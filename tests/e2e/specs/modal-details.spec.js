@@ -13,6 +13,8 @@ import {
 	postHit,
 	setCategoryFilter,
 	setFacetFields,
+	isPhoneProject,
+	canListen,
 } from '../utils';
 
 test.use( { storageState: { cookies: [], origins: [] } } );
@@ -39,6 +41,7 @@ const THEME = `.components-button { background: #111111; color: #ffffff !importa
 	.components-button:hover { background: #333333; color: #ffffff !important; }`;
 
 const open = async ( page, requestUtils, attributes = {}, mock = {} ) => {
+	await canListen( page );
 	await mockSearchCloud( page, {
 		hits: HITS,
 		total: 8,
@@ -91,7 +94,7 @@ test.describe( 'the details of the search window', () => {
 	 * and comes back when the field is empty.
 	 */
 	test( 'on a phone the mic makes room for what is typed', async ( { page, requestUtils }, testInfo ) => {
-		test.skip( 'mobile-chrome' !== testInfo.project.name, 'The phone layout.' );
+		test.skip( ! isPhoneProject( testInfo ), 'The phone layout.' );
 
 		const widget = await open( page, requestUtils );
 		const voice = widget.modal.locator( '.whsc-voice-btn' );
