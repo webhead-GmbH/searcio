@@ -401,10 +401,37 @@ test.describe( 'the filter bar', () => {
 
 			const widget = new SearchWidget( page );
 			await widget.openModal();
+			await page.evaluate( () => {
+				window.__barSamples = [];
+				const start = performance.now();
+				const sample = () => {
+					const element = document.querySelector( '.whsc-modal .whsc-filterbar' );
+
+					if ( element ) {
+						const tallest = [ ...element.children ].reduce( ( best, child ) => {
+							const height = Math.round( child.getBoundingClientRect().height );
+
+							return height > best[ 1 ] ? [ child.className.slice( 0, 40 ), height, Math.round( child.getBoundingClientRect().width ) ] : best;
+						}, [ '', 0, 0 ] );
+
+						window.__barSamples.push( [ Math.round( performance.now() - start ), Math.round( element.getBoundingClientRect().height ), tallest.join( ':' ), element.querySelectorAll( '.whsc-filter-btn[data-field]:not([hidden])' ).length, element.className ] );
+					}
+
+					if ( performance.now() - start < 6000 ) {
+						requestAnimationFrame( sample );
+					}
+				};
+
+				requestAnimationFrame( sample );
+			} );
 			await widget.search( 'jacket' );
 			await expect( widget.allFilters ).toBeVisible();
 
 			const bar = await widget.filterBar.boundingBox();
+			await page.waitForTimeout( 2500 );
+			const samples = await page.evaluate( () => window.__barSamples );
+			console.log( 'PROBE frames:', samples.length, 'max', Math.max( 0, ...samples.map( ( row ) => row[ 1 ] ) ) );
+			samples.filter( ( row, index ) => 0 === index || row[ 1 ] !== samples[ index - 1 ][ 1 ] || row[ 3 ] !== samples[ index - 1 ][ 3 ] || row[ 2 ] !== samples[ index - 1 ][ 2 ] ).slice( 0, 15 ).forEach( ( row ) => console.log( 'PROBE frame', JSON.stringify( row ) ) );
 			const shown = await groupNames( widget );
 
 			console.log( 'PROBE bar box:', JSON.stringify( bar ) );
