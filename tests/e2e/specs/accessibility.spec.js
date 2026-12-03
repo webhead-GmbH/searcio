@@ -72,7 +72,7 @@ test.describe( 'Accessibility', () => {
 	 * `[role="tab"]`, and the mode tabs never put one back: Tab landed on them
 	 * with nothing on screen to say so.
 	 */
-	test( 'the mode tabs show where keyboard focus is', async ( { page, requestUtils, browserName } ) => {
+	test( 'the mode tabs show where keyboard focus is', async ( { page, requestUtils } ) => {
 		await mockSearchCloud( page, { assistant: true } );
 		await page.goto( await createBlockPost( requestUtils, { mode: 'icon' } ) );
 
@@ -81,16 +81,11 @@ test.describe( 'Accessibility', () => {
 
 		const tab = widget.modal.getByRole( 'tab', { name: 'AI Assistant' } );
 
-		if ( 'webkit' === browserName ) {
-			// WebKit's Tab, as Playwright runs it, does not take the same steps back
-			// from the field to the tabs: the ring is checked on a focus the keyboard
-			// marks, the way the site-styles walk reaches its controls.
-			await tab.focus();
-			await page.keyboard.press( 'Shift' );
-		} else {
-			await widget.input.focus();
-			await page.keyboard.press( 'Shift+Tab' );
-		}
+		// Tab from the tab before it. WebKit, as Playwright runs it, did not reach
+		// the tabs going back from the field, and shows no ring for a focus a
+		// script set: the focus is moved to this tab by the key itself.
+		await widget.modal.getByRole( 'tab', { name: 'Search' } ).focus();
+		await page.keyboard.press( 'Tab' );
 
 		await expect( tab ).toBeFocused();
 		await expect( tab ).toHaveCSS( 'outline-style', 'solid' );
