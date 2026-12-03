@@ -67,15 +67,24 @@ jobs:
       # ever extended to the 6.8 leg, pin a WooCommerce release that still
       # supports it.
       #
-      # The unversioned downloads on purpose: wp-env names a plugin's folder
-      # after its zip, and `elementor.latest-stable.zip` lands in
-      # `elementor.latest-stable/`, which nothing looks for. The updater is off
-      # so that a WordPress one minor release behind does not put the site into
-      # maintenance mode while the suite runs.
+      # Both are unpacked from their stable releases into a folder beside the
+      # checkout, and wp-env mounts each as a plugin named after its folder: it
+      # names a plugin's folder after its zip, so `elementor.latest-stable.zip`
+      # would land in `elementor.latest-stable/`, which nothing looks for. The
+      # unversioned download is not always the stable release (on 1 December
+      # 2026 `woocommerce.zip` held a beta), so the script asks WordPress.org
+      # for it. The updater is off so that a WordPress one minor release behind
+      # does not put the site into maintenance mode while the suite runs.
+      -   name: Fetch the stable Elementor and WooCommerce
+          if: matrix.wp == 'latest'
+          run: |
+            bash .github/scripts/fetch-stable-plugin.sh elementor ../ci-plugins
+            bash .github/scripts/fetch-stable-plugin.sh woocommerce ../ci-plugins
+
       -   name: Generate .wp-env.json for WP ${{ matrix.wp }}
           run: |
             if [ "${{ matrix.wp }}" = "latest" ]; then
-              PLUGINS='"https://downloads.wordpress.org/plugin/elementor.zip", "https://downloads.wordpress.org/plugin/woocommerce.zip", "."'
+              PLUGINS='"../ci-plugins/elementor", "../ci-plugins/woocommerce", "."'
             else
               PLUGINS='"."'
             fi
@@ -195,14 +204,20 @@ jobs:
 
       # Runs on WP latest with Elementor + WooCommerce so both embed points are
       # exercised (current Elementor needs WP 6.8+, WooCommerce needs WP 6.9+).
+      # Their stable releases, as in the unit job above.
+      -   name: Fetch the stable Elementor and WooCommerce
+          run: |
+            bash .github/scripts/fetch-stable-plugin.sh elementor ../ci-plugins
+            bash .github/scripts/fetch-stable-plugin.sh woocommerce ../ci-plugins
+
       -   name: Generate .wp-env.json (WP latest + Elementor + WooCommerce)
           run: |
             cat > .wp-env.json <<'EOF'
             {
               "core": "https://wordpress.org/wordpress-latest.zip",
               "plugins": [
-                "https://downloads.wordpress.org/plugin/elementor.zip",
-                "https://downloads.wordpress.org/plugin/woocommerce.zip",
+                "../ci-plugins/elementor",
+                "../ci-plugins/woocommerce",
                 "."
               ],
               "config": {
