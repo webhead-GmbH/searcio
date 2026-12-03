@@ -72,6 +72,13 @@ jobs:
       # `elementor.latest-stable/`, which nothing looks for. The updater is off
       # so that a WordPress one minor release behind does not put the site into
       # maintenance mode while the suite runs.
+      #
+      # The memory limit is raised for the same kind of reason: the
+      # `wordpress:cli` image, which wp-env runs WP-CLI in, went from WP-CLI
+      # 2.12.0 to 3.0.1 on 3 December 2026, and since then `wp-env start` dies
+      # with "Allowed memory size of 134217728 bytes exhausted" once Elementor
+      # and WooCommerce are loaded (on 1.x as it stood as well). PHP's limit in
+      # that image is 128 MB; WordPress raises it to WP_MEMORY_LIMIT as it loads.
       -   name: Generate .wp-env.json for WP ${{ matrix.wp }}
           run: |
             if [ "${{ matrix.wp }}" = "latest" ]; then
@@ -86,7 +93,8 @@ jobs:
                 ${PLUGINS}
               ],
               "config": {
-                "AUTOMATIC_UPDATER_DISABLED": true
+                "AUTOMATIC_UPDATER_DISABLED": true,
+                "WP_MEMORY_LIMIT": "256M"
               },
               "env": {
                 "tests": {
@@ -195,6 +203,7 @@ jobs:
 
       # Runs on WP latest with Elementor + WooCommerce so both embed points are
       # exercised (current Elementor needs WP 6.8+, WooCommerce needs WP 6.9+).
+      # The memory limit is raised as in the unit job above.
       -   name: Generate .wp-env.json (WP latest + Elementor + WooCommerce)
           run: |
             cat > .wp-env.json <<'EOF'
@@ -206,7 +215,8 @@ jobs:
                 "."
               ],
               "config": {
-                "AUTOMATIC_UPDATER_DISABLED": true
+                "AUTOMATIC_UPDATER_DISABLED": true,
+                "WP_MEMORY_LIMIT": "256M"
               },
               "env": {
                 "tests": {
@@ -234,6 +244,15 @@ jobs:
               echo "::error::wp-env did not start after 3 attempts."
               exit 1
             fi
+
+      # wp-env is meant to activate the plugins it mounts, and since the
+      # `wordpress:cli` image moved to WP-CLI 3.0.1 (3 December 2026) it leaves
+      # this one inactive on the tests site while Elementor and WooCommerce are
+      # active: every route of the plugin answers 404 and the seed scripts die
+      # on a class that is not loaded. Activating by hand does nothing when it
+      # is already active.
+      -   name: Activate the plugin
+          run: npm run wp-env -- run tests-cli wp plugin activate searcio
 
       -   name: Install Playwright browser
           run: npx playwright install chromium --with-deps

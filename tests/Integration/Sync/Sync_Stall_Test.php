@@ -28,9 +28,11 @@ final class Sync_Stall_Test extends Integration_Test_Case {
 		$this->idle_for( $id, 1200 );
 
 		$stalled = $this->sync_service()->stalled();
+		$status  = $this->sync_service()->status();
 
 		$this->assertGreaterThanOrEqual( 1200, $stalled );
-		$this->assertSame( $stalled, $this->sync_service()->status()['stalled']['seconds'] );
+		// Each call reads the clock, and a second can turn between the two.
+		$this->assertEqualsWithDelta( $stalled, $status['stalled']['seconds'], 2 );
 	}
 
 	public function test_a_run_whose_worker_is_scheduled_is_not_stalled_however_long_it_waits(): void {

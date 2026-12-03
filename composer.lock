@@ -3177,16 +3177,16 @@
         },
         {
             "name": "webhead/wp-plugin-framework",
-            "version": "1.11.0",
+            "version": "1.12.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:webhead-GmbH/wp-plugin-framework.git",
-                "reference": "3ee63e9322be48e25576e80206dfe12cb091b304"
+                "reference": "9eac372edcceb9462c419415b3b004e5a2dc0312"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webhead-GmbH/wp-plugin-framework/zipball/3ee63e9322be48e25576e80206dfe12cb091b304",
-                "reference": "3ee63e9322be48e25576e80206dfe12cb091b304",
+                "url": "https://api.github.com/repos/webhead-GmbH/wp-plugin-framework/zipball/9eac372edcceb9462c419415b3b004e5a2dc0312",
+                "reference": "9eac372edcceb9462c419415b3b004e5a2dc0312",
                 "shasum": ""
             },
             "require": {
@@ -3195,7 +3195,7 @@
                 "symfony/console": "^7.4 || ^8.1"
             },
             "require-dev": {
-                "phpunit/phpunit": "12.5.42",
+                "phpunit/phpunit": "12.5.45",
                 "yoast/phpunit-polyfills": "4.0.0"
             },
             "bin": [
@@ -3236,10 +3236,10 @@
             ],
             "description": "Reusable WordPress plugin framework with Database ORM, Hooks Manager, Options abstraction, REST API routing, and Scaffolding CLI.",
             "support": {
-                "source": "https://github.com/webhead-GmbH/wp-plugin-framework/tree/1.11.0",
+                "source": "https://github.com/webhead-GmbH/wp-plugin-framework/tree/1.12.1",
                 "issues": "https://github.com/webhead-GmbH/wp-plugin-framework/issues"
             },
-            "time": "2026-11-08T09:04:29+00:00"
+            "time": "2026-12-03T09:51:06+00:00"
         },
         {
             "name": "wp-phpunit/wp-phpunit",

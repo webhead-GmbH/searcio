@@ -4,8 +4,9 @@ Loaded from `webhead-design-system` when the question is *which* component, or w
 looks right does nothing. `componentStatus` moves between releases — re-extract it from the
 Storybook rather than trusting this list once it is more than a release old.
 
-Snapshot: 2026-10-29, `@wordpress/components` 43 and `@wordpress/ui` 0.25. `ToggleControl`,
-`RadioControl` and `ProgressBar` were on the "keep" list one snapshot earlier, and `Notice`,
+Snapshot: 2026-12-02, from the Storybook of Gutenberg's trunk (`@wordpress/components` 45,
+`@wordpress/ui` 0.27), while this plugin pins components 43; `CustomSelectControl` left the
+"keep" list then. `ToggleControl`, `RadioControl` and `ProgressBar` were on it two snapshots earlier, and `Notice`,
 `InputControl`, `SelectControl`, `CheckboxControl`, `Text` and `Flex` the snapshot before that, so
 code written before then may still import them from `@wordpress/components`.
 
@@ -38,6 +39,7 @@ code written before then may still import them from `@wordpress/components`.
 | `ResponsiveWrapper` | the CSS `aspect-ratio` property |
 | `Menu` | `DropdownMenu` |
 | `Divider`, `Grid`, `Spacer`, `ZStack`, `View`, `Scrollable`, `Surface` | deprecated or planned for it — write your own CSS |
+| `CustomSelectControl` | `SelectControl` from `@wordpress/ui` |
 
 ## Keep these on `@wordpress/components`
 
@@ -48,7 +50,7 @@ They are recommended there, and their `@wordpress/ui` counterpart is missing or 
 > `Modal` is deliberately absent: use the house modal. `ConfirmDialog` stays, because the
 > undoable case wants its standard two-button shape.
 
-`RangeControl`, `SearchControl`, `ToggleGroupControl`, `ComboboxControl`, `CustomSelectControl`,
+`RangeControl`, `SearchControl`, `ToggleGroupControl`, `ComboboxControl`,
 `FormTokenField`, `UnitControl`, `DropZone`, `FormFileUpload`, `MenuGroup`, `MenuItem`, and the
 colour pickers. `PanelBody` stays, but **only** in the block inspector — for collapsible sections
 elsewhere use `CollapsibleCard`.
