@@ -16,7 +16,6 @@ import {
 	createBlockPost,
 	postHit,
 	isPhoneProject,
-	tabKey,
 } from '../utils';
 
 test.use( { storageState: { cookies: [], origins: [] } } );
@@ -149,7 +148,7 @@ test.describe( 'AI Assistant tab', () => {
 	 * screen. The model writes the address, so only an address of the web or a
 	 * path on this site becomes a link.
 	 */
-	test( 'draws the links of a reply, and only the ones that are safe to follow', async ( { page, requestUtils, browserName } ) => {
+	test( 'draws the links of a reply, and only the ones that are safe to follow', async ( { page, requestUtils } ) => {
 		await mockSearchCloud( page, {
 			assistant: true,
 			assistantReply: [
@@ -198,8 +197,8 @@ test.describe( 'AI Assistant tab', () => {
 		// Reached with the keyboard: Firefox shows a focus ring for a focus the
 		// keyboard moved, not for one a script put there before a key was pressed.
 		await own.focus();
-		await page.keyboard.press( tabKey( browserName, true ) );
-		await page.keyboard.press( tabKey( browserName ) );
+		await page.keyboard.press( 'Shift+Tab' );
+		await page.keyboard.press( 'Tab' );
 		await expect( own ).toBeFocused();
 		expect( await own.evaluate( ( el ) => window.getComputedStyle( el ).outlineStyle ) ).toBe( 'solid' );
 	} );
