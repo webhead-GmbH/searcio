@@ -501,7 +501,23 @@ test.describe( 'Search Config tab', () => {
 		await expect( page.getByRole( 'option', { name: 'title' } ) ).toHaveCount( 0 );
 		await page.getByRole( 'option', { name: 'attr_color' } ).click();
 
-		await page.getByRole( 'button', { name: 'Save search configuration' } ).click();
+		const seen = [];
+		page.on( 'request', ( request ) => seen.push( request.method() + ' ' + decodeURIComponent( request.url() ).slice( 0, 160 ) ) );
+		page.on( 'console', ( message ) => seen.push( 'console.' + message.type() + ' ' + message.text().slice( 0, 200 ) ) );
+		page.on( 'pageerror', ( error ) => seen.push( 'pageerror ' + error.message.slice( 0, 200 ) ) );
+
+		const tokens = await page.locator( '.components-form-token-field__token' ).allInnerTexts();
+		const saveButton = page.getByRole( 'button', { name: 'Save search configuration' } );
+		console.log( 'PROBE tokens before save:', JSON.stringify( tokens ) );
+		console.log( 'PROBE save disabled:', await saveButton.isDisabled(), 'aria-disabled:', await saveButton.getAttribute( 'aria-disabled' ) );
+
+		await saveButton.click();
+		await page.waitForTimeout( 3000 );
+
+		console.log( 'PROBE sent:', JSON.stringify( sent ) );
+		console.log( 'PROBE requests after click:', JSON.stringify( seen ) );
+		console.log( 'PROBE notices:', JSON.stringify( await page.locator( '[class*="notice"]' ).allInnerTexts() ) );
+		console.log( 'PROBE tokens after save:', JSON.stringify( await page.locator( '.components-form-token-field__token' ).allInnerTexts() ) );
 		await expect.poll( () => sent.length ).toBeGreaterThan( 0 );
 
 		expect( sent[ sent.length - 1 ].body ).toEqual( { variant_fields: [ 'attr_color' ] } );

@@ -79,7 +79,7 @@ jobs:
               -g "offers the number and variant fields|draws a kept run with a named checkbox"
             echo "exit: $?"
             echo "=== error contexts"
-            find . -name error-context.md -not -path "./node_modules/*" 2>/dev/null | while read -r f; do
+            find /home/runner/work -name error-context.md -not -path "*/node_modules/*" 2>/dev/null | while read -r f; do
               echo "--- $f"
               cat "$f" | head -150
             done
