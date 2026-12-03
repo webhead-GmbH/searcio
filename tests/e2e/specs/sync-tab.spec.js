@@ -195,6 +195,30 @@ test.describe( 'Sync tab', () => {
 	 * digits and the date in the Persian calendar, inside English sentences.
 	 * The suite itself runs in `en-US`, the one browser that cannot show this.
 	 */
+	/**
+	 * DataViews names each row's selection checkbox with the title field's
+	 * value, and the checkbox calls `trim()` on that name. A run's id is a
+	 * number, so a kept run broke the tab with "a?.trim is not a function"
+	 * until the field returned a string.
+	 */
+	test( 'draws a kept run with a named checkbox, and no script error', async ( { page } ) => {
+		const errors = [];
+
+		page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+
+		await mockActiveRun( page, {} );
+		await mockHistory( page, [
+			{ ...RUN, id: 40, status: 'completed', processed: 1200, pushed: 1180, finished_at: '2026-10-05T12:30:00+00:00' },
+		] );
+		await page.goto( SETTINGS_URL );
+
+		const row = page.locator( '.whsc-sync-history tr' ).filter( { hasText: '#40' } );
+
+		await expect( row ).toBeVisible();
+		await expect( row.getByRole( 'checkbox', { name: '#40' } ) ).toBeVisible();
+		expect( errors ).toEqual( [] );
+	} );
+
 	test.describe( 'in a browser set to another language than the screen', () => {
 		test.use( { locale: 'fa-IR' } );
 

@@ -205,6 +205,12 @@ const SyncHistory = ({apiBase, refreshSignal, onChanged}) => {
 					enableSorting: true,
 					enableHiding: false,
 					filterBy: false,
+					// The title field names each row's selection checkbox, and
+					// DataViews hands the field's value straight to its
+					// `aria-label`, where the checkbox calls `trim()` on it. A
+					// run's id is a number, which has no `trim()`, and the whole
+					// tab went blank as soon as one run was kept.
+					getValue: ({item}) => `#${item.id}`,
 					render: ({item}) => `#${item.id}`,
 				},
 				{
