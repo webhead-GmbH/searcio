@@ -41,5 +41,25 @@ module.exports = {
 			name: 'mobile-chrome',
 			use: { ...baseUse, ...devices[ 'Pixel 5' ] },
 		},
+		{
+			name: 'desktop-firefox',
+			use: {
+				...baseUse,
+				...devices[ 'Desktop Firefox' ],
+				viewport: { width: 1280, height: 900 },
+			},
+		},
+		{
+			name: 'desktop-webkit',
+			use: {
+				...baseUse,
+				...devices[ 'Desktop Safari' ],
+				viewport: { width: 1280, height: 900 },
+			},
+		},
+		{
+			name: 'mobile-safari',
+			use: { ...baseUse, ...devices[ 'iPhone 13' ] },
+		},
 	],
 };
