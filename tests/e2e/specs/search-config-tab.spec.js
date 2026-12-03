@@ -511,6 +511,17 @@ test.describe( 'Search Config tab', () => {
 		console.log( 'PROBE tokens before save:', JSON.stringify( tokens ) );
 		console.log( 'PROBE save disabled:', await saveButton.isDisabled(), 'aria-disabled:', await saveButton.getAttribute( 'aria-disabled' ) );
 
+		console.log( 'PROBE listboxes open:', await page.locator( '.components-form-token-field__suggestions-list' ).count() );
+		const before = await saveButton.boundingBox();
+		await page.mouse.move( before.x + 8, before.y + 8 );
+		await page.mouse.down();
+		await page.waitForTimeout( 300 );
+		const during = await saveButton.boundingBox();
+		console.log( 'PROBE button box before:', JSON.stringify( before ), 'during mousedown:', JSON.stringify( during ) );
+		console.log( 'PROBE listboxes during mousedown:', await page.locator( '.components-form-token-field__suggestions-list' ).count() );
+		await page.mouse.up();
+		await page.waitForTimeout( 1500 );
+		console.log( 'PROBE sent after manual press:', sent.length );
 		await saveButton.click();
 		await page.waitForTimeout( 3000 );
 
