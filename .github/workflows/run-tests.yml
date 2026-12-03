@@ -14,7 +14,7 @@ jobs:
         working-directory: searcio
     strategy:
       matrix:
-        project: [ desktop-firefox, desktop-webkit, mobile-safari ]
+        project: [ desktop-webkit, mobile-safari ]
       fail-fast: false
 
     steps:
@@ -86,7 +86,7 @@ jobs:
       -   name: Run the E2E suite on ${{ matrix.project }}
           env:
             PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-          run: npx wp-scripts test-playwright --config playwright.config.js --project=${{ matrix.project }} --retries=1
+          run: npx wp-scripts test-playwright --config playwright.config.js --project=${{ matrix.project }} --retries=0 -g "never wraps the bar"
 
       -   name: Upload Playwright artifacts
           if: ${{ failure() }}

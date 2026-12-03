@@ -407,6 +407,29 @@ test.describe( 'the filter bar', () => {
 			const bar = await widget.filterBar.boundingBox();
 			const shown = await groupNames( widget );
 
+			console.log( 'PROBE bar box:', JSON.stringify( bar ) );
+			console.log( 'PROBE bar detail:', JSON.stringify( await widget.filterBar.evaluate( ( element ) => {
+				const style = window.getComputedStyle( element );
+				const box = ( node ) => {
+					const rect = node.getBoundingClientRect();
+
+					return [ Math.round( rect.top ), Math.round( rect.height ), Math.round( rect.width ) ];
+				};
+
+				return {
+					display: style.display,
+					wrap: style.flexWrap,
+					height: style.height,
+					minHeight: style.minHeight,
+					alignItems: style.alignItems,
+					classes: element.className,
+					children: [ ...element.children ].map( ( child ) => [ child.tagName, child.className.slice( 0, 60 ), child.hidden, window.getComputedStyle( child ).display, box( child ) ] ),
+					parent: [ element.parentElement.className.slice( 0, 60 ), box( element.parentElement ), window.getComputedStyle( element.parentElement ).display ],
+				};
+			} ) ) );
+			await page.waitForTimeout( 1500 );
+			console.log( 'PROBE bar box later:', JSON.stringify( await widget.filterBar.boundingBox() ) );
+
 			expect( bar.height ).toBeLessThanOrEqual( 44 );
 			expect( shown.length ).toBeLessThan( long.length );
 
