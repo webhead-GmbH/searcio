@@ -72,6 +72,13 @@ jobs:
       # `elementor.latest-stable/`, which nothing looks for. The updater is off
       # so that a WordPress one minor release behind does not put the site into
       # maintenance mode while the suite runs.
+      #
+      # The memory limit is raised for the same kind of reason: the
+      # `wordpress:cli` image, which wp-env runs WP-CLI in, went from WP-CLI
+      # 2.12.0 to 3.0.1 on 3 December 2026, and since then `wp-env start` dies
+      # with "Allowed memory size of 134217728 bytes exhausted" once Elementor
+      # and WooCommerce are loaded (on 1.x as it stood as well). PHP's limit in
+      # that image is 128 MB; WordPress raises it to WP_MEMORY_LIMIT as it loads.
       -   name: Generate .wp-env.json for WP ${{ matrix.wp }}
           run: |
             if [ "${{ matrix.wp }}" = "latest" ]; then
@@ -86,7 +93,8 @@ jobs:
                 ${PLUGINS}
               ],
               "config": {
-                "AUTOMATIC_UPDATER_DISABLED": true
+                "AUTOMATIC_UPDATER_DISABLED": true,
+                "WP_MEMORY_LIMIT": "256M"
               },
               "env": {
                 "tests": {
@@ -195,6 +203,7 @@ jobs:
 
       # Runs on WP latest with Elementor + WooCommerce so both embed points are
       # exercised (current Elementor needs WP 6.8+, WooCommerce needs WP 6.9+).
+      # The memory limit is raised as in the unit job above.
       -   name: Generate .wp-env.json (WP latest + Elementor + WooCommerce)
           run: |
             cat > .wp-env.json <<'EOF'
@@ -206,7 +215,8 @@ jobs:
                 "."
               ],
               "config": {
-                "AUTOMATIC_UPDATER_DISABLED": true
+                "AUTOMATIC_UPDATER_DISABLED": true,
+                "WP_MEMORY_LIMIT": "256M"
               },
               "env": {
                 "tests": {
