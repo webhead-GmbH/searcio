@@ -245,6 +245,15 @@ jobs:
               exit 1
             fi
 
+      # wp-env is meant to activate the plugins it mounts, and since the
+      # `wordpress:cli` image moved to WP-CLI 3.0.1 (3 December 2026) it leaves
+      # this one inactive on the tests site while Elementor and WooCommerce are
+      # active: every route of the plugin answers 404 and the seed scripts die
+      # on a class that is not loaded. Activating by hand does nothing when it
+      # is already active.
+      -   name: Activate the plugin
+          run: npm run wp-env -- run tests-cli wp plugin activate searcio
+
       -   name: Install Playwright browser
           run: npx playwright install chromium --with-deps
 
