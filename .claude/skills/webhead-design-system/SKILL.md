@@ -103,7 +103,7 @@ rules that never need looking up:
   `--wpds-color-<property>-<target>-<tone>[-<emphasis>][-<state>]`. There is no `text`, no `border`,
   and no bare `content-*`.
 - **A token that does not exist stops the build, in a stylesheet.** `webpack.config.js` runs
-  `@wordpress/theme`'s `postcss-ds-token-fallbacks`, which fails with `Unknown design token` on a
+  `postcss-ds-token-fallbacks` from `@wordpress/theme-build-tools`, which fails with `Unknown design token` on a
   name the package does not have. In a `style` prop or a JavaScript string the same mistake is
   still silent: the declaration is dropped, which looks exactly like a rule nobody wrote.
 - **Write the token bare, and never set one.** The build writes the fallback; a `--wpds-*: …`

@@ -52,6 +52,7 @@ These produce no error at all. Nothing goes red; the thing just does not work.
 | A line clamp on `.dataviews-view-table__cell-content-wrapper` | DataViews makes that element a row that does not wrap, through a more specific selector. The text is cut at the edge with no ellipsis. Clamp the value in the field's `render`. |
 | `<ConfirmDialog title="Move to trash?">` | The title is the dialog's accessible name and is not drawn. The body has to ask the question. |
 | `<EmptyState.Root>` straight into a page | It centres its content, not itself, and sits at the left edge. |
+| A screen checked on the WordPress on your machine | `@wordpress/theme` and `@wordpress/ui` opt in to WordPress's private APIs under their own names, and the lock of the site is as old as its WordPress: 6.8 refused both and every admin screen stayed white, while the newest WordPress showed nothing wrong. `webpack.config.js` bundles `@wordpress/private-apis`; no `public/*.asset.php` names `wp-private-apis`. Open each screen on the oldest WordPress the plugin says it supports. |
 
 **How to not be in this table:** open the package before you use it.
 

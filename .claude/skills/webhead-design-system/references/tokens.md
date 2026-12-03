@@ -8,7 +8,7 @@ Loaded from `webhead-design-system` when a token name has to be constructed or c
 `node_modules/@wordpress/theme/prebuilt/css/design-tokens.css`. **That file is the authority.**
 
 A name that does not exist **stops the build**, in a stylesheet: `webpack.config.js` runs
-`@wordpress/theme`'s `postcss-ds-token-fallbacks` over every stylesheet, which gives each bare
+`postcss-ds-token-fallbacks` from `@wordpress/theme-build-tools` over every stylesheet, which gives each bare
 `var(--wpds-*)` the fallback the package generated for it and fails with `Unknown design token`
 on a name the package does not have. Outside a stylesheet — a `style` prop, a string in
 JavaScript — the same mistake still fails in the quietest way CSS has: the declaration is dropped

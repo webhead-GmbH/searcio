@@ -3,10 +3,19 @@ const path = require( 'path' );
 const DependencyExtractionWebpackPlugin = require( '@wordpress/dependency-extraction-webpack-plugin' );
 const defaults = require( '@wordpress/scripts/config/webpack.config' );
 
+// `@wordpress/private-apis` is bundled with the two packages that ask it for a
+// lock. `@wordpress/theme` and `@wordpress/ui` are bundled, and each opts in to
+// WordPress's private APIs under its own name when it loads. Taken from the
+// site, the lock is as old as its WordPress, and the list of names WordPress
+// 6.8 lets in has neither: the opt-in threw, and every admin screen of a plugin
+// that says it supports 6.8 stayed white there. Bundled, the lock knows the
+// names of the packages it is bundled with, on every WordPress. Nothing a
+// plugin bundles unlocks what a package of the site has locked.
 const shouldBundleWordPressPackage = ( request ) => (
 	request.endsWith( '.css' )
 	|| request === '@wordpress/theme'
 	|| request.startsWith( '@wordpress/theme/' )
+	|| request === '@wordpress/private-apis'
 );
 
 const markStyleRulesSideEffectful = ( rules = [] ) => rules.map( ( rule ) => {
@@ -38,7 +47,7 @@ const markStyleRulesSideEffectful = ( rules = [] ) => rules.map( ( rule ) => {
  * The plugin is an ES module. `require()` loads one on the Node this project's
  * `package.json` asks for.
  */
-const designTokenFallbacks = require( '@wordpress/theme/postcss-plugins/postcss-ds-token-fallbacks' ).default;
+const designTokenFallbacks = require( '@wordpress/theme-build-tools/postcss-plugins/postcss-ds-token-fallbacks' ).default;
 
 const withDesignTokenFallbacks = ( rules = [] ) => rules.map( ( rule ) => {
 	const nextRule = { ...rule };
