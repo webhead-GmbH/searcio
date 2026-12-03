@@ -501,6 +501,14 @@ test.describe( 'Search Config tab', () => {
 		await expect( page.getByRole( 'option', { name: 'title' } ) ).toHaveCount( 0 );
 		await page.getByRole( 'option', { name: 'attr_color' } ).click();
 
+		// The suggestions stay open under the field, in the flow of the page, and
+		// they close when the press lands on Save: the button moves up by their
+		// height between the press and the release, and the click is lost. A
+		// person sees the first click do nothing. Leave the field first, as a
+		// person does after picking.
+		await variants.blur();
+		await expect( page.locator( '.components-form-token-field__suggestions-list' ) ).toHaveCount( 0 );
+
 		await page.getByRole( 'button', { name: 'Save search configuration' } ).click();
 		await expect.poll( () => sent.length ).toBeGreaterThan( 0 );
 

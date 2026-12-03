@@ -137,8 +137,12 @@ and the old way of colouring an icon does nothing to them:
 
 - **Colour an icon with `color`** on the icon or on what holds it. Keep a `fill` rule beside it
   only for the icons that are still filled, and expect it to do nothing for the rest.
-- **The inline `fill: none` beats any stylesheet rule**, so a `fill` you add cannot turn a stroke
-  icon into a blob — and cannot recolour it either.
+- **The inline `fill: none` sits on the `<svg>`, and beats only a rule aimed at the `<svg>`.** A
+  rule aimed at the path, `svg path { fill: … }`, wins over it and fills the stroke into a blob:
+  `check` becomes a wedge beside its line. WordPress 7.1.5 and 6.8 write one themselves, `svg, path
+  { fill: currentColor }` on an `Item` of `@wordpress/components` that is a button, and the house
+  DataViews stylesheet undoes it for the ticks in View options. Aim a `fill` at the `<svg>`, never
+  at its paths.
 - **Strokes scale with the box since `@wordpress/icons` 18:** 1px at 16px, 1.5px at 24px, 3px at
   48px. Size icons through the component's `size`.
 
