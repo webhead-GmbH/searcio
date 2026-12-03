@@ -9,10 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - The settings screen no longer stays white on WordPress 6.8, the oldest version the plugin supports. The design package its controls are made of opts in to WordPress's private APIs under its own name, and the copy of those APIs that 6.8 ships refuses it, so the script stopped as it loaded and the page showed nothing. The plugin now bundles that package, and the lock it asks for knows the names of the packages it is bundled with, on every WordPress.
+- The tick beside each column in the View options of a table (the sync history, the quizzes) is a thin line again. The styles WordPress 6.8 and 7.1 ship for a list item that is a button filled it in, so every column that can be hidden showed a wedge beside the line, and the plugin's own style now leaves the line as it is drawn.
 
 ### Changed
 
-- The framework is updated to 1.12.0, and the WordPress packages the screens are built from move up with it (data views, icons, the design system, the block editor).
+- The framework is updated to 1.12.1, and the WordPress packages the screens are built from move up with it (data views, icons, the design system, the block editor).
 
 ## [1.5.0] - 2026-11-30
 

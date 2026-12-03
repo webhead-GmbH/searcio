@@ -3177,16 +3177,16 @@
         },
         {
             "name": "webhead/wp-plugin-framework",
-            "version": "1.12.0",
+            "version": "1.12.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:webhead-GmbH/wp-plugin-framework.git",
-                "reference": "dec40576af75648c740c6f2d6638008bb9b65ba6"
+                "reference": "9eac372edcceb9462c419415b3b004e5a2dc0312"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webhead-GmbH/wp-plugin-framework/zipball/dec40576af75648c740c6f2d6638008bb9b65ba6",
-                "reference": "dec40576af75648c740c6f2d6638008bb9b65ba6",
+                "url": "https://api.github.com/repos/webhead-GmbH/wp-plugin-framework/zipball/9eac372edcceb9462c419415b3b004e5a2dc0312",
+                "reference": "9eac372edcceb9462c419415b3b004e5a2dc0312",
                 "shasum": ""
             },
             "require": {
@@ -3236,10 +3236,10 @@
             ],
             "description": "Reusable WordPress plugin framework with Database ORM, Hooks Manager, Options abstraction, REST API routing, and Scaffolding CLI.",
             "support": {
-                "source": "https://github.com/webhead-GmbH/wp-plugin-framework/tree/1.12.0",
+                "source": "https://github.com/webhead-GmbH/wp-plugin-framework/tree/1.12.1",
                 "issues": "https://github.com/webhead-GmbH/wp-plugin-framework/issues"
             },
-            "time": "2026-12-02T14:31:05+00:00"
+            "time": "2026-12-03T09:51:06+00:00"
         },
         {
             "name": "wp-phpunit/wp-phpunit",

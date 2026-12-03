@@ -27,6 +27,25 @@
 	white-space: normal;
 }
 
+// The tick beside each property in View options. DataViews draws it with the
+// `check` of `@wordpress/icons`, which it brings along: since icons 17 a stroke,
+// with `fill: none` written on the `<svg>`. The row is an `Item` of
+// `@wordpress/components`, which is WordPress's own script, and the release
+// WordPress 7.1.5 and 6.8 ship styles an `Item` that is a button with
+// `svg, path { fill: currentColor }`. Aimed at the path, that rule wins over
+// what the `<svg>` says, and the tick of every property that can be hidden
+// was filled into a wedge beside the line, where Title and Picture, which are
+// not buttons, kept a thin one. Components 43 fills the `<svg>` alone.
+//
+// So the path takes what its `<svg>` says: `none` for a stroke, and
+// `currentColor` for an icon drawn as a shape, which that rule gives its
+// `<svg>`. Two classes, so the rule outweighs the package's one whatever order
+// the two load in. Remove it when the oldest WordPress a plugin supports ships
+// an `Item` that fills the `<svg>` alone.
+.dataviews-view-config__properties .components-item path {
+	fill: inherit;
+}
+
 // A dataset without media, in the grid layout. DataViews draws an empty media
 // box above every card even when the view says `showMedia: false`, and it puts
 // the selection checkbox and the actions button in the top corners of the card,

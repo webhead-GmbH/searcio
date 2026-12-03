@@ -208,7 +208,8 @@ Legal notice: https://searcio.com/impressum
 == Changelog ==
 
 = 1.5.1 =
-- The settings screen opens on WordPress 6.8, the oldest version the plugin supports, where it stayed white until now. Nothing else changes.
+- The settings screen opens on WordPress 6.8, the oldest version the plugin supports, where it stayed white until now.
+- The tick beside each column in a table's View options is a thin line again.
 
 = 1.5.0 =
 - A short question when you deactivate or disconnect the plugin: your answer is sent only if you press Send, and Skip sends nothing.
