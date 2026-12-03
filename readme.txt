@@ -4,7 +4,7 @@ Tags: search, woocommerce search, product search, ajax search, ai search
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -207,6 +207,9 @@ Legal notice: https://searcio.com/impressum
 
 == Changelog ==
 
+= 1.5.1 =
+- The settings screen opens on WordPress 6.8, the oldest version the plugin supports, where it stayed white until now. Nothing else changes.
+
 = 1.5.0 =
 - A short question when you deactivate or disconnect the plugin: your answer is sent only if you press Send, and Skip sends nothing.
 - Technical diagnostics (Searcio > General), off until you turn them on: versions and the errors this plugin raised, once a day, linked to your site, not anonymous. Turning them off deletes what was sent.
@@ -241,9 +244,5 @@ Legal notice: https://searcio.com/impressum
 - Searches, the opening of the search window and the settings tabs are faster.
 - Security: the address Searcio calls to confirm the site is yours answers only to the one-time code of the connect.
 - The settings page is at admin.php?page=searcio, and the blocks, widgets, hooks and everything the plugin stores are named "searcio".
-
-= 1.3.1 =
-- After updating from 1.3.0, activate the plugin again under Plugins: its main file is now searcio.php.
-- The plugin calls itself Searcio everywhere, and a post's excerpt on a result ends at a whole word.
 
 The changelog of every release is CHANGELOG.md in the plugin's repository: https://github.com/webhead-GmbH/searcio/blob/master/CHANGELOG.md
