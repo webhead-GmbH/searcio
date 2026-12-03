@@ -193,6 +193,7 @@ const revealTab = (list, tab) => {
  *                                        its words): the window opens on it, see `utils/shareLink.js`.
  * @param {(query: string) => void} [props.onQueryChange] Keeps a box trigger's own input in sync while the modal is open.
  * @param {Function} props.onRequestClose
+ * @param {() => ?HTMLElement} [props.returnFocusTo] The control that opened the window, for the focus to go back to.
  */
 const SearchModal = ({
 											 scopeType,
@@ -211,6 +212,7 @@ const SearchModal = ({
 											 initialShare = null,
 											 onQueryChange,
 											 onRequestClose,
+											 returnFocusTo,
 										 }) => {
 	const config = getConfig();
 	const i18n = config.i18n || {};
@@ -1888,6 +1890,7 @@ const SearchModal = ({
 	return (
 		<Modal
 			focusOnMount={editorPreview ? false : undefined}
+			returnFocusTo={editorPreview ? undefined : returnFocusTo}
 			onRequestClose={onRequestClose}
 			className={`whsc-modal whsc-anim-${animation || 'fade'}${instanceClass ? ` ${instanceClass}` : ''}`}
 			// The instance class goes on the overlay too: the widget's CSS custom

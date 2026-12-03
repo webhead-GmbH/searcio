@@ -146,6 +146,7 @@ const useExitAnimation = () => {
  * @param {string}   [props.bodyOpenClassName='modal-open']
  * @param {string}   [props.role='dialog']
  * @param {Function} [props.onKeyDown]                      On the frame.
+ * @param {Function} [props.returnFocusTo]                  The element the focus goes back to when nothing had it before the modal opened.
  */
 const Modal = forwardRef( function Modal( {
 	bodyOpenClassName = 'modal-open',
@@ -161,19 +162,37 @@ const Modal = forwardRef( function Modal( {
 	className,
 	contentLabel,
 	onKeyDown,
+	returnFocusTo,
 }, forwardedRef ) {
 	const ref = useRef( null );
 	const contentRef = useRef( null );
 	const childrenRef = useRef( null );
+	const focusedBefore = useRef( null );
 	const focusOnMountRef = useFocusOnMount( focusOnMount );
 	const constrainedTabbingRef = useConstrainedTabbing();
-	const focusReturnRef = useFocusReturn();
+	// The focus goes back to what had it before the modal opened. Safari and
+	// Firefox on a Mac do not focus a button that is clicked, so a modal opened
+	// with the mouse there had nothing before it but the page, and the focus
+	// was dropped on the page when it closed: it goes to the control that
+	// opened the modal instead.
+	const focusReturnRef = useFocusReturn( returnFocusTo ? () => {
+		const before = focusedBefore.current;
+		const target = before?.isConnected && before !== before.ownerDocument.body ? before : returnFocusTo();
+
+		target?.focus?.();
+	} : undefined );
+	// Read as `useFocusReturn` reads it, before the modal moves the focus in.
+	const focusedBeforeRef = useCallback( ( node ) => {
+		if ( node && ! focusedBefore.current ) {
+			focusedBefore.current = node.ownerDocument.activeElement;
+		}
+	}, [] );
 	const [ scrolled, setScrolled ] = useState( false );
 	const [ scrollable, setScrollable ] = useState( false );
 	const { close, frameRef, leaving } = useExitAnimation();
 
 	const overlayRef = useMergeRefs( [ ref, forwardedRef ] );
-	const frameRefs = useMergeRefs( [ frameRef, constrainedTabbingRef, focusReturnRef, focusOnMountRef ] );
+	const frameRefs = useMergeRefs( [ frameRef, constrainedTabbingRef, focusedBeforeRef, focusReturnRef, focusOnMountRef ] );
 
 	// Whether the content scrolls, which the stylesheet and a keyboard care about.
 	const checkScrollable = useCallback( () => {

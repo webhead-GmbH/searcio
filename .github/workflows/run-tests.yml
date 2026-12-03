@@ -260,12 +260,15 @@ jobs:
       -   name: Run Playwright E2E suite
           run: npm run test:e2e
 
+      # `wp-scripts test-playwright` writes the screenshots, traces and error
+      # contexts of a failed spec to `artifacts/` under GITHUB_WORKSPACE, the
+      # folder the checkout sits in, not under the checkout itself.
       -   name: Upload Playwright artifacts
           if: ${{ failure() }}
           uses: actions/upload-artifact@v7
           with:
             name: playwright-artifacts
-            path: searcio/artifacts/
+            path: artifacts/
             retention-days: 7
 
       -   name: Stop wp-env

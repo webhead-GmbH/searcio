@@ -209,6 +209,7 @@ const App = ( { triggerElements, listElements = [] } ) => {
 					initialShare={ share }
 					onQueryChange={ setQuery }
 					onRequestClose={ closeModal }
+					returnFocusTo={ () => activeEl.querySelector( 'button, input' ) }
 				/>
 			) }
 		</>
