@@ -165,8 +165,11 @@ const read = ( page, popovers = false ) => page.evaluate( ( [ props, withPopover
 	// observer sets those once the content is as tall as it will be, and on a
 	// slow runner the two walks are not at the same point of that, which read
 	// as every element under the content being "not drawn". They change what a
-	// focused content area looks like, which no state of this walk is.
-	const passing = /^(css-|e[0-9a-z]{5,}\d+$|whsc-instance-|is-busy$|is-scrollable$|has-scrolled-content$)/;
+	// focused content area looks like, which no state of this walk is. The
+	// header's `is-stuck` says the same of the scroll: WebKit on a phone
+	// scrolled the two walks to a focused control differently, and the header
+	// and all under it read as "not drawn".
+	const passing = /^(css-|e[0-9a-z]{5,}\d+$|whsc-instance-|is-busy$|is-scrollable$|has-scrolled-content$|is-stuck$)/;
 	const label = ( node ) => {
 		const classes = [ ...node.classList ].filter( ( name ) => ! passing.test( name ) ).sort().join( '.' );
 		const twins = node.parentElement ? [ ...node.parentElement.children ].filter( ( sibling ) => sibling.tagName === node.tagName ) : [ node ];
@@ -248,10 +251,35 @@ async function walk( page, url ) {
 	const keep = async ( name ) => {
 		seen[ name ] = await read( page, /pointer|focus|key/.test( name ) );
 	};
+	// A control reached from the keyboard scrolls the window to it, and the
+	// header learns that it is stuck a frame or more later (on a slow WebKit
+	// more than one): a state is read once the header's classes have held for
+	// a few frames.
+	const settle = () => page.evaluate( () => new Promise( ( resolve ) => {
+		let last = null;
+		let same = 0;
+		let frames = 0;
+		const tick = () => {
+			const now = document.querySelector( '.whsc-modal-header' )?.className ?? '';
+
+			same = now === last ? same + 1 : 0;
+			last = now;
+			frames++;
+
+			if ( same >= 3 || frames > 60 ) {
+				resolve();
+			} else {
+				requestAnimationFrame( tick );
+			}
+		};
+
+		requestAnimationFrame( tick );
+	} ) );
 	// From the keyboard, which is what draws a ring round the control.
 	const reach = async ( locator ) => {
 		await locator.focus();
 		await page.keyboard.press( 'Shift' );
+		await settle();
 	};
 
 	await page.goto( url );
@@ -339,6 +367,9 @@ async function walk( page, url ) {
 	await keep( 'results, focus in a price bound' );
 	await page.keyboard.press( 'Escape' );
 	await expect( page.locator( '.whsc-pop, .whsc-sheet' ) ).toHaveCount( 0 );
+	// The pointer is still where it opened Price: as the window scrolls to the
+	// button, whether a filter ends up under it, hovered, was a matter of timing.
+	await away();
 	await reach( widget.loadMore );
 	await keep( 'results, focus on load more' );
 

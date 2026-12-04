@@ -129,8 +129,27 @@ test.describe( 'Placement tab', () => {
 		await expect( page.locator( '.components-snackbar' ).filter( { hasText: 'Placement saved.' } ) ).toHaveCount( 0 );
 	} );
 
-	test( 'writes a shortcode with what differs from the look, and copies it', async ( { page, context } ) => {
-		await context.grantPermissions( [ 'clipboard-read', 'clipboard-write' ] );
+	test( 'writes a shortcode with what differs from the look, and copies it', async ( { page, context, browserName } ) => {
+		if ( 'chromium' === browserName ) {
+			await context.grantPermissions( [ 'clipboard-read', 'clipboard-write' ] );
+		} else {
+			// Only Chromium lets a test read the clipboard: in the others the page
+			// is given one that keeps what is written to it.
+			await page.addInitScript( () => {
+				let held = '';
+
+				Object.defineProperty( window.navigator, 'clipboard', {
+					configurable: true,
+					value: {
+						writeText: async ( text ) => {
+							held = String( text );
+						},
+						readText: async () => held,
+					},
+				} );
+			} );
+		}
+
 		await page.goto( TAB_URL );
 		await openSection( page, 'Shortcodes' );
 
