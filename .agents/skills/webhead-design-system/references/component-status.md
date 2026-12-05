@@ -4,9 +4,9 @@ Loaded from `webhead-design-system` when the question is *which* component, or w
 looks right does nothing. `componentStatus` moves between releases — re-extract it from the
 Storybook rather than trusting this list once it is more than a release old.
 
-Snapshot: 2026-12-02, from the Storybook of Gutenberg's trunk (`@wordpress/components` 45,
-`@wordpress/ui` 0.27), while this plugin pins components 43; `CustomSelectControl` left the
-"keep" list then. `ToggleControl`, `RadioControl` and `ProgressBar` were on it two snapshots earlier, and `Notice`,
+Snapshot: 2026-12-04, from the Storybook of Gutenberg's trunk (`@wordpress/components` 45.1,
+`@wordpress/ui` 0.28), while this plugin pins components 43 and ui 0.28; nothing moved between the
+lists since 2026-12-02, when `CustomSelectControl` left the "keep" list. `ToggleControl`, `RadioControl` and `ProgressBar` were on it two snapshots earlier, and `Notice`,
 `InputControl`, `SelectControl`, `CheckboxControl`, `Text` and `Flex` the snapshot before that, so
 code written before then may still import them from `@wordpress/components`.
 
@@ -34,7 +34,7 @@ code written before then may still import them from `@wordpress/components`.
 | `HStack`, `VStack`, `Flex` | `Stack` from `@wordpress/ui`, or `src/components/Layout` |
 | `ExternalLink` | `Link` from `@wordpress/ui` with `openInNewTab` |
 | `Icon` (for SVGs) | `Icon` from `@wordpress/ui` |
-| `Elevation` | the elevation SASS variables — see `tokens.md` |
+| `Elevation` | the `--wpds-shadow-outer-*` tokens of `@wordpress/theme` — see `tokens.md` |
 | `Animate` | your own CSS animation on the motion tokens |
 | `ResponsiveWrapper` | the CSS `aspect-ratio` property |
 | `Menu` | `DropdownMenu` |
@@ -56,14 +56,18 @@ colour pickers. `PanelBody` stays, but **only** in the block inspector — for c
 elsewhere use `CollapsibleCard`.
 
 **Not yet, from `@wordpress/ui`:** `Button`, `ButtonLink`, `IconButton`, `AlertDialog`, `Dialog`,
-`Drawer`, `Popover`, `Menu`, `Breadcrumb`, `Avatar`, `Meter`, `Combobox`, `SearchableSelect`, and
-the `Validated*` controls. They are use-with-caution, nearly all because they are "not yet
+`Drawer`, `Popover`, `Menu`, `Breadcrumb`, `Avatar`, `Meter`, `Combobox`, `SearchableSelect`,
+`SearchInput` (new in 0.28; a search field is still `SearchControl`), and the `Validated*` controls.
+They are use-with-caution, nearly all because they are "not yet
 recommended for use alongside components from `@wordpress/components`". That is why a button is
 still `Button` from `@wordpress/components`. A switch is not: `SwitchControl`, `RadioGroupControl`
 and `Progress` are recommended since 2026-10-29.
 
 Many of the kept components carry "will be superseded by X in `@wordpress/ui`, but continue using
 for now". That is upstream saying the migration is not ready. Do not front-run it.
+
+The Storybook's "Widgets" section (`@wordpress/widget-primitives`, `@wordpress/widget-dashboard`,
+`@wordpress/grid`) is use-with-caution and "not production-ready": do not build on it yet.
 
 **The two packages take their colour from different places, and the stylesheet makes them
 agree.** Black is the brand: every control, fill and button. Green is for focus and for links.

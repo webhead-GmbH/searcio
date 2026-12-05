@@ -49,25 +49,31 @@ final class Package_Test extends TestCase {
 		$this->assertSame( [], $asking, 'A release package has no vendor directory, and these files load from it.' );
 	}
 
+	/**
+	 * The release workflow is the framework's (`composer framework:deploy-target
+	 * wordpress-org`): one install from the lockfile, and the package built and
+	 * checked by `composer framework:package`, which copies what .distignore does
+	 * not name.
+	 */
 	public function test_the_release_workflow_makes_one_install(): void {
 		$workflow = (string) file_get_contents( $this->root() . '/.github/workflows/deploy.yml' );
 
-		$this->assertStringContainsString( '--exclude-from=".distignore"', $workflow );
+		$this->assertSame( 1, preg_match_all( '/^\s*run:\s*composer install\b/m', $workflow ), 'deploy.yml installs once.' );
+		$this->assertMatchesRegularExpression( '/^\s*run:\s*composer framework:package\b/m', $workflow );
 		$this->assertSame( 0, preg_match( '/^\s*run:.*--no-dev/m', $workflow ), 'deploy.yml makes a production install, which was there to empty a vendor directory the package no longer holds.' );
 	}
 
 	/**
 	 * Without a build directory the deploy action copies the checkout itself
 	 * to WordPress.org through .distignore: no build, and the translation
-	 * sources with it. The zip attached to the release is the one it makes of
-	 * what it committed.
+	 * sources with it. What goes to SVN is the package directory that was built
+	 * and checked, and the zip attached to the release is the zip of it.
 	 */
 	public function test_the_release_workflow_deploys_the_package_it_built_and_attaches_that(): void {
 		$workflow = (string) file_get_contents( $this->root() . '/.github/workflows/deploy.yml' );
 
 		$this->assertMatchesRegularExpression( '/^\s*BUILD_DIR:\s*\$\{\{\s*env\.PACKAGE_DIR\s*\}\}\s*$/m', $workflow );
-		$this->assertMatchesRegularExpression( '/^\s*generate-zip:\s*true\s*$/m', $workflow );
-		$this->assertMatchesRegularExpression( '/^\s*run:\s*gh release upload\b/m', $workflow );
+		$this->assertMatchesRegularExpression( '/^\s*run:\s*gh release upload\s+"\$\{TAG\}"\s+"\$\{PACKAGE_ZIP\}"/m', $workflow );
 		$this->assertMatchesRegularExpression(
 			'/uses:\s*10up\/action-wordpress-plugin-deploy@[0-9a-f]{40}\s*$/m',
 			$workflow,
