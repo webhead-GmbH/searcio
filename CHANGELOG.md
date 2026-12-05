@@ -4,6 +4,17 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Fixed
+
+- In Safari, and in Firefox on a Mac, closing the search window gives the focus back to the control that opened it. Those browsers do not focus a button that is clicked, so a window opened with the mouse left the focus on the page when it closed.
+- `wp searcio capabilities revoke` and `restore` name the users with `--user-id`. `--user` is WP-CLI's own option, which sets the user a command runs as, and never reached them: `restore` always refused, and a `revoke` meant for some users reached every role. `--user` now stops with an error and changes nothing.
+
+### Changed
+
+- The framework is updated to 1.13.0, and the WordPress packages the screens are built from move up with it (data views, the design system, the block editor). A release is now built and checked by the framework's own packaging, which holds the same files.
+
 ## [1.5.1] - 2026-12-03
 
 ### Fixed

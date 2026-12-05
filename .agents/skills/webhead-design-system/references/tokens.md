@@ -63,21 +63,20 @@ enter/exit. Duration `xs` micro-delays, `sm` micro-interactions, `md` menus and 
 deliberate reveals, `xl` multi-step. **Honour `prefers-reduced-motion`** — Motion reads it only
 through `useReducedMotion`, so an animation that does not ask runs for everyone.
 
-## Elevation — it exists, just not as a `--wpds-*` token
+## Elevation is a token: `--wpds-shadow-outer-*`
 
-`@wordpress/theme` removed every `--wpds-elevation-*` property, so
-`box-shadow: var( --wpds-elevation-xs )` applies **nothing**, and the build now stops on it. The
-values live in `@wordpress/base-styles`:
+Since `@wordpress/theme` 5.1 elevation is four shadow tokens, one per documented level:
 
 ```scss
-@use "@wordpress/base-styles/variables" as wp-base;
-
-.searcio-card { box-shadow: wp-base.$elevation-x-small; }
+.searcio-card { box-shadow: var(--wpds-shadow-outer-xs); }
 ```
 
-`$elevation-x-small` for cards and grouped content, `$elevation-small` for tooltips and snackbars,
-`$elevation-medium` for menus, `$elevation-large` for modals. A shadow is not decoration, and it is
-not how you separate two things that are merely too close — that is spacing's job.
+`-xs` for cards and grouped content, `-sm` for tooltips and snackbars, `-md` for menus and
+popovers, `-lg` for modals, dialogs and drawers. The theme provider strengthens them on a darker
+background, which the `$elevation-*` SASS variables of `@wordpress/base-styles` do not, so those
+are not the way any more. `--wpds-elevation-*` does not exist and stops the build. A shadow is not
+decoration, and it is not how you separate two things that are merely too close — that is
+spacing's job.
 
 ## Radius scales with the box, and never repeats
 

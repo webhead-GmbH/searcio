@@ -51,7 +51,8 @@
             "exclude-modules": [
                 "updates",
                 "command-runner"
-            ]
+            ],
+            "deploy": "wordpress-org"
         },
         "mozart": {
             "dep_namespace": "Webhead\\WP\\SearchCloud\\Dependencies\\",
@@ -98,6 +99,9 @@
             "\"vendor/bin/webhead\" bundle:prune --path=."
         ],
         "framework:update": "\"vendor/bin/webhead\" scaffold:update --path=.",
-        "make-pot": "wp i18n make-pot . languages/searcio.pot --domain=searcio --slug=searcio --exclude=.agents,.claude,.codex,tests,docs,node_modules,vendor,public,languages,includes/Dependencies,includes/classes"
+        "make-pot": "wp i18n make-pot . languages/searcio.pot --domain=searcio --slug=searcio --exclude=.agents,.claude,.codex,tests,docs,node_modules,vendor,public,languages,includes/Dependencies,includes/classes",
+        "framework:package": "\"vendor/bin/webhead\" plugin:package --path=.",
+        "framework:deploy-target": "\"vendor/bin/webhead\" deploy:target --path=.",
+        "framework:release-key": "\"vendor/bin/webhead\" plugin:release-key --path=."
     }
 }

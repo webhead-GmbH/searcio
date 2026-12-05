@@ -72,25 +72,57 @@ import SectionList from '../../../components/SectionList';
 
 ## Save & submit: one model per surface
 
-Decide per screen whether it **autosaves** or **collects changes behind a Save button**, and never
-mix them: a screen where some fields save instantly and others wait is one where nobody can tell
-what is stored.
+Decide per surface whether it **collects changes behind a Save button** or **autosaves**, and
+never mix them: a screen where some fields save instantly and others wait is one where nobody can
+tell what is stored, and a leave-prompt that covers only some fields reassures falsely.
 
-Autosave is the design system's preferred default — "when in doubt, prefer autosave" — wherever
-fields can be validated and stored one at a time. Toggles, selects and radios save on change; text
-and number fields on blur or debounced, never per keystroke; feedback and errors per field,
-inline, keeping what was typed; no global Save button and no leave-guard, because both imply
-pending state that does not exist.
+**Manual save is the usual choice in WordPress**: changes that depend on each other, side effects
+worth batching, a form posted whole. The generated settings screen is this model. Then:
 
-Manual save — one primary "Save changes" button that goes busy, a snackbar confirms, the button
-is disabled with a "No unsaved changes" tooltip when there is nothing to store, and leaving with
-edits prompts first. The generated settings screen is this model, because its values are written
-together. Partial saves get **one** `Notice` saying what was saved and what still needs
-attention; never stack a success and an error. A save that failed outright shows the reason the
-REST API gave, not "Something went wrong".
+- one primary "Save changes" button, busy while saving; a snackbar confirms;
+- disabled only when there is nothing to save, and **no tooltip** to say so: tooltips reach neither
+  screen readers nor touch screens (inline text if it ever needs explaining);
+- **invalid fields do not disable Save**: clicking it shows each error below its field, moves focus
+  to the first, and sends nothing until they are fixed (a `<form>` with a `type="submit"` Save does
+  this natively);
+- a partial or failed save is **one** `Notice` at the top of the form: what saved and what still
+  needs attention, or the reason the REST API gave, with "Try again"; the edits are kept, and focus
+  moves to Save before a retry removes the notice; never a success and an error together;
+- leaving with unsaved edits asks first: "Discard unsaved changes?" inside the app, the browser's
+  own `beforeunload` warning when leaving it.
 
-Toggles: lead the label with a verb — Use, Allow, Show, Enable — keep it short, and put the
-explanation in the description or the card title.
+**Autosave** suits fields validated and stored one at a time: switches, selects and radios save on
+change, text fields on blur or debounced, errors per field and inline, no global Save button and no
+leave-guard while everything has saved.
+
+**A switch implies immediate effect.** Use it on an autosave surface or in an editor. On a
+manual-save surface use `CheckboxControl` instead, which is why the generated settings screen
+draws a boolean as a checkbox. Keep the label short: name the setting or lead with a verb, and
+put the explanation in the description or the card title.
+
+## Settings screens
+
+Every group of related settings is in a card, even when a page has one, "so every settings page
+reads the same way" (the design system's Settings Page pattern). Each card is titled after its
+group: an `h2` under the page's `h1`, or an `h3` under a section heading, which is
+`Text variant="heading-lg"` as an `h2` on the canvas. Never pick a heading level for its size. A
+form card is no wider than `--wpds-dimension-surface-width-xl`, so its fields stay a readable
+length; a card holding a table of records takes `--wpds-dimension-surface-width-2xl`.
+
+## Copy to clipboard
+
+A standalone copy button confirms on itself: a check icon for two seconds (an error icon if the
+write failed), restarted after every attempt, the label staying "Copy", and `speak()` saying
+"Copied to clipboard" politely. No snackbar while the button is still on screen, and never a
+tooltip. A copy item in a menu, which closes, confirms through the screen's snackbars
+(`showToast()`). Copy with `useCopyToClipboard` from `@wordpress/compose`.
+
+## Choosing files from the device
+
+`FormFileUpload` from `@wordpress/components` opens the picker through its `render` prop. Dropping
+is an extra way to choose, never the only one; chosen and dropped files go through one handler that
+checks every file; the whole filename is shown, never cut short. Read the design system's
+"Selecting Local Files" page before building one.
 
 ## Error messages
 

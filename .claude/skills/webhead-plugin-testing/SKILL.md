@@ -67,7 +67,7 @@ The harness is split by ownership. `composer framework:update` refreshes the fra
 | `tests/Integration/bootstrap.php` | `tests/Integration/bootstrap-extra.php` |
 | `tests/Integration/wp-tests-config.php` | `playwright.config.js`, `tests/e2e/utils.js` |
 | `tests/Integration/Framework_Test_Case.php` | `tests/Integration/Integration_Test_Case.php` |
-| `.distignore`, `.github/workflows/run-tests.yml` | every test and spec you write |
+| `.distignore`, `.github/workflows/run-tests.yml`, `.github/workflows/deploy.yml` | every test and spec you write, and the repository files under `.github/` |
 
 Framework-owned files carry a `Webhead scaffold managed file` marker. Editing one and leaving the marker in place means the next update silently discards the change.
 
@@ -92,7 +92,9 @@ If this plugin was scaffolded before the harness existed, `.gitignore` may still
 
 ## CI
 
-`.github/workflows/run-tests.yml` runs all three suites on pull requests. It needs a `COMPOSER_AUTH` repository secret that can read the private `webhead/wp-plugin-framework` repository; without it the first `composer install` fails.
+`.github/workflows/run-tests.yml` runs all three suites on pull requests to the default branch and to a version branch (`1.x`), and the deploy workflow runs it before a release ships. It needs a `COMPOSER_AUTH` repository secret that can read the private `webhead/wp-plugin-framework` repository; without it the first `composer install` fails.
+
+The PHP suites run on the newest WordPress and on the oldest the plugin supports (`Requires at least` in the plugin header, read again by every `composer framework:update`). On the oldest, the plugin is loaded and must be active, alongside only the plugins its `Requires Plugins` header names, and the integration suites do not run: their test library follows the newest WordPress. A failure on that leg means the plugin uses something newer than its `Requires at least`: raise the header or stop using it, never remove the leg. The repository is checked out into a folder named `searcio`, because wp-env mounts the plugin under its folder's name.
 
 ## Verification Commands
 
