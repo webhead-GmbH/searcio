@@ -4,7 +4,7 @@ Tags: search, woocommerce search, product search, ajax search, ai search
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.5.1
+Stable tag: 1.5.2-dev.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -206,6 +206,16 @@ Data Processing Agreement: https://searcio.com/data-processing-agreement
 Legal notice: https://searcio.com/impressum
 
 == Changelog ==
+
+= 1.5.2-dev.1 =
+A test build of the next release, not published on WordPress.org.
+- Leaving a settings tab with changes not yet saved asks first, and the browser warns before the settings page is left with them.
+- A setting saved by a button is a checkbox instead of a switch.
+- A save that failed is one notice at the top of the form, with the reason and "Try again"; a field that is not right no longer disables Save, which moves the focus to it.
+- The shortcode's Copy button confirms on itself, and screen readers hear "Copied to clipboard".
+- In Safari, closing the search window gives the focus back to the control that opened it.
+- `wp searcio capabilities revoke` and `restore` name the users with `--user-id`.
+- The framework is updated to 1.13.1.
 
 = 1.5.1 =
 - The settings screen opens on WordPress 6.8, the oldest version the plugin supports, where it stayed white until now.
