@@ -1,4 +1,4 @@
-import {useContext, useState} from '@wordpress/element';
+import {useContext, useRef, useState} from '@wordpress/element';
 import { Button } from '@wordpress/components';
 import { InputControl, Notice, Stack, Text } from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
@@ -32,10 +32,20 @@ const ManualConnectionEntry = ({pendingClaim, onSaved}) => {
 
 	const hasStored = (key) => Boolean(settings[key]);
 
+	const saveButtonRef = useRef(null);
+
 	const onSave = async () => {
+		// A key that cannot be one does not disable Save: the press shows why
+		// under the field, takes the focus there and sends nothing.
+		if (keyProblem) {
+			document.querySelector('.searcio-manual-entry [aria-invalid="true"]')?.focus();
+
+			return;
+		}
+
 		const success = await saveSettings();
 
-		// A failure is reported by the notice above the buttons, with the
+		// A failure is reported by the notice at the top of the form, with the
 		// reason the REST API gave; a toast as well would say it twice.
 		if (!success) {
 			return;
@@ -102,13 +112,20 @@ const ManualConnectionEntry = ({pendingClaim, onSaved}) => {
 	const searchKey = String(settings.search_key ?? '').trim();
 	const keyProblem = '' !== searchKey && !/^sk_\w+$/.test(searchKey);
 
-	const connectionSaveDisabled = isSaving || isLoading || !hasUnsavedChanges || keyProblem;
+	// Disabled only while there is nothing to save, which needs no explanation,
+	// and none is given: a tooltip reaches neither a screen reader nor a touch
+	// screen.
+	const connectionSaveDisabled = isSaving || isLoading || !hasUnsavedChanges;
+
+	// "Try again" goes away with the notice it is in, so the focus moves to the
+	// Save button first rather than falling back to the page.
+	const retrySave = () => {
+		saveButtonRef.current?.focus();
+		onSave();
+	};
 	const connectionSaveLabel = isSaving
 		? __('Saving…', 'searcio')
 		: __('Save connection', 'searcio');
-	const connectionSaveDescription = !isLoading && !isSaving && !hasUnsavedChanges
-		? __('No unsaved changes.', 'searcio')
-		: undefined;
 
 	// A failed save is read out as its notice appears.
 	useAnnounce(saveError ? sprintf(
@@ -125,8 +142,28 @@ const ManualConnectionEntry = ({pendingClaim, onSaved}) => {
 					'searcio'
 				)}
 			</Text>
+			{/* A save that failed keeps every edit and says why at the top of the form. */}
+			{saveError && (
+				<Notice.Root intent="error">
+					<Notice.Description>
+						{sprintf(
+							/* translators: %s: reason the settings could not be saved, as reported by the REST API. */
+							__('The settings could not be saved: %s', 'searcio'),
+							saveError
+						)}
+					</Notice.Description>
+					<Notice.Actions>
+						<Notice.ActionButton onClick={retrySave}>
+							{__('Try again', 'searcio')}
+						</Notice.ActionButton>
+					</Notice.Actions>
+					<Notice.CloseIconButton onClick={clearSaveError}/>
+				</Notice.Root>
+			)}
+
 			<InputControl
 				label={__('Search key', 'searcio')}
+				aria-invalid={keyProblem}
 				description={keyProblem
 					? __('That is not a search key: one starts with sk_ and has no spaces. Copy it again from the Searcio dashboard.', 'searcio')
 					: __('Public key (sk_...) used by the browser. It works on the domain the site was connected with and its subdomains.', 'searcio')}
@@ -168,19 +205,6 @@ const ManualConnectionEntry = ({pendingClaim, onSaved}) => {
 
 			<ConnectionResultNotice result={result}/>
 
-			{saveError && (
-				<Notice.Root intent="error">
-					<Notice.Description>
-						{sprintf(
-							/* translators: %s: reason the settings could not be saved, as reported by the REST API. */
-							__('The settings could not be saved: %s', 'searcio'),
-							saveError
-						)}
-					</Notice.Description>
-					<Notice.CloseIconButton onClick={clearSaveError}/>
-				</Notice.Root>
-			)}
-
 			<Stack
 				className="searcio-connection-actions"
 				direction="row"
@@ -193,11 +217,9 @@ const ManualConnectionEntry = ({pendingClaim, onSaved}) => {
 					accessibleWhenDisabled
 					variant="primary"
 					isBusy={isSaving}
+					ref={saveButtonRef}
 					disabled={connectionSaveDisabled}
-					description={connectionSaveDescription}
-					label={connectionSaveLabel}
 					onClick={onSave}
-					showTooltip={!!connectionSaveDescription}
 				>
 					{connectionSaveLabel}
 				</Button>

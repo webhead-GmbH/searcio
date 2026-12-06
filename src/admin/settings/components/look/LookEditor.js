@@ -138,6 +138,7 @@ const LookEditor = ( { isOpen, onClose, catalog, placement, onLookChange, onGrou
 	const [ view, setView ] = useState( 'modal' );
 	const [ tab, setTab ] = useState( 'style' );
 	const [ styleError, setStyleError ] = useState( '' );
+	const saveButtonRef = useRef( null );
 	const [ stage, setStage ] = useState( { width: 0, height: 0 } );
 	const stageRef = useRef( null );
 

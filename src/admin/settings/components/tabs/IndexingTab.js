@@ -1,5 +1,5 @@
-import {useEffect, useState} from '@wordpress/element';
-import {Button, ToggleControl} from '@wordpress/components';
+import {useEffect, useRef, useState} from '@wordpress/element';
+import {Button} from '@wordpress/components';
 import {CheckboxControl, CollapsibleCard, InputControl, Notice, SelectControl, Stack, Text} from '@wordpress/ui';
 import {__, _n, sprintf} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
@@ -12,6 +12,7 @@ import TabIntro from '../TabIntro';
 import {tabDocsUrl} from '../../docs';
 import IndexingSkeleton from './IndexingSkeleton';
 import {useAnnounce} from '../../../../utils/announce';
+import {useUnsavedChanges} from '../../unsavedChanges';
 import {forget, readOnce} from '../../remote';
 
 const pluginData = window.searcioData || {};
@@ -308,21 +309,19 @@ export const WooSection = ({woo, block, onChange}) => {
 					'searcio'
 				)}
 			>
-				<ToggleControl
-					__nextHasNoMarginBottom
+				<CheckboxControl
 					label={__('Respect catalog visibility', 'searcio')}
-					help={__('Recommended. Products set to Shop only or Hidden stay out of search, and so do those out of stock when WooCommerce hides them. Whether private products are indexed is up to "Also index private & password-protected items".', 'searcio')}
-					checked={wooConfig.only_visible !== false}
-					onChange={(val) => setWoo('only_visible', val)}
+					description={__('Recommended. Products set to Shop only or Hidden stay out of search, and so do those out of stock when WooCommerce hides them. Whether private products are indexed is up to "Also index private & password-protected items".', 'searcio')}
+					checked={ Boolean( wooConfig.only_visible !== false ) }
+					onCheckedChange={(val) => setWoo('only_visible', val)}
 				/>
 				<Grid auto={240} rowGap="var(--wpds-dimension-gap-md)" columnGap="var(--wpds-dimension-gap-2xl)" align="start">
 					{woo.toggles.map((toggle) => (
-						<ToggleControl
+						<CheckboxControl
 							key={toggle}
-							__nextHasNoMarginBottom
 							label={toggleLabels[toggle] || toggle}
 							checked={Boolean(wooConfig[toggle])}
-							onChange={(val) => setWoo(toggle, val)}
+							onCheckedChange={(val) => setWoo(toggle, val)}
 						/>
 					))}
 				</Grid>
@@ -381,24 +380,23 @@ const PostTypeCard = ({postType, sources, woo, block, onChange}) => {
 			defaultOpen={Boolean(block.enabled)}
 			className="whsc-card whsc-card--dotted whsc-post-type-card"
 		>
-			<CollapsibleCard.Header render={<h3/>}>{postType.label}</CollapsibleCard.Header>
+			<CollapsibleCard.Header role="heading" aria-level={3}>{postType.label}</CollapsibleCard.Header>
 			<CollapsibleCard.Content className="whsc-post-type-card__content">
 				<Stack direction="column" gap="xl">
-					<ToggleControl
-						__nextHasNoMarginBottom
+					<CheckboxControl
 						className="whsc-enable-toggle"
 						label={sprintf(
 							/* translators: %s: post type label. */
 							__('Add %s to search', 'searcio'),
 							postType.label
 						)}
-						help={sprintf(
+						description={sprintf(
 							/* translators: %s: post type label. */
 							__('When on, your %s are sent to Searcio and appear in search results.', 'searcio'),
 							postType.label.toLowerCase()
 						)}
 						checked={Boolean(block.enabled)}
-						onChange={(val) => set('enabled', val)}
+						onCheckedChange={(val) => set('enabled', val)}
 					/>
 
 					{block.enabled && (
@@ -456,18 +454,16 @@ const PostTypeCard = ({postType, sources, woo, block, onChange}) => {
 
 							<Section title={__('Options', 'searcio')}>
 								<Grid auto={240} rowGap="var(--wpds-dimension-gap-md)" columnGap="var(--wpds-dimension-gap-2xl)" align="start">
-									<ToggleControl
-										__nextHasNoMarginBottom
+									<CheckboxControl
 										label={__('Include a short summary (excerpt)', 'searcio')}
 										checked={Boolean(block.include_excerpt)}
-										onChange={(val) => set('include_excerpt', val)}
+										onCheckedChange={(val) => set('include_excerpt', val)}
 									/>
-									<ToggleControl
-										__nextHasNoMarginBottom
+									<CheckboxControl
 										label={__('Also index private & password-protected items', 'searcio')}
-										help={__('Off by default.', 'searcio')}
+										description={__('Off by default.', 'searcio')}
 										checked={Boolean(block.include_private)}
-										onChange={(val) => set('include_private', val)}
+										onCheckedChange={(val) => set('include_private', val)}
 									/>
 								</Grid>
 							</Section>
@@ -558,6 +554,9 @@ const IndexingTab = () => {
 	const [saveError, setSaveError] = useState(null);
 	const [loadAttempt, setLoadAttempt] = useState(0);
 	const hasUnsavedChanges = JSON.stringify(config) !== JSON.stringify(persistedConfig);
+	const saveButtonRef = useRef(null);
+
+	useUnsavedChanges('indexing', hasUnsavedChanges);
 
 	useEffect(() => {
 		let isCurrentAttempt = true;
@@ -672,13 +671,20 @@ const IndexingTab = () => {
 	}
 
 	const enabledCount = Object.values(config).filter((block) => block?.enabled).length;
+	// Disabled only while there is nothing to save, which needs no explanation,
+	// and none is given: a tooltip reaches neither a screen reader nor a touch
+	// screen.
 	const indexingSaveDisabled = isSaving || !hasUnsavedChanges;
+
+	// "Try again" goes away with the notice it is in, so the focus moves to the
+	// Save button first rather than falling back to the page.
+	const retrySave = () => {
+		saveButtonRef.current?.focus();
+		onSave();
+	};
 	const indexingSaveLabel = isSaving
 		? __('Saving…', 'searcio')
 		: __('Save indexing configuration', 'searcio');
-	const indexingSaveDescription = !isSaving && !hasUnsavedChanges
-		? __('No unsaved changes.', 'searcio')
-		: undefined;
 
 	return (
 		<Stack direction="column" gap="lg" className="searcio-indexing">
@@ -690,6 +696,25 @@ const IndexingTab = () => {
 					'searcio'
 				)}
 			/>
+
+			{/* A save that failed keeps every edit and says why at the top of the form. */}
+			{saveError && (
+				<Notice.Root intent="error">
+					<Notice.Description>
+						{sprintf(
+							/* translators: %s: reason the save failed, as reported by the REST API. */
+							__('The indexing configuration could not be saved: %s', 'searcio'),
+							saveError
+						)}
+					</Notice.Description>
+					<Notice.Actions>
+						<Notice.ActionButton onClick={retrySave}>
+							{__('Try again', 'searcio')}
+						</Notice.ActionButton>
+					</Notice.Actions>
+					<Notice.CloseIconButton onClick={() => setSaveError(null)}/>
+				</Notice.Root>
+			)}
 
 			<Notice.Root intent="info" className="whsc-searchable-notice">
 				<Notice.Description>
@@ -713,30 +738,15 @@ const IndexingTab = () => {
 				))}
 			</Stack>
 
-			{saveError && (
-				<Notice.Root intent="error">
-					<Notice.Description>
-						{sprintf(
-							/* translators: %s: reason the save failed, as reported by the REST API. */
-							__('The indexing configuration could not be saved: %s', 'searcio'),
-							saveError
-						)}
-					</Notice.Description>
-					<Notice.CloseIconButton onClick={() => setSaveError(null)}/>
-				</Notice.Root>
-			)}
-
 			<Stack direction="row" gap="md" align="center" wrap="wrap" className="whsc-save-bar">
 				<Button
 					__next40pxDefaultSize
 					accessibleWhenDisabled
 					variant="primary"
 					isBusy={isSaving}
+					ref={saveButtonRef}
 					disabled={indexingSaveDisabled}
-					description={indexingSaveDescription}
-					label={indexingSaveLabel}
 					onClick={onSave}
-					showTooltip={!!indexingSaveDescription}
 				>
 					{indexingSaveLabel}
 				</Button>

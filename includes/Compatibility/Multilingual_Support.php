@@ -4,12 +4,12 @@
  * post's language - gaps the framework's `Language` facade doesn't cover (it
  * only exposes the current request's language and the site default).
  *
- * Deliberately does not use `Compatibility_Manager::get_multilingual_provider()`
- * to pick which plugin's API to call: Polylang registers WPML's own
- * compatibility filters (`wpml_current_language`, etc.), so a WPML-first check
- * reports `'wpml'` even on a Polylang-only site. `wpml_active_languages` still
- * resolves through Polylang's emulation layer, but `wpml_element_language_details`
- * does not - so this class resolves the provider itself, Polylang-first.
+ * Which plugin's API is called is the framework's
+ * `Compatibility_Manager::get_multilingual_provider()`. Polylang registers
+ * WPML's own compatibility filters (`wpml_current_language`, etc.), and since
+ * framework 1.13 that no longer reads as WPML: `wpml_active_languages` resolves
+ * through Polylang's emulation layer, but `wpml_element_language_details` does
+ * not, so asking WPML's API on a Polylang site would have found no language.
  *
  * @author    Mir Mohammad Hosseini <mh@webhead.dev>
  * @copyright 2026 webhead GmbH
@@ -114,17 +114,9 @@ final class Multilingual_Support {
 		return is_string( $url ) && '' !== $url ? $url : $home;
 	}
 
-	/** Polylang first - see the class docblock for why this can't be `Compatibility_Manager::get_multilingual_provider()`. */
+	/** The multilingual plugin whose API answers, or null without one: see the class docblock. */
 	private function provider(): ?string {
-		if ( $this->compatibility->get_polylang()->is_active() ) {
-			return 'polylang';
-		}
-
-		if ( $this->compatibility->get_wpml()->is_active() ) {
-			return 'wpml';
-		}
-
-		return null;
+		return $this->compatibility->get_multilingual_provider();
 	}
 
 	/**

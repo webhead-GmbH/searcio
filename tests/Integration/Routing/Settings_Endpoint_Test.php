@@ -232,6 +232,31 @@ final class Settings_Endpoint_Test extends Integration_Test_Case {
 		$this->assertSame( 'Ogólne', $schema[ Plugin_Settings::SUPPORT_SEARCIO ]['section_label'] );
 	}
 
+	/**
+	 * A setting's label and description cannot be translated on its attribute.
+	 * The framework takes them from the provider's `labels()` as it exports the
+	 * schema, so the General tab names them in the language of the screen.
+	 */
+	public function test_the_settings_of_the_general_tab_are_labelled_in_the_language_of_the_screen(): void {
+		$this->as_admin();
+
+		$german = static fn ( string $translation, string $text ): string => match ( $text ) {
+			'Keep history for (days)' => 'Verlauf behalten (Tage)',
+			'How long finished sync runs are kept. Use 0 to keep them forever.' => 'Wie lange beendete Synchronisationen aufbewahrt werden.',
+			default => $translation,
+		};
+		add_filter( 'gettext_searcio', $german, 10, 2 );
+
+		try {
+			$schema = $this->read()->get_data()['schema'];
+		} finally {
+			remove_filter( 'gettext_searcio', $german, 10 );
+		}
+
+		$this->assertSame( 'Verlauf behalten (Tage)', $schema[ Plugin_Settings::SYNC_RETENTION_DAYS ]['label'] );
+		$this->assertSame( 'Wie lange beendete Synchronisationen aufbewahrt werden.', $schema[ Plugin_Settings::SYNC_RETENTION_DAYS ]['description'] );
+	}
+
 	private function read(): WP_REST_Response {
 		return $this->server->dispatch( new WP_REST_Request( 'GET', self::ROUTE ) );
 	}

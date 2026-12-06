@@ -13,6 +13,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 
 import SettingsContext from '../../../../settings/store/context';
+import { useUnsavedChanges } from '../../unsavedChanges';
 import {
 	changedSince,
 	enabledTypeLabels,
@@ -45,7 +46,7 @@ import SectionList from '../../../../components/SectionList';
 import { showToast } from '../../../../toast';
 import TabIntro from '../TabIntro';
 import {tabDocsUrl} from '../../docs';
-import PlainSection from '../PlainSection';
+import GroupCard from '../GroupCard';
 import RowRemove from '../RowRemove';
 import IndexingSkeleton from './IndexingSkeleton';
 import { useAnnounce } from '../../../../utils/announce';
@@ -245,7 +246,7 @@ const CategoryFilterCard = () => {
 	];
 
 	return (
-		<PlainSection
+		<GroupCard
 			title={ __( 'Category filter', 'searcio' ) }
 			description={ __( 'How the search window lists your categories in its filter. Picking a main category finds what is in its subcategories too.', 'searcio' ) }
 		>
@@ -271,7 +272,7 @@ const CategoryFilterCard = () => {
 					{ ...selectProps( orders, order, ( value ) => updateSetting( 'category_filter_order', value || 'shop' ) ) }
 				/>
 			</Stack>
-		</PlainSection>
+		</GroupCard>
 	);
 };
 
@@ -375,7 +376,7 @@ const PopularSearchesCard = ( { excluded, errors, onExcludedChange } ) => {
 	}, [ isLoading, settings.popular_searches ] );
 
 	return (
-		<PlainSection
+		<GroupCard
 			title={ __( 'Popular searches', 'searcio' ) }
 			description={ null === excluded
 				? __(
@@ -414,7 +415,7 @@ const PopularSearchesCard = ( { excluded, errors, onExcludedChange } ) => {
 					/>
 				) }
 			</Stack>
-		</PlainSection>
+		</GroupCard>
 	);
 };
 
@@ -435,7 +436,7 @@ const FeaturesCard = ( { features, errors, onChange } ) => {
 	const unavailable = __( 'Your plan does not include this.', 'searcio' );
 
 	return (
-		<PlainSection
+		<GroupCard
 			title={ __( 'AI & ranking', 'searcio' ) }
 			description={ __(
 				'Site-level switches that change how results are found and ordered. These are the same switches as in the Searcio panel.',
@@ -517,7 +518,7 @@ const FeaturesCard = ( { features, errors, onChange } ) => {
 					onCheckedChange={ ( enabled ) => onChange( 'personalization', Boolean( enabled ) ) }
 				/>
 			</Stack>
-		</PlainSection>
+		</GroupCard>
 	);
 };
 
@@ -567,7 +568,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 	}, [ ranking.excluded_terms ] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	return (
-		<PlainSection
+		<GroupCard
 			className="whsc-profit-ranking"
 			title={ __( 'Profitable products first', 'searcio' ) }
 			description={ __( 'Lifts products with a good margin among the results that match a search about equally well. A much better match keeps its place, pinned products keep the top, and products out of stock stay last. The same settings as in the Searcio dashboard.', 'searcio' ) }
@@ -600,6 +601,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 						max={ PROFIT_STRENGTH_MAX }
 						step={ 1 }
 						label={ __( 'Strength (%)', 'searcio' ) }
+						aria-invalid={ Boolean( error( 'strength' ) ) }
 						description={ error( 'strength' ) || __( 'How far a product with a good margin may rise, from 1 to 50: at 15 it overtakes only results that match at most 15 percent better.', 'searcio' ) }
 						value={ String( ranking.strength ?? '' ) }
 						onValueChange={ ( value ) => set( 'strength', typed( value ) ) }
@@ -610,6 +612,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 						max={ 100 }
 						step={ 0.1 }
 						label={ __( 'Target margin (%)', 'searcio' ) }
+						aria-invalid={ Boolean( error( 'target' ) ) }
 						description={ error( 'target' ) || __( 'The margin, without tax, from which a product counts as profitable. At the target it gets half the lift, at twice the target the full lift: with a target of 25, a margin of 25 gets half of it and 50 or more all of it.', 'searcio' ) }
 						value={ String( ranking.target ?? '' ) }
 						onValueChange={ ( value ) => set( 'target', typed( value ) ) }
@@ -619,6 +622,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 						min={ 0 }
 						step={ 0.01 }
 						label={ __( 'Least profit per sale', 'searcio' ) }
+						aria-invalid={ Boolean( error( 'min_profit' ) ) }
 						description={ error( 'min_profit' ) || ( hasListings
 							? __( 'Optional, without tax. A product that earns less per sale is not lifted, however high its margin.', 'searcio' )
 							: pricesWithTax
@@ -716,7 +720,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 					</Text>
 				) }
 			</Stack>
-		</PlainSection>
+		</GroupCard>
 	);
 };
 
@@ -755,7 +759,7 @@ const MerchandisingCard = ( { rules, errors, languages, onChange } ) => {
 	];
 
 	return (
-		<PlainSection
+		<GroupCard
 			title={ __( 'Merchandising rules', 'searcio' ) }
 			description={ __(
 				'Curate the results of chosen searches. Every rule that matches a search applies, in order from the top: what any of them hides is hidden, the products an earlier rule pins come first, and the banner is the first one a matching rule has. A rule with an empty trigger matches every search.',
@@ -766,7 +770,7 @@ const MerchandisingCard = ( { rules, errors, languages, onChange } ) => {
 				{ rules.map( ( rule, index ) => (
 					// A rule holds five fields, so it is a card of its own: one
 					// level down from the card it is in.
-					<Card.Root className="whsc-card whsc-card--dotted whsc-merchandising-rule" key={ index }>
+					<Card.Root className="whsc-card whsc-card--secondary whsc-merchandising-rule" key={ index }>
 						<Card.Header className="whsc-card__header">
 							<Stack direction="row" gap="md" justify="space-between" align="center">
 								<Card.Title render={ <h4 /> }>
@@ -868,7 +872,7 @@ const MerchandisingCard = ( { rules, errors, languages, onChange } ) => {
 					</Button>
 				</Stack>
 			</Stack>
-		</PlainSection>
+		</GroupCard>
 	);
 };
 
@@ -894,7 +898,7 @@ const RedirectsCard = ( { rules, errors, languages, onChange } ) => {
 	];
 
 	return (
-		<PlainSection
+		<GroupCard
 			title={ __( 'Search redirects', 'searcio' ) }
 			description={ __(
 				'Send a search straight to a page instead of showing results. The term has to match exactly - capitalisation and surrounding spaces are ignored, but "black friday" will not fire on "black friday deals".',
@@ -938,7 +942,7 @@ const RedirectsCard = ( { rules, errors, languages, onChange } ) => {
 					</Button>
 				</Stack>
 			</Stack>
-		</PlainSection>
+		</GroupCard>
 	);
 };
 
@@ -1034,6 +1038,10 @@ const SearchConfigTab = () => {
 	const hasSearchConfigChanges = JSON.stringify( config ) !== JSON.stringify( persistedConfig );
 	const hasUnsavedChanges = hasSearchConfigChanges || hasUnsavedPopularSearches;
 
+	const saveButtonRef = useRef( null );
+
+	useUnsavedChanges( 'search-config', hasUnsavedChanges );
+
 	const set = ( key, value ) => {
 		setSaveError( null );
 		setConfig( ( current ) => ( { ...current, [ key ]: value } ) );
@@ -1098,7 +1106,19 @@ const SearchConfigTab = () => {
 			if ( Object.keys( problems ).length > 0 ) {
 				setIsSaving( false );
 				setFieldErrors( problems );
-				setSaveError( __( 'Some fields need a change: see the messages under them.', 'searcio' ) );
+
+				// Each reason is under its field, and the focus goes to the first
+				// of them. A field in a section that is not open cannot take it:
+				// then the form says where to look.
+				window.requestAnimationFrame( () => {
+					const invalid = document.querySelector( '.searcio-search-config [aria-invalid="true"]' );
+
+					if ( invalid ) {
+						invalid.focus();
+					} else {
+						setSaveError( __( 'Some fields need a change: see the messages under them.', 'searcio' ) );
+					}
+				} );
 
 				return;
 			}
@@ -1209,13 +1229,13 @@ const SearchConfigTab = () => {
 		);
 	}
 
+	// Disabled only while there is nothing to save, which needs no explanation,
+	// and none is given: a tooltip reaches neither a screen reader nor a touch
+	// screen. A field that is not right yet does not disable it.
 	const saveDisabled = isSaving || ! hasUnsavedChanges;
 	const saveLabel = isSaving
 		? __( 'Saving…', 'searcio' )
 		: __( 'Save search configuration', 'searcio' );
-	const saveDescription = ! isSaving && ! hasUnsavedChanges
-		? __( 'No unsaved changes.', 'searcio' )
-		: undefined;
 
 	// A section to each thing the search can be told, listed down the side as the
 	// Placement tab lists its own: every one of them one click away, none of them
@@ -1270,7 +1290,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Searchable fields & weights', 'searcio' ) }
 						description={ __(
 							'Which fields full-text search matches, and how much each one counts (1-100). A higher weight on "title" makes title matches outrank body-text matches, for example.',
@@ -1309,7 +1329,7 @@ const SearchConfigTab = () => {
 								</Button>
 							</Stack>
 						</Stack>
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
@@ -1325,7 +1345,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Type boosts', 'searcio' ) }
 						description={ __(
 							'Ranking boost per content type (0.1-100). Above 1 ranks that type higher overall; below 1 ranks it lower. One row per content type currently enabled in Indexing.',
@@ -1393,7 +1413,7 @@ const SearchConfigTab = () => {
 								</Notice.Description>
 							</Notice.Root>
 						) }
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
@@ -1409,7 +1429,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Facet fields', 'searcio' ) }
 						description={ __(
 							'Fields returned as facets on search results and allowed as filters. Click the field to browse every available field, or type to search.',
@@ -1494,7 +1514,7 @@ const SearchConfigTab = () => {
 								</Stack>
 							) }
 						</Stack>
-					</PlainSection>
+					</GroupCard>
 
 					<CategoryFilterCard />
 				</>
@@ -1512,7 +1532,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Suggest fields', 'searcio' ) }
 						description={ __(
 							'Fields queried for search-as-you-type suggestions. Defaults to "title" when left empty. Click to browse, or type to search.',
@@ -1535,7 +1555,7 @@ const SearchConfigTab = () => {
 								message={ unindexedSuggestMessage }
 							/>
 						</Stack>
-					</PlainSection>
+					</GroupCard>
 
 					<PopularSearchesCard
 						excluded={ config.excluded_popular_terms }
@@ -1557,7 +1577,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Synonyms', 'searcio' ) }
 						description={ __(
 							'Treats words as interchangeable during search, even when the exact word a visitor types never appears in a result. For example, a line with "sneaker, trainer" means searching "sneaker" also matches results that only mention "trainer", and vice versa - useful for regional spelling or naming differences.',
@@ -1565,7 +1585,7 @@ const SearchConfigTab = () => {
 						) }
 					>
 						<SynonymsField synonyms={ config.synonyms } onChange={ ( groups ) => set( 'synonyms', groups ) } />
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
@@ -1574,7 +1594,7 @@ const SearchConfigTab = () => {
 			label: __( 'Languages', 'searcio' ),
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Languages', 'searcio' ) }
 						description={ catalog?.languages?.active
 							? ( null !== languageLimit
@@ -1625,7 +1645,7 @@ const SearchConfigTab = () => {
 								</Notice.Root>
 							) }
 						</Stack>
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
@@ -1673,6 +1693,13 @@ const SearchConfigTab = () => {
 		},
 	].filter( Boolean );
 
+	// "Try again" goes away with the notice it is in, so the focus moves to the
+	// Save button first rather than falling back to the page.
+	const retrySave = () => {
+		saveButtonRef.current?.focus();
+		onSave();
+	};
+
 	return (
 		<Stack direction="column" gap="lg" className="searcio-search-config">
 			<TabIntro
@@ -1684,11 +1711,7 @@ const SearchConfigTab = () => {
 				) }
 			/>
 
-			<SectionList
-				label={ __( 'Search configuration', 'searcio' ) }
-				sections={ sections }
-			/>
-
+			{ /* A save that failed keeps every edit and says why at the top of the form. */ }
 			{ saveError && (
 				<Notice.Root intent="error">
 					<Notice.Description>{ saveError }</Notice.Description>
@@ -1706,9 +1729,21 @@ const SearchConfigTab = () => {
 							</Notice.ActionButton>
 						</Notice.Actions>
 					) }
+					{ ! isConflict && (
+						<Notice.Actions>
+							<Notice.ActionButton onClick={ retrySave }>
+								{ __( 'Try again', 'searcio' ) }
+							</Notice.ActionButton>
+						</Notice.Actions>
+					) }
 					<Notice.CloseIconButton onClick={ () => setSaveError( null ) } />
 				</Notice.Root>
 			) }
+
+			<SectionList
+				label={ __( 'Search configuration', 'searcio' ) }
+				sections={ sections }
+			/>
 
 			<Stack direction="row" gap="md" align="center" wrap="wrap" className="whsc-save-bar">
 				<Button
@@ -1716,11 +1751,9 @@ const SearchConfigTab = () => {
 					accessibleWhenDisabled
 					variant="primary"
 					isBusy={ isSaving }
+					ref={ saveButtonRef }
 					disabled={ saveDisabled }
-					description={ saveDescription }
-					label={ saveLabel }
 					onClick={ onSave }
-					showTooltip={ !! saveDescription }
 				>
 					{ saveLabel }
 				</Button>

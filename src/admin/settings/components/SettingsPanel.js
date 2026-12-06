@@ -1,6 +1,6 @@
-import {useCallback, useContext, useEffect, useMemo, useState} from '@wordpress/element';
+import {useCallback, useContext, useEffect, useMemo, useRef, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
-import {Notice, Skeleton, Stack, Tabs} from '@wordpress/ui';
+import {Notice, Skeleton, Stack, Tabs, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
 import {addQueryArgs} from '@wordpress/url';
 import apiFetch from '@wordpress/api-fetch';
@@ -8,6 +8,7 @@ import {external, help} from '@wordpress/icons';
 import {motion} from 'motion/react';
 
 import AdminPage from '../../../components/AdminPage';
+import Modal from '../../../components/Modal';
 import Tour from '../../../components/Tour';
 import {showToast} from '../../../toast';
 import {renderAnimatedTabTitle, useFadeInUpProps} from '../../../utils/animation';
@@ -29,6 +30,7 @@ import SearchConfigTab from './tabs/SearchConfigTab';
 import QuizzesTab from './tabs/QuizzesTab';
 import PlacementTab from './tabs/PlacementTab';
 import {useAnnounce} from '../../../utils/announce';
+import {UnsavedChangesContext, useLeaveWarning} from '../unsavedChanges';
 
 const pluginData = window.searcioData || {};
 
@@ -85,6 +87,11 @@ const SettingsPanel = () => {
 		updateSetting,
 	} = useContext(SettingsContext);
 	const [activeTab, setActiveTab] = useState(getInitialTabName);
+	// The tabs that hold edits not saved yet, and the tab asked for while the
+	// open one does.
+	const [dirtyTabs, setDirtyTabs] = useState({});
+	const [pendingTab, setPendingTab] = useState(null);
+	const saveButtonRef = useRef(null);
 	// The guided tours: asked for again from the header, which of them this
 	// person has been shown, and whether the site was connected a moment ago, which
 	// is when the tour of the Sync tab is owed.
@@ -243,10 +250,33 @@ const SettingsPanel = () => {
 		}
 	}, []);
 
+	// Each tab with a Save button of its own says whether it holds unsaved edits.
+	const reportUnsaved = useCallback((key, dirty) => {
+		setDirtyTabs((current) => (Boolean(current[key]) === dirty ? current : {...current, [key]: dirty}));
+	}, []);
+
+	// The browser warns before the page is left with edits that are not saved:
+	// those of the settings tabs, one draft for all of them, and those of a tab
+	// with a Save button of its own.
+	useLeaveWarning(hasUnsavedChanges || Object.values(dirtyTabs).some(Boolean));
+
+	// A tab that is not shown is not kept, and its edits went with it unsaid:
+	// switching away from one that holds unsaved edits asks first. The settings
+	// tabs share one draft that stays, so switching between them loses nothing.
+	const switchTab = (next) => {
+		if (next !== activeTab && dirtyTabs[activeTab]) {
+			setPendingTab(next);
+
+			return;
+		}
+
+		setActiveTab(next);
+	};
+
 	const handleSave = async () => {
 		const success = await saveSettings();
 
-		// A failure is reported by the error Notice beside the button, from
+		// A failure is reported by the error Notice at the top of the form, from
 		// `saveError`; a toast here would stack a second message over it.
 		if (!success) {
 			return;
@@ -255,19 +285,47 @@ const SettingsPanel = () => {
 		showToast(__('Settings saved successfully.', 'searcio'), 'success');
 	};
 
+	// "Try again" goes away with the notice it is in, so the focus moves to the
+	// Save button first rather than falling back to the page.
+	const handleRetry = () => {
+		saveButtonRef.current?.focus();
+		handleSave();
+	};
+
+	// Disabled only while there is nothing to save, which needs no explanation,
+	// and none is given: a tooltip reaches neither a screen reader nor a touch
+	// screen.
 	const isSaveDisabled = isSaving || isLoading || !hasUnsavedChanges;
 	const saveButtonLabel = isSaving
 		? __('Saving...', 'searcio')
 		: __('Save Settings', 'searcio');
-	const saveButtonDescription = !isLoading && !isSaving && !hasUnsavedChanges
-		? __('No unsaved changes.', 'searcio')
-		: undefined;
 	const hasSaveButton = !isLoading && !loadError && isKnownTab && !SELF_MANAGED_TABS.includes(activeTab);
+
+	// A save that failed keeps every edit and says why at the top of the form,
+	// with a way to try again. The reason is the REST API's own.
+	const saveErrorNotice = saveError ? (
+		<Notice.Root intent="error">
+			<Notice.Description>
+				{sprintf(
+					/* translators: %s: reason the settings could not be saved, as reported by the REST API. */
+					__('The settings could not be saved: %s', 'searcio'),
+					saveError
+				)}
+			</Notice.Description>
+			<Notice.Actions>
+				<Notice.ActionButton onClick={handleRetry}>
+					{__('Try again', 'searcio')}
+				</Notice.ActionButton>
+			</Notice.Actions>
+			<Notice.CloseIconButton onClick={clearSaveError}/>
+		</Notice.Root>
+	) : null;
 
 	return (
 		// The same shell as every other screen of the plugin. It draws the header,
 		// the surface and the page padding, so this component owns only what is
 		// particular to settings: the tabs and the save action.
+		<UnsavedChangesContext.Provider value={reportUnsaved}>
 		<AdminPage
 			className="settings"
 			title={__('Searcio', 'searcio')}
@@ -317,7 +375,7 @@ const SettingsPanel = () => {
 				<Tabs.Root
 					className="settings-tabs"
 					value={activeTab}
-					onValueChange={setActiveTab}
+					onValueChange={switchTab}
 				>
 					<Tabs.List className="settings-tabs__list">
 						{tabs.map((tab) => (
@@ -380,6 +438,8 @@ const SettingsPanel = () => {
 					{otherGroups.map((group) => (
 						<Tabs.Panel key={group.name} value={group.name} className="tab-content">
 							<motion.div {...panelMotion}>
+								<Stack direction="column" gap="lg">
+								{saveErrorNotice}
 								<SettingsGroupTab
 									fields={group.fields || []}
 									settings={settings}
@@ -393,6 +453,7 @@ const SettingsPanel = () => {
 										</>
 									)}
 								</SettingsGroupTab>
+								</Stack>
 							</motion.div>
 						</Tabs.Panel>
 					))}
@@ -409,45 +470,49 @@ const SettingsPanel = () => {
 					onFinish={handleTourFinished}
 				/>
 			)}
-			{/*
-			  * A failed save is one inline error Notice beside the button that
-			  * failed, not a dialog: a ConfirmDialog is for confirming an
-			  * action, and its Cancel and OK both only closed this one. The
-			  * reason is the REST API's own.
-			  */}
 			{hasSaveButton && (
-				<Stack direction="column" gap="md">
-					{saveError && (
-						<Notice.Root intent="error">
-							<Notice.Description>
-								{sprintf(
-									/* translators: %s: reason the settings could not be saved, as reported by the REST API. */
-									__('The settings could not be saved: %s', 'searcio'),
-									saveError
-								)}
-							</Notice.Description>
-							<Notice.CloseIconButton onClick={clearSaveError}/>
-						</Notice.Root>
-					)}
-					{/* A row of its own, so the column does not stretch the button. */}
-					<Stack direction="row" gap="sm">
-						<Button
-							__next40pxDefaultSize
-							accessibleWhenDisabled
-							variant="primary"
-							isBusy={isSaving}
-							disabled={isSaveDisabled}
-							description={saveButtonDescription}
-							label={saveButtonLabel}
-							onClick={handleSave}
-							showTooltip={!!saveButtonDescription}
-						>
-							{saveButtonLabel}
-						</Button>
-					</Stack>
+				// Its own row, so the column does not stretch the button.
+				<Stack direction="row" gap="sm">
+					<Button
+						ref={saveButtonRef}
+						__next40pxDefaultSize
+						accessibleWhenDisabled
+						variant="primary"
+						isBusy={isSaving}
+						disabled={isSaveDisabled}
+						onClick={handleSave}
+					>
+						{saveButtonLabel}
+					</Button>
 				</Stack>
 			)}
+			{/* Switching away drops the edits of the tab for good, so it is asked
+			    in a dialog that only its own buttons close. */}
+			<Modal
+				isOpen={null !== pendingTab}
+				onClose={() => setPendingTab(null)}
+				title={__('Leave without saving?', 'searcio')}
+				size="small"
+				showCloseButton={false}
+				closeOnEscape={false}
+				closeOnBackdropClick={false}
+				actions={[
+					{label: __('Keep editing', 'searcio'), variant: 'tertiary'},
+					{
+						label: __('Leave without saving', 'searcio'),
+						variant: 'primary',
+						isDestructive: true,
+						onClick: () => {
+							setDirtyTabs((current) => ({...current, [activeTab]: false}));
+							setActiveTab(pendingTab);
+						},
+					},
+				]}
+			>
+				<Text>{__('The changes on this tab since it was last saved are lost.', 'searcio')}</Text>
+			</Modal>
 		</AdminPage>
+		</UnsavedChangesContext.Provider>
 	);
 };
 

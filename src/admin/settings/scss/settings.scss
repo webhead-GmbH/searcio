@@ -453,24 +453,33 @@
  * Placement
  * ---------------------------------------------------------------------- */
 
-// A section with nothing beside it is no card: its title, its sentence and
-// its controls straight on the panel, on the rhythm a card would give them.
-// wp-admin gives a bare `h3` and `p` margins of their own inside `.wrap`.
-.whsc-placement-section,
+// A group of settings is a card (the design system's Settings Page pattern),
+// no wider than a form stays readable at. wp-admin gives a bare `p` margins of
+// its own inside `.wrap`.
+.whsc-group-card {
+  max-width: var(--wpds-dimension-surface-width-xl);
+  min-width: 0;
+
+  .whsc-group-card__description {
+    margin: 0;
+    color: var(--wpds-color-foreground-content-neutral-weak);
+  }
+}
+
+// A quiz is a record, not a settings screen: its sections stay on the panel,
+// on the rhythm a card would give them. wp-admin gives a bare `h3` and `p`
+// margins of their own inside `.wrap`.
 .whsc-quiz-section {
   display: flex;
   flex-direction: column;
   gap: var(--wpds-dimension-gap-lg);
   min-width: 0;
 
-.whsc-placement-section__title,
-  .whsc-placement-section__description,
   .whsc-quiz-section__title,
   .whsc-quiz-section__description {
     margin: 0;
   }
 
-  .whsc-placement-section__description,
   .whsc-quiz-section__description {
     color: var(--wpds-color-foreground-content-neutral-weak);
   }

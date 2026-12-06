@@ -275,20 +275,35 @@ test.describe( 'Connection tab allowances', () => {
 	/**
 	 * A search key with a space in it ("xx ") was saved without a word and the
 	 * site's search fell back to WordPress's own. The field says so as it is
-	 * typed, and the save waits for a key that is one.
+	 * typed. A field that is not right does not disable Save: pressing it takes
+	 * the focus to the field and sends nothing.
 	 */
 	test( 'says as it is typed that a search key is not one, and does not save it', async ( { page } ) => {
 		await mockHealth( page );
+
+		const writes = [];
+
+		page.on( 'request', ( request ) => {
+			if ( 'GET' !== request.method() && /\/searcio\/v1\/settings/.test( decodeURIComponent( request.url() ) ) ) {
+				writes.push( request.url() );
+			}
+		} );
+
 		await page.goto( CONNECTION_URL );
 		await page.getByRole( 'button', { name: /manual key entry/i } ).click();
 
 		const save = page.getByRole( 'button', { name: 'Save connection' } );
+		const key = page.getByLabel( 'Search key' );
 
-		await page.getByLabel( 'Search key' ).fill( 'xx ' );
+		await key.fill( 'xx ' );
 		await expect( page.getByText( 'That is not a search key: one starts with sk_ and has no spaces.' ) ).toBeVisible( LOADED );
-		await expect( save ).toBeDisabled();
+		await expect( save ).toBeEnabled();
 
-		await page.getByLabel( 'Search key' ).fill( 'sk_e2eright' );
+		await save.click();
+		await expect( key ).toBeFocused();
+		expect( writes ).toEqual( [] );
+
+		await key.fill( 'sk_e2eright' );
 		await expect( page.getByText( 'That is not a search key' ) ).toHaveCount( 0 );
 		await expect( save ).toBeEnabled();
 	} );

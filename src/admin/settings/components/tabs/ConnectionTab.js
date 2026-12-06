@@ -285,7 +285,7 @@ const ConnectionTab = ({onConnected}) => {
 			className="whsc-card whsc-card--dotted searcio-manual-entry-card"
 			data-tour="connect-manual"
 		>
-			<CollapsibleCard.Header render={<h3/>}>
+			<CollapsibleCard.Header role="heading" aria-level={3}>
 				{isConnected
 					? __('Advanced: manual key entry / rotate keys', 'searcio')
 					: __('Advanced: manual key entry', 'searcio')}

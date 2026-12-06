@@ -2,11 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from '@wordpress/el
 import {
 	Button,
 	RangeControl,
-	ToggleControl,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components';
-import { Card, InputControl, Link, Notice, SelectControl, Stack, Text, TextareaControl } from '@wordpress/ui';
+import { Card, CheckboxControl, InputControl, Link, Notice, SelectControl, Stack, Text, TextareaControl } from '@wordpress/ui';
 import { styles as stylesIcon } from '@wordpress/icons';
 import { __, _n, isRTL, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
@@ -29,7 +28,7 @@ import { showToast } from '../../../../toast';
 import { useAnnounce } from '../../../../utils/announce';
 import TabIntro from '../TabIntro';
 import {tabDocsUrl} from '../../docs';
-import PlainSection from '../PlainSection';
+import GroupCard from '../GroupCard';
 import IndexingSkeleton from './IndexingSkeleton';
 import { forget, readOnce } from '../../remote';
 
@@ -63,58 +62,53 @@ const CardHeading = ( { title, description } ) => (
 );
 
 /**
- * Copies a text, and says so. The Clipboard API needs a secure page; an admin
- * on plain HTTP takes the older way, through a selected field.
- */
-const copyText = async ( text ) => {
-	try {
-		if ( window.navigator?.clipboard?.writeText ) {
-			await window.navigator.clipboard.writeText( text );
-
-			return true;
-		}
-
-		const field = document.createElement( 'textarea' );
-
-		field.value = text;
-		field.setAttribute( 'readonly', '' );
-		field.className = 'whsc-placement-copy-buffer';
-		document.body.appendChild( field );
-		field.select();
-
-		const copied = document.execCommand( 'copy' );
-
-		field.remove();
-
-		return copied;
-	} catch {
-		return false;
-	}
-};
-
-/**
  * A snippet to put somewhere else, with its copy button. It is selectable
  * text, so an admin whose browser refuses the copy can still take it.
+ *
+ * The button confirms on itself, as the design system's Copy to Clipboard
+ * pattern asks: a check for two seconds (a warning when the browser refused),
+ * restarted by every press, its label staying "Copy", and the result read out.
+ * No snackbar while the button that was pressed is still there.
  */
-const Snippet = ( { code, label } ) => (
-	<div className="whsc-placement-snippet">
-		<code className="whsc-placement-snippet__code" aria-label={ label }>{ code }</code>
-		<Button
-			__next40pxDefaultSize
-			variant="secondary"
-			className="whsc-placement-snippet__copy"
-			onClick={ async () => {
-				if ( await copyText( code ) ) {
-					showToast( __( 'Copied.', 'searcio' ), 'success' );
-				} else {
-					showToast( __( 'The browser did not allow copying. Select the text and copy it yourself.', 'searcio' ), 'error' );
-				}
-			} }
-		>
-			{ __( 'Copy', 'searcio' ) }
-		</Button>
-	</div>
-);
+const Snippet = ( { code, label } ) => {
+	const [ result, setResult ] = useState( null );
+	const timer = useRef( 0 );
+
+	const show = ( next ) => {
+		window.clearTimeout( timer.current );
+		setResult( next );
+		timer.current = window.setTimeout( () => setResult( null ), 2000 );
+	};
+
+	useEffect( () => () => window.clearTimeout( timer.current ), [] );
+
+	const ref = useCopyToClipboard(
+		code,
+		() => {
+			show( 'copied' );
+			speak( __( 'Copied to clipboard', 'searcio' ) );
+		},
+		() => {
+			show( 'failed' );
+			speak( __( 'The browser did not allow copying. Select the text and copy it yourself.', 'searcio' ), 'assertive' );
+		}
+	);
+
+	return (
+		<div className="whsc-placement-snippet">
+			<code className="whsc-placement-snippet__code" aria-label={ label }>{ code }</code>
+			<Button
+				ref={ ref }
+				__next40pxDefaultSize
+				variant="secondary"
+				className="whsc-placement-snippet__copy"
+				icon={ { copied: check, failed: errorIcon }[ result ] }
+			>
+				{ __( 'Copy', 'searcio' ) }
+			</Button>
+		</div>
+	);
+};
 
 /**
  * Where a block or an Elementor widget cannot place the search: the theme's
@@ -319,7 +313,6 @@ const PlacementTab = () => {
 
 	const saveDisabled = isSaving || ! hasUnsavedChanges;
 	const saveLabel = isSaving ? __( 'Saving…', 'searcio' ) : __( 'Save placement', 'searcio' );
-	const saveDescription = ! isSaving && ! hasUnsavedChanges ? __( 'No unsaved changes.', 'searcio' ) : undefined;
 
 	const lookCount = Object.keys( search.look || {} ).length;
 
@@ -405,17 +398,15 @@ const PlacementTab = () => {
 				label={ __( 'Result cards', 'searcio' ) }
 				{ ...selectProps( cardItems, search.cards, ( value ) => setSearch( 'cards', value || 'plugin' ) ) }
 			/>
-			<ToggleControl
-				__nextHasNoMarginBottom
+			<CheckboxControl
 				label={ __( 'Voice search', 'searcio' ) }
-				checked={ search.voice }
-				onChange={ ( checked ) => setSearch( 'voice', checked ) }
+				checked={ Boolean( search.voice ) }
+				onCheckedChange={ ( checked ) => setSearch( 'voice', checked ) }
 			/>
-			<ToggleControl
-				__nextHasNoMarginBottom
+			<CheckboxControl
 				label={ __( 'Show how many results each filter leaves', 'searcio' ) }
-				checked={ search.count }
-				onChange={ ( checked ) => setSearch( 'count', checked ) }
+				checked={ Boolean( search.count ) }
+				onCheckedChange={ ( checked ) => setSearch( 'count', checked ) }
 			/>
 		</Stack>
 	);
@@ -442,18 +433,17 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Search forms', 'searcio' ) }
 						description={ __( 'For a theme that draws its own search. Searcio takes its place on every page, with nothing to edit in the theme.', 'searcio' ) }
 					>
-						<ToggleControl
-							__nextHasNoMarginBottom
+						<CheckboxControl
 							label={ __( 'Use Searcio for the site\'s search forms', 'searcio' ) }
-							help={ __( 'The theme\'s search form, WooCommerce\'s product search and the Search blocks become a Searcio search field. Without JavaScript they still search WordPress.', 'searcio' ) }
-							checked={ placement.takeover }
-							onChange={ ( checked ) => set( 'takeover', checked ) }
+							description={ __( 'The theme\'s search form, WooCommerce\'s product search and the Search blocks become a Searcio search field. Without JavaScript they still search WordPress.', 'searcio' ) }
+							checked={ Boolean( placement.takeover ) }
+							onCheckedChange={ ( checked ) => set( 'takeover', checked ) }
 						/>
-					</PlainSection>
+					</GroupCard>
 					{ checkLine }
 				</>
 			),
@@ -474,17 +464,16 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'The theme\'s search', 'searcio' ) }
 						description={ __( 'For a theme whose header has a search icon or field of its own.', 'searcio' ) }
 					>
 						<Stack direction="column" gap="md">
-							<ToggleControl
-								__nextHasNoMarginBottom
+							<CheckboxControl
 								label={ __( 'Open Searcio from the theme\'s own search', 'searcio' ) }
-								help={ __( 'A click on an element these selectors find opens Searcio, and the theme\'s own search stays closed. A search field opens it with what was typed.', 'searcio' ) }
-								checked={ placement.openers }
-								onChange={ ( checked ) => set( 'openers', checked ) }
+								description={ __( 'A click on an element these selectors find opens Searcio, and the theme\'s own search stays closed. A search field opens it with what was typed.', 'searcio' ) }
+								checked={ Boolean( placement.openers ) }
+								onCheckedChange={ ( checked ) => set( 'openers', checked ) }
 							/>
 
 							{ placement.openers && (
@@ -548,7 +537,7 @@ const PlacementTab = () => {
 								</Stack>
 							) }
 						</Stack>
-					</PlainSection>
+					</GroupCard>
 					{ checkLine }
 				</>
 			),
@@ -561,17 +550,16 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Keyboard shortcut', 'searcio' ) }
 						description={ __( 'Ctrl+K, Cmd+K on a Mac, and "/" outside a field open the search.', 'searcio' ) }
 					>
-						<ToggleControl
-							__nextHasNoMarginBottom
+						<CheckboxControl
 							label={ __( 'Use the keyboard shortcut', 'searcio' ) }
-							checked={ placement.shortcut }
-							onChange={ ( checked ) => set( 'shortcut', checked ) }
+							checked={ Boolean( placement.shortcut ) }
+							onCheckedChange={ ( checked ) => set( 'shortcut', checked ) }
 						/>
-					</PlainSection>
+					</GroupCard>
 					{ checkLine }
 				</>
 			),
@@ -586,16 +574,15 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Floating search button', 'searcio' ) }
 						description={ __( 'A button fixed to a bottom corner of every page, for a theme that has no search on a phone.', 'searcio' ) }
 					>
 						<Stack direction="column" gap="lg">
-							<ToggleControl
-								__nextHasNoMarginBottom
+							<CheckboxControl
 								label={ __( 'Show a floating search button', 'searcio' ) }
-								checked={ floating.enabled }
-								onChange={ ( checked ) => setFloating( 'enabled', checked ) }
+								checked={ Boolean( floating.enabled ) }
+								onCheckedChange={ ( checked ) => setFloating( 'enabled', checked ) }
 							/>
 
 							{ floating.enabled && (
@@ -656,7 +643,7 @@ const PlacementTab = () => {
 								</Grid>
 							) }
 						</Stack>
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
@@ -674,7 +661,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Look of the shortcode and the widgets', 'searcio' ) }
 						description={ __( 'How [searcio], the Searcio Search widget, a form Searcio takes over and the floating button look and behave, unless one of them says otherwise. The block and the Elementor widget keep their own settings.', 'searcio' ) }
 					>
@@ -717,7 +704,7 @@ const PlacementTab = () => {
 								</Text>
 							</Stack>
 						</Grid>
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
@@ -732,7 +719,7 @@ const PlacementTab = () => {
 				<>
 					{ /* Two regions, so two cards: side by side where each has room. */ }
 					<Grid auto={ 360 } gap="var(--wpds-dimension-gap-lg)" align="start">
-						<Card.Root className="whsc-settings-card whsc-card whsc-card--dotted">
+						<Card.Root className="whsc-settings-card whsc-card whsc-card--secondary">
 							<CardHeading
 								title={ __( 'Shortcode for the search', 'searcio' ) }
 								description={ __( 'Change what one place needs; what the Look section already sets is left out of the shortcode.', 'searcio' ) }
@@ -763,7 +750,7 @@ const PlacementTab = () => {
 								</Stack>
 							</Card.Content>
 						</Card.Root>
-						<Card.Root className="whsc-settings-card whsc-card whsc-card--dotted">
+						<Card.Root className="whsc-settings-card whsc-card whsc-card--secondary">
 							<CardHeading
 								title={ __( 'Shortcode for a product row', 'searcio' ) }
 								description={ __( 'Similar products on a product page, or a category listing on a category page. On a page without either, it shows nothing.', 'searcio' ) }
@@ -814,7 +801,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Defaults of a product row', 'searcio' ) }
 						description={ __( 'What [searcio_products] and the Searcio Products widget show unless they say otherwise.', 'searcio' ) }
 					>
@@ -860,15 +847,14 @@ const PlacementTab = () => {
 								value={ products.heading }
 								onValueChange={ ( value ) => setProducts( 'heading', value ) }
 							/>
-							<ToggleControl
-								__nextHasNoMarginBottom
+							<CheckboxControl
 								label={ __( 'Show a category\'s banner', 'searcio' ) }
-								help={ __( 'A merchandising rule\'s banner, above a category listing.', 'searcio' ) }
-								checked={ products.banner }
-								onChange={ ( checked ) => setProducts( 'banner', checked ) }
+								description={ __( 'A merchandising rule\'s banner, above a category listing.', 'searcio' ) }
+								checked={ Boolean( products.banner ) }
+								onCheckedChange={ ( checked ) => setProducts( 'banner', checked ) }
 							/>
 						</Grid>
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
@@ -880,7 +866,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<PlainSection
+					<GroupCard
 						title={ __( 'Other ways to place it', 'searcio' ) }
 						description={ __( 'Each of these uses the settings of the Look section, unless it has settings of its own.', 'searcio' ) }
 					>
@@ -912,7 +898,7 @@ const PlacementTab = () => {
 								<Snippet code={ "<?php echo do_shortcode( '[searcio]' ); ?>" } label={ __( 'PHP that draws the search', 'searcio' ) } />
 							</Stack>
 						</Grid>
-					</PlainSection>
+					</GroupCard>
 				</>
 			),
 		},
