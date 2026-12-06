@@ -341,6 +341,8 @@ wp plugin check searcio --error-severity=7 --warning-severity=6 --include-low-se
 
 `includes/Dependencies` must hold `Webhead`, `League`, `Psr` and the prefixed `composer` autoloader, and nothing else.
 
+A test build, for a site to try a change before it is released, carries a pre-release suffix: `1.5.2-dev.1`, then `-dev.2`, and `-beta.N` or `-rc.N` later on (`Version_Test` takes these three). It is made on a branch of its own, from the branch under test, with the version written in every place above and the `Unreleased` heading of `CHANGELOG.md` named after it, so `1.x` and `master` keep the released version. Its tag is pushed and published as a GitHub release marked as a pre-release: `deploy.yml` builds, checks and attaches its package, and commits nothing to wordpress.org, which has no pre-releases. WordPress counts `1.5.2-dev.1` as newer than `1.5.1` and older than `1.5.2`, so the release that follows replaces it.
+
 The plugin has three names, each written in one place, and `scaffold:update` (`composer framework:update`) reads them from there, so a framework update leaves them as they are:
 
 - **The display name** is the `Plugin Name` header of `searcio.php`.
