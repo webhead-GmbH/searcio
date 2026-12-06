@@ -31,7 +31,7 @@ import { useAnnounce } from '../../../../utils/announce';
 import { useUnsavedChanges } from '../../unsavedChanges';
 import TabIntro from '../TabIntro';
 import {tabDocsUrl} from '../../docs';
-import GroupCard from '../GroupCard';
+import PlainSection from '../PlainSection';
 import IndexingSkeleton from './IndexingSkeleton';
 import { forget, readOnce } from '../../remote';
 
@@ -446,7 +446,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Search forms', 'searcio' ) }
 						description={ __( 'For a theme that draws its own search. Searcio takes its place on every page, with nothing to edit in the theme.', 'searcio' ) }
 					>
@@ -456,7 +456,7 @@ const PlacementTab = () => {
 							checked={ Boolean( placement.takeover ) }
 							onCheckedChange={ ( checked ) => set( 'takeover', checked ) }
 						/>
-					</GroupCard>
+					</PlainSection>
 					{ checkLine }
 				</>
 			),
@@ -477,7 +477,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'The theme\'s search', 'searcio' ) }
 						description={ __( 'For a theme whose header has a search icon or field of its own.', 'searcio' ) }
 					>
@@ -550,7 +550,7 @@ const PlacementTab = () => {
 								</Stack>
 							) }
 						</Stack>
-					</GroupCard>
+					</PlainSection>
 					{ checkLine }
 				</>
 			),
@@ -563,7 +563,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Keyboard shortcut', 'searcio' ) }
 						description={ __( 'Ctrl+K, Cmd+K on a Mac, and "/" outside a field open the search.', 'searcio' ) }
 					>
@@ -572,7 +572,7 @@ const PlacementTab = () => {
 							checked={ Boolean( placement.shortcut ) }
 							onCheckedChange={ ( checked ) => set( 'shortcut', checked ) }
 						/>
-					</GroupCard>
+					</PlainSection>
 					{ checkLine }
 				</>
 			),
@@ -587,7 +587,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Floating search button', 'searcio' ) }
 						description={ __( 'A button fixed to a bottom corner of every page, for a theme that has no search on a phone.', 'searcio' ) }
 					>
@@ -656,7 +656,7 @@ const PlacementTab = () => {
 								</Grid>
 							) }
 						</Stack>
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},
@@ -674,7 +674,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Look of the shortcode and the widgets', 'searcio' ) }
 						description={ __( 'How [searcio], the Searcio Search widget, a form Searcio takes over and the floating button look and behave, unless one of them says otherwise. The block and the Elementor widget keep their own settings.', 'searcio' ) }
 					>
@@ -717,7 +717,7 @@ const PlacementTab = () => {
 								</Text>
 							</Stack>
 						</Grid>
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},
@@ -732,7 +732,7 @@ const PlacementTab = () => {
 				<>
 					{ /* Two regions, so two cards: side by side where each has room. */ }
 					<Grid auto={ 360 } gap="var(--wpds-dimension-gap-lg)" align="start">
-						<Card.Root className="whsc-settings-card whsc-card whsc-card--secondary">
+						<Card.Root className="whsc-settings-card whsc-card whsc-card--dotted">
 							<CardHeading
 								title={ __( 'Shortcode for the search', 'searcio' ) }
 								description={ __( 'Change what one place needs; what the Look section already sets is left out of the shortcode.', 'searcio' ) }
@@ -763,7 +763,7 @@ const PlacementTab = () => {
 								</Stack>
 							</Card.Content>
 						</Card.Root>
-						<Card.Root className="whsc-settings-card whsc-card whsc-card--secondary">
+						<Card.Root className="whsc-settings-card whsc-card whsc-card--dotted">
 							<CardHeading
 								title={ __( 'Shortcode for a product row', 'searcio' ) }
 								description={ __( 'Similar products on a product page, or a category listing on a category page. On a page without either, it shows nothing.', 'searcio' ) }
@@ -814,7 +814,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Defaults of a product row', 'searcio' ) }
 						description={ __( 'What [searcio_products] and the Searcio Products widget show unless they say otherwise.', 'searcio' ) }
 					>
@@ -867,7 +867,7 @@ const PlacementTab = () => {
 								onCheckedChange={ ( checked ) => setProducts( 'banner', checked ) }
 							/>
 						</Grid>
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},
@@ -879,7 +879,7 @@ const PlacementTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Other ways to place it', 'searcio' ) }
 						description={ __( 'Each of these uses the settings of the Look section, unless it has settings of its own.', 'searcio' ) }
 					>
@@ -911,7 +911,7 @@ const PlacementTab = () => {
 								<Snippet code={ "<?php echo do_shortcode( '[searcio]' ); ?>" } label={ __( 'PHP that draws the search', 'searcio' ) } />
 							</Stack>
 						</Grid>
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},

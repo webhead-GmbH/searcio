@@ -286,9 +286,11 @@ const ConnectionTab = ({onConnected}) => {
 			data-tour="connect-manual"
 		>
 			<CollapsibleCard.Header role="heading" aria-level={3}>
-				{isConnected
-					? __('Advanced: manual key entry / rotate keys', 'searcio')
-					: __('Advanced: manual key entry', 'searcio')}
+				<Text variant="heading-md">
+					{isConnected
+						? __('Advanced: manual key entry / rotate keys', 'searcio')
+						: __('Advanced: manual key entry', 'searcio')}
+				</Text>
 			</CollapsibleCard.Header>
 			<CollapsibleCard.Content className="whsc-card__content">
 				<ManualConnectionEntry pendingClaim={!isConnected && pendingClaim} onSaved={recheck}/>

@@ -125,7 +125,7 @@ async function mockCatalog( page, indexedFields = INDEXED_FIELDS, languages = []
  * @param {string}                          title The section's heading.
  */
 const card = ( page, title ) =>
-	page.locator( '.whsc-group-card' ).filter( { has: page.getByRole( 'heading', { name: title, exact: true } ) } );
+	page.locator( '.whsc-placement-section' ).filter( { has: page.getByRole( 'heading', { name: title, exact: true } ) } );
 
 /**
  * Intercept the plugin's own REST proxy, capturing anything it PUTs back.

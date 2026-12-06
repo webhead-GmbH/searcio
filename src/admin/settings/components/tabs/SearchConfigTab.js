@@ -46,7 +46,7 @@ import SectionList from '../../../../components/SectionList';
 import { showToast } from '../../../../toast';
 import TabIntro from '../TabIntro';
 import {tabDocsUrl} from '../../docs';
-import GroupCard from '../GroupCard';
+import PlainSection from '../PlainSection';
 import RowRemove from '../RowRemove';
 import IndexingSkeleton from './IndexingSkeleton';
 import { useAnnounce } from '../../../../utils/announce';
@@ -246,7 +246,7 @@ const CategoryFilterCard = () => {
 	];
 
 	return (
-		<GroupCard
+		<PlainSection
 			title={ __( 'Category filter', 'searcio' ) }
 			description={ __( 'How the search window lists your categories in its filter. Picking a main category finds what is in its subcategories too.', 'searcio' ) }
 		>
@@ -272,7 +272,7 @@ const CategoryFilterCard = () => {
 					{ ...selectProps( orders, order, ( value ) => updateSetting( 'category_filter_order', value || 'shop' ) ) }
 				/>
 			</Stack>
-		</GroupCard>
+		</PlainSection>
 	);
 };
 
@@ -376,7 +376,7 @@ const PopularSearchesCard = ( { excluded, errors, onExcludedChange } ) => {
 	}, [ isLoading, settings.popular_searches ] );
 
 	return (
-		<GroupCard
+		<PlainSection
 			title={ __( 'Popular searches', 'searcio' ) }
 			description={ null === excluded
 				? __(
@@ -415,7 +415,7 @@ const PopularSearchesCard = ( { excluded, errors, onExcludedChange } ) => {
 					/>
 				) }
 			</Stack>
-		</GroupCard>
+		</PlainSection>
 	);
 };
 
@@ -436,7 +436,7 @@ const FeaturesCard = ( { features, errors, onChange } ) => {
 	const unavailable = __( 'Your plan does not include this.', 'searcio' );
 
 	return (
-		<GroupCard
+		<PlainSection
 			title={ __( 'AI & ranking', 'searcio' ) }
 			description={ __(
 				'Site-level switches that change how results are found and ordered. These are the same switches as in the Searcio panel.',
@@ -518,7 +518,7 @@ const FeaturesCard = ( { features, errors, onChange } ) => {
 					onCheckedChange={ ( enabled ) => onChange( 'personalization', Boolean( enabled ) ) }
 				/>
 			</Stack>
-		</GroupCard>
+		</PlainSection>
 	);
 };
 
@@ -568,7 +568,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 	}, [ ranking.excluded_terms ] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	return (
-		<GroupCard
+		<PlainSection
 			className="whsc-profit-ranking"
 			title={ __( 'Profitable products first', 'searcio' ) }
 			description={ __( 'Lifts products with a good margin among the results that match a search about equally well. A much better match keeps its place, pinned products keep the top, and products out of stock stay last. The same settings as in the Searcio dashboard.', 'searcio' ) }
@@ -720,7 +720,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 					</Text>
 				) }
 			</Stack>
-		</GroupCard>
+		</PlainSection>
 	);
 };
 
@@ -759,7 +759,7 @@ const MerchandisingCard = ( { rules, errors, languages, onChange } ) => {
 	];
 
 	return (
-		<GroupCard
+		<PlainSection
 			title={ __( 'Merchandising rules', 'searcio' ) }
 			description={ __(
 				'Curate the results of chosen searches. Every rule that matches a search applies, in order from the top: what any of them hides is hidden, the products an earlier rule pins come first, and the banner is the first one a matching rule has. A rule with an empty trigger matches every search.',
@@ -770,7 +770,7 @@ const MerchandisingCard = ( { rules, errors, languages, onChange } ) => {
 				{ rules.map( ( rule, index ) => (
 					// A rule holds five fields, so it is a card of its own: one
 					// level down from the card it is in.
-					<Card.Root className="whsc-card whsc-card--secondary whsc-merchandising-rule" key={ index }>
+					<Card.Root className="whsc-card whsc-card--dotted whsc-merchandising-rule" key={ index }>
 						<Card.Header className="whsc-card__header">
 							<Stack direction="row" gap="md" justify="space-between" align="center">
 								<Card.Title render={ <h4 /> }>
@@ -872,7 +872,7 @@ const MerchandisingCard = ( { rules, errors, languages, onChange } ) => {
 					</Button>
 				</Stack>
 			</Stack>
-		</GroupCard>
+		</PlainSection>
 	);
 };
 
@@ -898,7 +898,7 @@ const RedirectsCard = ( { rules, errors, languages, onChange } ) => {
 	];
 
 	return (
-		<GroupCard
+		<PlainSection
 			title={ __( 'Search redirects', 'searcio' ) }
 			description={ __(
 				'Send a search straight to a page instead of showing results. The term has to match exactly - capitalisation and surrounding spaces are ignored, but "black friday" will not fire on "black friday deals".',
@@ -942,7 +942,7 @@ const RedirectsCard = ( { rules, errors, languages, onChange } ) => {
 					</Button>
 				</Stack>
 			</Stack>
-		</GroupCard>
+		</PlainSection>
 	);
 };
 
@@ -1290,7 +1290,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Searchable fields & weights', 'searcio' ) }
 						description={ __(
 							'Which fields full-text search matches, and how much each one counts (1-100). A higher weight on "title" makes title matches outrank body-text matches, for example.',
@@ -1329,7 +1329,7 @@ const SearchConfigTab = () => {
 								</Button>
 							</Stack>
 						</Stack>
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},
@@ -1345,7 +1345,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Type boosts', 'searcio' ) }
 						description={ __(
 							'Ranking boost per content type (0.1-100). Above 1 ranks that type higher overall; below 1 ranks it lower. One row per content type currently enabled in Indexing.',
@@ -1413,7 +1413,7 @@ const SearchConfigTab = () => {
 								</Notice.Description>
 							</Notice.Root>
 						) }
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},
@@ -1429,7 +1429,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Facet fields', 'searcio' ) }
 						description={ __(
 							'Fields returned as facets on search results and allowed as filters. Click the field to browse every available field, or type to search.',
@@ -1514,7 +1514,7 @@ const SearchConfigTab = () => {
 								</Stack>
 							) }
 						</Stack>
-					</GroupCard>
+					</PlainSection>
 
 					<CategoryFilterCard />
 				</>
@@ -1532,7 +1532,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Suggest fields', 'searcio' ) }
 						description={ __(
 							'Fields queried for search-as-you-type suggestions. Defaults to "title" when left empty. Click to browse, or type to search.',
@@ -1555,7 +1555,7 @@ const SearchConfigTab = () => {
 								message={ unindexedSuggestMessage }
 							/>
 						</Stack>
-					</GroupCard>
+					</PlainSection>
 
 					<PopularSearchesCard
 						excluded={ config.excluded_popular_terms }
@@ -1577,7 +1577,7 @@ const SearchConfigTab = () => {
 			],
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Synonyms', 'searcio' ) }
 						description={ __(
 							'Treats words as interchangeable during search, even when the exact word a visitor types never appears in a result. For example, a line with "sneaker, trainer" means searching "sneaker" also matches results that only mention "trainer", and vice versa - useful for regional spelling or naming differences.',
@@ -1585,7 +1585,7 @@ const SearchConfigTab = () => {
 						) }
 					>
 						<SynonymsField synonyms={ config.synonyms } onChange={ ( groups ) => set( 'synonyms', groups ) } />
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},
@@ -1594,7 +1594,7 @@ const SearchConfigTab = () => {
 			label: __( 'Languages', 'searcio' ),
 			content: (
 				<>
-					<GroupCard
+					<PlainSection
 						title={ __( 'Languages', 'searcio' ) }
 						description={ catalog?.languages?.active
 							? ( null !== languageLimit
@@ -1645,7 +1645,7 @@ const SearchConfigTab = () => {
 								</Notice.Root>
 							) }
 						</Stack>
-					</GroupCard>
+					</PlainSection>
 				</>
 			),
 		},

@@ -380,7 +380,9 @@ const PostTypeCard = ({postType, sources, woo, block, onChange}) => {
 			defaultOpen={Boolean(block.enabled)}
 			className="whsc-card whsc-card--dotted whsc-post-type-card"
 		>
-			<CollapsibleCard.Header role="heading" aria-level={3}>{postType.label}</CollapsibleCard.Header>
+			<CollapsibleCard.Header role="heading" aria-level={3}>
+				<Text variant="heading-md">{postType.label}</Text>
+			</CollapsibleCard.Header>
 			<CollapsibleCard.Content className="whsc-post-type-card__content">
 				<Stack direction="column" gap="xl">
 					<CheckboxControl
