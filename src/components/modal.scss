@@ -3,11 +3,9 @@
 // Styles for the house modal. Everything here is a design token or a value the
 // design system names: no product hex codes, no pixel font sizes.
 //
-// @wordpress/theme removed the --wpds-elevation-* properties, so the shadow
-// comes from the SASS scale in @wordpress/base-styles. Modals are the documented
-// home of the *large* level: "components that confirm an action or require a
-// decision".
-@use "@wordpress/base-styles/variables" as wp-base;
+// The shadow is the *large* level, `--wpds-shadow-outer-lg`: the design system
+// documents it for "components that confirm actions or require decisions",
+// which is what a modal is.
 
 .searcio-modal__backdrop {
 	position: fixed;
@@ -29,7 +27,7 @@
 	// so nothing here shares a radius with its parent.
 	border-radius: var(--wpds-border-radius-lg);
 	background: var(--wpds-color-background-surface-neutral);
-	box-shadow: wp-base.$elevation-large;
+	box-shadow: var(--wpds-shadow-outer-lg);
 	transform-style: preserve-3d;
 	display: flex;
 	flex-direction: column;

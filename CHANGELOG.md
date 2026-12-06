@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The framework is updated to 1.13.0, and the WordPress packages the screens are built from move up with it (data views, the design system, the block editor). A release is now built and checked by the framework's own packaging, which holds the same files.
+- The framework is updated to 1.13.1, and the WordPress packages the screens are built from move up with it (data views, the design system, the block editor). The shadows of the settings cards and dialogs come from the design system's own tokens, which grow stronger on a darker background. A release is now built and checked by the framework's own packaging, which holds the same files.
 
 ## [1.5.1] - 2026-12-03
 
