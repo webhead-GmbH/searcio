@@ -6,7 +6,9 @@ import {
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components';
 import { Card, CheckboxControl, InputControl, Link, Notice, SelectControl, Stack, Text, TextareaControl } from '@wordpress/ui';
-import { styles as stylesIcon } from '@wordpress/icons';
+import { check, error as errorIcon, styles as stylesIcon } from '@wordpress/icons';
+import { useCopyToClipboard } from '@wordpress/compose';
+import { speak } from '@wordpress/a11y';
 import { __, _n, isRTL, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -26,6 +28,7 @@ import { Grid } from '../../../../components/Layout';
 import SectionList from '../../../../components/SectionList';
 import { showToast } from '../../../../toast';
 import { useAnnounce } from '../../../../utils/announce';
+import { useUnsavedChanges } from '../../unsavedChanges';
 import TabIntro from '../TabIntro';
 import {tabDocsUrl} from '../../docs';
 import GroupCard from '../GroupCard';
@@ -164,6 +167,9 @@ const PlacementTab = () => {
 		() => null !== placement && JSON.stringify( placement ) !== JSON.stringify( persisted ),
 		[ placement, persisted ]
 	);
+	const saveButtonRef = useRef( null );
+
+	useUnsavedChanges( 'placement', hasUnsavedChanges );
 
 	const set = ( key, value ) => setPlacement( ( current ) => ( { ...current, [ key ]: value } ) );
 	const setSearch = ( key, value ) => setPlacement( ( current ) => ( { ...current, search: { ...current.search, [ key ]: value } } ) );
@@ -313,6 +319,13 @@ const PlacementTab = () => {
 
 	const saveDisabled = isSaving || ! hasUnsavedChanges;
 	const saveLabel = isSaving ? __( 'Saving…', 'searcio' ) : __( 'Save placement', 'searcio' );
+
+	// "Try again" goes away with the notice it is in, so the focus moves to the
+	// Save button first rather than falling back to the page.
+	const retrySave = () => {
+		saveButtonRef.current?.focus();
+		onSave();
+	};
 
 	const lookCount = Object.keys( search.look || {} ).length;
 
@@ -915,6 +928,19 @@ const PlacementTab = () => {
 				) }
 			/>
 
+			{ /* A save that failed keeps every edit and says why at the top of the form. */ }
+			{ saveError && (
+				<Notice.Root intent="error">
+					<Notice.Description>{ saveError }</Notice.Description>
+					<Notice.Actions>
+						<Notice.ActionButton onClick={ retrySave }>
+							{ __( 'Try again', 'searcio' ) }
+						</Notice.ActionButton>
+					</Notice.Actions>
+					<Notice.CloseIconButton onClick={ () => setSaveError( null ) } />
+				</Notice.Root>
+			) }
+
 			{ /* Product rows show WooCommerce's products, which a site without it has none of. */ }
 			<SectionList
 				label={ __( 'Placement settings', 'searcio' ) }
@@ -934,18 +960,10 @@ const PlacementTab = () => {
 					isSaving,
 					disabled: saveDisabled,
 					label: saveLabel,
-					description: saveDescription,
 					error: saveError,
 					onDismissError: () => setSaveError( null ),
 				} }
 			/>
-
-			{ saveError && (
-				<Notice.Root intent="error">
-					<Notice.Description>{ saveError }</Notice.Description>
-					<Notice.CloseIconButton onClick={ () => setSaveError( null ) } />
-				</Notice.Root>
-			) }
 
 			<Stack direction="row" gap="md" align="center" wrap="wrap" className="whsc-save-bar">
 				<Button
@@ -953,11 +971,9 @@ const PlacementTab = () => {
 					accessibleWhenDisabled
 					variant="primary"
 					isBusy={ isSaving }
+					ref={ saveButtonRef }
 					disabled={ saveDisabled }
-					description={ saveDescription }
-					label={ saveLabel }
 					onClick={ onSave }
-					showTooltip={ !! saveDescription }
 				>
 					{ saveLabel }
 				</Button>

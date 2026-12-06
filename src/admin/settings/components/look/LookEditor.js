@@ -129,7 +129,7 @@ const GroupControls = ( { group, look, search, device, fonts, onChange, onReset 
  * @param {Function} props.onLookChange     ( id, value ) sets a setting of the look; `undefined` takes it away.
  * @param {Function} props.onGroupReset     ( group ) takes a part's settings away.
  * @param {*}        props.content          The search's other settings, for the Content tab.
- * @param {Object}   props.save             `{ onSave, isSaving, disabled, label, description, error, onDismissError }`.
+ * @param {Object}   props.save             `{ onSave, isSaving, disabled, label, error, onDismissError }`.
  */
 const LookEditor = ( { isOpen, onClose, catalog, placement, onLookChange, onGroupReset, content, save } ) => {
 	// An admin on a phone sees a phone's page first: a desktop's would be
@@ -196,6 +196,13 @@ const LookEditor = ( { isOpen, onClose, catalog, placement, onLookChange, onGrou
 	// The trigger is drawn on the page; every other part is in the window.
 	const openGroup = ( group ) => setView( 'trigger' === group.id ? 'trigger' : 'modal' );
 
+	// "Try again" goes away with the notice it is in, so the focus moves to the
+	// Save button first rather than falling back to the window.
+	const retrySave = () => {
+		saveButtonRef.current?.focus();
+		save.onSave();
+	};
+
 	return (
 		<Modal
 			isOpen={ isOpen }
@@ -208,6 +215,20 @@ const LookEditor = ( { isOpen, onClose, catalog, placement, onLookChange, onGrou
 		>
 			<div className="whsc-look-editor">
 				<div className="whsc-look-editor__panel">
+					{ /* A save that failed keeps every edit and says why at the top of the panel. */ }
+					{ save.error && (
+						<div className="whsc-look-editor__error">
+							<Notice.Root intent="error">
+								<Notice.Description>{ save.error }</Notice.Description>
+								<Notice.Actions>
+									<Notice.ActionButton onClick={ retrySave }>
+										{ __( 'Try again', 'searcio' ) }
+									</Notice.ActionButton>
+								</Notice.Actions>
+								<Notice.CloseIconButton onClick={ save.onDismissError } />
+							</Notice.Root>
+						</div>
+					) }
 					<Tabs.Root value={ tab } onValueChange={ ( value ) => setTab( value ) } className="whsc-look-editor__tabs">
 						<Tabs.List className="whsc-look-editor__tab-list">
 							<Tabs.Tab value="content">{ __( 'Content', 'searcio' ) }</Tabs.Tab>
@@ -282,31 +303,21 @@ const LookEditor = ( { isOpen, onClose, catalog, placement, onLookChange, onGrou
 						</Tabs.Panel>
 					</Tabs.Root>
 
-					<Stack direction="column" gap="sm" className="whsc-look-editor__footer">
-						{ save.error && (
-							<Notice.Root intent="error">
-								<Notice.Description>{ save.error }</Notice.Description>
-								<Notice.CloseIconButton onClick={ save.onDismissError } />
-							</Notice.Root>
-						) }
-						<Stack direction="row" gap="sm" align="center" wrap="wrap">
-							<Button
-								__next40pxDefaultSize
-								accessibleWhenDisabled
-								variant="primary"
-								isBusy={ save.isSaving }
-								disabled={ save.disabled }
-								description={ save.description }
-								label={ save.label }
-								showTooltip={ !! save.description }
-								onClick={ save.onSave }
-							>
-								{ save.label }
-							</Button>
-							<Button __next40pxDefaultSize variant="secondary" onClick={ onClose }>
-								{ __( 'Done', 'searcio' ) }
-							</Button>
-						</Stack>
+					<Stack direction="row" gap="sm" align="center" wrap="wrap" className="whsc-look-editor__footer">
+						<Button
+							__next40pxDefaultSize
+							accessibleWhenDisabled
+							variant="primary"
+							isBusy={ save.isSaving }
+							ref={ saveButtonRef }
+							disabled={ save.disabled }
+							onClick={ save.onSave }
+						>
+							{ save.label }
+						</Button>
+						<Button __next40pxDefaultSize variant="secondary" onClick={ onClose }>
+							{ __( 'Done', 'searcio' ) }
+						</Button>
 					</Stack>
 				</div>
 

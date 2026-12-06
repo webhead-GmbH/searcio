@@ -759,6 +759,11 @@
   padding: var(--wpds-dimension-padding-xs);
 }
 
+.whsc-look-editor__error {
+  flex: none;
+  padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-lg) 0;
+}
+
 .whsc-look-editor__footer {
   flex: none;
   padding: var(--wpds-dimension-padding-lg);
