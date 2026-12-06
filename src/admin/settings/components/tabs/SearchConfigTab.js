@@ -196,7 +196,7 @@ const fieldError = ( errors, key ) => {
 };
 
 /**
- * Why a save failed, for the notice beside the button: the fields that need
+ * Why a save failed, for the notice at the top of the form: the fields that need
  * attention say so under themselves, in the plugin's words, so the notice
  * does not repeat Searcio's.
  */
@@ -1083,7 +1083,7 @@ const SearchConfigTab = () => {
 	// though the two halves persist through different backends - the live
 	// `/search-config` PUT, and the plugin's own settings store for Popular
 	// Searches. Runs whichever half actually changed and reports once: a toast
-	// when all of it was stored, one notice beside the button when not.
+	// when all of it was stored, one notice at the top of the form when not.
 	const onSave = async () => {
 		setIsSaving( true );
 		setSaveError( null );
