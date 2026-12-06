@@ -40,17 +40,17 @@ msgstr "https://webhead.at"
 #: includes/Admin/Settings_Page.php:46
 #: includes/Admin/Settings_Page.php:167
 #: includes/Plugin.php:622
-#: src/admin/settings/components/SettingsPanel.js:273
+#: src/admin/settings/components/SettingsPanel.js:331
 msgid "Searcio"
 msgstr "Searcio"
 
 #: includes/Admin/Menu_Item.php:44
 #: includes/Elementor/Widgets/Search_Widget.php:162
 #: includes/Frontend/Frontend_Config.php:202
-#: src/admin/settings/components/tabs/PlacementTab.js:907
+#: src/admin/settings/components/tabs/PlacementTab.js:906
 #: src/frontend/search/components/SearchInput.js:33
-#: src/frontend/search/components/SearchModal.js:1897
-#: src/frontend/search/components/SearchModal.js:1929
+#: src/frontend/search/components/SearchModal.js:1900
+#: src/frontend/search/components/SearchModal.js:1932
 #: src/frontend/search/components/Trigger.js:27
 #: src/frontend/search/components/Trigger.js:44
 #: src/frontend/search/ui/SearchBox.js:47
@@ -76,7 +76,7 @@ msgid "Searcio: WooCommerce %1$s is below the supported minimum %2$s. Product in
 msgstr "Searcio: WooCommerce %1$s liegt unter dem unterstützten Mindestwert %2$s. Die Produktindexierung ist deaktiviert, bis WooCommerce aktualisiert wird; die Indexierung anderer Inhalte funktioniert weiterhin."
 
 #: includes/Compatibility/Woo_Compatibility.php:46
-#: src/admin/settings/components/tabs/IndexingTab.js:263
+#: src/admin/settings/components/tabs/IndexingTab.js:264
 msgid "(unknown)"
 msgstr "(unbekannt)"
 
@@ -147,7 +147,7 @@ msgid "A facet field. Defaults to \"categories\", which is how product categorie
 msgstr "Ein Facettenfeld. Standard ist \"categories\", so werden Produktkategorien indexiert."
 
 #: includes/Elementor/Widgets/Products_Widget.php:107
-#: src/admin/settings/components/tabs/SearchConfigTab.js:828
+#: src/admin/settings/components/tabs/SearchConfigTab.js:832
 #: src/blocks/products/edit.js:84
 msgid "Filter value"
 msgstr "Filterwert"
@@ -225,8 +225,8 @@ msgstr "Searcio-Suche"
 #: includes/Elementor/Widgets/Search_Widget.php:122
 #: includes/Elementor/Widgets/Search_Widget.php:376
 #: includes/Frontend/Look_Schema.php:103
-#: src/admin/settings/components/tabs/SearchConfigTab.js:793
-#: src/admin/settings/components/tabs/SyncHistory.js:225
+#: src/admin/settings/components/tabs/SearchConfigTab.js:797
+#: src/admin/settings/components/tabs/SyncHistory.js:231
 #: src/blocks/search/edit.js:198
 msgid "Trigger"
 msgstr "Trigger"
@@ -278,17 +278,17 @@ msgstr "Sprachsuche aktivieren"
 
 #: includes/Elementor/Widgets/Search_Widget.php:181
 #: includes/Elementor/Widgets/Search_Widget.php:314
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1246
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1266
 msgid "On"
 msgstr "Ein"
 
 #: includes/Elementor/Widgets/Search_Widget.php:182
 #: includes/Elementor/Widgets/Search_Widget.php:315
-#: src/admin/settings/components/tabs/PlacementTab.js:441
-#: src/admin/settings/components/tabs/PlacementTab.js:471
-#: src/admin/settings/components/tabs/PlacementTab.js:560
-#: src/admin/settings/components/tabs/PlacementTab.js:584
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1246
+#: src/admin/settings/components/tabs/PlacementTab.js:445
+#: src/admin/settings/components/tabs/PlacementTab.js:474
+#: src/admin/settings/components/tabs/PlacementTab.js:562
+#: src/admin/settings/components/tabs/PlacementTab.js:585
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1266
 msgid "Off"
 msgstr "Aus"
 
@@ -334,7 +334,7 @@ msgid "Hide"
 msgstr "Ausblenden"
 
 #: includes/Elementor/Widgets/Search_Widget.php:226
-#: src/admin/settings/components/tabs/PlacementTab.js:393
+#: src/admin/settings/components/tabs/PlacementTab.js:399
 #: src/blocks/search/edit.js:156
 msgid "Filter buttons in the bar"
 msgstr "Filter-Buttons in der Leiste"
@@ -345,8 +345,8 @@ msgid "How many filters get a button of their own under the search field, as far
 msgstr "Wie viele Filter unter dem Suchfeld einen eigenen Button bekommen, soweit sie Platz haben. Alle Filter stehen unter „Alle Filter“. Bei 0 erscheint nur „Alle Filter“."
 
 #: includes/Elementor/Widgets/Search_Widget.php:240
-#: src/frontend/search/components/SearchModal.js:1647
-#: src/frontend/search/components/SearchModal.js:1675
+#: src/frontend/search/components/SearchModal.js:1649
+#: src/frontend/search/components/SearchModal.js:1677
 msgid "Results"
 msgstr "Ergebnisse"
 
@@ -366,7 +366,7 @@ msgid "Newest"
 msgstr "Neueste"
 
 #: includes/Elementor/Widgets/Search_Widget.php:265
-#: src/admin/settings/components/tabs/IndexingTab.js:283
+#: src/admin/settings/components/tabs/IndexingTab.js:284
 #: src/blocks/search/edit.js:118
 #: src/utils/facets.js:111
 msgid "Featured"
@@ -453,7 +453,7 @@ msgid "All types"
 msgstr "Alle Typen"
 
 #: includes/Elementor/Widgets/Search_Widget.php:386
-#: src/admin/settings/components/tabs/PlacementTab.js:366
+#: src/admin/settings/components/tabs/PlacementTab.js:372
 msgid "Alignment"
 msgstr "Ausrichtung"
 
@@ -785,7 +785,7 @@ msgstr "Trennlinie"
 #: includes/Elementor/Widgets/Search_Widget.php:742
 #: includes/Frontend/Look_Schema.php:158
 #: includes/Widgets/Classic_Search_Widget.php:113
-#: src/admin/settings/components/tabs/PlacementTab.js:339
+#: src/admin/settings/components/tabs/PlacementTab.js:345
 #: src/admin/settings/components/tabs/PlacementTab.js:667
 #: src/admin/settings/components/tabs/PlacementTab.js:751
 #: src/blocks/search/edit.js:231
@@ -887,7 +887,7 @@ msgstr "Löschen-Schaltfläche"
 
 #: includes/Elementor/Widgets/Search_Widget.php:876
 #: includes/Frontend/Look_Schema.php:193
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1505
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1525
 #: src/blocks/search/edit.js:278
 msgid "Suggestions"
 msgstr "Vorschläge"
@@ -997,11 +997,11 @@ msgstr "Typografie \"Beliebt\""
 
 #: includes/Elementor/Widgets/Search_Widget.php:1008
 #: includes/Frontend/Look_Schema.php:246
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1402
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1422
 #: src/blocks/search/edit.js:316
 #: src/frontend/search/components/FilterBar.js:204
 #: src/frontend/search/components/FilterBar.js:228
-#: src/frontend/search/components/SearchModal.js:2187
+#: src/frontend/search/components/SearchModal.js:2190
 msgid "Filters"
 msgstr "Filter"
 
@@ -1100,7 +1100,7 @@ msgstr "Der Titel eines Filter-Panels und jedes Abschnitts von „Alle Filter“
 #: includes/Elementor/Widgets/Search_Widget.php:1121
 #: includes/Frontend/Look_Schema.php:397
 #: src/blocks/search/edit.js:353
-#: src/frontend/search/components/SearchModal.js:1943
+#: src/frontend/search/components/SearchModal.js:1946
 msgid "AI Assistant"
 msgstr "KI-Assistent"
 
@@ -1142,7 +1142,7 @@ msgstr "Radius des Nachrichtenfelds"
 
 #: includes/Elementor/Widgets/Search_Widget.php:1146
 #: includes/Frontend/Look_Schema.php:409
-#: src/admin/settings/components/tabs/SearchConfigTab.js:855
+#: src/admin/settings/components/tabs/SearchConfigTab.js:859
 #: src/blocks/search/edit.js:367
 msgid "Promotional banner"
 msgstr "Werbebanner"
@@ -1176,7 +1176,7 @@ msgstr "Antwortradius"
 
 #: includes/Elementor/Widgets/Search_Widget.php:1207
 #: includes/Frontend/Look_Schema.php:292
-#: src/admin/settings/components/tabs/PlacementTab.js:405
+#: src/admin/settings/components/tabs/PlacementTab.js:411
 #: src/blocks/search/edit.js:392
 msgid "Result cards"
 msgstr "Ergebniskarten"
@@ -1286,7 +1286,7 @@ msgstr "Typografie für Preiszusatz / \"ab\""
 
 #: includes/Elementor/Widgets/Search_Widget.php:1320
 #: includes/Frontend/Look_Schema.php:348
-#: src/admin/settings/components/tabs/IndexingTab.js:279
+#: src/admin/settings/components/tabs/IndexingTab.js:280
 #: src/utils/facets.js:108
 msgid "Stock status"
 msgstr "Lagerstatus"
@@ -1436,13 +1436,13 @@ msgid "Something else"
 msgstr "Etwas anderes"
 
 #: includes/Frontend/Frontend_Config.php:188
-#: src/frontend/search/components/SearchModal.js:1731
-#: src/frontend/search/components/SearchModal.js:2149
+#: src/frontend/search/components/SearchModal.js:1733
+#: src/frontend/search/components/SearchModal.js:2152
 msgid "No results found."
 msgstr "Keine Ergebnisse gefunden."
 
 #: includes/Frontend/Frontend_Config.php:189
-#: src/frontend/search/components/SearchModal.js:2134
+#: src/frontend/search/components/SearchModal.js:2137
 msgid "Searching…"
 msgstr "Suche läuft …"
 
@@ -1458,8 +1458,8 @@ msgid "Sale"
 msgstr "Sale"
 
 #: includes/Frontend/Frontend_Config.php:193
-#: src/frontend/search/components/SearchModal.js:818
-#: src/frontend/search/components/SearchModal.js:1449
+#: src/frontend/search/components/SearchModal.js:820
+#: src/frontend/search/components/SearchModal.js:1451
 msgid "Search is unavailable right now."
 msgstr "Die Suche ist derzeit nicht verfügbar."
 
@@ -1469,8 +1469,8 @@ msgid "Recent searches"
 msgstr "Letzte Suchanfragen"
 
 #: includes/Frontend/Frontend_Config.php:195
-#: src/admin/settings/components/tabs/SearchConfigTab.js:379
-#: src/admin/settings/components/tabs/SearchConfigTab.js:392
+#: src/admin/settings/components/tabs/SearchConfigTab.js:380
+#: src/admin/settings/components/tabs/SearchConfigTab.js:393
 #: src/frontend/search/components/Browse.js:118
 msgid "Popular searches"
 msgstr "Beliebte Suchanfragen"
@@ -1481,13 +1481,13 @@ msgid "Clear"
 msgstr "Löschen"
 
 #: includes/Frontend/Frontend_Config.php:197
-#: src/frontend/search/components/SearchModal.js:1972
-#: src/frontend/search/components/SearchModal.js:2026
+#: src/frontend/search/components/SearchModal.js:1975
+#: src/frontend/search/components/SearchModal.js:2029
 msgid "Close search"
 msgstr "Suche schließen"
 
 #: includes/Frontend/Frontend_Config.php:198
-#: src/frontend/search/components/SearchModal.js:2013
+#: src/frontend/search/components/SearchModal.js:2016
 msgid "Search by voice"
 msgstr "Per Sprache suchen"
 
@@ -1507,7 +1507,7 @@ msgid "This preview opens from the Placement tab of the Searcio settings."
 msgstr "Diese Vorschau öffnet sich im Tab \"Einbindung\" der Searcio-Einstellungen."
 
 #: includes/Frontend/Placement_Preview.php:110
-#: src/admin/settings/components/look/LookEditor.js:332
+#: src/admin/settings/components/look/LookEditor.js:344
 #: src/admin/settings/components/tabs/PlacementTab.js:702
 msgid "Preview"
 msgstr "Vorschau"
@@ -1525,7 +1525,7 @@ msgid "This row shows the products like the product being viewed, and this page 
 msgstr "Diese Zeile zeigt Produkte wie das angesehene Produkt, und diese Seite ist kein Produkt. Gib eine Produkt-ID ein oder platziere die Zeile in einer Produktvorlage."
 
 #: includes/Health/Health_Tests.php:94
-#: src/admin/settings/components/tabs/ConnectionTab.js:302
+#: src/admin/settings/components/tabs/ConnectionTab.js:304
 msgid "Searcio connection"
 msgstr "Searcio-Verbindung"
 
@@ -1700,7 +1700,7 @@ msgid "Post content"
 msgstr "Beitragsinhalt"
 
 #: includes/Indexing/Index_Config.php:673
-#: src/admin/settings/components/tabs/IndexingTab.js:33
+#: src/admin/settings/components/tabs/IndexingTab.js:34
 msgid "Excerpt"
 msgstr "Auszug"
 
@@ -1713,12 +1713,12 @@ msgid "Featured image"
 msgstr "Beitragsbild"
 
 #: includes/Indexing/Index_Config.php:685
-#: src/admin/settings/components/tabs/IndexingTab.js:31
+#: src/admin/settings/components/tabs/IndexingTab.js:32
 msgid "Published date"
 msgstr "Veröffentlichungsdatum"
 
 #: includes/Indexing/Index_Config.php:689
-#: src/admin/settings/components/tabs/IndexingTab.js:30
+#: src/admin/settings/components/tabs/IndexingTab.js:31
 msgid "Author"
 msgstr "Autor"
 
@@ -1811,7 +1811,7 @@ msgid "Invalid settings payload."
 msgstr "Ungültige Nutzdaten für die Einstellungen."
 
 #: includes/Routing/Settings_Endpoint.php:82
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:131
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:168
 msgid "That is not a search key: one starts with sk_ and has no spaces. Copy it again from the Searcio dashboard."
 msgstr "Das ist kein Search Key: Er beginnt mit sk_ und enthält keine Leerzeichen. Kopiere ihn erneut aus dem Searcio-Dashboard."
 
@@ -1819,7 +1819,7 @@ msgstr "Das ist kein Search Key: Er beginnt mit sk_ und enthält keine Leerzeich
 msgid "Enter 0 or more days to keep the sync history for. 0 keeps it forever."
 msgstr "Gib 0 oder mehr Tage ein, für die der Sync-Verlauf aufbewahrt wird. Bei 0 bleibt er für immer erhalten."
 
-#: includes/Routing/Settings_Endpoint.php:210
+#: includes/Settings/Plugin_Settings.php:468
 #: src/settings/store/provider.js:48
 #: src/settings/store/provider.js:89
 msgid "General"
@@ -1850,19 +1850,19 @@ msgstr "Nicht verbunden."
 msgid "No verification is in progress."
 msgstr "Es läuft gerade keine Überprüfung."
 
-#: includes/Settings/Plugin_Settings.php:453
+#: includes/Settings/Plugin_Settings.php:450
 msgid "Keep history for (days)"
 msgstr "Sync-Verlauf aufbewahren für (Tage)"
 
-#: includes/Settings/Plugin_Settings.php:454
+#: includes/Settings/Plugin_Settings.php:451
 msgid "How long finished sync runs are kept. Use 0 to keep them forever."
 msgstr "Wie lange abgeschlossene Sync-Läufe aufbewahrt werden. 0 verwenden, um sie dauerhaft zu behalten."
 
-#: includes/Settings/Plugin_Settings.php:457
+#: includes/Settings/Plugin_Settings.php:454
 msgid "Delete plugin data on uninstall"
 msgstr "Plugin-Daten bei Deinstallation löschen"
 
-#: includes/Settings/Plugin_Settings.php:458
+#: includes/Settings/Plugin_Settings.php:455
 msgid "When enabled, deleting this plugin also removes its settings, sync tables, and per-post sync metadata from this site. It never deletes documents already sent to Searcio."
 msgstr "Wenn aktiviert, entfernt das Löschen dieses Plugins auch dessen Einstellungen, Sync-Tabellen und Beitrags-Sync-Metadaten von dieser Website. Bereits an Searcio gesendete Dokumente werden dabei nie gelöscht."
 
@@ -1983,13 +1983,13 @@ msgid "The Searcio search: a magnifier or a search field."
 msgstr "Die Searcio-Suche: eine Lupe oder ein Suchfeld."
 
 #: includes/Widgets/Classic_Search_Widget.php:110
-#: src/admin/settings/components/tabs/PlacementTab.js:334
+#: src/admin/settings/components/tabs/PlacementTab.js:340
 #: src/admin/settings/components/tabs/PlacementTab.js:746
 msgid "Shown as"
 msgstr "Anzeige als"
 
 #: includes/Widgets/Classic_Search_Widget.php:114
-#: src/admin/settings/components/tabs/PlacementTab.js:338
+#: src/admin/settings/components/tabs/PlacementTab.js:344
 #: src/admin/settings/components/tabs/PlacementTab.js:635
 #: src/admin/settings/components/tabs/PlacementTab.js:667
 #: src/admin/settings/components/tabs/PlacementTab.js:750
@@ -1997,7 +1997,7 @@ msgid "Magnifier"
 msgstr "Lupe"
 
 #: includes/Widgets/Classic_Search_Widget.php:118
-#: src/admin/settings/components/tabs/PlacementTab.js:342
+#: src/admin/settings/components/tabs/PlacementTab.js:348
 #: src/admin/settings/components/tabs/PlacementTab.js:754
 #: src/blocks/search/edit.js:237
 msgid "Placeholder"
@@ -2128,7 +2128,7 @@ msgid "Bottom"
 msgstr "Unten"
 
 #: src/admin/settings/components/look/LookControl.js:129
-#: src/frontend/search/components/SearchModal.js:1842
+#: src/frontend/search/components/SearchModal.js:1844
 msgid "Reset"
 msgstr "Zurücksetzen"
 
@@ -2219,12 +2219,12 @@ msgid "Size"
 msgstr "Größe"
 
 #: src/admin/settings/components/look/LookControl.js:286
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1293
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1313
 msgid "Weight"
 msgstr "Gewichtung"
 
 #: src/admin/settings/components/look/LookControl.js:287
-#: src/admin/settings/components/look/LookEditor.js:213
+#: src/admin/settings/components/look/LookEditor.js:235
 msgid "Style"
 msgstr "Stil"
 
@@ -2256,75 +2256,75 @@ msgstr "Nichts hier gilt für die Suche, wie sie gerade angezeigt wird. Ändere 
 msgid "Reset this part"
 msgstr "Diesen Teil zurücksetzen"
 
-#: src/admin/settings/components/look/LookEditor.js:202
+#: src/admin/settings/components/look/LookEditor.js:210
 msgid "Look editor"
 msgstr "Aussehen-Editor"
 
-#: src/admin/settings/components/look/LookEditor.js:212
+#: src/admin/settings/components/look/LookEditor.js:234
 msgid "Content"
 msgstr "Inhalt"
 
-#: src/admin/settings/components/look/LookEditor.js:225
+#: src/admin/settings/components/look/LookEditor.js:247
 msgid "Pick a part of the search. A setting with a screen beside its name is set for the screen chosen above the preview."
 msgstr "Wähle einen Teil der Suche. Eine Einstellung mit einem Bildschirm neben ihrem Namen gilt für den Bildschirm, der über der Vorschau gewählt ist."
 
 #. translators: %d: number of style settings that are set.
-#: src/admin/settings/components/look/LookEditor.js:243
+#: src/admin/settings/components/look/LookEditor.js:265
 #, js-format
 msgid "%d set"
 msgid_plural "%d set"
 msgstr[0] "%d gesetzt"
 msgstr[1] "%d gesetzt"
 
-#: src/admin/settings/components/look/LookEditor.js:263
+#: src/admin/settings/components/look/LookEditor.js:285
 msgid "All parts"
 msgstr "Alle Teile"
 
-#: src/admin/settings/components/look/LookEditor.js:306
-#: src/components/Tour.js:290
-#: src/frontend/search/components/SearchModal.js:1813
+#: src/admin/settings/components/look/LookEditor.js:319
+#: src/components/Tour.js:294
+#: src/frontend/search/components/SearchModal.js:1815
 msgid "Done"
 msgstr "Fertig"
 
-#: src/admin/settings/components/look/LookEditor.js:318
+#: src/admin/settings/components/look/LookEditor.js:330
 msgid "Screen"
 msgstr "Bildschirm"
 
-#: src/admin/settings/components/look/LookEditor.js:322
+#: src/admin/settings/components/look/LookEditor.js:334
 msgid "Desktop"
 msgstr "Desktop"
 
-#: src/admin/settings/components/look/LookEditor.js:323
+#: src/admin/settings/components/look/LookEditor.js:335
 msgid "Tablet"
 msgstr "Tablet"
 
-#: src/admin/settings/components/look/LookEditor.js:324
+#: src/admin/settings/components/look/LookEditor.js:336
 msgid "Phone"
 msgstr "Smartphone"
 
-#: src/admin/settings/components/look/LookEditor.js:336
+#: src/admin/settings/components/look/LookEditor.js:348
 #: src/admin/settings/components/tabs/PlacementTab.js:706
 msgid "On the page"
 msgstr "Auf der Seite"
 
-#: src/admin/settings/components/look/LookEditor.js:337
+#: src/admin/settings/components/look/LookEditor.js:349
 #: src/admin/settings/components/tabs/PlacementTab.js:707
 msgid "Window open"
 msgstr "Fenster offen"
 
 #. translators: %s: reason the request failed, as reported by the REST API.
-#: src/admin/settings/components/look/LookEditor.js:347
+#: src/admin/settings/components/look/LookEditor.js:359
 #, js-format
 msgid "The preview could not show the last change: %s"
 msgstr "Die Vorschau konnte die letzte Änderung nicht zeigen: %s"
 
-#: src/admin/settings/components/look/LookEditor.js:364
+#: src/admin/settings/components/look/LookEditor.js:376
 #: src/admin/settings/components/tabs/PlacementTab.js:713
 msgid "Preview of the search on a page of the site"
 msgstr "Vorschau der Suche auf einer Seite der Website"
 
 #. translators: %d: width of the preview in pixels.
-#: src/admin/settings/components/look/LookEditor.js:377
+#: src/admin/settings/components/look/LookEditor.js:389
 #, js-format
 msgid "Drawn %dpx wide, in your theme's styles. Type in it to see results and filters."
 msgstr "In %d px Breite gezeichnet, in den Stilen deines Themes. Tippe darin, um Ergebnisse und Filter zu sehen."
@@ -2400,8 +2400,8 @@ msgid "Filter"
 msgstr "Filter"
 
 #: src/admin/settings/components/quiz/AnswerEditor.js:143
-#: src/admin/settings/components/tabs/IndexingTab.js:179
-#: src/admin/settings/components/tabs/SearchConfigTab.js:659
+#: src/admin/settings/components/tabs/IndexingTab.js:180
+#: src/admin/settings/components/tabs/SearchConfigTab.js:663
 msgid "Value"
 msgstr "Wert"
 
@@ -2430,7 +2430,7 @@ msgid "Range on"
 msgstr "Bereich für"
 
 #: src/admin/settings/components/quiz/AnswerEditor.js:193
-#: src/admin/settings/components/tabs/IndexingTab.js:233
+#: src/admin/settings/components/tabs/IndexingTab.js:234
 msgid "From"
 msgstr "Quelle"
 
@@ -2460,10 +2460,10 @@ msgstr "Gib dem Quiz einen Namen, etwa „Geschenkefinder“."
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:67
 #: src/admin/settings/components/quiz/quizApi.js:25
-#: src/admin/settings/components/quiz/QuizEditor.js:201
+#: src/admin/settings/components/quiz/QuizEditor.js:191
 #: src/admin/settings/components/quiz/QuizList.js:200
-#: src/admin/settings/components/tabs/SearchConfigTab.js:749
-#: src/admin/settings/components/tabs/SearchConfigTab.js:892
+#: src/admin/settings/components/tabs/SearchConfigTab.js:753
+#: src/admin/settings/components/tabs/SearchConfigTab.js:896
 msgid "Every language"
 msgstr "Alle Sprachen"
 
@@ -2475,9 +2475,9 @@ msgstr "Quiz hinzufügen"
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:78
 #: src/admin/settings/components/quiz/QuizList.js:269
-#: src/admin/settings/components/tabs/ConnectionTab.js:492
-#: src/admin/settings/components/tabs/SyncHistory.js:295
-#: src/admin/settings/components/tabs/SyncHistory.js:400
+#: src/admin/settings/components/tabs/ConnectionTab.js:494
+#: src/admin/settings/components/tabs/SyncHistory.js:301
+#: src/admin/settings/components/tabs/SyncHistory.js:406
 #: src/admin/settings/components/tabs/SyncTab.js:390
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -2491,25 +2491,25 @@ msgid "Add the quiz"
 msgstr "Quiz hinzufügen"
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:105
-#: src/admin/settings/components/quiz/QuizEditor.js:269
+#: src/admin/settings/components/quiz/QuizEditor.js:258
 msgid "Name"
 msgstr "Name"
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:106
-#: src/admin/settings/components/quiz/QuizEditor.js:270
+#: src/admin/settings/components/quiz/QuizEditor.js:259
 msgid "Shoppers see it when a site has more than one quiz to choose from."
 msgstr "Kunden sehen ihn, wenn eine Website mehr als ein Quiz zur Auswahl hat."
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:119
-#: src/admin/settings/components/quiz/QuizEditor.js:276
+#: src/admin/settings/components/quiz/QuizEditor.js:265
 #: src/admin/settings/components/quiz/QuizList.js:196
-#: src/admin/settings/components/tabs/SearchConfigTab.js:810
-#: src/admin/settings/components/tabs/SearchConfigTab.js:926
+#: src/admin/settings/components/tabs/SearchConfigTab.js:814
+#: src/admin/settings/components/tabs/SearchConfigTab.js:930
 msgid "Language"
 msgstr "Sprache"
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:120
-#: src/admin/settings/components/quiz/QuizEditor.js:277
+#: src/admin/settings/components/quiz/QuizEditor.js:266
 msgid "The quiz is offered only on pages in this language."
 msgstr "Das Quiz wird nur auf Seiten in dieser Sprache angeboten."
 
@@ -2603,101 +2603,99 @@ msgstr "Entwurf"
 msgid "The request to Searcio failed. Try again."
 msgstr "Die Anfrage an Searcio ist fehlgeschlagen. Versuche es noch einmal."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:169
+#: src/admin/settings/components/quiz/QuizEditor.js:159
 #: src/admin/settings/components/quiz/QuizList.js:157
 msgid "The quiz is in the product finder."
 msgstr "Das Quiz ist im Produktfinder."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:171
+#: src/admin/settings/components/quiz/QuizEditor.js:161
 #: src/admin/settings/components/quiz/QuizList.js:157
 msgid "The quiz is a draft again."
 msgstr "Das Quiz ist wieder ein Entwurf."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:173
+#: src/admin/settings/components/quiz/QuizEditor.js:163
 msgid "Quiz saved."
 msgstr "Quiz gespeichert."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:210
-#: src/admin/settings/components/quiz/QuizEditor.js:342
+#: src/admin/settings/components/quiz/QuizEditor.js:200
+#: src/admin/settings/components/quiz/QuizEditor.js:331
 msgid "All quizzes"
 msgstr "Alle Quizze"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:214
+#: src/admin/settings/components/quiz/QuizEditor.js:204
 msgid "The quiz could not be loaded."
 msgstr "Das Quiz konnte nicht geladen werden."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:218
+#: src/admin/settings/components/look/LookEditor.js:225
+#: src/admin/settings/components/quiz/QuizEditor.js:208
+#: src/admin/settings/components/quiz/QuizEditor.js:400
 #: src/admin/settings/components/quiz/QuizList.js:345
-#: src/admin/settings/components/SettingsPanel.js:309
-#: src/admin/settings/components/tabs/IndexingTab.js:667
+#: src/admin/settings/components/SettingsPanel.js:317
+#: src/admin/settings/components/SettingsPanel.js:367
+#: src/admin/settings/components/tabs/IndexingTab.js:668
+#: src/admin/settings/components/tabs/IndexingTab.js:714
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:157
 #: src/admin/settings/components/tabs/PlacementTab.js:262
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1205
+#: src/admin/settings/components/tabs/PlacementTab.js:937
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1225
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1735
 #: src/frontend/search/components/AiAssistant.js:377
 msgid "Try again"
 msgstr "Erneut versuchen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:228
+#: src/admin/settings/components/quiz/QuizEditor.js:218
 msgid "Loading the quiz"
 msgstr "Quiz wird geladen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:240
-#: src/admin/settings/components/SettingsPanel.js:263
-#: src/admin/settings/components/tabs/IndexingTab.js:680
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:110
-#: src/admin/settings/components/tabs/PlacementTab.js:322
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1217
-msgid "No unsaved changes."
-msgstr "Keine ungespeicherten Änderungen."
-
-#: src/admin/settings/components/quiz/QuizEditor.js:247
-#: src/admin/settings/components/quiz/QuizEditor.js:260
+#: src/admin/settings/components/quiz/QuizEditor.js:236
+#: src/admin/settings/components/quiz/QuizEditor.js:249
 #: src/admin/settings/components/quiz/QuizList.js:170
 msgid "Quiz"
 msgstr "Quiz"
 
 #. translators: %d: number of questions.
-#: src/admin/settings/components/quiz/QuizEditor.js:253
+#: src/admin/settings/components/quiz/QuizEditor.js:242
 #, js-format
 msgid "%d question"
 msgid_plural "%d questions"
 msgstr[0] "%d Frage"
 msgstr[1] "%d Fragen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:263
+#: src/admin/settings/components/quiz/QuizEditor.js:252
 msgid "Published: shoppers can take it in the product finder."
 msgstr "Veröffentlicht: Kunden können es im Produktfinder machen."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:264
+#: src/admin/settings/components/quiz/QuizEditor.js:253
 msgid "A draft: shoppers do not see it until it is published."
 msgstr "Ein Entwurf: Kunden sehen es erst, wenn es veröffentlicht ist."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:290
+#: src/admin/settings/components/quiz/QuizEditor.js:279
 msgid "No answers yet"
 msgstr "Noch keine Antworten"
 
 #. translators: %d: number of answers.
-#: src/admin/settings/components/quiz/QuizEditor.js:293
+#: src/admin/settings/components/quiz/QuizEditor.js:282
 #, js-format
 msgid "%d answer"
 msgid_plural "%d answers"
 msgstr[0] "%d Antwort"
 msgstr[1] "%d Antworten"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:296
+#: src/admin/settings/components/quiz/QuizEditor.js:285
 msgid "No answer leads here"
 msgstr "Keine Antwort führt hierher"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:317
+#: src/admin/settings/components/quiz/QuizEditor.js:306
 #: src/admin/settings/components/quiz/QuizEndings.js:52
 msgid "Where the quiz ends"
 msgstr "Wo das Quiz endet"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:319
+#: src/admin/settings/components/quiz/QuizEditor.js:308
 msgid "Not checked yet"
 msgstr "Noch nicht geprüft"
 
 #. translators: %d: number of endings.
-#: src/admin/settings/components/quiz/QuizEditor.js:321
+#: src/admin/settings/components/quiz/QuizEditor.js:310
 #, js-format
 msgid "%d ending"
 msgid_plural "%d endings"
@@ -2705,95 +2703,98 @@ msgstr[0] "%d Ende"
 msgstr[1] "%d Enden"
 
 #. translators: %d: number of endings that show no products.
-#: src/admin/settings/components/quiz/QuizEditor.js:327
+#: src/admin/settings/components/quiz/QuizEditor.js:316
 #, js-format
 msgid "%d without products"
 msgid_plural "%d without products"
 msgstr[0] "%d ohne Produkte"
 msgstr[1] "%d ohne Produkte"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:331
+#: src/admin/settings/components/quiz/QuizEditor.js:320
 msgid "Changed since the check"
 msgstr "Seit der Prüfung geändert"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:345
+#: src/admin/settings/components/quiz/QuizEditor.js:334
 #: src/admin/settings/components/quiz/QuizList.js:176
 msgid "(no name)"
 msgstr "(ohne Namen)"
 
 #. translators: %d: the most questions a quiz can have.
-#: src/admin/settings/components/quiz/QuizEditor.js:358
+#: src/admin/settings/components/quiz/QuizEditor.js:347
 #, js-format
 msgid "A quiz has at most %d questions."
 msgstr "Ein Quiz hat höchstens %d Fragen."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:365
+#: src/admin/settings/components/quiz/QuizEditor.js:354
 msgid "Add a question"
 msgstr "Frage hinzufügen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:377
-#: src/admin/settings/components/tabs/IndexingTab.js:677
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:107
+#: src/admin/settings/components/quiz/QuizEditor.js:368
+#: src/admin/settings/components/tabs/IndexingTab.js:688
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:127
 #: src/admin/settings/components/tabs/PlacementTab.js:321
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1214
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1237
 msgid "Saving…"
 msgstr "Wird gespeichert …"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:377
+#: src/admin/settings/components/quiz/QuizEditor.js:368
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:381
+#: src/admin/settings/components/quiz/QuizEditor.js:372
 #: src/admin/settings/components/quiz/QuizList.js:239
 msgid "Make a draft"
 msgstr "Zum Entwurf machen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:385
+#: src/admin/settings/components/quiz/QuizEditor.js:376
 #: src/admin/settings/components/quiz/QuizList.js:233
 msgid "Publish"
 msgstr "Veröffentlichen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:393
+#: src/admin/settings/components/quiz/QuizEditor.js:384
 msgid "The quiz could not be saved."
 msgstr "Das Quiz konnte nicht gespeichert werden."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:405
+#: src/admin/settings/components/quiz/QuizEditor.js:407
 msgid "Quiz sections"
 msgstr "Bereiche des Quiz"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:417
+#: src/admin/settings/components/quiz/QuizEditor.js:419
 msgid "Publish with endings that show no products?"
 msgstr "Mit Enden ohne Produkte veröffentlichen?"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:421
+#: src/admin/settings/components/quiz/QuizEditor.js:423
 msgid "Review the endings"
 msgstr "Enden ansehen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:426
+#: src/admin/settings/components/quiz/QuizEditor.js:428
 msgid "Publish anyway"
 msgstr "Trotzdem veröffentlichen"
 
 #. translators: %d: number of endings that show no products.
-#: src/admin/settings/components/quiz/QuizEditor.js:435
+#: src/admin/settings/components/quiz/QuizEditor.js:437
 #, js-format
 msgid "%d way through the quiz ends on no products, and a shopper who takes it sees nothing."
 msgid_plural "%d ways through the quiz end on no products, and a shopper who takes one sees nothing."
 msgstr[0] "%d Weg durch das Quiz endet ohne Produkte, und wer ihn geht, sieht nichts."
 msgstr[1] "%d Wege durch das Quiz enden ohne Produkte, und wer einen davon geht, sieht nichts."
 
-#: src/admin/settings/components/quiz/QuizEditor.js:451
+#: src/admin/settings/components/quiz/QuizEditor.js:453
+#: src/admin/settings/components/SettingsPanel.js:494
 msgid "Leave without saving?"
 msgstr "Ohne Speichern verlassen?"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:457
+#: src/admin/settings/components/quiz/QuizEditor.js:459
+#: src/admin/settings/components/SettingsPanel.js:500
 msgid "Keep editing"
 msgstr "Weiter bearbeiten"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:458
+#: src/admin/settings/components/quiz/QuizEditor.js:460
+#: src/admin/settings/components/SettingsPanel.js:502
 msgid "Leave without saving"
 msgstr "Ohne Speichern verlassen"
 
-#: src/admin/settings/components/quiz/QuizEditor.js:461
+#: src/admin/settings/components/quiz/QuizEditor.js:463
 msgid "The changes to this quiz since it was last saved are lost."
 msgstr "Die Änderungen an diesem Quiz seit dem letzten Speichern gehen verloren."
 
@@ -2853,8 +2854,8 @@ msgstr "Nur die ersten Enden sind aufgeführt."
 
 #: src/admin/settings/components/quiz/QuizList.js:182
 #: src/admin/settings/components/quiz/QuizList.js:183
-#: src/admin/settings/components/tabs/SyncHistory.js:212
-#: src/admin/settings/components/tabs/SyncHistory.js:213
+#: src/admin/settings/components/tabs/SyncHistory.js:218
+#: src/admin/settings/components/tabs/SyncHistory.js:219
 msgid "Status"
 msgstr "Status"
 
@@ -2873,7 +2874,7 @@ msgid "Edit"
 msgstr "Bearbeiten"
 
 #: src/admin/settings/components/quiz/QuizList.js:245
-#: src/admin/settings/components/tabs/SyncHistory.js:270
+#: src/admin/settings/components/tabs/SyncHistory.js:276
 msgid "Delete"
 msgstr "Löschen"
 
@@ -2896,7 +2897,7 @@ msgid "A quiz could not be deleted. Try again."
 msgstr "Ein Quiz konnte nicht gelöscht werden. Versuche es noch einmal."
 
 #: src/admin/settings/components/quiz/QuizList.js:293
-#: src/admin/settings/components/tabs/SyncHistory.js:314
+#: src/admin/settings/components/tabs/SyncHistory.js:320
 msgid "Delete permanently"
 msgstr "Endgültig löschen"
 
@@ -2928,71 +2929,71 @@ msgstr "Noch keine Quizze"
 msgid "A quiz asks shoppers a few questions and shows the products that fit their answers."
 msgstr "Ein Quiz stellt Kunden ein paar Fragen und zeigt die Produkte, die zu ihren Antworten passen."
 
-#: src/admin/settings/components/SettingsPanel.js:108
+#: src/admin/settings/components/SettingsPanel.js:115
 msgid "Guided tour"
 msgstr "Geführte Tour"
 
-#: src/admin/settings/components/SettingsPanel.js:116
+#: src/admin/settings/components/SettingsPanel.js:123
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: src/admin/settings/components/SettingsPanel.js:147
+#: src/admin/settings/components/SettingsPanel.js:154
 #: src/admin/settings/components/tabs/SyncTab.js:227
 msgid "Sync"
 msgstr "Synchronisierung"
 
-#: src/admin/settings/components/SettingsPanel.js:152
+#: src/admin/settings/components/SettingsPanel.js:159
 msgid "Indexing"
 msgstr "Indexierung"
 
-#: src/admin/settings/components/SettingsPanel.js:156
+#: src/admin/settings/components/SettingsPanel.js:163
 msgid "Search Config"
 msgstr "Sucheinstellungen"
 
-#: src/admin/settings/components/SettingsPanel.js:160
+#: src/admin/settings/components/SettingsPanel.js:167
 #: src/admin/settings/components/tabs/QuizzesTab.js:65
-#: src/frontend/search/components/SearchModal.js:1958
+#: src/frontend/search/components/SearchModal.js:1961
 msgid "Product finder"
 msgstr "Produktfinder"
 
-#: src/admin/settings/components/SettingsPanel.js:164
-#: src/admin/settings/components/tabs/PlacementTab.js:924
+#: src/admin/settings/components/SettingsPanel.js:171
+#: src/admin/settings/components/tabs/PlacementTab.js:923
 msgid "Placement"
 msgstr "Einbindung"
 
-#: src/admin/settings/components/SettingsPanel.js:168
+#: src/admin/settings/components/SettingsPanel.js:175
 msgid "Connection"
 msgstr "Verbindung"
 
 #. translators: %s: reason the settings request failed.
-#: src/admin/settings/components/SettingsPanel.js:213
-#: src/admin/settings/components/SettingsPanel.js:303
+#: src/admin/settings/components/SettingsPanel.js:220
+#: src/admin/settings/components/SettingsPanel.js:361
 #, js-format
 msgid "The settings could not be loaded: %s"
 msgstr "Die Einstellungen konnten nicht geladen werden: %s"
 
 #. translators: %s: reason the settings could not be saved, as reported by the REST API.
-#: src/admin/settings/components/SettingsPanel.js:218
-#: src/admin/settings/components/SettingsPanel.js:425
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:116
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:176
+#: src/admin/settings/components/SettingsPanel.js:225
+#: src/admin/settings/components/SettingsPanel.js:311
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:133
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:151
 #, js-format
 msgid "The settings could not be saved: %s"
 msgstr "Die Einstellungen konnten nicht gespeichert werden: %s"
 
-#: src/admin/settings/components/SettingsPanel.js:255
+#: src/admin/settings/components/SettingsPanel.js:285
 msgid "Settings saved successfully."
 msgstr "Einstellungen erfolgreich gespeichert."
 
-#: src/admin/settings/components/SettingsPanel.js:260
+#: src/admin/settings/components/SettingsPanel.js:300
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
-#: src/admin/settings/components/SettingsPanel.js:261
+#: src/admin/settings/components/SettingsPanel.js:301
 msgid "Save Settings"
 msgstr "Einstellungen speichern"
 
-#: src/admin/settings/components/SettingsPanel.js:274
+#: src/admin/settings/components/SettingsPanel.js:332
 msgid "Configure the plugin settings from one shared admin surface."
 msgstr "Konfiguriere die Plugin-Einstellungen an einer zentralen Stelle im Adminbereich."
 
@@ -3029,17 +3030,17 @@ msgid "Clear cache"
 msgstr "Cache leeren"
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:20
-#: src/admin/settings/components/tabs/ConnectionTab.js:401
+#: src/admin/settings/components/tabs/ConnectionTab.js:403
 msgid "Terms of Service"
 msgstr "Nutzungsbedingungen"
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:21
-#: src/admin/settings/components/tabs/ConnectionTab.js:402
+#: src/admin/settings/components/tabs/ConnectionTab.js:404
 msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:22
-#: src/admin/settings/components/tabs/ConnectionTab.js:414
+#: src/admin/settings/components/tabs/ConnectionTab.js:416
 msgid "Data Processing Agreement"
 msgstr "Auftragsverarbeitungsvertrag"
 
@@ -3097,13 +3098,13 @@ msgstr "Die Verbindungsanfrage ist fehlgeschlagen."
 
 #: src/admin/settings/components/tabs/ConnectionTab.js:98
 #: src/admin/settings/components/tabs/ConnectionTab.js:143
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:92
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:102
 msgid "The test request failed."
 msgstr "Die Testanfrage ist fehlgeschlagen."
 
 #. translators: %s: the email address a confirmation link was sent to.
 #: src/admin/settings/components/tabs/ConnectionTab.js:153
-#: src/admin/settings/components/tabs/ConnectionTab.js:356
+#: src/admin/settings/components/tabs/ConnectionTab.js:358
 #, js-format
 msgid "An account already exists for %s. Check that inbox for a confirmation link, finish connecting on the Searcio dashboard, then paste the resulting keys below."
 msgstr "Für %s gibt es bereits ein Konto. Sieh in diesem Postfach nach dem Bestätigungslink, schließe die Verbindung im Searcio-Dashboard ab und füge dann die erhaltenen Schlüssel unten ein."
@@ -3124,85 +3125,85 @@ msgstr "Wird verbunden …"
 msgid "Connect to Searcio"
 msgstr "Mit Searcio verbinden"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:290
+#: src/admin/settings/components/tabs/ConnectionTab.js:291
 msgid "Advanced: manual key entry / rotate keys"
 msgstr "Erweitert: Schlüssel manuell eingeben / erneuern"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:291
+#: src/admin/settings/components/tabs/ConnectionTab.js:292
 msgid "Advanced: manual key entry"
 msgstr "Erweitert: Schlüssel manuell eingeben"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:304
+#: src/admin/settings/components/tabs/ConnectionTab.js:306
 msgid "Connect this site to Searcio to start syncing content and enable search."
 msgstr "Verbinde diese Website mit Searcio, um Inhalte zu synchronisieren und die Suche zu aktivieren."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:343
+#: src/admin/settings/components/tabs/ConnectionTab.js:345
 msgid "Disconnect"
 msgstr "Trennen"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:384
+#: src/admin/settings/components/tabs/ConnectionTab.js:386
 msgid "Accept the Terms of Service and Privacy Policy to continue."
 msgstr "Akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung, um fortzufahren."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:397
+#: src/admin/settings/components/tabs/ConnectionTab.js:399
 msgid "I accept the Terms of Service and Privacy Policy (required)"
 msgstr "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung (erforderlich)"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:410
+#: src/admin/settings/components/tabs/ConnectionTab.js:412
 msgid "I accept the Data Processing Agreement (optional)"
 msgstr "Ich akzeptiere den Auftragsverarbeitungsvertrag (optional)"
 
 #. translators: %s: the email address used to connect.
-#: src/admin/settings/components/tabs/ConnectionTab.js:427
+#: src/admin/settings/components/tabs/ConnectionTab.js:429
 #, js-format
 msgid "You'll connect using %s. A new Searcio account is created if it doesn't have one yet; otherwise this site connects to its existing account."
 msgstr "Du verbindest dich mit %s. Gibt es dafür noch kein Searcio-Konto, wird ein neues erstellt; andernfalls wird diese Website mit dem vorhandenen Konto verbunden."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:430
+#: src/admin/settings/components/tabs/ConnectionTab.js:432
 msgid "An admin email is required to connect."
 msgstr "Für die Verbindung ist eine Admin-E-Mail-Adresse erforderlich."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:442
+#: src/admin/settings/components/tabs/ConnectionTab.js:444
 msgid "Use the default email instead"
 msgstr "Stattdessen die Standard-E-Mail-Adresse verwenden"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:443
+#: src/admin/settings/components/tabs/ConnectionTab.js:445
 msgid "Not this email?"
 msgstr "Nicht diese E-Mail-Adresse?"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:455
+#: src/admin/settings/components/tabs/ConnectionTab.js:457
 msgid "Email"
 msgstr "E-Mail"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:460
+#: src/admin/settings/components/tabs/ConnectionTab.js:462
 msgid "Your name (optional)"
 msgstr "Dein Name (optional)"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:465
+#: src/admin/settings/components/tabs/ConnectionTab.js:467
 msgid "Company name (optional)"
 msgstr "Firmenname (optional)"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:466
+#: src/admin/settings/components/tabs/ConnectionTab.js:468
 msgid "Used as the Searcio account name."
 msgstr "Wird als Name des Searcio-Kontos verwendet."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:485
+#: src/admin/settings/components/tabs/ConnectionTab.js:487
 msgid "Disconnect from Searcio?"
 msgstr "Verbindung zu Searcio trennen?"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:497
+#: src/admin/settings/components/tabs/ConnectionTab.js:499
 msgid "Skip and disconnect"
 msgstr "Überspringen und trennen"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:504
+#: src/admin/settings/components/tabs/ConnectionTab.js:506
 msgid "Send and disconnect"
 msgstr "Senden und trennen"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:514
+#: src/admin/settings/components/tabs/ConnectionTab.js:516
 msgid "This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted."
 msgstr "Dadurch wird die Website aus Searcio entfernt und ihr Suchindex dort endgültig gelöscht. Der Shop verwendet wieder die eigene Suche von WordPress, bis du dich erneut verbindest und eine Synchronisierung ausführst. In WordPress wird nichts gelöscht."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:520
+#: src/admin/settings/components/tabs/ConnectionTab.js:522
 msgid "If you have a moment, tell us why you are disconnecting Searcio."
 msgstr "Wenn du einen Moment Zeit hast: Warum trennst du Searcio?"
 
@@ -3262,131 +3263,131 @@ msgstr "Verbinde diese Website mit Searcio, um das einzuschalten."
 msgid "Loading the indexing configuration"
 msgstr "Indexierungskonfiguration wird geladen"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:24
-#: src/admin/settings/components/tabs/IndexingTab.js:83
+#: src/admin/settings/components/tabs/IndexingTab.js:25
+#: src/admin/settings/components/tabs/IndexingTab.js:84
 msgid "Custom field"
 msgstr "Custom Field"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:25
-#: src/admin/settings/components/tabs/IndexingTab.js:192
+#: src/admin/settings/components/tabs/IndexingTab.js:26
+#: src/admin/settings/components/tabs/IndexingTab.js:193
 msgid "Taxonomy"
 msgstr "Taxonomie"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:26
+#: src/admin/settings/components/tabs/IndexingTab.js:27
 msgid "Built-in field"
 msgstr "Integriertes Feld"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:32
+#: src/admin/settings/components/tabs/IndexingTab.js:33
 msgid "Modified date"
 msgstr "Änderungsdatum"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:34
+#: src/admin/settings/components/tabs/IndexingTab.js:35
 msgid "Slug"
 msgstr "Titelform"
 
 #. translators: %s: taxonomy label.
-#: src/admin/settings/components/tabs/IndexingTab.js:77
+#: src/admin/settings/components/tabs/IndexingTab.js:78
 #, js-format
 msgid "Taxonomy: %s"
 msgstr "Taxonomie: %s"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:86
+#: src/admin/settings/components/tabs/IndexingTab.js:87
 msgid "- Do not send -"
 msgstr "- Nicht senden -"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:150
-#: src/admin/settings/components/tabs/IndexingTab.js:212
+#: src/admin/settings/components/tabs/IndexingTab.js:151
+#: src/admin/settings/components/tabs/IndexingTab.js:213
 msgid "Meta key"
 msgstr "Meta-Schlüssel"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:153
-#: src/admin/settings/components/tabs/IndexingTab.js:216
+#: src/admin/settings/components/tabs/IndexingTab.js:154
+#: src/admin/settings/components/tabs/IndexingTab.js:217
 msgid "A key that starts with \"_\" belongs to WordPress or a plugin, and is not sent."
 msgstr "Ein Schlüssel, der mit \"_\" beginnt, gehört zu WordPress oder einem Plugin und wird nicht gesendet."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:181
-#: src/admin/settings/components/tabs/IndexingTab.js:195
+#: src/admin/settings/components/tabs/IndexingTab.js:182
+#: src/admin/settings/components/tabs/IndexingTab.js:196
 msgid "- Select -"
 msgstr "- Auswählen -"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:211
+#: src/admin/settings/components/tabs/IndexingTab.js:212
 msgid "Taxonomy slug"
 msgstr "Taxonomie-Slug"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:227
+#: src/admin/settings/components/tabs/IndexingTab.js:228
 msgid "Send as"
 msgstr "Senden als"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:237
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1299
+#: src/admin/settings/components/tabs/IndexingTab.js:238
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1319
 msgid "Remove field"
 msgstr "Feld entfernen"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:247
+#: src/admin/settings/components/tabs/IndexingTab.js:248
 msgid "Activate WooCommerce to index product data."
 msgstr "Aktiviere WooCommerce, um Produktdaten zu indexieren."
 
 #. translators: 1: current version, 2: minimum version.
-#: src/admin/settings/components/tabs/IndexingTab.js:259
+#: src/admin/settings/components/tabs/IndexingTab.js:260
 #, js-format
 msgid "WooCommerce %1$s is below the supported minimum %2$s. Product fields are disabled until WooCommerce is updated."
 msgstr "WooCommerce %1$s liegt unter dem unterstützten Mindestwert %2$s. Produktfelder sind deaktiviert, bis WooCommerce aktualisiert wird."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:275
+#: src/admin/settings/components/tabs/IndexingTab.js:276
 #: src/utils/facets.js:118
 msgid "Price"
 msgstr "Preis"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:276
+#: src/admin/settings/components/tabs/IndexingTab.js:277
 msgid "Regular & sale price"
 msgstr "Regulärer Preis & Angebotspreis"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:277
+#: src/admin/settings/components/tabs/IndexingTab.js:278
 #: src/utils/facets.js:116
 msgid "SKU"
 msgstr "Artikelnummer"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:278
+#: src/admin/settings/components/tabs/IndexingTab.js:279
 msgid "Variation SKUs"
 msgstr "Artikelnummern der Varianten"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:280
+#: src/admin/settings/components/tabs/IndexingTab.js:281
 #: src/utils/facets.js:103
 #: src/utils/facets.js:105
 msgid "Categories"
 msgstr "Kategorien"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:281
+#: src/admin/settings/components/tabs/IndexingTab.js:282
 #: src/utils/facets.js:106
 msgid "Tags"
 msgstr "Schlagwörter"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:282
+#: src/admin/settings/components/tabs/IndexingTab.js:283
 #: src/utils/facets.js:107
 msgid "Brands"
 msgstr "Marken"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:284
+#: src/admin/settings/components/tabs/IndexingTab.js:285
 msgid "Average rating"
 msgstr "Durchschnittliche Bewertung"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:285
+#: src/admin/settings/components/tabs/IndexingTab.js:286
 msgid "Review count"
 msgstr "Anzahl der Bewertungen"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:288
+#: src/admin/settings/components/tabs/IndexingTab.js:289
 msgid "Product-specific attributes"
 msgstr "Produktspezifische Attribute"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:291
+#: src/admin/settings/components/tabs/IndexingTab.js:292
 msgid "Purchase price, for profit ranking"
 msgstr "Einkaufspreis, für das Gewinn-Ranking"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:305
+#: src/admin/settings/components/tabs/IndexingTab.js:306
 msgid "Product details"
 msgstr "Produktdetails"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:306
+#: src/admin/settings/components/tabs/IndexingTab.js:307
 msgid "Pick which WooCommerce data to send. Variable products are indexed once (as the parent) with a price range."
 msgstr "Wähle aus, welche WooCommerce-Daten gesendet werden. Variable Produkte werden einmal (als übergeordnetes Produkt) mit einer Preisspanne indexiert."
 
@@ -3398,19 +3399,19 @@ msgstr "Katalogsichtbarkeit beachten"
 msgid "Recommended. Products set to Shop only or Hidden stay out of search, and so do those out of stock when WooCommerce hides them. Whether private products are indexed is up to \"Also index private & password-protected items\"."
 msgstr "Empfohlen. Produkte mit \"Nur Shop\" oder \"Versteckt\" bleiben aus der Suche, ebenso nicht vorrätige, wenn WooCommerce sie ausblendet. Ob private Produkte indexiert werden, entscheidet \"Auch private & passwortgeschützte Inhalte indexieren\"."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:331
+#: src/admin/settings/components/tabs/IndexingTab.js:330
 msgid "Purchase price from field"
 msgstr "Einkaufspreis aus Feld"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:332
+#: src/admin/settings/components/tabs/IndexingTab.js:331
 msgid "The purchase price is read from WooCommerce Cost of goods first. For a shop that keeps it in the field of a cost of goods plugin, enter the meta key of that field, such as _wc_cog_cost. Enter purchase prices without tax: where the shop shows prices with tax, Searcio adds it, so the margin comes out the same. A variable product uses the purchase price of its cheapest variation. Searcio lifts products with a good margin once profit ranking is on (Search Config tab), and never shows the price or sends it back."
 msgstr "Der Einkaufspreis wird zuerst aus \"Cost of goods\" von WooCommerce gelesen. Hält dein Shop ihn im Feld eines Plugins für Wareneinstandskosten, gib den Meta-Key dieses Feldes ein, etwa _wc_cog_cost. Gib Einkaufspreise ohne Steuer ein: Zeigt der Shop Preise mit Steuer an, addiert Searcio sie, sodass die Marge gleich ausfällt. Ein variables Produkt nutzt den Einkaufspreis seiner günstigsten Variante. Searcio hebt Produkte mit guter Marge hervor, sobald das Gewinn-Ranking aktiviert ist (Tab Sucheinstellungen), und zeigt den Preis nie an und gibt ihn nie zurück."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:342
+#: src/admin/settings/components/tabs/IndexingTab.js:341
 msgid "Product attributes"
 msgstr "Produkteigenschaften"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:343
+#: src/admin/settings/components/tabs/IndexingTab.js:342
 msgid "Each selected attribute is sent as its own field (attr_{name}) so it can be made searchable."
 msgstr "Jede ausgewählte Eigenschaft wird als eigenes Feld (attr_{name}) gesendet, damit sie durchsuchbar gemacht werden kann."
 
@@ -3466,177 +3467,173 @@ msgstr "Bild, das neben jedem Ergebnis angezeigt wird."
 msgid "Options"
 msgstr "Optionen"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:461
+#: src/admin/settings/components/tabs/IndexingTab.js:460
 msgid "Include a short summary (excerpt)"
 msgstr "Eine kurze Zusammenfassung (Auszug) einbeziehen"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:467
+#: src/admin/settings/components/tabs/IndexingTab.js:465
 msgid "Also index private & password-protected items"
 msgstr "Auch private & passwortgeschützte Inhalte indexieren"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:468
+#: src/admin/settings/components/tabs/IndexingTab.js:466
 msgid "Off by default."
 msgstr "Standardmäßig aus."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:486
+#: src/admin/settings/components/tabs/IndexingTab.js:484
 msgid "Hide advanced options"
 msgstr "Erweiterte Optionen ausblenden"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:487
+#: src/admin/settings/components/tabs/IndexingTab.js:485
 msgid "Show advanced options"
 msgstr "Erweiterte Optionen anzeigen"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:494
+#: src/admin/settings/components/tabs/IndexingTab.js:492
 msgid "Type label"
 msgstr "Typbezeichnung"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:495
+#: src/admin/settings/components/tabs/IndexingTab.js:493
 msgid "How this content is grouped and filtered in search. Most sites can leave this as the default."
 msgstr "Wie dieser Inhalt in der Suche gruppiert und gefiltert wird. Die meisten Websites können den Standardwert beibehalten."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:501
+#: src/admin/settings/components/tabs/IndexingTab.js:499
 msgid "Type"
 msgstr "Typ"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:508
+#: src/admin/settings/components/tabs/IndexingTab.js:506
 msgid "Extra fields"
 msgstr "Zusätzliche Felder"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:509
+#: src/admin/settings/components/tabs/IndexingTab.js:507
 msgid "Send additional data (a custom field, a taxonomy, or a built-in field) under a name you choose."
 msgstr "Sende zusätzliche Daten (ein Custom Field, eine Taxonomie oder ein integriertes Feld) unter einem Namen deiner Wahl."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:529
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1308
+#: src/admin/settings/components/tabs/IndexingTab.js:527
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1328
 msgid "Add a field"
 msgstr "Feld hinzufügen"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:583
-#: src/admin/settings/components/tabs/IndexingTab.js:633
-#: src/admin/settings/components/tabs/IndexingTab.js:662
-#: src/admin/settings/components/tabs/PlacementTab.js:49
+#: src/admin/settings/components/tabs/IndexingTab.js:584
+#: src/admin/settings/components/tabs/IndexingTab.js:634
+#: src/admin/settings/components/tabs/IndexingTab.js:663
+#: src/admin/settings/components/tabs/PlacementTab.js:51
 #: src/admin/settings/components/tabs/PlacementTab.js:228
-#: src/admin/settings/components/tabs/SearchConfigTab.js:946
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1200
+#: src/admin/settings/components/tabs/SearchConfigTab.js:950
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1220
 #: src/settings/store/provider.js:95
 msgid "the request to the REST API failed."
 msgstr "die Anfrage an die REST-API ist fehlgeschlagen."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:625
+#: src/admin/settings/components/tabs/IndexingTab.js:626
 msgid "Indexing configuration saved. Start a sync on the Sync tab to apply it."
 msgstr "Indexierungskonfiguration gespeichert. Starte eine Synchronisierung im Tab \"Sync\", um sie anzuwenden."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:627
+#: src/admin/settings/components/tabs/IndexingTab.js:628
 msgid "Indexing configuration saved. A sync has started to apply it."
 msgstr "Indexierungskonfiguration gespeichert. Eine Synchronisierung wendet sie jetzt an."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:629
+#: src/admin/settings/components/tabs/IndexingTab.js:630
 msgid "Indexing configuration saved."
 msgstr "Indexierungskonfiguration gespeichert."
 
 #. translators: %s: reason the request failed.
-#: src/admin/settings/components/tabs/IndexingTab.js:642
-#: src/admin/settings/components/tabs/IndexingTab.js:661
+#: src/admin/settings/components/tabs/IndexingTab.js:643
+#: src/admin/settings/components/tabs/IndexingTab.js:662
 #, js-format
 msgid "The indexing configuration could not be loaded: %s"
 msgstr "Die Indexierungskonfiguration konnte nicht geladen werden: %s"
 
 #. translators: %s: reason the save failed, as reported by the REST API.
-#: src/admin/settings/components/tabs/IndexingTab.js:647
-#: src/admin/settings/components/tabs/IndexingTab.js:721
+#: src/admin/settings/components/tabs/IndexingTab.js:648
+#: src/admin/settings/components/tabs/IndexingTab.js:708
 #, js-format
 msgid "The indexing configuration could not be saved: %s"
 msgstr "Die Indexierungskonfiguration konnte nicht gespeichert werden: %s"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:678
+#: src/admin/settings/components/tabs/IndexingTab.js:689
 msgid "Save indexing configuration"
 msgstr "Indexierungskonfiguration speichern"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:686
+#: src/admin/settings/components/tabs/IndexingTab.js:694
 msgid "What to index"
 msgstr "Was indexiert wird"
 
-#: src/admin/settings/components/tabs/IndexingTab.js:688
+#: src/admin/settings/components/tabs/IndexingTab.js:696
 msgid "Turn on the content you want to be searchable and choose which information is sent for each. Changes take effect after the next sync."
 msgstr "Aktiviere die Inhalte, die durchsuchbar sein sollen, und wähle jeweils aus, welche Informationen gesendet werden. Änderungen werden nach der nächsten Synchronisierung wirksam."
 
-#: src/admin/settings/components/tabs/IndexingTab.js:696
+#: src/admin/settings/components/tabs/IndexingTab.js:723
 msgid "Sending a field here makes the data available. To let visitors search by it, also enable that field (with a weight) in the Search Config tab."
 msgstr "Wenn du hier ein Feld sendest, stehen die Daten zur Verfügung. Damit Besucher danach suchen können, aktiviere das Feld zusätzlich (mit einer Gewichtung) im Tab \"Sucheinstellungen\"."
 
 #. translators: %d: number of enabled content types.
-#: src/admin/settings/components/tabs/IndexingTab.js:746
+#: src/admin/settings/components/tabs/IndexingTab.js:758
 #, js-format
 msgid "%d content type will be indexed."
 msgid_plural "%d content types will be indexed."
 msgstr[0] "%d Inhaltstyp wird indexiert."
 msgstr[1] "%d Inhaltstypen werden indexiert."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:52
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:62
 msgid "Connection settings saved."
 msgstr "Verbindungseinstellungen gespeichert."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:108
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:128
 msgid "Save connection"
 msgstr "Verbindung speichern"
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:123
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:140
 msgid "Enter the credentials from your site page in the Searcio app. The write key and secret are stored encrypted and never sent to the browser in clear text."
 msgstr "Gib die Zugangsdaten von der Seite deiner Website in der Searcio-App ein. Write Key und Write Secret werden verschlüsselt gespeichert und nie im Klartext an den Browser gesendet."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:129
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:165
 msgid "Search key"
 msgstr "Search Key"
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:132
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:169
 msgid "Public key (sk_...) used by the browser. It works on the domain the site was connected with and its subdomains."
 msgstr "Öffentlicher Schlüssel (sk_...), den der Browser verwendet. Er gilt für die Domain, mit der die Website verbunden wurde, und ihre Subdomains."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:139
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:176
 msgid "Write key"
 msgstr "Write Key"
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:143
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:180
 msgid "A write key is saved. Leave blank to keep it, or enter a new one to rotate."
 msgstr "Ein Write Key ist gespeichert. Leer lassen, um ihn beizubehalten, oder einen neuen eingeben, um ihn zu ersetzen."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:144
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:181
 msgid "Server-side write key (wk_...)."
 msgstr "Serverseitiger Write Key (wk_...)."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:155
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:192
 msgid "Write secret"
 msgstr "Write Secret"
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:159
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:196
 msgid "A write secret is saved. Leave blank to keep it, or enter a new one to rotate."
 msgstr "Ein Write Secret ist gespeichert. Leer lassen, um es beizubehalten, oder ein neues eingeben, um es zu ersetzen."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:160
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:197
 msgid "Server-side write secret."
 msgstr "Serverseitiges Write Secret."
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:212
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:234
 msgid "Testing…"
 msgstr "Wird getestet …"
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:213
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:235
 msgid "Test connection"
 msgstr "Verbindung testen"
 
-#: src/admin/settings/components/tabs/ManualConnectionEntry.js:216
+#: src/admin/settings/components/tabs/ManualConnectionEntry.js:238
 msgid "Test uses your saved credentials - save first."
 msgstr "Der Test verwendet deine gespeicherten Zugangsdaten - speichere zuerst."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:108
-msgid "Copied."
-msgstr "Kopiert."
-
-#: src/admin/settings/components/tabs/PlacementTab.js:110
+#: src/admin/settings/components/tabs/PlacementTab.js:96
 msgid "The browser did not allow copying. Select the text and copy it yourself."
 msgstr "Der Browser hat das Kopieren nicht erlaubt. Markiere den Text und kopiere ihn selbst."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:114
+#: src/admin/settings/components/tabs/PlacementTab.js:110
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -3707,95 +3704,95 @@ msgstr "Vorlagen von Searcio"
 msgid "Save placement"
 msgstr "Einbindung speichern"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:348
+#: src/admin/settings/components/tabs/PlacementTab.js:354
 #: src/admin/settings/components/tabs/PlacementTab.js:759
 msgid "Content to search"
 msgstr "Durchsuchte Inhalte"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:356
+#: src/admin/settings/components/tabs/PlacementTab.js:362
 msgid "Width of the field (px)"
 msgstr "Breite des Feldes (px)"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:357
+#: src/admin/settings/components/tabs/PlacementTab.js:363
 msgid "0 fills the space it is placed in."
 msgstr "0 füllt den Platz, an dem es steht."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:370
+#: src/admin/settings/components/tabs/PlacementTab.js:376
 msgid "Start"
 msgstr "Anfang"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:371
+#: src/admin/settings/components/tabs/PlacementTab.js:377
 msgid "Centre"
 msgstr "Mitte"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:372
+#: src/admin/settings/components/tabs/PlacementTab.js:378
 msgid "End"
 msgstr "Ende"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:375
+#: src/admin/settings/components/tabs/PlacementTab.js:381
 msgid "Search starts"
 msgstr "Suche startet"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:379
+#: src/admin/settings/components/tabs/PlacementTab.js:385
 msgid "Before a search, the window shows"
 msgstr "Vor einer Suche zeigt das Fenster"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:386
+#: src/admin/settings/components/tabs/PlacementTab.js:392
 msgid "Featured products are found through the featured field, which is not one of the Facet fields on the Search Config tab yet. Until it is added there, the window shows the newest products."
 msgstr "Hervorgehobene Produkte werden über das Feld featured gefunden, das noch nicht zu den Facettenfeldern im Tab \"Sucheinstellungen\" gehört. Bis es dort hinzugefügt ist, zeigt das Fenster die neuesten Produkte."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:394
+#: src/admin/settings/components/tabs/PlacementTab.js:400
 msgid "0 shows \"All filters\" alone."
 msgstr "0 zeigt \"Alle Filter\" allein."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:401
+#: src/admin/settings/components/tabs/PlacementTab.js:407
 msgid "Opening animation"
 msgstr "Animation beim Öffnen"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:410
+#: src/admin/settings/components/tabs/PlacementTab.js:415
 msgid "Voice search"
 msgstr "Sprachsuche"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:416
+#: src/admin/settings/components/tabs/PlacementTab.js:420
 msgid "Show how many results each filter leaves"
 msgstr "Anzeigen, wie viele Ergebnisse jeder Filter übrig lässt"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:426
+#: src/admin/settings/components/tabs/PlacementTab.js:430
 msgid "To check a change, save it, open your site in a new tab and click its search."
 msgstr "Um eine Änderung zu prüfen, speichere sie, öffne deine Website in einem neuen Tab und klicke auf ihre Suche."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:429
+#: src/admin/settings/components/tabs/PlacementTab.js:433
 msgid "Open your site"
 msgstr "Website öffnen"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:439
-#: src/admin/settings/components/tabs/PlacementTab.js:446
+#: src/admin/settings/components/tabs/PlacementTab.js:443
+#: src/admin/settings/components/tabs/PlacementTab.js:450
 msgid "Search forms"
 msgstr "Suchformulare"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:441
+#: src/admin/settings/components/tabs/PlacementTab.js:445
 msgid "Drawn as Searcio"
 msgstr "Von Searcio übernommen"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:447
+#: src/admin/settings/components/tabs/PlacementTab.js:451
 msgid "For a theme that draws its own search. Searcio takes its place on every page, with nothing to edit in the theme."
 msgstr "Für ein Theme, das seine eigene Suche zeichnet. Searcio tritt auf jeder Seite an ihre Stelle, ohne dass du im Theme etwas ändern musst."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:451
+#: src/admin/settings/components/tabs/PlacementTab.js:454
 msgid "Use Searcio for the site's search forms"
 msgstr "Searcio für die Suchformulare der Website verwenden"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:452
+#: src/admin/settings/components/tabs/PlacementTab.js:455
 msgid "The theme's search form, WooCommerce's product search and the Search blocks become a Searcio search field. Without JavaScript they still search WordPress."
 msgstr "Das Suchformular des Themes, die Produktsuche von WooCommerce und die Such-Blöcke werden zu einem Searcio-Suchfeld. Ohne JavaScript durchsuchen sie weiterhin WordPress."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:463
-#: src/admin/settings/components/tabs/PlacementTab.js:478
+#: src/admin/settings/components/tabs/PlacementTab.js:466
+#: src/admin/settings/components/tabs/PlacementTab.js:481
 msgid "The theme's search"
 msgstr "Suche des Themes"
 
 #. translators: %d: number of CSS selectors.
-#: src/admin/settings/components/tabs/PlacementTab.js:468
+#: src/admin/settings/components/tabs/PlacementTab.js:471
 #, js-format
 msgid "%d selector"
 msgid_plural "%d selectors"
@@ -3803,82 +3800,82 @@ msgstr[0] "%d Selektor"
 msgstr[1] "%d Selektoren"
 
 #. translators: %s: the theme's name.
-#: src/admin/settings/components/tabs/PlacementTab.js:473
+#: src/admin/settings/components/tabs/PlacementTab.js:476
 #, js-format
 msgid "Theme: %s"
 msgstr "Theme: %s"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:479
+#: src/admin/settings/components/tabs/PlacementTab.js:482
 msgid "For a theme whose header has a search icon or field of its own."
 msgstr "Für ein Theme, dessen Header ein eigenes Suchsymbol oder Suchfeld hat."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:484
+#: src/admin/settings/components/tabs/PlacementTab.js:486
 msgid "Open Searcio from the theme's own search"
 msgstr "Searcio über die eigene Suche des Themes öffnen"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:485
+#: src/admin/settings/components/tabs/PlacementTab.js:487
 msgid "A click on an element these selectors find opens Searcio, and the theme's own search stays closed. A search field opens it with what was typed."
 msgstr "Ein Klick auf ein Element, das diese Selektoren finden, öffnet Searcio, und die eigene Suche des Themes bleibt geschlossen. Ein Suchfeld öffnet es mit dem, was eingetippt wurde."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:493
+#: src/admin/settings/components/tabs/PlacementTab.js:495
 msgid "CSS selectors"
 msgstr "CSS-Selektoren"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:494
+#: src/admin/settings/components/tabs/PlacementTab.js:496
 msgid "One per line, e.g. #menu-item-search > a. To find one, right-click the theme's search icon, choose Inspect, and copy a class or id it has."
 msgstr "Einer pro Zeile, z. B. #menu-item-search > a. Um einen zu finden, klicke mit der rechten Maustaste auf das Suchsymbol des Themes, wähle Untersuchen und kopiere eine Klasse oder ID, die es hat."
 
 #. translators: 1: a theme's or a builder's name, 2: its CSS selectors.
-#: src/admin/settings/components/tabs/PlacementTab.js:516
+#: src/admin/settings/components/tabs/PlacementTab.js:518
 #, js-format
 msgid "For %1$s: %2$s"
 msgstr "Für %1$s: %2$s"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:533
+#: src/admin/settings/components/tabs/PlacementTab.js:535
 msgid "In the list"
 msgstr "In der Liste"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:533
+#: src/admin/settings/components/tabs/PlacementTab.js:535
 msgid "Use the suggestion"
 msgstr "Vorschlag übernehmen"
 
 #. translators: %s: the theme's name.
-#: src/admin/settings/components/tabs/PlacementTab.js:543
+#: src/admin/settings/components/tabs/PlacementTab.js:545
 #, js-format
 msgid "Searcio has no suggestion for %s yet."
 msgstr "Für %s hat Searcio noch keinen Vorschlag."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:558
-#: src/admin/settings/components/tabs/PlacementTab.js:565
+#: src/admin/settings/components/tabs/PlacementTab.js:560
+#: src/admin/settings/components/tabs/PlacementTab.js:567
 msgid "Keyboard shortcut"
 msgstr "Tastenkürzel"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:560
+#: src/admin/settings/components/tabs/PlacementTab.js:562
 msgid "Ctrl+K and /"
 msgstr "Strg+K und /"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:566
+#: src/admin/settings/components/tabs/PlacementTab.js:568
 msgid "Ctrl+K, Cmd+K on a Mac, and \"/\" outside a field open the search."
 msgstr "Strg+K, Cmd+K auf einem Mac und \"/\" außerhalb eines Feldes öffnen die Suche."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:570
+#: src/admin/settings/components/tabs/PlacementTab.js:571
 msgid "Use the keyboard shortcut"
 msgstr "Tastenkürzel verwenden"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:581
-#: src/admin/settings/components/tabs/PlacementTab.js:590
+#: src/admin/settings/components/tabs/PlacementTab.js:582
+#: src/admin/settings/components/tabs/PlacementTab.js:591
 msgid "Floating search button"
 msgstr "Schwebender Suchbutton"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:585
+#: src/admin/settings/components/tabs/PlacementTab.js:586
 msgid "On every screen"
 msgstr "Auf jedem Bildschirm"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:585
+#: src/admin/settings/components/tabs/PlacementTab.js:586
 msgid "On phones"
 msgstr "Auf Handys"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:591
+#: src/admin/settings/components/tabs/PlacementTab.js:592
 msgid "A button fixed to a bottom corner of every page, for a theme that has no search on a phone."
 msgstr "Ein Button, fest in einer unteren Ecke jeder Seite, für ein Theme, das auf dem Handy keine Suche hat."
 
@@ -4014,88 +4011,88 @@ msgstr "Was [searcio_products] und das Widget \"Searcio-Produkte\" zeigen, solan
 msgid "Empty or 0 is 6 similar products, or 12 in a category."
 msgstr "Leer oder 0 sind 6 ähnliche Produkte oder 12 in einer Kategorie."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:865
+#: src/admin/settings/components/tabs/PlacementTab.js:864
 msgid "Show a category's banner"
 msgstr "Banner einer Kategorie anzeigen"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:866
+#: src/admin/settings/components/tabs/PlacementTab.js:865
 msgid "A merchandising rule's banner, above a category listing."
 msgstr "Das Banner einer Merchandising-Regel, über einer Kategorieliste."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:877
-#: src/admin/settings/components/tabs/PlacementTab.js:884
+#: src/admin/settings/components/tabs/PlacementTab.js:876
+#: src/admin/settings/components/tabs/PlacementTab.js:883
 msgid "Other ways to place it"
 msgstr "Weitere Wege zur Einbindung"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:879
+#: src/admin/settings/components/tabs/PlacementTab.js:878
 msgid "Blocks, widgets, menus and links"
 msgstr "Blöcke, Widgets, Menüs und Links"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:885
+#: src/admin/settings/components/tabs/PlacementTab.js:884
 msgid "Each of these uses the settings of the Look section, unless it has settings of its own."
 msgstr "Jeder davon übernimmt die Einstellungen des Bereichs \"Aussehen\", außer er hat eigene Einstellungen."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:889
+#: src/admin/settings/components/tabs/PlacementTab.js:888
 msgid "Block editor"
 msgstr "Block-Editor"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:890
+#: src/admin/settings/components/tabs/PlacementTab.js:889
 msgid "The Searcio Search and Searcio Products blocks, in a page, a template or a block widget area. They have settings and styles of their own."
 msgstr "Die Blöcke \"Searcio-Suche\" und \"Searcio-Produkte\" in einer Seite, einem Template oder einem Block-Widget-Bereich. Sie haben eigene Einstellungen und Styles."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:893
+#: src/admin/settings/components/tabs/PlacementTab.js:892
 msgid "Elementor"
 msgstr "Elementor"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:894
+#: src/admin/settings/components/tabs/PlacementTab.js:893
 msgid "The Searcio Search and Searcio Products widgets, under Searcio in the panel, with settings and styles of their own."
 msgstr "Die Widgets \"Searcio-Suche\" und \"Searcio-Produkte\", unter Searcio im Panel, mit eigenen Einstellungen und Styles."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:897
+#: src/admin/settings/components/tabs/PlacementTab.js:896
 msgid "Classic widgets"
 msgstr "Klassische Widgets"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:898
+#: src/admin/settings/components/tabs/PlacementTab.js:897
 msgid "Searcio Search and Searcio Products under Appearance > Widgets, for a theme with classic widget areas."
 msgstr "\"Searcio-Suche\" und \"Searcio-Produkte\" unter Design > Widgets, für ein Theme mit klassischen Widget-Bereichen."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:901
+#: src/admin/settings/components/tabs/PlacementTab.js:900
 msgid "Menu item"
 msgstr "Menüpunkt"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:902
+#: src/admin/settings/components/tabs/PlacementTab.js:901
 msgid "Under Appearance > Menus, the Searcio box adds a search item to a menu. In a Navigation block, add a custom link to #searcio."
 msgstr "Unter Design > Menüs fügt die Box \"Searcio\" einem Menü einen Suchpunkt hinzu. In einem Navigations-Block füge einen individuellen Link zu #searcio hinzu."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:905
+#: src/admin/settings/components/tabs/PlacementTab.js:904
 msgid "A link or a button"
 msgstr "Ein Link oder ein Button"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:906
+#: src/admin/settings/components/tabs/PlacementTab.js:905
 msgid "A link to #searcio, or any element with the class searcio-open, opens the search: a page builder's button, a theme option's link, an icon."
 msgstr "Ein Link zu #searcio oder ein beliebiges Element mit der Klasse searcio-open öffnet die Suche: der Button eines Page-Builders, der Link einer Theme-Option, ein Symbol."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:907
+#: src/admin/settings/components/tabs/PlacementTab.js:906
 msgid "A link that opens the search"
 msgstr "Ein Link, der die Suche öffnet"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:910
+#: src/admin/settings/components/tabs/PlacementTab.js:909
 msgid "PHP in a child theme"
 msgstr "PHP in einem Child-Theme"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:911
+#: src/admin/settings/components/tabs/PlacementTab.js:910
 msgid "Where a template of the theme should draw the search itself, for example in header.php."
 msgstr "Wo ein Template des Themes die Suche selbst zeichnen soll, zum Beispiel in header.php."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:912
+#: src/admin/settings/components/tabs/PlacementTab.js:911
 msgid "PHP that draws the search"
 msgstr "PHP, das die Suche zeichnet"
 
-#: src/admin/settings/components/tabs/PlacementTab.js:926
+#: src/admin/settings/components/tabs/PlacementTab.js:925
 msgid "Puts the search where a block or an Elementor widget cannot go: into the theme's own search, a floating button, shortcodes and classic widgets. Every way here is off until you turn it on."
 msgstr "Bringt die Suche dorthin, wo kein Block und kein Elementor-Widget hinkommt: in die eigene Suche des Themes, einen schwebenden Button, Shortcodes und klassische Widgets. Jeder Weg hier ist aus, bis du ihn einschaltest."
 
-#: src/admin/settings/components/tabs/PlacementTab.js:934
+#: src/admin/settings/components/tabs/PlacementTab.js:946
 msgid "Placement settings"
 msgstr "Einstellungen zur Einbindung"
 
@@ -4104,7 +4101,7 @@ msgid "Quizzes ask shoppers a few questions and show the products that fit their
 msgstr "Quizze stellen Kunden ein paar Fragen und zeigen die Produkte, die zu ihren Antworten passen, im Tab Produktfinder des Suchfensters. Es sind dieselben Quizze wie im Searcio-Panel."
 
 #. translators: %s: one or more quoted field names, e.g. "category".
-#: src/admin/settings/components/tabs/SearchConfigTab.js:111
+#: src/admin/settings/components/tabs/SearchConfigTab.js:112
 #, js-format
 msgid "No document on this site has a %s field, so its facet will always be empty. Choose a field from the list, or start indexing it in the Indexing tab."
 msgid_plural "No document on this site has the fields %s, so their facets will always be empty. Choose fields from the list, or start indexing them in the Indexing tab."
@@ -4112,7 +4109,7 @@ msgstr[0] "Kein Dokument dieser Website hat ein Feld %s, daher bleibt seine Face
 msgstr[1] "Kein Dokument dieser Website hat die Felder %s, daher bleiben ihre Facetten immer leer. Wähle Felder aus der Liste oder indexiere sie künftig im Tab \"Indexierung\"."
 
 #. translators: %s: one or more quoted field names, e.g. "category".
-#: src/admin/settings/components/tabs/SearchConfigTab.js:122
+#: src/admin/settings/components/tabs/SearchConfigTab.js:123
 #, js-format
 msgid "No document on this site has a %s field, so searching it finds nothing. Choose a field from the list, or start indexing it in the Indexing tab."
 msgid_plural "No document on this site has the fields %s, so searching them finds nothing. Choose fields from the list, or start indexing them in the Indexing tab."
@@ -4120,7 +4117,7 @@ msgstr[0] "Kein Dokument dieser Website hat ein Feld %s, daher findet eine Suche
 msgstr[1] "Kein Dokument dieser Website hat die Felder %s, daher findet eine Suche darin nichts. Wähle Felder aus der Liste oder indexiere sie künftig im Tab \"Indexierung\"."
 
 #. translators: %s: one or more quoted field names, e.g. "category".
-#: src/admin/settings/components/tabs/SearchConfigTab.js:133
+#: src/admin/settings/components/tabs/SearchConfigTab.js:134
 #, js-format
 msgid "No document on this site has a %s field, so it will never add a suggestion. Choose a field from the list, or start indexing it in the Indexing tab."
 msgid_plural "No document on this site has the fields %s, so they will never add a suggestion. Choose fields from the list, or start indexing them in the Indexing tab."
@@ -4128,638 +4125,638 @@ msgstr[0] "Kein Dokument dieser Website hat ein Feld %s, daher liefert es nie ei
 msgstr[1] "Kein Dokument dieser Website hat die Felder %s, daher liefern sie nie einen Vorschlag. Wähle Felder aus der Liste oder indexiere sie künftig im Tab \"Indexierung\"."
 
 #. translators: %s: the key of a field, "category_paths".
-#: src/admin/settings/components/tabs/SearchConfigTab.js:152
+#: src/admin/settings/components/tabs/SearchConfigTab.js:153
 #, js-format
 msgid "%s (categories as a tree)"
 msgstr "%s (Kategorien als Baum)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:166
+#: src/admin/settings/components/tabs/SearchConfigTab.js:167
 msgid "Enter a full address that starts with https://, or a path on this site that starts with /."
 msgstr "Gib eine vollständige Adresse ein, die mit https:// beginnt, oder einen Pfad auf dieser Website, der mit / beginnt."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:167
+#: src/admin/settings/components/tabs/SearchConfigTab.js:168
 msgid "Enter a weight from 1 to 100."
 msgstr "Gib eine Gewichtung von 1 bis 100 ein."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:168
+#: src/admin/settings/components/tabs/SearchConfigTab.js:169
 msgid "Enter a boost from 0.1 to 100."
 msgstr "Gib einen Boost von 0,1 bis 100 ein."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:169
+#: src/admin/settings/components/tabs/SearchConfigTab.js:170
 msgid "Enter a strength from 1 to 50."
 msgstr "Gib eine Stärke von 1 bis 50 ein."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:170
+#: src/admin/settings/components/tabs/SearchConfigTab.js:171
 msgid "Enter a target margin from 0.1 to 100."
 msgstr "Gib eine Zielmarge von 0,1 bis 100 ein."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:171
+#: src/admin/settings/components/tabs/SearchConfigTab.js:172
 msgid "Enter an amount of 0 or more, or leave it empty."
 msgstr "Gib einen Betrag ab 0 ein oder lass das Feld leer."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:172
+#: src/admin/settings/components/tabs/SearchConfigTab.js:173
 msgid "Enter up to 200 terms, one per line."
 msgstr "Gib bis zu 200 Begriffe ein, einen pro Zeile."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:173
+#: src/admin/settings/components/tabs/SearchConfigTab.js:174
 msgid "Enter the field the products have, such as categories."
 msgstr "Gib das Feld ein, das die Produkte haben, etwa categories."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:174
+#: src/admin/settings/components/tabs/SearchConfigTab.js:175
 msgid "Enter the value the products have in that field."
 msgstr "Gib den Wert ein, den die Produkte in diesem Feld haben."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:175
+#: src/admin/settings/components/tabs/SearchConfigTab.js:176
 msgid "Enter a target margin from 0.1 to 100, or tick Never lift."
 msgstr "Gib eine Zielmarge von 0,1 bis 100 ein oder setze den Haken bei Nie hervorheben."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:203
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1101
+#: src/admin/settings/components/tabs/SearchConfigTab.js:204
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1119
 msgid "Some fields need a change: see the messages under them."
 msgstr "Einige Felder müssen geändert werden: Sieh dir die Hinweise darunter an."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:214
+#: src/admin/settings/components/tabs/SearchConfigTab.js:215
 msgid "Preparing…"
 msgstr "Wird vorbereitet …"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:215
+#: src/admin/settings/components/tabs/SearchConfigTab.js:216
 msgid "Indexing…"
 msgstr "Wird indexiert …"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:216
+#: src/admin/settings/components/tabs/SearchConfigTab.js:217
 msgid "Ready"
 msgstr "Bereit"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:217
+#: src/admin/settings/components/tabs/SearchConfigTab.js:218
 #: src/admin/settings/components/tabs/SyncTab.js:339
 #: src/admin/settings/syncStatus.js:12
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:237
+#: src/admin/settings/components/tabs/SearchConfigTab.js:238
 msgid "All categories, in one list"
 msgstr "Alle Kategorien in einer Liste"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:238
+#: src/admin/settings/components/tabs/SearchConfigTab.js:239
 msgid "Main categories only"
 msgstr "Nur Hauptkategorien"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:239
+#: src/admin/settings/components/tabs/SearchConfigTab.js:240
 msgid "Main categories with their subcategories under them"
 msgstr "Hauptkategorien mit ihren Unterkategorien darunter"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:242
+#: src/admin/settings/components/tabs/SearchConfigTab.js:243
 msgid "As sorted in WooCommerce"
 msgstr "Wie in WooCommerce sortiert"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:243
+#: src/admin/settings/components/tabs/SearchConfigTab.js:244
 msgid "By name"
 msgstr "Nach Name"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:244
+#: src/admin/settings/components/tabs/SearchConfigTab.js:245
 msgid "By number of products"
 msgstr "Nach Anzahl der Produkte"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:249
+#: src/admin/settings/components/tabs/SearchConfigTab.js:250
 msgid "Category filter"
 msgstr "Kategoriefilter"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:250
+#: src/admin/settings/components/tabs/SearchConfigTab.js:251
 msgid "How the search window lists your categories in its filter. Picking a main category finds what is in its subcategories too."
 msgstr "Wie das Suchfenster die Kategorien im Filter auflistet. Die Wahl einer Hauptkategorie findet auch, was in ihren Unterkategorien liegt."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:254
+#: src/admin/settings/components/tabs/SearchConfigTab.js:255
 msgid "Categories to show"
 msgstr "Angezeigte Kategorien"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:262
+#: src/admin/settings/components/tabs/SearchConfigTab.js:263
 msgid "Levels to show"
 msgstr "Angezeigte Ebenen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:263
+#: src/admin/settings/components/tabs/SearchConfigTab.js:264
 msgid "Counts the main categories as the first level, so 2 shows them and their direct subcategories."
 msgstr "Die Hauptkategorien zählen als erste Ebene, 2 zeigt also sie und ihre direkten Unterkategorien."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:269
+#: src/admin/settings/components/tabs/SearchConfigTab.js:270
 msgid "Order of the categories"
 msgstr "Reihenfolge der Kategorien"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:270
+#: src/admin/settings/components/tabs/SearchConfigTab.js:271
 msgid "Drag them into order under Products > Categories in WooCommerce."
 msgstr "Ziehe sie in WooCommerce unter Produkte > Kategorien in die gewünschte Reihenfolge."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:306
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1550
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1561
+#: src/admin/settings/components/tabs/SearchConfigTab.js:307
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1570
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1581
 msgid "Synonyms"
 msgstr "Synonyme"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:308
+#: src/admin/settings/components/tabs/SearchConfigTab.js:309
 msgid "One comma-separated group of interchangeable words per line, e.g. \"sneaker, trainer\"."
 msgstr "Eine durch Kommas getrennte Gruppe austauschbarer Wörter pro Zeile, z. B. \"sneaker, turnschuh\"."
 
 #. translators: %s: one or more synonym groups, each in quotation marks.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:320
+#: src/admin/settings/components/tabs/SearchConfigTab.js:321
 #, js-format
 msgid "The group %s is listed twice, with the same words. The second one changes nothing: remove it."
 msgid_plural "These groups are listed twice, with the same words: %s. The second of each changes nothing: remove it."
 msgstr[0] "Die Gruppe %s steht zweimal in der Liste, mit denselben Wörtern. Die zweite ändert nichts: Entferne sie."
 msgstr[1] "Diese Gruppen stehen zweimal in der Liste, mit denselben Wörtern: %s. Die jeweils zweite ändert nichts: Entferne sie."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:381
+#: src/admin/settings/components/tabs/SearchConfigTab.js:382
 msgid "A fallback list of queries shown as suggestions in the search modal before a visitor types anything. Searcio's own live popular searches are used whenever available; this list only takes over when that request comes back empty or fails."
 msgstr "Eine Ersatzliste von Suchanfragen, die im Such-Modal als Vorschläge erscheinen, bevor ein Besucher etwas eingibt. Die live ermittelten beliebten Suchanfragen von Searcio werden verwendet, wann immer sie verfügbar sind; diese Liste springt nur ein, wenn diese Anfrage leer zurückkommt oder fehlschlägt."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:385
+#: src/admin/settings/components/tabs/SearchConfigTab.js:386
 msgid "The searches the search modal suggests before a visitor types anything. Searcio's own live popular searches come first; your fallback list takes over only when that request comes back empty or fails."
 msgstr "Die Suchanfragen, die das Such-Modal vorschlägt, bevor ein Besucher etwas eingibt. Zuerst kommen die live ermittelten beliebten Suchanfragen von Searcio; deine Ersatzliste springt nur ein, wenn diese Anfrage leer zurückkommt oder fehlschlägt."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:392
+#: src/admin/settings/components/tabs/SearchConfigTab.js:393
 msgid "Fallback list"
 msgstr "Ersatzliste"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:394
+#: src/admin/settings/components/tabs/SearchConfigTab.js:395
 msgid "One query per line. Used as a fallback whenever live popular searches from Searcio are unavailable or empty."
 msgstr "Eine Suchanfrage pro Zeile. Wird als Ersatz verwendet, wenn die live ermittelten beliebten Suchanfragen von Searcio nicht verfügbar oder leer sind."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:404
+#: src/admin/settings/components/tabs/SearchConfigTab.js:405
 msgid "Never show as a popular search"
 msgstr "Nie als beliebte Suchanfrage anzeigen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:405
+#: src/admin/settings/components/tabs/SearchConfigTab.js:406
 msgid "One term per line, up to 200. Searcio leaves these out of its live popular searches, whatever their capitals. The same list is in the Searcio panel."
 msgstr "Ein Begriff pro Zeile, bis zu 200. Searcio lässt sie in seinen live ermittelten beliebten Suchanfragen weg, unabhängig von Groß- und Kleinschreibung. Dieselbe Liste steht auch im Searcio-Panel."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:435
+#: src/admin/settings/components/tabs/SearchConfigTab.js:436
 msgid "Your plan does not include this."
 msgstr "Dein Tarif enthält diese Funktion nicht."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:439
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1226
+#: src/admin/settings/components/tabs/SearchConfigTab.js:440
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1246
 msgid "AI & ranking"
 msgstr "KI & Ranking"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:440
+#: src/admin/settings/components/tabs/SearchConfigTab.js:441
 msgid "Site-level switches that change how results are found and ordered. These are the same switches as in the Searcio panel."
 msgstr "Schalter für die gesamte Website, die bestimmen, wie Ergebnisse gefunden und sortiert werden. Es sind dieselben Schalter wie im Searcio-Panel."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:450
+#: src/admin/settings/components/tabs/SearchConfigTab.js:451
 msgid "AI search"
 msgstr "KI-Suche"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:454
+#: src/admin/settings/components/tabs/SearchConfigTab.js:455
 msgid "Searches return hybrid keyword + semantic results. Turning this on starts a background re-index of your catalogue; turning it off is instant and keeps keyword search working."
 msgstr "Suchen liefern hybride Ergebnisse (Stichwort + semantisch). Beim Einschalten wird dein Katalog im Hintergrund neu indexiert; das Ausschalten wirkt sofort, und die Stichwortsuche funktioniert weiter."
 
 #. translators: %s: index status, e.g. "Ready".
-#: src/admin/settings/components/tabs/SearchConfigTab.js:464
+#: src/admin/settings/components/tabs/SearchConfigTab.js:465
 #, js-format
 msgid "Index status: %s"
 msgstr "Indexstatus: %s"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:475
+#: src/admin/settings/components/tabs/SearchConfigTab.js:476
 msgid "AI visual tagging"
 msgstr "KI-Bild-Tagging"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:479
+#: src/admin/settings/components/tabs/SearchConfigTab.js:480
 msgid "A vision model describes each product image and adds the tags to the document, so sparsely-described products still turn up. Applied as you sync - re-sync to tag products already indexed."
 msgstr "Ein Bildmodell beschreibt jedes Produktbild und fügt die Tags dem Dokument hinzu, damit auch knapp beschriebene Produkte gefunden werden. Wird beim Synchronisieren angewendet - synchronisiere erneut, um bereits indexierte Produkte zu taggen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:491
+#: src/admin/settings/components/tabs/SearchConfigTab.js:492
 #: src/frontend/search/components/VisualSearchButton.js:43
 #: src/frontend/search/components/VisualSearchButton.js:56
 msgid "Search by photo"
 msgstr "Mit Foto suchen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:495
+#: src/admin/settings/components/tabs/SearchConfigTab.js:496
 msgid "Shoppers can upload a photo instead of typing: a vision model describes what it sees and searches for that. A camera button appears in the search box once this is on."
 msgstr "Kunden können ein Foto hochladen, statt zu tippen: Ein Bildmodell beschreibt, was es sieht, und sucht danach. Sobald die Funktion aktiv ist, erscheint im Suchfeld eine Kamera-Schaltfläche."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:507
+#: src/admin/settings/components/tabs/SearchConfigTab.js:508
 msgid "Rank results by what visitors click"
 msgstr "Ergebnisse nach Klicks der Besucher sortieren"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:510
+#: src/admin/settings/components/tabs/SearchConfigTab.js:511
 msgid "Results people click most for a search rise for everyone searching it. Relevance still leads - popular results are only nudged up."
 msgstr "Ergebnisse, die bei einer Suche am häufigsten angeklickt werden, steigen für alle auf, die danach suchen. Die Relevanz bleibt maßgeblich - beliebte Ergebnisse werden nur leicht nach oben geschoben."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:572
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1244
+#: src/admin/settings/components/tabs/SearchConfigTab.js:573
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1264
 msgid "Profitable products first"
 msgstr "Gewinnstarke Produkte zuerst"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:573
+#: src/admin/settings/components/tabs/SearchConfigTab.js:574
 msgid "Lifts products with a good margin among the results that match a search about equally well. A much better match keeps its place, pinned products keep the top, and products out of stock stay last. The same settings as in the Searcio dashboard."
 msgstr "Hebt Produkte mit guter Marge unter den Ergebnissen hervor, die etwa gleich gut zu einer Suche passen. Ein deutlich besserer Treffer behält seinen Platz, angeheftete Produkte bleiben oben, und nicht vorrätige Produkte bleiben hinten. Dieselben Einstellungen wie im Searcio-Dashboard."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:577
+#: src/admin/settings/components/tabs/SearchConfigTab.js:578
 msgid "Lift profitable products"
 msgstr "Gewinnstarke Produkte hervorheben"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:578
+#: src/admin/settings/components/tabs/SearchConfigTab.js:579
 msgid "Margins are worked out without tax: enter purchase prices without tax, and where the shop shows prices with tax it is added to them, so the margin comes out the same either way. Purchase prices are never shown."
 msgstr "Margen werden ohne Steuer berechnet: Gib Einkaufspreise ohne Steuer ein, und zeigt der Shop Preise mit Steuer an, wird sie hinzugerechnet, sodass die Marge in beiden Fällen gleich ausfällt. Einkaufspreise werden nie angezeigt."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:586
+#: src/admin/settings/components/tabs/SearchConfigTab.js:587
 msgid "Nothing is lifted yet: the products are indexed without a purchase price. Turn on \"Purchase price, for profit ranking\" under Product details on the Indexing tab, save it, and let the sync it starts finish."
 msgstr "Noch wird nichts hervorgehoben: Die Produkte sind ohne Einkaufspreis indexiert. Aktiviere \"Einkaufspreis, für das Gewinn-Ranking\" unter Produktdetails im Tab Indexierung, speichere und lass die Synchronisierung, die das startet, durchlaufen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:590
+#: src/admin/settings/components/tabs/SearchConfigTab.js:591
 msgid "Open the Indexing tab"
 msgstr "Tab Indexierung öffnen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:602
+#: src/admin/settings/components/tabs/SearchConfigTab.js:603
 msgid "Strength (%)"
 msgstr "Stärke (%)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:603
+#: src/admin/settings/components/tabs/SearchConfigTab.js:605
 msgid "How far a product with a good margin may rise, from 1 to 50: at 15 it overtakes only results that match at most 15 percent better."
 msgstr "Wie weit ein Produkt mit guter Marge aufsteigen darf, von 1 bis 50: Bei 15 überholt es nur Ergebnisse, die höchstens 15 Prozent besser passen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:612
+#: src/admin/settings/components/tabs/SearchConfigTab.js:614
 msgid "Target margin (%)"
 msgstr "Zielmarge (%)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:613
+#: src/admin/settings/components/tabs/SearchConfigTab.js:616
 msgid "The margin, without tax, from which a product counts as profitable. At the target it gets half the lift, at twice the target the full lift: with a target of 25, a margin of 25 gets half of it and 50 or more all of it."
 msgstr "Die Marge ohne Steuer, ab der ein Produkt als gewinnstark gilt. Beim Ziel bekommt es die halbe Hervorhebung, beim doppelten Ziel die volle: Bei einem Ziel von 25 bekommt eine Marge von 25 die Hälfte und eine Marge von 50 oder mehr alles."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:621
+#: src/admin/settings/components/tabs/SearchConfigTab.js:624
 msgid "Least profit per sale"
 msgstr "Mindestgewinn pro Verkauf"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:623
+#: src/admin/settings/components/tabs/SearchConfigTab.js:627
 msgid "Optional, without tax. A product that earns less per sale is not lifted, however high its margin."
 msgstr "Optional, ohne Steuer. Ein Produkt, das pro Verkauf weniger verdient, wird nicht hervorgehoben, wie hoch seine Marge auch ist."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:625
+#: src/admin/settings/components/tabs/SearchConfigTab.js:629
 msgid "Optional. A product that earns less per sale is not lifted, however high its margin. Counted in the prices the shop displays, which include tax, so the tax on the profit counts too."
 msgstr "Optional. Ein Produkt, das pro Verkauf weniger verdient, wird nicht hervorgehoben, wie hoch seine Marge auch ist. Gerechnet wird in den Preisen, die der Shop anzeigt und die Steuer enthalten, die Steuer auf den Gewinn zählt also mit."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:626
+#: src/admin/settings/components/tabs/SearchConfigTab.js:630
 msgid "Optional, in the prices the shop displays. A product that earns less per sale is not lifted, however high its margin."
 msgstr "Optional, in den Preisen, die der Shop anzeigt. Ein Produkt, das pro Verkauf weniger verdient, wird nicht hervorgehoben, wie hoch seine Marge auch ist."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:634
+#: src/admin/settings/components/tabs/SearchConfigTab.js:638
 msgid "Also order listings without a search term"
 msgstr "Auch Listen ohne Suchbegriff ordnen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:635
+#: src/admin/settings/components/tabs/SearchConfigTab.js:639
 msgid "Without a term every product matches equally well, so the lift alone puts a category page or the highlights in order, which is stronger than in a search. Off, such a listing keeps its usual order."
 msgstr "Ohne Suchbegriff passt jedes Produkt gleich gut, daher bringt allein die Hervorhebung eine Kategorieseite oder die Highlights in eine Reihenfolge, stärker als in einer Suche. Aus behält eine solche Liste ihre übliche Reihenfolge."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:642
+#: src/admin/settings/components/tabs/SearchConfigTab.js:646
 msgid "Targets of their own"
 msgstr "Eigene Ziele"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:645
+#: src/admin/settings/components/tabs/SearchConfigTab.js:649
 msgid "A margin target for the products of a category, a brand or another field, or none at all for products never to lift, such as a clearance category. Where several match a product, the one fewer products share applies, and saved targets are listed in that order."
 msgstr "Ein Margenziel für die Produkte einer Kategorie, einer Marke oder eines anderen Feldes, oder gar keins für Produkte, die nie hervorgehoben werden, etwa eine Restposten-Kategorie. Passen mehrere zu einem Produkt, gilt das, das weniger Produkte teilen, und gespeicherte Ziele werden in dieser Reihenfolge aufgelistet."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:650
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1284
+#: src/admin/settings/components/tabs/SearchConfigTab.js:654
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1304
 msgid "Field"
 msgstr "Feld"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:653
+#: src/admin/settings/components/tabs/SearchConfigTab.js:657
 msgid "No product on this site has this field, so the target never applies. Choose a field from the list, or start indexing it in the Indexing tab."
 msgstr "Kein Produkt dieser Website hat dieses Feld, also greift das Ziel nie. Wähle ein Feld aus der Liste oder indexiere es im Tab Indexierung."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:660
+#: src/admin/settings/components/tabs/SearchConfigTab.js:664
 msgid "Write it as it is in your products, for example Navy."
 msgstr "Schreib es so, wie es in deinen Produkten steht, zum Beispiel Navy."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:669
+#: src/admin/settings/components/tabs/SearchConfigTab.js:673
 msgid "Target (%)"
 msgstr "Ziel (%)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:677
+#: src/admin/settings/components/tabs/SearchConfigTab.js:681
 msgid "Never lift"
 msgstr "Nie hervorheben"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:683
+#: src/admin/settings/components/tabs/SearchConfigTab.js:687
 msgid "Remove target"
 msgstr "Ziel entfernen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:695
+#: src/admin/settings/components/tabs/SearchConfigTab.js:699
 msgid "Add a target"
 msgstr "Ziel hinzufügen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:702
+#: src/admin/settings/components/tabs/SearchConfigTab.js:706
 msgid "Search terms ranked by relevance alone"
 msgstr "Suchbegriffe nur nach Relevanz"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:703
+#: src/admin/settings/components/tabs/SearchConfigTab.js:707
 msgid "One per line, up to 200, matched whole and whatever their capitals: brand names or service terms, for example."
 msgstr "Einer pro Zeile, bis zu 200, als ganzes Wort und unabhängig von Groß- und Kleinschreibung: zum Beispiel Markennamen oder Service-Begriffe."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:714
+#: src/admin/settings/components/tabs/SearchConfigTab.js:718
 msgid "See what profit ranking changes, and import targets, in the Searcio dashboard"
 msgstr "Sieh im Searcio-Dashboard, was das Gewinn-Ranking verändert, und importiere Ziele"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:753
+#: src/admin/settings/components/tabs/SearchConfigTab.js:757
 msgid "Contains the trigger"
 msgstr "Den Trigger enthält"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:754
+#: src/admin/settings/components/tabs/SearchConfigTab.js:758
 msgid "Is the trigger itself"
 msgstr "Der Trigger selbst ist"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:759
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1634
+#: src/admin/settings/components/tabs/SearchConfigTab.js:763
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1654
 msgid "Merchandising rules"
 msgstr "Merchandising-Regeln"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:760
+#: src/admin/settings/components/tabs/SearchConfigTab.js:764
 msgid "Curate the results of chosen searches. Every rule that matches a search applies, in order from the top: what any of them hides is hidden, the products an earlier rule pins come first, and the banner is the first one a matching rule has. A rule with an empty trigger matches every search."
 msgstr "Kuratiere die Ergebnisse ausgewählter Suchen. Jede Regel, die zu einer Suche passt, gilt, in der Reihenfolge von oben: Was eine von ihnen ausblendet, ist ausgeblendet, die Produkte, die eine frühere Regel anheftet, kommen zuerst, und das Banner ist das erste, das eine passende Regel hat. Eine Regel mit leerem Trigger passt zu jeder Suche."
 
 #. translators: %d: the rule's position in the list.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:775
+#: src/admin/settings/components/tabs/SearchConfigTab.js:779
 #, js-format
 msgid "Rule %d"
 msgstr "Regel %d"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:784
+#: src/admin/settings/components/tabs/SearchConfigTab.js:788
 msgid "Remove rule"
 msgstr "Regel entfernen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:796
+#: src/admin/settings/components/tabs/SearchConfigTab.js:800
 msgid "Empty: this rule applies to every search on the site."
 msgstr "Leer: Diese Regel gilt für jede Suche auf der Website."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:802
+#: src/admin/settings/components/tabs/SearchConfigTab.js:806
 msgid "Fires when the search term"
 msgstr "Greift, wenn der Suchbegriff"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:804
+#: src/admin/settings/components/tabs/SearchConfigTab.js:808
 msgid "\"Contains\" fires on \"rain jacket\" for the trigger \"jacket\"; \"is the trigger itself\" only on \"jacket\"."
 msgstr "\"Enthält\" greift bei \"rote Jacke\" für den Trigger \"Jacke\"; \"ist der Trigger selbst\" nur bei \"Jacke\"."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:812
+#: src/admin/settings/components/tabs/SearchConfigTab.js:816
 msgid "The rule fires only for searches on pages in this language."
 msgstr "Die Regel greift nur bei Suchen auf Seiten in dieser Sprache."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:820
+#: src/admin/settings/components/tabs/SearchConfigTab.js:824
 msgid "Also require filter (field)"
 msgstr "Zusätzlich Filter verlangen (Feld)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:823
+#: src/admin/settings/components/tabs/SearchConfigTab.js:827
 msgid "Optional. A facet field, e.g. \"categories\"."
 msgstr "Optional. Ein Facettenfeld, z. B. \"categories\"."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:830
+#: src/admin/settings/components/tabs/SearchConfigTab.js:834
 msgid "With a field, the rule fires on that listing page - leave the trigger empty to curate the page itself."
 msgstr "Mit einem Feld greift die Regel auf dieser Listenseite - lass den Trigger leer, um die Seite selbst zu kuratieren."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:840
+#: src/admin/settings/components/tabs/SearchConfigTab.js:844
 msgid "Pin to top (document ids)"
 msgstr "Oben anheften (Dokument-IDs)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:842
+#: src/admin/settings/components/tabs/SearchConfigTab.js:846
 msgid "Comma-separated, in the order they should appear."
 msgstr "Durch Kommas getrennt, in der Reihenfolge, in der sie erscheinen sollen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:847
+#: src/admin/settings/components/tabs/SearchConfigTab.js:851
 msgid "Hide (document ids)"
 msgstr "Ausblenden (Dokument-IDs)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:849
+#: src/admin/settings/components/tabs/SearchConfigTab.js:853
 msgid "Comma-separated. Kept out of the results entirely."
 msgstr "Durch Kommas getrennt. Werden komplett aus den Ergebnissen herausgehalten."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:857
+#: src/admin/settings/components/tabs/SearchConfigTab.js:861
 msgid "Optional message returned with the results for this search."
 msgstr "Optionale Nachricht, die mit den Ergebnissen dieser Suche zurückgegeben wird."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:867
+#: src/admin/settings/components/tabs/SearchConfigTab.js:871
 msgid "Add a rule"
 msgstr "Regel hinzufügen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:898
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1655
+#: src/admin/settings/components/tabs/SearchConfigTab.js:902
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1675
 msgid "Search redirects"
 msgstr "Such-Weiterleitungen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:899
+#: src/admin/settings/components/tabs/SearchConfigTab.js:903
 msgid "Send a search straight to a page instead of showing results. The term has to match exactly - capitalisation and surrounding spaces are ignored, but \"black friday\" will not fire on \"black friday deals\"."
 msgstr "Leite eine Suche direkt auf eine Seite weiter, statt Ergebnisse anzuzeigen. Der Begriff muss genau übereinstimmen - Groß- und Kleinschreibung sowie Leerzeichen am Anfang und Ende werden ignoriert, aber \"black friday\" greift nicht bei \"black friday deals\"."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:910
+#: src/admin/settings/components/tabs/SearchConfigTab.js:914
 msgid "Search term (exact)"
 msgstr "Suchbegriff (exakt)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:912
+#: src/admin/settings/components/tabs/SearchConfigTab.js:916
 msgid "This term is redirected above already, and only one of the two can be followed."
 msgstr "Dieser Begriff wird weiter oben schon weitergeleitet, und nur eine der beiden Weiterleitungen kann gelten."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:918
+#: src/admin/settings/components/tabs/SearchConfigTab.js:922
 msgid "Send them to"
 msgstr "Weiterleiten zu"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:920
+#: src/admin/settings/components/tabs/SearchConfigTab.js:924
 msgid "A full URL, or a path on this site starting with /."
 msgstr "Eine vollständige URL oder ein Pfad auf dieser Website, der mit / beginnt."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:928
+#: src/admin/settings/components/tabs/SearchConfigTab.js:932
 msgid "Followed only for searches on pages in this language."
 msgstr "Die Weiterleitung greift nur bei Suchen auf Seiten in dieser Sprache."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:932
+#: src/admin/settings/components/tabs/SearchConfigTab.js:936
 msgid "Remove redirect"
 msgstr "Weiterleitung entfernen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:937
+#: src/admin/settings/components/tabs/SearchConfigTab.js:941
 msgid "Add a redirect"
 msgstr "Weiterleitung hinzufügen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1115
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1135
 msgid "These settings were changed in the Searcio dashboard, or in another window, since this tab read them, and saving would undo that. Nothing was saved. Read them again, then make your change once more."
 msgstr "Diese Einstellungen wurden im Searcio-Dashboard oder in einem anderen Fenster geändert, seit dieser Tab sie gelesen hat, und das Speichern würde das rückgängig machen. Es wurde nichts gespeichert. Lies sie erneut ein und nimm deine Änderung dann noch einmal vor."
 
 #. translators: %s: reason the save failed, as reported by the REST API.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1143
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1163
 #, js-format
 msgid "The search configuration could not be saved: %s"
 msgstr "Die Sucheinstellungen konnten nicht gespeichert werden: %s"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1154
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1174
 msgid "The popular searches and the category filter could not be saved."
 msgstr "Die beliebten Suchanfragen und der Kategoriefilter konnten nicht gespeichert werden."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1162
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1182
 msgid "Search configuration saved. Start a sync on the Sync tab to index the languages."
 msgstr "Sucheinstellungen gespeichert. Starte eine Synchronisierung im Tab \"Sync\", um die Sprachen zu indexieren."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1164
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1184
 msgid "Search configuration saved. A sync has started to index the languages."
 msgstr "Sucheinstellungen gespeichert. Eine Synchronisierung indexiert jetzt die Sprachen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1166
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1186
 msgid "Search configuration saved."
 msgstr "Sucheinstellungen gespeichert."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1176
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1196
 msgid "Everything else was saved."
 msgstr "Alles andere wurde gespeichert."
 
 #. translators: %s: reason the request failed.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1184
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1199
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1204
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1219
 #, js-format
 msgid "The search configuration could not be loaded: %s"
 msgstr "Die Sucheinstellungen konnten nicht geladen werden: %s"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1190
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1210
 msgid "Loading the search configuration"
 msgstr "Sucheinstellungen werden geladen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1215
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1238
 msgid "Save search configuration"
 msgstr "Sucheinstellungen speichern"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1263
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1274
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1283
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1294
 msgid "Searchable fields & weights"
 msgstr "Durchsuchbare Felder & Gewichtungen"
 
 #. translators: %d: how many.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1267
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1406
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1509
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1287
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1426
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1529
 #, js-format
 msgid "%d field"
 msgid_plural "%d fields"
 msgstr[0] "%d Feld"
 msgstr[1] "%d Felder"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1275
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1295
 msgid "Which fields full-text search matches, and how much each one counts (1-100). A higher weight on \"title\" makes title matches outrank body-text matches, for example."
 msgstr "Welche Felder die Volltextsuche abgleicht und wie stark jedes zählt (1-100). Eine höhere Gewichtung für \"title\" lässt zum Beispiel Treffer im Titel vor Treffern im Fließtext ranken."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1318
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1329
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1338
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1349
 msgid "Type boosts"
 msgstr "Typ-Boosts"
 
 #. translators: %d: how many.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1322
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1342
 #, js-format
 msgid "%d type"
 msgid_plural "%d types"
 msgstr[0] "%d Typ"
 msgstr[1] "%d Typen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1330
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1350
 msgid "Ranking boost per content type (0.1-100). Above 1 ranks that type higher overall; below 1 ranks it lower. One row per content type currently enabled in Indexing."
 msgstr "Ranking-Boost pro Inhaltstyp (0,1-100). Über 1 rankt diesen Typ insgesamt höher, unter 1 niedriger. Eine Zeile pro Inhaltstyp, der derzeit unter \"Indexierung\" aktiviert ist."
 
 #. translators: %s: the name of a content type.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1365
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1385
 #, js-format
 msgid "Remove the boost of %s"
 msgstr "Boost von %s entfernen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1378
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1398
 msgid "A boost with a remove button is for a type that no content of this site has any more, for example one you renamed on the Indexing tab. It moves no result here: remove it, unless another source sends that type to the same index."
 msgstr "Ein Boost mit einem Entfernen-Button gehört zu einem Typ, den kein Inhalt dieser Website mehr hat, zum Beispiel einen, den du im Tab Indexierung umbenannt hast. Er bewegt hier kein Ergebnis: Entferne ihn, außer eine andere Quelle sendet diesen Typ an denselben Index."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1389
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1409
 msgid "Enable at least one content type in the Indexing tab to set a type boost."
 msgstr "Aktiviere mindestens einen Inhaltstyp im Tab \"Indexierung\", um einen Typ-Boost festzulegen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1413
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1424
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1433
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1444
 msgid "Facet fields"
 msgstr "Facettenfelder"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1414
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1434
 msgid "Fields returned as facets on search results and allowed as filters. Click the field to browse every available field, or type to search."
 msgstr "Felder, die bei Suchergebnissen als Facetten zurückgegeben und als Filter zugelassen werden. Klicke in das Feld, um alle verfügbaren Felder zu sehen, oder tippe, um zu suchen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1438
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1458
 msgid "When a shopper picks several values of one filter"
 msgstr "Wenn jemand mehrere Werte eines Filters wählt"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1441
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1461
 msgid "Any: a result that has one of them is shown. All: only a result that has every one of them, for a field a result holds several values of, such as features or tags."
 msgstr "Beliebige: Ein Ergebnis mit einem davon wird gezeigt. Alle: nur ein Ergebnis, das jeden davon hat, für ein Feld, von dem ein Ergebnis mehrere Werte haben kann, etwa Merkmale oder Schlagwörter."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1453
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1473
 msgid "Any (OR)"
 msgstr "Beliebige (ODER)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1454
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1474
 msgid "All (AND)"
 msgstr "Alle (UND)"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1468
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1488
 msgid "Fields that hold numbers"
 msgstr "Felder mit Zahlen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1475
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1495
 msgid "Your own fields whose values are numbers, such as a weight or a length, up to 20: their filter becomes a range from and to, and they compare as numbers. A value that is not a number is left out. Changing the list rebuilds the search index in the background: give it a few minutes before changing it again."
 msgstr "Deine eigenen Felder, deren Werte Zahlen sind, etwa ein Gewicht oder eine Länge, bis zu 20: ihr Filter wird zu einem Bereich von und bis, und sie werden als Zahlen verglichen. Ein Wert, der keine Zahl ist, wird weggelassen. Eine Änderung der Liste baut den Suchindex im Hintergrund neu auf: Gib ihm ein paar Minuten, bevor du sie erneut änderst."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1485
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1505
 msgid "Attributes one variation must match"
 msgstr "Attribute, die eine Variante erfüllen muss"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1492
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1512
 msgid "Attributes the variations of a product differ in, such as colour and size. Filters on them find a product only when one variation in stock has every value picked: red and XL no longer find a jacket whose red XL is sold out. Setting the first one rebuilds the search index in the background: give it a few minutes before changing it again."
 msgstr "Attribute, in denen sich die Varianten eines Produkts unterscheiden, etwa Farbe und Größe. Filter darauf finden ein Produkt nur, wenn eine vorrätige Variante jeden gewählten Wert hat: Rot und XL finden keine Jacke mehr, deren rote XL ausverkauft ist. Das erste Attribut baut den Suchindex im Hintergrund neu auf: Gib ihm ein paar Minuten, bevor du es erneut änderst."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1516
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1527
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1536
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1547
 msgid "Suggest fields"
 msgstr "Vorschlagsfelder"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1517
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1537
 msgid "Fields queried for search-as-you-type suggestions. Defaults to \"title\" when left empty. Click to browse, or type to search."
 msgstr "Felder, die für Vorschläge während der Eingabe abgefragt werden. Bleibt die Liste leer, wird \"title\" verwendet. Klicke, um alle zu sehen, oder tippe, um zu suchen."
 
 #. translators: %d: how many.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1554
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1574
 #, js-format
 msgid "%d group"
 msgid_plural "%d groups"
 msgstr[0] "%d Gruppe"
 msgstr[1] "%d Gruppen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1562
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1582
 msgid "Treats words as interchangeable during search, even when the exact word a visitor types never appears in a result. For example, a line with \"sneaker, trainer\" means searching \"sneaker\" also matches results that only mention \"trainer\", and vice versa - useful for regional spelling or naming differences."
 msgstr "Behandelt Wörter bei der Suche als austauschbar, auch wenn das genaue Wort, das ein Besucher eingibt, in keinem Ergebnis vorkommt. Eine Zeile mit \"sneaker, turnschuh\" bedeutet zum Beispiel, dass die Suche nach \"sneaker\" auch Ergebnisse findet, die nur \"turnschuh\" erwähnen, und umgekehrt - nützlich bei regionalen Schreibweisen oder unterschiedlichen Bezeichnungen."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1574
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1578
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1604
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1594
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1598
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1624
 msgid "Languages"
 msgstr "Sprachen"
 
 #. translators: %d: number of languages the plan allows.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1583
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1603
 #, js-format
 msgid "Which of this site's languages to index and search. Your plan allows up to %d."
 msgstr "Welche Sprachen dieser Website indexiert und durchsucht werden. Dein Tarif erlaubt bis zu %d."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1586
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1606
 msgid "Which of this site's languages to index and search. Leave every language unchecked for unrestricted."
 msgstr "Welche Sprachen dieser Website indexiert und durchsucht werden. Lass alle Sprachen abgewählt, um nicht einzuschränken."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1587
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1607
 msgid "No WPML/Polylang installation was detected, so languages can only be entered manually here. Leave empty for unrestricted."
 msgstr "Es wurde keine WPML/Polylang-Installation erkannt, daher können Sprachen hier nur manuell eingegeben werden. Leer lassen, um nicht einzuschränken."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1606
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1626
 msgid "Comma-separated ISO language codes, e.g. \"de, en\"."
 msgstr "Durch Kommas getrennte ISO-Sprachcodes, z. B. \"de, en\"."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1622
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1642
 msgid "Use the two-letter codes of the site's languages, such as de or en, separated by commas."
 msgstr "Verwende die zweistelligen Codes der Sprachen der Website, etwa de oder en, durch Kommas getrennt."
 
 #. translators: %d: how many.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1638
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1658
 #, js-format
 msgid "%d rule"
 msgid_plural "%d rules"
@@ -4767,48 +4764,48 @@ msgstr[0] "%d Regel"
 msgstr[1] "%d Regeln"
 
 #. translators: %d: how many.
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1659
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1679
 #, js-format
 msgid "%d redirect"
 msgid_plural "%d redirects"
 msgstr[0] "%d Weiterleitung"
 msgstr[1] "%d Weiterleitungen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1679
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1688
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1706
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1744
 msgid "Search configuration"
 msgstr "Sucheinstellungen"
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1681
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1708
 msgid "Controls how Searcio itself ranks and filters your content - which fields it searches and how heavily, per-type ranking boosts, which fields power facets and suggestions, and synonyms. Most of this lives on Searcio's side, not in this plugin's own settings, so changes take effect on the very next search."
 msgstr "Steuert, wie Searcio selbst deine Inhalte rankt und filtert - welche Felder durchsucht werden und wie stark, Ranking-Boosts pro Typ, welche Felder Facetten und Vorschläge liefern, und Synonyme. Das meiste davon liegt bei Searcio, nicht in den Einstellungen dieses Plugins, daher wirken Änderungen schon bei der nächsten Suche."
 
-#: src/admin/settings/components/tabs/SearchConfigTab.js:1705
+#: src/admin/settings/components/tabs/SearchConfigTab.js:1728
 msgid "Read them again"
 msgstr "Erneut einlesen"
 
-#: src/admin/settings/components/tabs/SettingsGroupTab.js:55
-#: src/admin/settings/components/tabs/SettingsGroupTab.js:86
+#: src/admin/settings/components/tabs/SettingsGroupTab.js:54
+#: src/admin/settings/components/tabs/SettingsGroupTab.js:85
 msgid "This is not valid JSON yet, so the change has not been applied. Finish the value to save it."
 msgstr "Das ist noch kein gültiges JSON, deshalb wurde die Änderung nicht übernommen. Vervollständige den Wert, um ihn zu speichern."
 
-#: src/admin/settings/components/tabs/SettingsGroupTab.js:65
+#: src/admin/settings/components/tabs/SettingsGroupTab.js:64
 msgid "Edit the JSON value for this setting."
 msgstr "Bearbeite den JSON-Wert dieser Einstellung."
 
-#: src/admin/settings/components/tabs/SettingsGroupTab.js:210
+#: src/admin/settings/components/tabs/SettingsGroupTab.js:208
 msgid "No settings are registered for this tab yet."
 msgstr "Für diesen Tab sind noch keine Einstellungen registriert."
 
-#: src/admin/settings/components/tabs/SupportSearcioCard.js:26
+#: src/admin/settings/components/tabs/SupportSearcioCard.js:25
 msgid "Support Searcio"
 msgstr "Searcio unterstützen"
 
-#: src/admin/settings/components/tabs/SupportSearcioCard.js:29
+#: src/admin/settings/components/tabs/SupportSearcioCard.js:28
 msgid "Shows the Searcio logo, small in the bottom corner of the search window, linked to searcio.com."
 msgstr "Zeigt das Searcio-Logo klein in der unteren Ecke des Suchfensters, verlinkt mit searcio.com."
 
-#: src/admin/settings/components/tabs/SupportSearcioCard.js:41
+#: src/admin/settings/components/tabs/SupportSearcioCard.js:39
 msgid "Show the Searcio logo in the search window"
 msgstr "Das Searcio-Logo im Suchfenster anzeigen"
 
@@ -4832,72 +4829,72 @@ msgstr "Einstellungsänderung"
 msgid "Run"
 msgstr "Lauf"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:235
+#: src/admin/settings/components/tabs/SyncHistory.js:241
 msgid "Processed"
 msgstr "Verarbeitet"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:242
+#: src/admin/settings/components/tabs/SyncHistory.js:248
 #: src/admin/settings/components/tabs/SyncTab.js:336
 msgid "Pushed"
 msgstr "Übertragen"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:249
+#: src/admin/settings/components/tabs/SyncHistory.js:255
 #: src/admin/settings/components/tabs/SyncTab.js:338
 msgid "Deleted"
 msgstr "Gelöscht"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:255
-#: src/admin/settings/components/tabs/SyncHistory.js:256
+#: src/admin/settings/components/tabs/SyncHistory.js:261
+#: src/admin/settings/components/tabs/SyncHistory.js:262
 msgid "Started"
 msgstr "Gestartet"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:275
+#: src/admin/settings/components/tabs/SyncHistory.js:281
 msgid "Delete this run?"
 msgid_plural "Delete these runs?"
 msgstr[0] "Diesen Lauf löschen?"
 msgstr[1] "Diese Läufe löschen?"
 
 #. translators: %d: number of sync runs.
-#: src/admin/settings/components/tabs/SyncHistory.js:284
+#: src/admin/settings/components/tabs/SyncHistory.js:290
 #, js-format
 msgid "%d run is removed from the history for good. What it sent to Searcio stays where it is."
 msgid_plural "%d runs are removed from the history for good. What they sent to Searcio stays where it is."
 msgstr[0] "%d Lauf wird endgültig aus dem Verlauf entfernt. Was er an Searcio gesendet hat, bleibt erhalten."
 msgstr[1] "%d Läufe werden endgültig aus dem Verlauf entfernt. Was sie an Searcio gesendet haben, bleibt erhalten."
 
-#: src/admin/settings/components/tabs/SyncHistory.js:327
+#: src/admin/settings/components/tabs/SyncHistory.js:333
 msgid "Finished runs cleared."
 msgstr "Abgeschlossene Läufe entfernt."
 
-#: src/admin/settings/components/tabs/SyncHistory.js:332
+#: src/admin/settings/components/tabs/SyncHistory.js:338
 msgid "Could not clear the history."
 msgstr "Der Verlauf konnte nicht geleert werden."
 
-#: src/admin/settings/components/tabs/SyncHistory.js:342
+#: src/admin/settings/components/tabs/SyncHistory.js:348
 msgid "Sync history"
 msgstr "Sync-Verlauf"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:351
+#: src/admin/settings/components/tabs/SyncHistory.js:357
 msgid "Clear finished"
 msgstr "Abgeschlossene entfernen"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:380
+#: src/admin/settings/components/tabs/SyncHistory.js:386
 msgid "No sync matches the search or the filters."
 msgstr "Keine Synchronisierung passt zur Suche oder zu den Filtern."
 
-#: src/admin/settings/components/tabs/SyncHistory.js:381
+#: src/admin/settings/components/tabs/SyncHistory.js:387
 msgid "No sync has run yet."
 msgstr "Es wurde noch keine Synchronisierung ausgeführt."
 
-#: src/admin/settings/components/tabs/SyncHistory.js:393
+#: src/admin/settings/components/tabs/SyncHistory.js:399
 msgid "Clear the finished runs?"
 msgstr "Abgeschlossene Läufe entfernen?"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:404
+#: src/admin/settings/components/tabs/SyncHistory.js:410
 msgid "Clear permanently"
 msgstr "Endgültig entfernen"
 
-#: src/admin/settings/components/tabs/SyncHistory.js:412
+#: src/admin/settings/components/tabs/SyncHistory.js:418
 msgid "Every completed, failed and cancelled run is removed from the history for good. A run in progress is kept, and nothing in Searcio changes."
 msgstr "Alle abgeschlossenen, fehlgeschlagenen und abgebrochenen Läufe werden endgültig aus dem Verlauf entfernt. Ein gerade aktiver Lauf bleibt erhalten, und in Searcio ändert sich nichts."
 
@@ -5528,27 +5525,27 @@ msgstr "Weitere Aktionen"
 msgid "Close"
 msgstr "Schließen"
 
-#: src/components/Tour.js:262
+#: src/components/Tour.js:266
 msgid "Read more in the documentation"
 msgstr "Mehr dazu in der Dokumentation"
 
 #. translators: 1: which step of a tour this is, 2: how many steps the tour has.
-#: src/components/Tour.js:271
+#: src/components/Tour.js:275
 #, js-format
 msgid "%1$d of %2$d"
 msgstr "%1$d von %2$d"
 
-#: src/components/Tour.js:279
+#: src/components/Tour.js:283
 msgid "Skip the tour"
 msgstr "Tour überspringen"
 
-#: src/components/Tour.js:285
+#: src/components/Tour.js:289
 #: src/frontend/search/components/QuizPane.js:343
 #: src/frontend/search/components/QuizPane.js:401
 msgid "Back"
 msgstr "Zurück"
 
-#: src/components/Tour.js:290
+#: src/components/Tour.js:294
 #: src/frontend/search/components/Carousel.js:216
 msgid "Next"
 msgstr "Weiter"
@@ -5642,7 +5639,7 @@ msgstr[1] "%d Produkte im Vergleich"
 #. translators: %d: number of products.
 #. translators: %d: number of results.
 #: src/frontend/search/components/AiAssistant.js:400
-#: src/frontend/search/components/SearchModal.js:1672
+#: src/frontend/search/components/SearchModal.js:1674
 #, js-format
 msgid "%d result"
 msgid_plural "%d results"
@@ -5713,7 +5710,7 @@ msgid "%s:"
 msgstr "%s:"
 
 #: src/frontend/search/components/FilterBar.js:204
-#: src/frontend/search/components/SearchModal.js:2187
+#: src/frontend/search/components/SearchModal.js:2190
 msgid "All filters"
 msgstr "Alle Filter"
 
@@ -5847,7 +5844,7 @@ msgid "Your answers"
 msgstr "Deine Antworten"
 
 #: src/frontend/search/components/QuizPane.js:454
-#: src/frontend/search/components/SearchModal.js:1716
+#: src/frontend/search/components/SearchModal.js:1718
 msgid "Loading…"
 msgstr "Wird geladen…"
 
@@ -5859,110 +5856,110 @@ msgstr "Mehr Treffer laden"
 msgid "Nothing matched every answer. Go back a step and try a different one."
 msgstr "Nichts passt zu allen Antworten. Geh einen Schritt zurück und probier eine andere."
 
-#: src/frontend/search/components/SearchModal.js:928
+#: src/frontend/search/components/SearchModal.js:930
 msgid "Photo search is not available on this store."
 msgstr "Die Fotosuche ist in diesem Shop nicht verfügbar."
 
-#: src/frontend/search/components/SearchModal.js:930
+#: src/frontend/search/components/SearchModal.js:932
 msgid "That file is not an image we can read. Try a JPEG or PNG under 8 MB."
 msgstr "Diese Datei können wir nicht als Bild lesen. Versuch ein JPEG oder PNG unter 8 MB."
 
-#: src/frontend/search/components/SearchModal.js:932
+#: src/frontend/search/components/SearchModal.js:934
 msgid "Photo search has reached its limit for now. Please try again later."
 msgstr "Die Fotosuche hat ihr Limit vorerst erreicht. Bitte versuch es später noch einmal."
 
-#: src/frontend/search/components/SearchModal.js:934
+#: src/frontend/search/components/SearchModal.js:936
 msgid "That photo search failed. Try another photo."
 msgstr "Diese Fotosuche hat nicht geklappt. Versuch ein anderes Foto."
 
 #. translators: %d: number of filter values selected.
-#: src/frontend/search/components/SearchModal.js:1245
-#: src/frontend/search/components/SearchModal.js:1880
+#: src/frontend/search/components/SearchModal.js:1247
+#: src/frontend/search/components/SearchModal.js:1882
 #, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
 msgstr[0] "%d ausgewählt"
 msgstr[1] "%d ausgewählt"
 
-#: src/frontend/search/components/SearchModal.js:1596
+#: src/frontend/search/components/SearchModal.js:1598
 msgid "Your photo"
 msgstr "Dein Foto"
 
-#: src/frontend/search/components/SearchModal.js:1606
+#: src/frontend/search/components/SearchModal.js:1608
 msgid "From your photo"
 msgstr "Aus deinem Foto"
 
-#: src/frontend/search/components/SearchModal.js:1626
-#: src/frontend/search/components/SearchModal.js:1641
+#: src/frontend/search/components/SearchModal.js:1628
+#: src/frontend/search/components/SearchModal.js:1643
 msgid "Current highlights"
 msgstr "Aktuelle Highlights"
 
-#: src/frontend/search/components/SearchModal.js:1646
-#: src/frontend/search/components/SearchModal.js:2133
+#: src/frontend/search/components/SearchModal.js:1648
+#: src/frontend/search/components/SearchModal.js:2136
 msgid "Looking at your photo…"
 msgstr "Wir schauen uns dein Foto an …"
 
 #. translators: 1: number of results loaded so far. 2: total number of results.
-#: src/frontend/search/components/SearchModal.js:1659
+#: src/frontend/search/components/SearchModal.js:1661
 #, js-format
 msgid "%1$d of %2$d results"
 msgstr "%1$d von %2$d Ergebnissen"
 
 #. translators: 1: number of results loaded so far. 2: about how many results there are; Searcio counts the best matches of a search by meaning, not every one.
-#: src/frontend/search/components/SearchModal.js:1666
+#: src/frontend/search/components/SearchModal.js:1668
 #, js-format
 msgid "%1$d of about %2$d results"
 msgstr "%1$d von etwa %2$d Ergebnissen"
 
-#: src/frontend/search/components/SearchModal.js:1680
-#: src/frontend/search/components/SearchModal.js:1704
+#: src/frontend/search/components/SearchModal.js:1682
+#: src/frontend/search/components/SearchModal.js:1706
 msgid "Search results"
 msgstr "Suchergebnisse"
 
-#: src/frontend/search/components/SearchModal.js:1717
+#: src/frontend/search/components/SearchModal.js:1719
 msgid "Load more results"
 msgstr "Mehr Ergebnisse laden"
 
-#: src/frontend/search/components/SearchModal.js:1730
+#: src/frontend/search/components/SearchModal.js:1732
 msgid "No matches for that photo. Try a clearer shot, or one item on its own."
 msgstr "Keine Treffer für dieses Foto. Versuch ein schärferes Bild oder ein einzelnes Produkt."
 
-#: src/frontend/search/components/SearchModal.js:1736
+#: src/frontend/search/components/SearchModal.js:1738
 msgid "No result matches the filters you chose. Remove one, or reset them all."
 msgstr "Mit den gewählten Filtern passt kein Treffer. Entferne einzelne Filter oder setze alle zurück."
 
-#: src/frontend/search/components/SearchModal.js:1737
+#: src/frontend/search/components/SearchModal.js:1739
 msgid "Check the spelling, or try a more general word."
 msgstr "Prüfe die Schreibweise oder versuche einen allgemeineren Begriff."
 
-#: src/frontend/search/components/SearchModal.js:1742
+#: src/frontend/search/components/SearchModal.js:1744
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
-#: src/frontend/search/components/SearchModal.js:1817
+#: src/frontend/search/components/SearchModal.js:1819
 msgid "No results"
 msgstr "Keine Ergebnisse"
 
 #. translators: %d: number of results the filters leave.
-#: src/frontend/search/components/SearchModal.js:1820
+#: src/frontend/search/components/SearchModal.js:1822
 #, js-format
 msgid "Show %d result"
 msgid_plural "Show %d results"
 msgstr[0] "%d Ergebnis anzeigen"
 msgstr[1] "%d Ergebnisse anzeigen"
 
-#: src/frontend/search/components/SearchModal.js:1916
+#: src/frontend/search/components/SearchModal.js:1919
 msgid "Search modes"
 msgstr "Suchmodi"
 
 #. translators: 1: number of results shown. 2: total number of results found.
-#: src/frontend/search/components/SearchModal.js:2140
+#: src/frontend/search/components/SearchModal.js:2143
 #, js-format
 msgid "Showing %1$d of %2$d results."
 msgstr "Es werden %1$d von %2$d Ergebnissen angezeigt."
 
 #. translators: %d: number of results found.
-#: src/frontend/search/components/SearchModal.js:2146
+#: src/frontend/search/components/SearchModal.js:2149
 #, js-format
 msgid "%d result found."
 msgid_plural "%d results found."
@@ -5981,7 +5978,7 @@ msgstr "Suchvorschläge"
 msgid "from"
 msgstr "ab"
 
-#: src/frontend/search/ui/Modal.js:310
+#: src/frontend/search/ui/Modal.js:329
 msgid "Scrollable section"
 msgstr "Scrollbarer Abschnitt"
 
@@ -6054,3 +6051,11 @@ msgstr "Searcio-Suche"
 msgctxt "block description"
 msgid "A full-screen search box or icon powered by Searcio."
 msgstr "Ein bildschirmfüllendes Suchfeld oder Suchsymbol mit Searcio."
+
+#: src/admin/settings/components/tabs/PlacementTab.js:92
+msgid "Copied to clipboard"
+msgstr "In die Zwischenablage kopiert"
+
+#: src/admin/settings/components/SettingsPanel.js:512
+msgid "The changes on this tab since it was last saved are lost."
+msgstr "Die Änderungen auf diesem Tab seit dem letzten Speichern gehen verloren."
