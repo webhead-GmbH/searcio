@@ -4,7 +4,7 @@ Tags: search, woocommerce search, product search, ajax search, ai search
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -207,6 +207,14 @@ Legal notice: https://searcio.com/impressum
 
 == Changelog ==
 
+= 1.5.2 =
+- Leaving a settings tab with changes not yet saved asks first, and the browser warns before the settings page is left with them.
+- A setting saved by a button is a checkbox instead of a switch.
+- A save that failed is one notice at the top of the form, with the reason and "Try again", and the changes stay. A field that is not right no longer disables Save: pressing it moves the focus to that field.
+- The shortcode's Copy button confirms on itself, and screen readers hear "Copied to clipboard".
+- In Safari, and in Firefox on a Mac, closing the search window gives the focus back to the control that opened it.
+- `wp searcio capabilities revoke` and `restore` name the users with `--user-id`; `--user` now stops with an error and changes nothing.
+
 = 1.5.1 =
 - The settings screen opens on WordPress 6.8, the oldest version the plugin supports, where it stayed white until now.
 - The tick beside each column in a table's View options is a thin line again.
@@ -237,13 +245,5 @@ Legal notice: https://searcio.com/impressum
 - The Search Config tab lists its sections down the side instead of on one long page, and its repeated rows are easier to read and delete on a phone.
 - WooCommerce's cart, checkout, account and shop pages are no longer indexed. Tested up to WooCommerce 11.3.
 - Many smaller fixes to phones and tablets, error messages, the product finder, product rows and the German texts: see CHANGELOG.md.
-
-= 1.4.0 =
-- German in every version WordPress has, and French, Spanish, Italian and Polish for their regional variants.
-- New Product finder tab: make, edit and publish quizzes in WordPress, with answers that ask for words or a price range.
-- The AI shopping assistant types its reply as it arrives and writes prices in your shop's currency. On a multilingual shop the product finder, popular searches, photo search and similar products keep to the page's language.
-- Searches, the opening of the search window and the settings tabs are faster.
-- Security: the address Searcio calls to confirm the site is yours answers only to the one-time code of the connect.
-- The settings page is at admin.php?page=searcio, and the blocks, widgets, hooks and everything the plugin stores are named "searcio".
 
 The changelog of every release is CHANGELOG.md in the plugin's repository: https://github.com/webhead-GmbH/searcio/blob/master/CHANGELOG.md
