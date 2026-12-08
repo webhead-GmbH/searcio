@@ -435,19 +435,16 @@ final class Plugin_Settings {
 	public const PLAN_TIER = 'plan_tier';
 
 	/**
-	 * Translated label/description overrides for settings that render on the
-	 * generic schema-driven "General" tab. `#[Setting(label: ..., description:
-	 * ...)]` arguments must be compile-time constant expressions, so they can
-	 * never be wrapped in `__()` at the point where they're declared above -
-	 * PHP raises a fatal error for a function call in an attribute argument.
-	 * Every other REST-exposed setting has a hand-written, translated tab
-	 * component that overrides the generic rendering; these two do not, so
-	 * {@see \Webhead\WP\SearchCloud\Routing\Settings_Endpoint} applies this
-	 * override to the exported schema before it reaches the browser.
+	 * The translated label and description of the settings the generic,
+	 * schema-driven General tab draws: an attribute argument is a constant
+	 * expression, so `#[Setting(label: ..., description: ...)]` cannot call
+	 * `__()`. The framework's settings manager reads this map when it exports
+	 * the schema (`labels()` on a settings provider). Every other REST-exposed
+	 * setting has a hand-written, translated tab component of its own.
 	 *
 	 * @return array<string,array{label:string,description:string}>
 	 */
-	public static function translated_schema_overrides(): array {
+	public static function labels(): array {
 		return [
 			self::SYNC_RETENTION_DAYS => [
 				'label'       => __( 'Keep history for (days)', 'searcio' ),
@@ -457,6 +454,18 @@ final class Plugin_Settings {
 				'label'       => __( 'Delete plugin data on uninstall', 'searcio' ),
 				'description' => __( 'When enabled, deleting this plugin also removes its settings, sync tables, and per-post sync metadata from this site. It never deletes documents already sent to Searcio.', 'searcio' ),
 			],
+		];
+	}
+
+	/**
+	 * The translated title of the settings' tab (`sections()` on a settings
+	 * provider). Every setting is in the default section, `general`.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function sections(): array {
+		return [
+			'general' => __( 'General', 'searcio' ),
 		];
 	}
 

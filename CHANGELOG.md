@@ -4,6 +4,24 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Added
+
+- Leaving a settings tab that has changes not yet saved asks first ("Leave without saving?"), and the browser warns before the settings page is left with them. A tab that is not shown is not kept, so its changes used to be lost without a word.
+
+### Fixed
+
+- In Safari, and in Firefox on a Mac, closing the search window gives the focus back to the control that opened it. Those browsers do not focus a button that is clicked, so a window opened with the mouse left the focus on the page when it closed.
+- `wp searcio capabilities revoke` and `restore` name the users with `--user-id`. `--user` is WP-CLI's own option, which sets the user a command runs as, and never reached them: `restore` always refused, and a `revoke` meant for some users reached every role. `--user` now stops with an error and changes nothing.
+
+### Changed
+
+- A setting that is saved by a button is a checkbox instead of a switch, since a switch says its change takes effect at once. The diagnostics option, which is saved as it is turned on or off, keeps its switch.
+- A save that failed is one notice at the top of the form, with the reason and "Try again", and the changes stay. The Save button is disabled only while there is nothing to save, without a tooltip, and a field that is not right no longer disables it: pressing Save moves the focus to that field and sends nothing.
+- The shortcode's Copy button confirms on itself with a check mark for two seconds, and screen readers hear "Copied to clipboard", in place of a message at the bottom of the screen.
+- The framework is updated to 1.13.1, and the WordPress packages the screens are built from move up with it (data views, the design system, the block editor). The shadows of the settings cards and dialogs come from the design system's own tokens, which grow stronger on a darker background. A release is now built and checked by the framework's own packaging, which holds the same files.
+
 ## [1.5.1] - 2026-12-03
 
 ### Fixed

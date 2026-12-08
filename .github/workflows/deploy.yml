@@ -1,17 +1,39 @@
-# A published release goes to the WordPress.org plugin directory, and the
-# package WordPress.org now serves is attached to the release.
+# Webhead scaffold managed file. scaffold:update may refresh this file.
 #
-# Setup required once per repository, besides COMPOSER_AUTH (see
-# run-tests.yml): the secrets SVN_USERNAME and SVN_PASSWORD, the
-# WordPress.org account that commits to plugins.svn.wordpress.org/searcio and
-# the SVN password made for it under Account & Security on its profile.
+# Deploy target: wordpress-org. A published release is tested, its package is
+# built and checked by `composer framework:package`, committed to the
+# WordPress.org plugin directory (SVN trunk, and a tag named after the
+# version), and the zip is attached to the release with its SHA-256 beside it.
+# To publish on GitHub alone instead, run
+# `composer framework:deploy-target github-release`: it replaces this file.
+# Do not write a deploy workflow by hand.
 #
-# Run by hand from a tag (Actions > deploy-to-wordpress-org > Run workflow,
-# "Use workflow from" the tag, or `gh workflow run deploy.yml --ref 1.4.1`):
-# a dry run, the default, builds and checks the package and keeps it as a
-# workflow artifact, committing and uploading nothing; without it, it deploys
-# a release whose run failed.
-name: deploy-to-wordpress-org
+# Before WordPress.org has approved the plugin there is no SVN repository to
+# commit to. The package is then attached to the release and the run says so:
+# that zip is what is submitted for review, at
+# https://wordpress.org/plugins/developers/add/, and the first release after
+# the approval is committed here.
+#
+# The source of the compiled scripts is never put into the package. WordPress.org
+# asks that it be available to its reviewers (guideline 4): that is done by
+# making this repository public and linking it from readme.txt, and a run from
+# a private repository says so.
+#
+# Setup once per repository, besides COMPOSER_AUTH (see run-tests.yml): the
+# secrets SVN_USERNAME and SVN_PASSWORD, the WordPress.org account that commits
+# to the plugin's SVN repository and the SVN password made for it under Account
+# & Security on its profile. The plugin page's icon, banners and screenshots go
+# in .wordpress-org.
+#
+# A pre-release is built, checked and attached, and not committed: the
+# directory has no pre-releases, and what is committed is what every site is
+# offered.
+#
+# Run by hand from a tag (Actions > Deploy > Run workflow, "Use workflow from"
+# the tag, or `gh workflow run deploy.yml --ref 1.2.0`): a dry run, the default,
+# builds and checks the package and keeps it as a workflow artifact, committing
+# and attaching nothing; without it, it deploys a release whose run failed.
+name: Deploy
 
 on:
   release:
@@ -19,16 +41,16 @@ on:
   workflow_dispatch:
     inputs:
       dry-run:
-        description: 'Build and check only: commit nothing to WordPress.org and upload nothing to the release.'
+        description: 'Build and check only: commit nothing to WordPress.org and attach nothing to the release.'
         type: boolean
         default: true
 
 permissions:
-  contents: write
+  contents: read
 
 # Two runs for one version would race each other into SVN.
 concurrency:
-  group: deploy-wordpress-org-${{ github.ref_name }}
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -37,188 +59,184 @@ jobs:
     # A release and a run by hand both start from the tag.
     if: startsWith( github.ref, 'refs/tags/' )
     uses: ./.github/workflows/run-tests.yml
-    # Pass COMPOSER_AUTH (and any other secrets) down to the reusable workflow;
-    # called workflows do not inherit the caller's secrets automatically.
+    # Called workflows do not inherit the caller's secrets: without this
+    # `composer install` has no COMPOSER_AUTH and fails on the framework.
     secrets: inherit
 
   deploy:
     name: Deploy to WordPress.org and attach the package
+    # Without it the two jobs run side by side and a release published from a
+    # red commit ships anyway.
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
-      PLUGIN_SLUG: searcio
-      VERSION: ${{ github.ref_name }}
+      TAG: ${{ github.ref_name }}
       DRY_RUN: ${{ ( github.event_name == 'workflow_dispatch' && inputs.dry-run ) && 'true' || 'false' }}
+      PRERELEASE: ${{ github.event.release.prerelease && 'true' || 'false' }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # The whole history, to tell whether the tag is on master.
+          # The whole history, to tell whether the tag is on the default branch.
           fetch-depth: 0
 
-      # WordPress.org reads the version from readme.txt's Stable tag, the SVN
-      # tag is named after the release tag, and the site runs what the plugin
-      # header says: the three must agree, or the directory offers a version
-      # it has no files for. A release is made from master, which only takes
-      # releases, and a version is published once.
-      - name: Check the version and where the tag is
+      # A warning and not a failure: whether and when the repository is made
+      # public is for its owners to decide.
+      - name: Check that the source is public
+        if: github.event.repository.private
+        run: echo "::warning::This repository is private. Before the plugin is submitted to WordPress.org for review, make the GitHub repository public and link it from readme.txt; the directory asks that the source of the compiled scripts be available. The source is never put into the package."
+
+      # Only what is committed to WordPress.org is held to the default branch.
+      - name: Decide what the run publishes
         run: |
-          header="$( sed -n 's/^ \* Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' "${PLUGIN_SLUG}.php" | head -1 )"
-          stable="$( sed -n 's/^Stable tag:[[:space:]]*\([^[:space:]]*\).*/\1/p' readme.txt | head -1 | tr -d '\r' )"
+          if [ "${DRY_RUN}" != 'true' ] && [ "${PRERELEASE}" != 'true' ]; then
+            if ! git merge-base --is-ancestor HEAD "origin/${DEFAULT_BRANCH}"; then
+              echo "::error::Tag ${TAG} is not on ${DEFAULT_BRANCH}. A release is made from ${DEFAULT_BRANCH}, or marked as a pre-release."
+              exit 1
+            fi
 
-          echo "tag ${VERSION}, plugin header ${header}, Stable tag ${stable}"
-
-          if [ "${VERSION}" != "${header}" ] || [ "${VERSION}" != "${stable}" ]; then
-            echo "::error::The tag (${VERSION}), the plugin header (${header}) and the Stable tag of readme.txt (${stable}) must be the same version."
-            exit 1
-          fi
-
-          if ! git merge-base --is-ancestor HEAD origin/master; then
-            echo "::error::Tag ${VERSION} is not on master. A release is made from the merge of the version branch into master."
-            exit 1
-          fi
-
-          if curl -sfI "https://plugins.svn.wordpress.org/${PLUGIN_SLUG}/tags/${VERSION}/" > /dev/null; then
-            echo "::error::Version ${VERSION} is already on WordPress.org. Raise the version to publish again."
-            exit 1
-          fi
-
-      - name: Check the SVN credentials
-        if: env.DRY_RUN != 'true'
-        env:
-          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-        run: |
-          if [ -z "${SVN_USERNAME}" ] || [ -z "${SVN_PASSWORD}" ]; then
-            echo "::error::Add the SVN_USERNAME and SVN_PASSWORD secrets to the repository, then run this workflow by hand from tag ${VERSION} with dry run off."
-            exit 1
+            echo "PUBLISH=true" >> "${GITHUB_ENV}"
+          else
+            echo "PUBLISH=false" >> "${GITHUB_ENV}"
           fi
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
+          extensions: mbstring, intl
+          coverage: none
 
-      # One install, from the lockfile: Mozart builds includes/Dependencies from
-      # it, and bundle:prune then takes out the framework modules composer.json
-      # excludes. The plugin loads itself through includes/autoload.php and
-      # nothing from vendor, so vendor is not packed and needs no second,
-      # production install to empty it.
+      # One install, from the lockfile: Mozart builds includes/Dependencies and
+      # bundle:prune takes out the modules composer.json excludes, the updater
+      # and the command runner among them for this target. The plugin loads
+      # itself through includes/autoload.php and nothing from vendor.
       # Scoped to this step: a job-level secret is visible to every step,
       # including third-party actions.
-      - name: Install composer dependencies
+      - name: Install Composer dependencies
         env:
           COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-        run: composer install
+        run: composer install --no-progress --prefer-dist
 
-      - name: Install Node.js
+      - name: Setup Node.js
+        if: hashFiles('webpack.config.js') != ''
         uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install npm dependencies
+        if: hashFiles('webpack.config.js') != ''
         run: npm ci
 
-      - name: Build plugin
+      - name: Build the scripts and styles
+        if: hashFiles('webpack.config.js') != ''
         run: npm run build
 
-      # .distignore is the one list of what stays out of a package, vendor and
-      # composer.json among it. The names after it are repository files that
-      # have no place in an installed plugin and that .distignore, a
-      # framework-managed file, does not name. The translation sources stay
-      # out too: WordPress reads the compiled .mo and .json files.
-      - name: Prepare production package directory
+      # Copies what .distignore does not name, checks that the versions agree,
+      # that what a site needs is there and nothing it must not get (the source
+      # of the compiled scripts, the updater and the command runner among it),
+      # that every PHP file parses, and zips it with the slug as its folder. No
+      # key is handed to it: Central does not serve a WordPress.org plugin. It
+      # hands PACKAGE_DIR, PACKAGE_ZIP, PACKAGE_SLUG and PACKAGE_VERSION to the
+      # steps after it.
+      - name: Build, check and zip the package
+        run: composer framework:package -- --tag="${TAG}"
+
+      # WordPress.org gives a plugin its SVN repository when it approves it.
+      # A 404 is a plugin not approved yet, and anything else but a 200 is an
+      # answer the run cannot read: it stops rather than skip a commit unsaid.
+      - name: Check that WordPress.org has approved the plugin
+        if: env.PUBLISH == 'true'
         run: |
-          PACKAGE_DIR="${RUNNER_TEMP}/${PLUGIN_SLUG}"
-          mkdir -p "${PACKAGE_DIR}"
+          status="$( curl -s -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/${PACKAGE_SLUG}/" )"
 
-          rsync -a ./ "${PACKAGE_DIR}/" \
-            --exclude-from=".distignore" \
-            --exclude "/README.md" \
-            --exclude "/CHANGELOG.md" \
-            --exclude "/jest.config.cjs"
+          case "${status}" in
+            200)
+              echo "APPROVED=true" >> "${GITHUB_ENV}"
+              ;;
+            404)
+              echo "APPROVED=false" >> "${GITHUB_ENV}"
+              echo "::warning::WordPress.org has no plugin ${PACKAGE_SLUG} yet, so nothing is committed. Submit $( basename "${PACKAGE_ZIP}" ), attached to release ${TAG}, for review at https://wordpress.org/plugins/developers/add/. The first release after the approval is committed by this workflow."
+              ;;
+            *)
+              echo "::error::plugins.svn.wordpress.org answered ${status} for ${PACKAGE_SLUG}. Run this workflow again by hand from tag ${TAG} with dry run off."
+              exit 1
+              ;;
+          esac
 
-          if [ -d "${PACKAGE_DIR}/languages" ]; then
-            find "${PACKAGE_DIR}/languages" -type f \( -name "*.pot" -o -name "*.po" \) -delete
+      - name: Check the SVN credentials
+        if: env.PUBLISH == 'true' && env.APPROVED == 'true'
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -z "${SVN_USERNAME}" ] || [ -z "${SVN_PASSWORD}" ]; then
+            echo "::error::Add the SVN_USERNAME and SVN_PASSWORD secrets to the repository, then run this workflow by hand from tag ${TAG} with dry run off."
+            exit 1
           fi
 
-          echo "PACKAGE_DIR=${PACKAGE_DIR}" >> "${GITHUB_ENV}"
-
-      # What a site needs to load the plugin, and nothing it must not get.
-      - name: Check the package
+      # The directory serves a version from the tag of that name, once.
+      - name: Check that the version is not on WordPress.org yet
+        if: env.PUBLISH == 'true' && env.APPROVED == 'true'
         run: |
-          cd "${PACKAGE_DIR}"
+          if curl -sfI "https://plugins.svn.wordpress.org/${PACKAGE_SLUG}/tags/${PACKAGE_VERSION}/" > /dev/null; then
+            echo "::error::Version ${PACKAGE_VERSION} of ${PACKAGE_SLUG} is already on WordPress.org. Raise the version to publish again."
+            exit 1
+          fi
 
-          for file in "${PLUGIN_SLUG}.php" readme.txt uninstall.php includes/autoload.php includes/Dependencies public; do
-            if [ ! -e "${file}" ]; then
-              echo "::error::The package has no ${file}."
-              exit 1
-            fi
-          done
+      - name: Install Subversion
+        if: env.PUBLISH == 'true' && env.APPROVED == 'true'
+        run: command -v svn > /dev/null || { sudo apt-get update -q && sudo apt-get install -y -q subversion; }
 
-          for name in vendor composer.json node_modules src tests .github .wordpress-org; do
-            if [ -e "${name}" ]; then
-              echo "::error::The package holds ${name}, which .distignore leaves out."
-              exit 1
-            fi
-          done
-
-          echo "Package: $( find . -type f | wc -l ) files, $( du -sh . | cut -f1 )"
-
-      # The build directory is what goes to SVN trunk and is copied to the
-      # version's tag in one commit; .wordpress-org is the plugin page's
-      # icon, banners and screenshots, with their mime types set. The zip is
-      # made from trunk after the commit, so it holds exactly the files
-      # WordPress.org serves.
-      #
-      # 2.3.0, pinned to its commit. It refuses to start without credentials
-      # even for a dry run, which commits nothing, so a dry run without the
-      # secrets is given placeholders.
+      # The package directory goes to SVN trunk and is copied to the version's
+      # tag in one commit; .wordpress-org is the plugin page's icon, banners
+      # and screenshots. 2.3.0, pinned to its commit.
       - name: Deploy to WordPress.org
-        id: deploy
+        if: env.PUBLISH == 'true' && env.APPROVED == 'true'
         uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
-        with:
-          generate-zip: true
-          dry-run: ${{ env.DRY_RUN }}
         env:
-          SVN_USERNAME: ${{ secrets.SVN_USERNAME || ( env.DRY_RUN == 'true' && 'dry-run' || '' ) }}
-          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD || ( env.DRY_RUN == 'true' && 'dry-run' || '' ) }}
-          SLUG: ${{ env.PLUGIN_SLUG }}
-          VERSION: ${{ env.VERSION }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.PACKAGE_SLUG }}
+          VERSION: ${{ env.PACKAGE_VERSION }}
           BUILD_DIR: ${{ env.PACKAGE_DIR }}
           ASSETS_DIR: .wordpress-org
 
-      - name: Name the package after its version
+      - name: Summarise the package
         run: |
-          ZIP="${RUNNER_TEMP}/${PLUGIN_SLUG}-${VERSION}.zip"
-          mv "${{ steps.deploy.outputs.zip-path }}" "${ZIP}"
-
-          echo "ZIP=${ZIP}" >> "${GITHUB_ENV}"
           {
-            echo "### ${PLUGIN_SLUG} ${VERSION}"
+            echo "### ${PACKAGE_SLUG} ${PACKAGE_VERSION}"
             echo
-            if [ "${DRY_RUN}" = 'true' ]; then
+            if [ "${PUBLISH}" = 'true' ] && [ "${APPROVED:-}" = 'true' ]; then
+              echo "Deployed to https://wordpress.org/plugins/${PACKAGE_SLUG}/ (SVN trunk and tags/${PACKAGE_VERSION})."
+            elif [ "${PUBLISH}" = 'true' ]; then
+              echo "Not approved by WordPress.org yet: nothing was committed. Submit the zip attached to release ${TAG} at https://wordpress.org/plugins/developers/add/."
+            elif [ "${DRY_RUN}" = 'true' ]; then
               echo "Dry run: nothing was committed to WordPress.org and nothing was attached to a release."
             else
-              echo "Deployed to https://wordpress.org/plugins/${PLUGIN_SLUG}/ (SVN trunk and tags/${VERSION})."
+              echo "Pre-release: nothing was committed to WordPress.org."
             fi
             echo
             echo "| Package | Files | Size | SHA-256 |"
             echo "| --- | --- | --- | --- |"
-            echo "| \`$( basename "${ZIP}" )\` | $( unzip -Z1 "${ZIP}" | grep -vc '/$' ) | $( stat -c %s "${ZIP}" ) bytes | \`$( sha256sum "${ZIP}" | cut -d' ' -f1 )\` |"
+            echo "| \`$( basename "${PACKAGE_ZIP}" )\` | $( unzip -Z1 "${PACKAGE_ZIP}" | grep -vc '/$' ) | $( stat -c %s "${PACKAGE_ZIP}" ) bytes | \`$( cut -d' ' -f1 "${PACKAGE_ZIP}.sha256" )\` |"
           } >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Attach the package to the release
         if: env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${VERSION}" "${ZIP}" --clobber
+        run: gh release upload "${TAG}" "${PACKAGE_ZIP}" "${PACKAGE_ZIP}.sha256" --clobber --repo "${GITHUB_REPOSITORY}"
 
       - name: Keep the package of a dry run
         if: env.DRY_RUN == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.PLUGIN_SLUG }}-${{ env.VERSION }}
-          path: ${{ env.ZIP }}
+          name: ${{ env.PACKAGE_SLUG }}-${{ env.PACKAGE_VERSION }}
+          path: |
+            ${{ env.PACKAGE_ZIP }}
+            ${{ env.PACKAGE_ZIP }}.sha256
           retention-days: 7

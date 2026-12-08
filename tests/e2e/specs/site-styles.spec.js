@@ -383,6 +383,9 @@ async function walk( page, url ) {
 	await page.locator( '.whsc-assistant__input' ).fill( 'a warm jacket for wet days' );
 	await page.locator( '.whsc-assistant__input' ).press( 'Enter' );
 	await expect( page.locator( '.whsc-assistant__grid .whsc-card' ).first() ).toBeVisible();
+	// Whether the field still has the focus once the reply is in was a matter
+	// of timing, and its ring is not what this part compares.
+	await page.locator( '.whsc-assistant__input' ).blur();
 	await away();
 	await keep( 'assistant' );
 	await page.locator( '.whsc-assistant__compare-toggle' ).hover();

@@ -222,6 +222,12 @@ ring at all on 7.0. So:
   stylesheet changes that: doing it for every variant is a copy of the newer stylesheet. It is a
   known difference, kept until the plugin's minimum WordPress is 7.1; do not patch it per
   component.
+- **WordPress 6.8, the oldest a new plugin supports, has two more of these.** A checked
+  `CheckboxControl` in a frontend form is a black square without its tick (checked and unchecked
+  still differ), and the brand colour reaches WordPress's own accent on `body`. Together with the
+  focus ring above they are documented in the admin components guide ("On WordPress 6.8") and
+  kept on purpose: none of them happens on 7.1. Do not restyle WordPress's components for them; a
+  plugin that cannot live with them raises its `Requires at least` to 7.1.
 - **Run the end-to-end suite on the oldest WordPress the plugin supports.** The generated
   `settings-page.spec.js` measures the header ring on whatever the test site runs, which is how
   this was found.

@@ -252,15 +252,69 @@ test.describe( 'Settings screen', () => {
 	} );
 
 	/**
-	 * One inline notice beside the button that failed, with the reason the REST
-	 * API gave. It used to be a dialog that said to review the fields, whatever
-	 * had gone wrong.
+	 * A tab that is not shown is not kept, and its unsaved edits went with it
+	 * unsaid. Switching away from one asks first, and the edits stay unless the
+	 * admin chooses to leave them.
 	 */
-	test( 'reports a save that failed beside the Save button, with the reason', async ( { page } ) => {
+	test( 'asks before a tab with unsaved changes is left for another', async ( { page } ) => {
+		await page.goto( `${ SETTINGS_URL }&tab=placement` );
+		await page.locator( SCREEN ).getByRole( 'tab', { name: /^Keyboard shortcut/ } ).click( LOADED );
+
+		const shortcut = page.locator( SCREEN ).getByRole( 'checkbox', { name: 'Use the keyboard shortcut' } );
+
+		await expect( shortcut ).toBeVisible( LOADED );
+		const was = await shortcut.isChecked();
+
+		await shortcut.click();
+		await page.getByRole( 'tab', { name: 'General' } ).click();
+
+		const dialog = page.getByRole( 'dialog', { name: 'Leave without saving?' } );
+
+		await expect( dialog ).toBeVisible();
+		await dialog.getByRole( 'button', { name: 'Keep editing' } ).click();
+		await expect( page.getByRole( 'tab', { name: 'Placement' } ) ).toHaveAttribute( 'aria-selected', 'true' );
+		await expect( shortcut ).toBeChecked( { checked: ! was } );
+
+		await page.getByRole( 'tab', { name: 'General' } ).click();
+		await page.getByRole( 'dialog', { name: 'Leave without saving?' } ).getByRole( 'button', { name: 'Leave without saving' } ).click();
+		await expect( page.getByRole( 'tab', { name: 'General' } ) ).toHaveAttribute( 'aria-selected', 'true' );
+	} );
+
+	/**
+	 * Leaving the page with unsaved edits asks first, through the browser's own
+	 * warning; with nothing to lose it does not.
+	 */
+	test( 'warns before the page is left with unsaved changes', async ( { page } ) => {
+		await page.goto( `${ SETTINGS_URL }&tab=general` );
+
+		const days = page.getByRole( 'spinbutton', { name: 'Keep history for (days)' } );
+
+		await expect( days ).toBeVisible( LOADED );
+
+		const asked = [];
+
+		page.on( 'dialog', async ( dialog ) => {
+			asked.push( dialog.type() );
+			await dialog.dismiss();
+		} );
+
+		await days.fill( String( Number( await days.inputValue() ) + 1 ) );
+		await page.close( { runBeforeUnload: true } );
+		await expect.poll( () => asked ).toEqual( [ 'beforeunload' ] );
+	} );
+
+	/**
+	 * One notice at the top of the form, with the reason the REST API gave and a
+	 * way to try again. It used to be a dialog that said to review the fields,
+	 * whatever had gone wrong.
+	 */
+	test( 'reports a save that failed at the top of the form, and tries again', async ( { page } ) => {
+		let fail = true;
+
 		await page.route(
 			( url ) => /\/searcio\/v1\/settings(\?|&|$)/.test( decodeURIComponent( url.href ) ),
 			( route ) => {
-				if ( 'GET' === route.request().method() ) {
+				if ( 'GET' === route.request().method() || ! fail ) {
 					return route.continue();
 				}
 
@@ -277,15 +331,32 @@ test.describe( 'Settings screen', () => {
 		const days = page.getByRole( 'spinbutton', { name: 'Keep history for (days)' } );
 
 		await expect( days ).toBeVisible( LOADED );
-		await days.fill( '45' );
-		await page.getByRole( 'button', { name: 'Save Settings' } ).click();
+		const kept = await days.inputValue();
+		const save = page.getByRole( 'button', { name: 'Save Settings' } );
 
-		await expect(
-			page.locator( SCREEN ).getByText( 'The settings could not be saved: Keep history for (days) must be a number.' )
-		).toBeVisible();
+		await days.fill( '45' );
+		await save.click();
+
+		const notice = page.locator( SCREEN ).getByText( 'The settings could not be saved: Keep history for (days) must be a number.' );
+
+		await expect( notice ).toBeVisible();
 		await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+		// At the top of the form, above the fields.
+		expect( ( await notice.boundingBox() ).y ).toBeLessThan( ( await days.boundingBox() ).y );
 		// What was typed is still there to be corrected.
 		await expect( days ).toHaveValue( '45' );
 		expect( await touchingInShell( page ) ).toEqual( [] );
+
+		// "Try again" leaves with its notice, so the focus goes to Save first.
+		fail = false;
+		await page.locator( SCREEN ).getByRole( 'button', { name: 'Try again' } ).click();
+		await expect( save ).toBeFocused();
+		await expect( page.locator( '.components-snackbar' ).filter( { hasText: 'Settings saved successfully.' } ) ).toBeVisible();
+		await expect( notice ).toHaveCount( 0 );
+
+		// The site keeps the history as long as it did.
+		await days.fill( kept );
+		await save.click();
+		await expect( save ).toBeDisabled();
 	} );
 } );

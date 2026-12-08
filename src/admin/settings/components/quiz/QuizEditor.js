@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
+import { useCallback, useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { Button } from '@wordpress/components';
 import { Badge, InputControl, Notice, SelectControl, Skeleton, Stack, Text } from '@wordpress/ui';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -10,6 +10,7 @@ import Modal from '../../../../components/Modal';
 import SectionList from '../../../../components/SectionList';
 import { Grid } from '../../../../components/Layout';
 import { showToast } from '../../../../toast';
+import { useUnsavedChanges } from '../../unsavedChanges';
 import { useAnnounce } from '../../../../utils/announce';
 import { selectProps } from '../../../../utils/select';
 import { MAX_QUESTIONS, endingCounts, graphForSave, newQuestion, normalizeQuiz, removeQuestion, savedForm, unreachableQuestions } from '../../quizEditor';
@@ -91,21 +92,10 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 		};
 	}, [ id, attempt ] );
 
-	// Leaving the page with changes asks first, as the settings screen does.
-	useEffect( () => {
-		if ( ! isDirty ) {
-			return undefined;
-		}
-
-		const warn = ( event ) => {
-			event.preventDefault();
-			event.returnValue = '';
-		};
-
-		window.addEventListener( 'beforeunload', warn );
-
-		return () => window.removeEventListener( 'beforeunload', warn );
-	}, [ isDirty ] );
+	// Leaving the page, or the Product finder tab, with changes asks first: the
+	// settings screen does both for every tab that reports its unsaved edits.
+	useUnsavedChanges( 'quizzes', isDirty );
+	const saveButtonRef = useRef( null );
 
 	const jumpTo = ( section ) => {
 		window.history.replaceState( {}, '', addQueryArgs( window.location.href, { section } ) );
@@ -237,7 +227,6 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 	const fields = Object.keys( facetValues || {} );
 	const counts = endings.endings ? endingCounts( endings.endings ) : null;
 	const stale = null !== counts && endings.checkedForm !== current;
-	const saveDescription = ! isSaving && ! isDirty ? __( 'No unsaved changes.', 'searcio' ) : undefined;
 	const isPublished = 'published' === quiz.status;
 	const unreachable = unreachableQuestions( quiz.questions );
 
@@ -369,9 +358,11 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 						accessibleWhenDisabled
 						variant={ isPublished ? 'primary' : 'secondary' }
 						isBusy={ isSaving }
+						ref={ saveButtonRef }
+						// Disabled only while there is nothing to save, which needs no
+						// explanation, and none is given: a tooltip reaches neither a
+						// screen reader nor a touch screen.
 						disabled={ isSaving || ! isDirty }
-						description={ saveDescription }
-						showTooltip={ !! saveDescription }
 						onClick={ () => save() }
 					>
 						{ isSaving ? __( 'Saving…', 'searcio' ) : __( 'Save changes', 'searcio' ) }
@@ -398,6 +389,17 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 							</ul>
 						) }
 					</Notice.Description>
+					<Notice.Actions>
+						{ /* It goes away with the notice, so the focus moves to Save first. */ }
+						<Notice.ActionButton
+							onClick={ () => {
+								saveButtonRef.current?.focus();
+								save();
+							} }
+						>
+							{ __( 'Try again', 'searcio' ) }
+						</Notice.ActionButton>
+					</Notice.Actions>
 					<Notice.CloseIconButton onClick={ () => setSaveErrors( [] ) } />
 				</Notice.Root>
 			) }

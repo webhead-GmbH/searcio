@@ -53,11 +53,13 @@ For props, read the `.d.ts` under `node_modules/@wordpress/ui/build-types/`.
 prop from `node_modules`. When a `@wordpress/*` version moves, read the breaking changes in
 `node_modules/@wordpress/<package>/CHANGELOG.md` for every release in between.
 
-The design system recommends its "WordPress Design System MCP Server" to AI agents. When it is
-connected, ask it for a component's status before opening a browser.
+The design system recommends its "WordPress Design System MCP Server" to AI agents (still
+experimental). When it is connected, ask it for a component's status before opening a browser.
+Setting it up is the developer's call: `claude mcp add wordpress-design-system -- npx -y
+--ignore-scripts --min-release-age=2 @wordpress/design-system-mcp@latest`.
 
-These files were written on 2026-10-29 against `@wordpress/components` 43, `@wordpress/ui` 0.25,
-`@wordpress/theme` 3.0, `@wordpress/icons` 19 and `@wordpress/dataviews` 21.0.
+These files were checked on 2026-12-04 against the Storybook and `@wordpress/components` 43,
+`@wordpress/ui` 0.28, `@wordpress/theme` 5.1, `@wordpress/icons` 21.1 and `@wordpress/dataviews` 22.2.
 
 ## When the design system falls short, stop and ask
 
@@ -84,7 +86,7 @@ seventeen `@wordpress/ui` components are use-with-caution — nearly all of them
 So choose **per component, by its status**: take the one that is recommended, and where the
 `@wordpress/ui` one is cautionary stay on `@wordpress/components`. That is why the settings screen
 imports `Button` from `@wordpress/components` and `Notice`, `Card`, `Tabs`, `InputControl`,
-`SwitchControl`, `Stack` and `Skeleton` from `@wordpress/ui`.
+`CheckboxControl`, `Stack` and `Skeleton` from `@wordpress/ui` (a checkbox and not a switch, because it saves by its button).
 
 The full lists and the `@wordpress/ui` export shapes are in `references/component-status.md`. Two
 rules that never need looking up:
@@ -108,9 +110,9 @@ rules that never need looking up:
   still silent: the declaration is dropped, which looks exactly like a rule nobody wrote.
 - **Write the token bare, and never set one.** The build writes the fallback; a `--wpds-*: …`
   declaration of your own is the sign of a gap to ask about, not an override to add.
-- **Elevation is not a `--wpds-*` property** — it lives in `@wordpress/base-styles` as
-  `$elevation-x-small` and friends. Radius *is* a token, and its whole scale is switchable, so
-  write the token and never the number.
+- **Elevation is `--wpds-shadow-outer-{xs,sm,md,lg}`** since `@wordpress/theme` 5.1, not the
+  `$elevation-*` SASS variables, which do not follow a darker theme. Radius is a token too, and its
+  whole scale is switchable, so write the token and never the number.
 
 ## Every admin screen uses the same shell
 
@@ -231,13 +233,17 @@ tab strip and its panel and between related cards, `gap-xl` between major sectio
 `references/screens.md` has each with its sample and what it looked like the other way. Read it
 before putting a second element into anything.
 
-**A card separates one section from another. One section needs no card.** A screen, a tab, or a
-section beside a `SectionList` that holds a single region puts it straight on the panel: a lone
-table with no wrapper, a lone form with no card. A box around the only thing there says a second
-section is coming that never does. Reach for cards when there are several regions and the reader
-needs to tell them apart, and count the regions when the tab can change: a History tab whose
-second card shows only once there are repairs is a one-region tab until then. The generated
-settings screen does this for a tab that holds one setting.
+**A card separates one section from another. One section needs no card** — except on a settings
+screen. A screen, a tab, or a section beside a `SectionList` that holds a single region puts it
+straight on the panel: a lone table with no wrapper, a lone form with no card. A box around the
+only thing there says a second section is coming that never does. Reach for cards when there are
+several regions and the reader needs to tell them apart, and count the regions when the tab can
+change: a History tab whose second card shows only once there are repairs is a one-region tab
+until then.
+
+**A settings screen puts every group of related settings in a card, even when there is one**, as
+the design system's Settings Page pattern asks; widths and heading levels are under Settings
+screens in `references/patterns.md`.
 
 **Let the Card be a Card.** `Card.Root` already draws its border, radius and surface;
 `Card.Header` and `Card.Content` already pad themselves, and there is no separator line under a
@@ -273,7 +279,10 @@ rule beats a layered one however specific either is. `references/css-traps.md` h
 
 `CollapsibleCard` is the answer to a crowded card, opened by rule rather than habit:
 `defaultOpen={ items.length > 0 }`. One card left open among closed ones reads as the important
-one.
+one. Its whole header is one button: a short title, nothing interactive or rich in it, and a short
+static state in `HeaderDescription`; explanations go at the start of the content. The header is
+not a heading unless given `role="heading"` and an `aria-level`; never `render={ <h3/> }`, since
+the trigger inside it is a `div` a native heading cannot hold.
 
 **A tab with more than about five sections lists them down the side** and shows one at a time:
 `SectionList` from `src/components/SectionList.js`. Each entry carries its name and its state, a

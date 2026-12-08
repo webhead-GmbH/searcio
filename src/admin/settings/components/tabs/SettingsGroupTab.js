@@ -1,12 +1,11 @@
-// ToggleControl stays on @wordpress/components: it is recommended there, and
-// its @wordpress/ui counterpart, SwitchControl, is use-with-caution precisely
-// for being mixed with @wordpress/components, which is what this screen does.
-// InputControl, TextareaControl and Notice come from @wordpress/ui, because
-// the @wordpress/components versions are not-recommended and these are the
+// A boolean is a checkbox and not a switch: this screen saves by its button,
+// and a switch says that flipping it takes effect at once, which the design
+// system's Save & Submit pattern rules out on such a surface. InputControl,
+// TextareaControl and Notice come from @wordpress/ui, because the
+// @wordpress/components versions are not-recommended and these are the
 // replacements the design system names.
 import { useEffect, useRef, useState } from '@wordpress/element';
-import { ToggleControl } from '@wordpress/components';
-import { Card, InputControl, Notice, Stack, Text, TextareaControl } from '@wordpress/ui';
+import { Card, CheckboxControl, InputControl, Notice, Stack, Text, TextareaControl } from '@wordpress/ui';
 import { __ } from '@wordpress/i18n';
 
 import { Grid } from '../../../../components/Layout';
@@ -100,12 +99,11 @@ const renderFieldControl = ( field, settings, updateSetting ) => {
 
 	if ( definition.type === 'boolean' ) {
 		return (
-			<ToggleControl
-				__nextHasNoMarginBottom
+			<CheckboxControl
 				label={ definition.label || key }
 				hideLabelFromVision
 				checked={ Boolean( value ) }
-				onChange={ ( nextValue ) => updateSetting( key, nextValue ) }
+				onCheckedChange={ ( nextValue ) => updateSetting( key, nextValue ) }
 			/>
 		);
 	}

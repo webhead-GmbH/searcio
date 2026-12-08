@@ -25,7 +25,10 @@ final class Version_Test extends TestCase {
 	public function test_the_version_is_the_same_wherever_it_is_written(): void {
 		$version = $this->header( 'Version' );
 
-		$this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+$/', $version );
+		// A test build carries a pre-release suffix (`1.5.2-dev.1`): it is made on a
+		// branch of its own and published as a GitHub pre-release, which is never
+		// committed to WordPress.org.
+		$this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+(?:-(?:dev|beta|rc)\.\d+)?$/', $version );
 
 		$written = [
 			'the VERSION constant'                 => $this->find( "/SearchCloud.VERSION',\s*'([^']+)'/", 'searcio.php' ),
@@ -52,8 +55,8 @@ final class Version_Test extends TestCase {
 	public function test_both_changelogs_have_the_version_as_their_newest_entry(): void {
 		$version = $this->header( 'Version' );
 
-		$this->assertSame( $version, $this->find( '/^## \[(\d+\.\d+\.\d+)\] - (?:\d{4}-\d{2}-\d{2}|Unreleased)\s*$/m', 'CHANGELOG.md' ) );
-		$this->assertSame( $version, $this->find( '/^= (\d+\.\d+\.\d+) =\s*$/m', 'readme.txt' ) );
+		$this->assertSame( $version, $this->find( '/^## \[(\d+\.\d+\.\d+(?:-(?:dev|beta|rc)\.\d+)?)\] - (?:\d{4}-\d{2}-\d{2}|Unreleased)\s*$/m', 'CHANGELOG.md' ) );
+		$this->assertSame( $version, $this->find( '/^= (\d+\.\d+\.\d+(?:-(?:dev|beta|rc)\.\d+)?) =\s*$/m', 'readme.txt' ) );
 	}
 
 	public function test_the_wordpress_the_plugin_asks_for_is_the_same_wherever_it_is_written(): void {

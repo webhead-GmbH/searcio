@@ -1,8 +1,7 @@
-// @wordpress/theme removed the --wpds-elevation-* custom properties in 1.0 and 2.0
-// has not restored them, so `var( --wpds-elevation-xs )` applies nothing at all.
-// The Elevation component is not-recommended for the same reason and points here:
-// @wordpress/base-styles still ships the four documented levels as SASS variables.
-@use "@wordpress/base-styles/variables" as wp-base;
+// Elevation is a token since @wordpress/theme 5.1: `--wpds-shadow-outer-xs` to
+// `-lg`, one per level the design system documents. They grow stronger as the
+// theme provider's background gets darker, which the SASS variables of
+// @wordpress/base-styles, the values a card took before, do not.
 // The note of the guided tour, which is drawn at the end of the document.
 @use "tour";
 
@@ -28,7 +27,7 @@
 	// Extra small is the documented level for "large sections and containers that
 	// group related content", which is what a card is. Medium and large are
 	// reserved for menus and modals.
-	--wh-card-elevation: #{wp-base.$elevation-x-small};
+	--wh-card-elevation: var(--wpds-shadow-outer-xs);
 	--wh-panel-padding: var(--wpds-dimension-padding-xl);
 	--wh-panel-gap: var(--wpds-dimension-gap-xl);
 	--wh-card-gap: var(--wpds-dimension-gap-lg);

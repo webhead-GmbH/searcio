@@ -3,7 +3,6 @@
 // The one place an admin screen's chrome is described. Every page uses the
 // AdminPage shell, the settings screen included, so they cannot drift apart:
 // change the header here and every screen changes with it.
-@use "@wordpress/base-styles/variables" as wp-base;
 
 .searcio-admin-page {
 	// The content frame owns the page padding, the same on every side. Cards
@@ -41,7 +40,7 @@
 	// `surface-neutral`, a white card or a DataViews table set into the shell
 	// showed as a lighter rectangle on a surface that was almost the same white.
 	background: var(--wpds-color-background-surface-neutral-strong);
-	box-shadow: wp-base.$elevation-x-small;
+	box-shadow: var(--wpds-shadow-outer-xs);
 	// `clip`, not `hidden`: both cut the content at the rounded corners, and
 	// `hidden` also makes the surface a scroll container, which turns
 	// `position: sticky` off for everything inside it. The list of a
