@@ -209,7 +209,11 @@ final class Brand_Test extends TestCase {
 	}
 
 	private function find( string $pattern, string $file ): string {
-		$this->assertSame( 1, preg_match( $pattern, (string) file_get_contents( $this->root() . '/' . $file ), $found ), sprintf( '%s does not hold what %s looks for.', $file, $pattern ) );
+		// A checkout on Windows can hold the file with CRLF line ends, and `$`
+		// does not match before the `\r`.
+		$contents = str_replace( "\r\n", "\n", (string) file_get_contents( $this->root() . '/' . $file ) );
+
+		$this->assertSame( 1, preg_match( $pattern, $contents, $found ), sprintf( '%s does not hold what %s looks for.', $file, $pattern ) );
 
 		return $found[1];
 	}

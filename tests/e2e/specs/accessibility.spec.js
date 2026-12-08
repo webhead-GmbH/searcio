@@ -78,10 +78,15 @@ test.describe( 'Accessibility', () => {
 
 		const widget = new SearchWidget( page );
 		await widget.openModal();
-		await widget.input.focus();
-		await page.keyboard.press( 'Shift+Tab' );
 
 		const tab = widget.modal.getByRole( 'tab', { name: 'AI Assistant' } );
+
+		// Tab from the tab before it. WebKit, as Playwright runs it, did not reach
+		// the tabs going back from the field, and shows no ring for a focus a
+		// script set: the focus is moved to this tab by the key itself.
+		await widget.modal.getByRole( 'tab', { name: 'Search' } ).focus();
+		await page.keyboard.press( 'Tab' );
+
 		await expect( tab ).toBeFocused();
 		await expect( tab ).toHaveCSS( 'outline-style', 'solid' );
 		await expect( tab ).toHaveCSS( 'outline-width', '2px' );

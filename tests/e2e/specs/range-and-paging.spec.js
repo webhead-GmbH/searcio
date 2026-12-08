@@ -16,6 +16,7 @@ import {
 	configureSearchKey,
 	createBlockPost,
 	postHit,
+	isPhoneProject,
 } from '../utils';
 
 test.use( { storageState: { cookies: [], origins: [] } } );
@@ -105,7 +106,7 @@ test.describe( 'numeric range filters', () => {
 	} );
 
 	test( 'takes the bound away again from its chip, and stops sending it', async ( { page, requestUtils }, testInfo ) => {
-		test.skip( 'mobile-chrome' === testInfo.project.name, 'A phone shows the filters applied on the bar, not as chips.' );
+		test.skip( isPhoneProject( testInfo ), 'A phone shows the filters applied on the bar, not as chips.' );
 
 		const { widget, panel, requests } = await openPrice( page, requestUtils );
 

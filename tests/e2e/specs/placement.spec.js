@@ -106,7 +106,7 @@ test.describe( 'Placement tab', () => {
 		expect( stored.placement.shortcut ).toBe( true );
 	} );
 
-	test( 'says why a save failed, beside the button, with the reason the REST API gave', async ( { page } ) => {
+	test( 'says why a save failed at the top of the form, with the reason the REST API gave', async ( { page } ) => {
 		// The REST route, the admin page and the preview all have "placement"
 		// in their address; only a save is answered.
 		await page.route( '**/*placement*', async ( route ) => {
@@ -125,12 +125,36 @@ test.describe( 'Placement tab', () => {
 		await screen.getByRole( 'checkbox', { name: 'Use the keyboard shortcut' } ).check();
 		await screen.getByRole( 'button', { name: 'Save placement' } ).click();
 
-		await expect( screen.getByText( 'The placement could not be saved: The database is read-only.' ) ).toBeVisible();
+		const notice = screen.getByText( 'The placement could not be saved: The database is read-only.' );
+
+		await expect( notice ).toBeVisible();
 		await expect( page.locator( '.components-snackbar' ).filter( { hasText: 'Placement saved.' } ) ).toHaveCount( 0 );
+		// Above the sections, and with a way to try again.
+		expect( ( await notice.boundingBox() ).y ).toBeLessThan( ( await screen.locator( '.searcio-sections' ).first().boundingBox() ).y );
+		await expect( screen.getByRole( 'button', { name: 'Try again' } ) ).toBeVisible();
 	} );
 
-	test( 'writes a shortcode with what differs from the look, and copies it', async ( { page, context } ) => {
-		await context.grantPermissions( [ 'clipboard-read', 'clipboard-write' ] );
+	test( 'writes a shortcode with what differs from the look, and copies it', async ( { page, context, browserName } ) => {
+		if ( 'chromium' === browserName ) {
+			await context.grantPermissions( [ 'clipboard-read', 'clipboard-write' ] );
+		} else {
+			// Only Chromium lets a test read the clipboard: in the others the page
+			// is given one that keeps what is written to it.
+			await page.addInitScript( () => {
+				let held = '';
+
+				Object.defineProperty( window.navigator, 'clipboard', {
+					configurable: true,
+					value: {
+						writeText: async ( text ) => {
+							held = String( text );
+						},
+						readText: async () => held,
+					},
+				} );
+			} );
+		}
+
 		await page.goto( TAB_URL );
 		await openSection( page, 'Shortcodes' );
 
@@ -144,7 +168,11 @@ test.describe( 'Placement tab', () => {
 		await expect( code ).toHaveText( '[searcio mode="box" placeholder="Find a jacket"]' );
 
 		await card.getByRole( 'button', { name: 'Copy' } ).click();
-		await expect( page.locator( '.components-snackbar' ).filter( { hasText: 'Copied.' } ) ).toBeVisible();
+		// The button confirms on itself and says so to a screen reader; no
+		// snackbar while it is still on screen.
+		await expect( page.locator( '#a11y-speak-polite' ) ).toHaveText( /Copied to clipboard/ );
+		await expect( card.getByRole( 'button', { name: 'Copy' } ).locator( 'svg' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.components-snackbar' ).filter( { hasText: /Copied/ } ) ).toHaveCount( 0 );
 		expect( await page.evaluate( () => navigator.clipboard.readText() ) ).toBe( '[searcio mode="box" placeholder="Find a jacket"]' );
 	} );
 

@@ -150,4 +150,48 @@ test.describe( 'Look editor', () => {
 		expect( styles ).toMatch( /\.whsc-instance-p[0-9a-f]{8}\{--whsc-accent:#00aa00\}/ );
 		expect( styles ).toMatch( /\.whsc-instance-p[0-9a-f]{8} \.whsc-card__title:not\(#whsc#whsc#whsc#whsc\)\{font-size:18px\}/ );
 	} );
+
+	/**
+	 * A save that failed is one notice at the top of the panel, with the reason
+	 * the REST API gave, and the edits stay. "Try again" goes away with its
+	 * notice, so the focus moves to Save first.
+	 */
+	test( 'says why a save failed at the top of the panel, and tries again from Save', async ( { page } ) => {
+		const dialog = await openEditor( page );
+		let saves = 0;
+
+		// The REST route, the admin page and the preview all have "placement"
+		// in their address; only a save is answered.
+		await page.route( '**/*placement*', async ( route ) => {
+			if ( 'GET' === route.request().method() ) {
+				return route.continue();
+			}
+
+			saves++;
+
+			return route.fulfill( { status: 500, contentType: 'application/json', body: JSON.stringify( { code: 'broken', message: 'The database is read-only.' } ) } );
+		} );
+
+		await dialog.getByRole( 'button', { name: /^Modal/ } ).click();
+		await pickColour( page, dialog, 'Background', 'ffe9c2' );
+		await page.keyboard.press( 'Escape' );
+
+		const save = dialog.getByRole( 'button', { name: 'Save placement' } );
+
+		await save.click();
+
+		const notice = dialog.getByText( 'The placement could not be saved: The database is read-only.' );
+
+		await expect( notice ).toBeVisible();
+		await expect( page.locator( '.components-snackbar' ).filter( { hasText: 'Placement saved.' } ) ).toHaveCount( 0 );
+		// Above the Content and Style tabs, where it is seen whatever is open.
+		expect( ( await notice.boundingBox() ).y ).toBeLessThan( ( await dialog.getByRole( 'tab', { name: 'Style' } ).boundingBox() ).y );
+		// The edit is still there to be saved.
+		await expect( save ).toBeEnabled();
+
+		await dialog.getByRole( 'button', { name: 'Try again' } ).click();
+		await expect( save ).toBeFocused();
+		await expect.poll( () => saves ).toBe( 2 );
+		await expect( notice ).toBeVisible();
+	} );
 } );

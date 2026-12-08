@@ -295,6 +295,49 @@ describe( 'Modal', () => {
 		opener.remove();
 	} );
 
+	/**
+	 * Safari, and Firefox on a Mac, do not focus a button that is clicked: a
+	 * modal opened with the mouse there had nothing focused before it but the
+	 * page, and dropped the focus on the page as it closed.
+	 */
+	it( 'returns the focus to the control that opened it when nothing had it before', async () => {
+		const opener = document.createElement( 'button' );
+
+		document.body.appendChild( opener );
+		document.activeElement?.blur();
+
+		act( () => root.render( <Modal onRequestClose={ () => {} } returnFocusTo={ () => opener }><button type="button">a</button></Modal> ) );
+		await flush();
+
+		expect( frame().contains( document.activeElement ) ).toBe( true );
+
+		act( () => root.render( null ) );
+		await flush();
+
+		expect( document.activeElement ).toBe( opener );
+
+		opener.remove();
+	} );
+
+	it( 'still returns the focus to what had it before, when something did', async () => {
+		const before = document.createElement( 'input' );
+		const opener = document.createElement( 'button' );
+
+		document.body.append( before, opener );
+		before.focus();
+
+		act( () => root.render( <Modal onRequestClose={ () => {} } returnFocusTo={ () => opener }><button type="button">a</button></Modal> ) );
+		await flush();
+
+		act( () => root.render( null ) );
+		await flush();
+
+		expect( document.activeElement ).toBe( before );
+
+		before.remove();
+		opener.remove();
+	} );
+
 	it( 'leaves the focus where it is when it is told to', async () => {
 		const opener = document.createElement( 'input' );
 

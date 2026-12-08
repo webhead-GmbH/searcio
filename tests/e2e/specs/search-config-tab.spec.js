@@ -269,10 +269,10 @@ test.describe( 'Search Config tab', () => {
 	} );
 
 	/**
-	 * One notice beside the button that failed, with the reason the API gave,
-	 * and no toast over it saying the same thing in fewer words.
+	 * One notice at the top of the form, with the reason the API gave and a way
+	 * to try again, and no toast over it saying the same thing in fewer words.
 	 */
-	test( 'reports a save that failed beside the Save button, with the reason', async ( { page } ) => {
+	test( 'reports a save that failed at the top of the form, with the reason', async ( { page } ) => {
 		await mockSearchConfig( page );
 		await page.route(
 			( url ) => decodeURIComponent( url.href ).includes( '/search-config' ),
@@ -300,6 +300,7 @@ test.describe( 'Search Config tab', () => {
 			page.locator( SCREEN ).getByText( 'The search configuration could not be saved: A redirect needs a URL.' )
 		).toBeVisible();
 		await expect( page.locator( '.components-snackbar' ).filter( { hasText: 'Search configuration saved.' } ) ).toHaveCount( 0 );
+		await expect( page.locator( SCREEN ).getByRole( 'button', { name: 'Try again' } ) ).toBeVisible();
 		// What was typed is still there to be corrected.
 		await expect( rule.locator( 'input' ).nth( 1 ) ).toHaveValue( 'https://example.test/other' );
 	} );

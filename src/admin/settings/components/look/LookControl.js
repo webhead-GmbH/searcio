@@ -1,6 +1,6 @@
 import { useId, useState } from '@wordpress/element';
 import { BorderControl, Button, ComboboxControl, RangeControl } from '@wordpress/components';
-import { Field, Fieldset, Icon, InputControl, SelectControl, Stack, SwitchControl, Text, VisuallyHidden } from '@wordpress/ui';
+import { Field, Fieldset, Icon, InputControl, SelectControl, Stack, CheckboxControl, Text, VisuallyHidden } from '@wordpress/ui';
 import { chevronDown, chevronUp, desktop, mobile, tablet } from '@wordpress/icons';
 import { __, sprintf } from '@wordpress/i18n';
 
@@ -363,7 +363,7 @@ const LookControl = ( { control, value, device, fonts, onChange } ) => {
 
 		case 'toggle':
 			return (
-				<SwitchControl
+				<CheckboxControl
 					label={ control.label }
 					checked={ true === value }
 					onCheckedChange={ ( checked ) => onChange( checked ? true : undefined ) }

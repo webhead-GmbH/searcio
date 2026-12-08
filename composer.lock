@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "584e9ffdd5de5aa963e2f8dba7748f8d",
+    "content-hash": "37663dd61a89a89b6cb14fc628d271a0",
     "packages": [],
     "packages-dev": [
         {
@@ -3177,16 +3177,16 @@
         },
         {
             "name": "webhead/wp-plugin-framework",
-            "version": "1.12.1",
+            "version": "1.13.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:webhead-GmbH/wp-plugin-framework.git",
-                "reference": "9eac372edcceb9462c419415b3b004e5a2dc0312"
+                "reference": "15fed80d71fb01deef538489fcecfd9aa70ca527"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webhead-GmbH/wp-plugin-framework/zipball/9eac372edcceb9462c419415b3b004e5a2dc0312",
-                "reference": "9eac372edcceb9462c419415b3b004e5a2dc0312",
+                "url": "https://api.github.com/repos/webhead-GmbH/wp-plugin-framework/zipball/15fed80d71fb01deef538489fcecfd9aa70ca527",
+                "reference": "15fed80d71fb01deef538489fcecfd9aa70ca527",
                 "shasum": ""
             },
             "require": {
@@ -3236,10 +3236,10 @@
             ],
             "description": "Reusable WordPress plugin framework with Database ORM, Hooks Manager, Options abstraction, REST API routing, and Scaffolding CLI.",
             "support": {
-                "source": "https://github.com/webhead-GmbH/wp-plugin-framework/tree/1.12.1",
+                "source": "https://github.com/webhead-GmbH/wp-plugin-framework/tree/1.13.1",
                 "issues": "https://github.com/webhead-GmbH/wp-plugin-framework/issues"
             },
-            "time": "2026-12-03T09:51:06+00:00"
+            "time": "2026-12-05T18:57:24+00:00"
         },
         {
             "name": "wp-phpunit/wp-phpunit",

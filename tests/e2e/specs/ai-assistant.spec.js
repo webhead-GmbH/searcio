@@ -15,6 +15,7 @@ import {
 	configureSearchKey,
 	createBlockPost,
 	postHit,
+	isPhoneProject,
 } from '../utils';
 
 test.use( { storageState: { cookies: [], origins: [] } } );
@@ -193,8 +194,12 @@ test.describe( 'AI Assistant tab', () => {
 
 		// It reads as a link without relying on colour, and shows where the keys are.
 		expect( await own.evaluate( ( el ) => window.getComputedStyle( el ).textDecorationLine ) ).toBe( 'underline' );
+		// Reached with the keyboard: Firefox shows a focus ring for a focus the
+		// keyboard moved, not for one a script put there before a key was pressed.
 		await own.focus();
-		await page.keyboard.press( 'Shift' );
+		await page.keyboard.press( 'Shift+Tab' );
+		await page.keyboard.press( 'Tab' );
+		await expect( own ).toBeFocused();
 		expect( await own.evaluate( ( el ) => window.getComputedStyle( el ).outlineStyle ) ).toBe( 'solid' );
 	} );
 
@@ -244,7 +249,7 @@ test.describe( 'AI Assistant tab', () => {
 	 * that never scrolls, so it sat below the fold instead of pinned to it.
 	 */
 	test( 'on a phone the message field follows the products, in the DOM and pinned in view', async ( { page, requestUtils }, testInfo ) => {
-		test.skip( 'mobile-chrome' !== testInfo.project.name, 'The one-column layout.' );
+		test.skip( ! isPhoneProject( testInfo ), 'The one-column layout.' );
 
 		// Short enough that the pane overflows the modal, so "in view" can only
 		// come from the field being pinned.

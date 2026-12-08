@@ -38,6 +38,7 @@ phpunit.xml.dist
 phpunit-integration.xml.dist
 phpunit-integration-multisite.xml.dist
 playwright.config.js
+jest.config.*
 .wp-env.json
 .wp-env.override.json
 .wp-env.override.json.example
@@ -80,10 +81,17 @@ vendor
 .env
 .env.*
 
-# Documentation and scratch output
+# Documentation and scratch output. WordPress reads the plugin page and the
+# changelog from readme.txt; README.md and CHANGELOG.md are the repository's.
 docs
+/README.md
+/CHANGELOG.md
 *.log
 .DS_Store
+
+# Translation sources. WordPress loads the compiled .mo and .json files.
+*.pot
+*.po
 
 # Whatever else is hidden. A package may not contain a hidden file or directory
 # at all, and editors and tools leave more of them behind than a list keeps up

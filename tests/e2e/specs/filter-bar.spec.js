@@ -19,6 +19,7 @@ import {
 	rightToLeft,
 	setFacetFields,
 	crossingTheEdge,
+	isPhoneProject,
 } from '../utils';
 
 test.use( { storageState: { cookies: [], origins: [] } } );
@@ -86,7 +87,7 @@ const openWithResults = async ( page, requestUtils ) => {
 	return widget;
 };
 
-const isPhone = () => 'mobile-chrome' === test.info().project.name;
+const isPhone = () => isPhoneProject( test.info() );
 
 const groupNames = ( widget ) => widget.modal.locator( '.whsc-filter-btn[data-field]:not([hidden]) .whsc-facet__label' ).allTextContents();
 
@@ -404,10 +405,14 @@ test.describe( 'the filter bar', () => {
 			await widget.search( 'jacket' );
 			await expect( widget.allFilters ).toBeVisible();
 
-			const bar = await widget.filterBar.boundingBox();
+			// WebKit on a CI runner, at a few frames a second, drew the bar in the
+			// phone's layout for a moment after the results came, before the window
+			// had its width (it does not on a real site): the bar is read once it
+			// has settled.
+			await expect.poll( async () => ( await widget.filterBar.boundingBox() ).height ).toBeLessThanOrEqual( 44 );
+
 			const shown = await groupNames( widget );
 
-			expect( bar.height ).toBeLessThanOrEqual( 44 );
 			expect( shown.length ).toBeLessThan( long.length );
 
 			await widget.allFilters.click();

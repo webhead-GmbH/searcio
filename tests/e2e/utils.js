@@ -18,6 +18,36 @@ import { test as base, expect } from '@wordpress/e2e-test-utils-playwright';
 export { expect };
 export const test = base;
 
+/**
+ * Whether a project draws the storefront on a phone: by the device of its
+ * profile (a Pixel, an iPhone), not by its name, so every phone project gets
+ * the phone's expectations.
+ *
+ * @param {import('@playwright/test').TestInfo} testInfo
+ * @return {boolean} Whether its device is a phone.
+ */
+export const isPhoneProject = ( testInfo ) => Boolean( testInfo.project.use?.isMobile );
+
+/**
+ * Lets the page believe the browser can listen. The microphone is drawn only
+ * where speech recognition exists, which Chrome has and the Firefox and WebKit
+ * that Playwright runs do not; a spec about the microphone's looks needs it
+ * drawn in every browser. Nothing here listens.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+export async function canListen( page ) {
+	await page.addInitScript( () => {
+		if ( ! ( 'SpeechRecognition' in window ) && ! ( 'webkitSpeechRecognition' in window ) ) {
+			window.webkitSpeechRecognition = class {
+				start() {}
+				stop() {}
+				abort() {}
+			};
+		}
+	} );
+}
+
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 const PREFLIGHT_CORS = {
 	'Access-Control-Allow-Origin': '*',
@@ -298,6 +328,29 @@ export async function isPluginActive( requestUtils, plugin ) {
 	}
 }
 
+// Run a seed script (tests/e2e/*.php) through WP-CLI on the same wp-env site the
+// browser targets: the tests site (`tests-cli`, :8889 - the default) or the dev
+// site (`cli`, :8888) when WP_BASE_URL points there.
+//
+// What a failing seed says (a fatal error, a class that is not loaded because
+// the plugin is inactive) is on stderr, and the error execSync throws carries
+// only the command line: the last lines of stderr are put in its message, so a
+// failing spec shows why the seed failed.
+function wpEvalFile( file, ...args ) {
+	const port = new URL( process.env.WP_BASE_URL || 'http://localhost:8889' ).port;
+	const container = '8888' === port ? 'cli' : 'tests-cli';
+	const seed = `wp-content/plugins/searcio/tests/e2e/${ file }`;
+	const command = `npx wp-env run ${ container } wp eval-file ${ seed } ${ args.join( ' ' ) }`.trim();
+
+	try {
+		return execSync( command, { encoding: 'utf-8', stdio: [ 'ignore', 'pipe', 'pipe' ] } );
+	} catch ( error ) {
+		const said = String( error.stderr || '' ).trim().split( '\n' ).slice( -12 ).join( '\n' );
+
+		throw new Error( `Command failed: ${ command }\n${ said }` );
+	}
+}
+
 /**
  * Publish an Elementor page holding a single Searcio widget and return its
  * permalink. Elementor renders the front end from `_elementor_data`, which is
@@ -306,20 +359,6 @@ export async function isPluginActive( requestUtils, plugin ) {
  *
  * @param {string} mode Trigger mode: 'icon' or 'box'.
  */
-// Run a seed script (tests/e2e/*.php) through WP-CLI on the same wp-env site the
-// browser targets: the tests site (`tests-cli`, :8889 - the default) or the dev
-// site (`cli`, :8888) when WP_BASE_URL points there.
-function wpEvalFile( file, ...args ) {
-	const port = new URL( process.env.WP_BASE_URL || 'http://localhost:8889' ).port;
-	const container = '8888' === port ? 'cli' : 'tests-cli';
-	const seed = `wp-content/plugins/searcio/tests/e2e/${ file }`;
-
-	return execSync(
-		`npx wp-env run ${ container } wp eval-file ${ seed } ${ args.join( ' ' ) }`.trim(),
-		{ encoding: 'utf-8', stdio: [ 'ignore', 'pipe', 'ignore' ] }
-	);
-}
-
 export function createElementorPost( mode = 'icon' ) {
 	return seededUrl( wpEvalFile( 'seed-elementor.php', mode ) );
 }

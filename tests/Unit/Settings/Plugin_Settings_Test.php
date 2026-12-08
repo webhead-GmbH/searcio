@@ -108,8 +108,13 @@ final class Plugin_Settings_Test extends TestCase {
 		$this->assertFalse( $instance->show_in_rest );
 	}
 
-	public function test_translated_schema_overrides_covers_every_setting_without_its_own_tab_component(): void {
-		$overrides = Plugin_Settings::translated_schema_overrides();
+	/**
+	 * The framework's settings manager translates a setting's label and
+	 * description from the provider's `labels()`, and the tab's title from
+	 * `sections()`, when it exports the schema.
+	 */
+	public function test_labels_cover_every_setting_without_its_own_tab_component(): void {
+		$overrides = Plugin_Settings::labels();
 
 		// SYNC_RETENTION_DAYS and DELETE_DATA_ON_UNINSTALL are the only two
 		// REST-exposed settings with no hand-written tab component of their
@@ -127,6 +132,11 @@ final class Plugin_Settings_Test extends TestCase {
 			$this->assertNotSame( '', $override['label'] );
 			$this->assertNotSame( '', $override['description'] );
 		}
+	}
+
+	public function test_the_settings_tab_has_a_translated_title(): void {
+		$this->assertSame( [ 'general' ], array_keys( Plugin_Settings::sections() ) );
+		$this->assertSame( 'General', Plugin_Settings::sections()['general'] );
 	}
 
 	/**

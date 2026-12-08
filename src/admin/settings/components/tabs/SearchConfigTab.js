@@ -13,6 +13,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 
 import SettingsContext from '../../../../settings/store/context';
+import { useUnsavedChanges } from '../../unsavedChanges';
 import {
 	changedSince,
 	enabledTypeLabels,
@@ -195,7 +196,7 @@ const fieldError = ( errors, key ) => {
 };
 
 /**
- * Why a save failed, for the notice beside the button: the fields that need
+ * Why a save failed, for the notice at the top of the form: the fields that need
  * attention say so under themselves, in the plugin's words, so the notice
  * does not repeat Searcio's.
  */
@@ -600,6 +601,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 						max={ PROFIT_STRENGTH_MAX }
 						step={ 1 }
 						label={ __( 'Strength (%)', 'searcio' ) }
+						aria-invalid={ Boolean( error( 'strength' ) ) }
 						description={ error( 'strength' ) || __( 'How far a product with a good margin may rise, from 1 to 50: at 15 it overtakes only results that match at most 15 percent better.', 'searcio' ) }
 						value={ String( ranking.strength ?? '' ) }
 						onValueChange={ ( value ) => set( 'strength', typed( value ) ) }
@@ -610,6 +612,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 						max={ 100 }
 						step={ 0.1 }
 						label={ __( 'Target margin (%)', 'searcio' ) }
+						aria-invalid={ Boolean( error( 'target' ) ) }
 						description={ error( 'target' ) || __( 'The margin, without tax, from which a product counts as profitable. At the target it gets half the lift, at twice the target the full lift: with a target of 25, a margin of 25 gets half of it and 50 or more all of it.', 'searcio' ) }
 						value={ String( ranking.target ?? '' ) }
 						onValueChange={ ( value ) => set( 'target', typed( value ) ) }
@@ -619,6 +622,7 @@ const ProfitRankingCard = ( { ranking, errors, sendsPurchasePrice, indexed, pric
 						min={ 0 }
 						step={ 0.01 }
 						label={ __( 'Least profit per sale', 'searcio' ) }
+						aria-invalid={ Boolean( error( 'min_profit' ) ) }
 						description={ error( 'min_profit' ) || ( hasListings
 							? __( 'Optional, without tax. A product that earns less per sale is not lifted, however high its margin.', 'searcio' )
 							: pricesWithTax
@@ -1034,6 +1038,10 @@ const SearchConfigTab = () => {
 	const hasSearchConfigChanges = JSON.stringify( config ) !== JSON.stringify( persistedConfig );
 	const hasUnsavedChanges = hasSearchConfigChanges || hasUnsavedPopularSearches;
 
+	const saveButtonRef = useRef( null );
+
+	useUnsavedChanges( 'search-config', hasUnsavedChanges );
+
 	const set = ( key, value ) => {
 		setSaveError( null );
 		setConfig( ( current ) => ( { ...current, [ key ]: value } ) );
@@ -1075,7 +1083,7 @@ const SearchConfigTab = () => {
 	// though the two halves persist through different backends - the live
 	// `/search-config` PUT, and the plugin's own settings store for Popular
 	// Searches. Runs whichever half actually changed and reports once: a toast
-	// when all of it was stored, one notice beside the button when not.
+	// when all of it was stored, one notice at the top of the form when not.
 	const onSave = async () => {
 		setIsSaving( true );
 		setSaveError( null );
@@ -1098,7 +1106,19 @@ const SearchConfigTab = () => {
 			if ( Object.keys( problems ).length > 0 ) {
 				setIsSaving( false );
 				setFieldErrors( problems );
-				setSaveError( __( 'Some fields need a change: see the messages under them.', 'searcio' ) );
+
+				// Each reason is under its field, and the focus goes to the first
+				// of them. A field in a section that is not open cannot take it:
+				// then the form says where to look.
+				window.requestAnimationFrame( () => {
+					const invalid = document.querySelector( '.searcio-search-config [aria-invalid="true"]' );
+
+					if ( invalid ) {
+						invalid.focus();
+					} else {
+						setSaveError( __( 'Some fields need a change: see the messages under them.', 'searcio' ) );
+					}
+				} );
 
 				return;
 			}
@@ -1209,13 +1229,13 @@ const SearchConfigTab = () => {
 		);
 	}
 
+	// Disabled only while there is nothing to save, which needs no explanation,
+	// and none is given: a tooltip reaches neither a screen reader nor a touch
+	// screen. A field that is not right yet does not disable it.
 	const saveDisabled = isSaving || ! hasUnsavedChanges;
 	const saveLabel = isSaving
 		? __( 'Saving…', 'searcio' )
 		: __( 'Save search configuration', 'searcio' );
-	const saveDescription = ! isSaving && ! hasUnsavedChanges
-		? __( 'No unsaved changes.', 'searcio' )
-		: undefined;
 
 	// A section to each thing the search can be told, listed down the side as the
 	// Placement tab lists its own: every one of them one click away, none of them
@@ -1673,6 +1693,13 @@ const SearchConfigTab = () => {
 		},
 	].filter( Boolean );
 
+	// "Try again" goes away with the notice it is in, so the focus moves to the
+	// Save button first rather than falling back to the page.
+	const retrySave = () => {
+		saveButtonRef.current?.focus();
+		onSave();
+	};
+
 	return (
 		<Stack direction="column" gap="lg" className="searcio-search-config">
 			<TabIntro
@@ -1684,11 +1711,7 @@ const SearchConfigTab = () => {
 				) }
 			/>
 
-			<SectionList
-				label={ __( 'Search configuration', 'searcio' ) }
-				sections={ sections }
-			/>
-
+			{ /* A save that failed keeps every edit and says why at the top of the form. */ }
 			{ saveError && (
 				<Notice.Root intent="error">
 					<Notice.Description>{ saveError }</Notice.Description>
@@ -1706,9 +1729,21 @@ const SearchConfigTab = () => {
 							</Notice.ActionButton>
 						</Notice.Actions>
 					) }
+					{ ! isConflict && (
+						<Notice.Actions>
+							<Notice.ActionButton onClick={ retrySave }>
+								{ __( 'Try again', 'searcio' ) }
+							</Notice.ActionButton>
+						</Notice.Actions>
+					) }
 					<Notice.CloseIconButton onClick={ () => setSaveError( null ) } />
 				</Notice.Root>
 			) }
+
+			<SectionList
+				label={ __( 'Search configuration', 'searcio' ) }
+				sections={ sections }
+			/>
 
 			<Stack direction="row" gap="md" align="center" wrap="wrap" className="whsc-save-bar">
 				<Button
@@ -1716,11 +1751,9 @@ const SearchConfigTab = () => {
 					accessibleWhenDisabled
 					variant="primary"
 					isBusy={ isSaving }
+					ref={ saveButtonRef }
 					disabled={ saveDisabled }
-					description={ saveDescription }
-					label={ saveLabel }
 					onClick={ onSave }
-					showTooltip={ !! saveDescription }
 				>
 					{ saveLabel }
 				</Button>

@@ -119,7 +119,7 @@ final class Settings_Endpoint extends Rest_API {
 	 * @return array<string,mixed>
 	 */
 	private function prepare_for_rest( array $payload ): array {
-		return self::redact_credentials( $this->normalize_boolean_values( $this->translate_schema( $payload ) ) );
+		return self::redact_credentials( $this->normalize_boolean_values( $payload ) );
 	}
 
 	/**
@@ -179,35 +179,6 @@ final class Settings_Endpoint extends Rest_API {
 		foreach ( $payload['schema'] ?? [] as $key => $definition ) {
 			if ( 'boolean' === ( $definition['type'] ?? null ) && array_key_exists( $key, $payload['settings'] ?? [] ) ) {
 				$payload['settings'][ $key ] = (bool) $payload['settings'][ $key ];
-			}
-		}
-
-		return $payload;
-	}
-
-	/**
-	 * `#[Setting(label: ..., description: ...)]` values are compile-time PHP attribute
-	 * constants and can never be wrapped in `__()` at their declaration site. This applies
-	 * {@see Plugin_Settings::translated_schema_overrides()} for the settings that lack a
-	 * hand-written translated tab component and render on the generic schema-driven tab.
-	 *
-	 * The name of that tab comes with every setting as its `section_label`, which the
-	 * framework writes in English, so the settings of the default section get it
-	 * translated as well.
-	 *
-	 * @param  array<string,mixed>  $payload
-	 * @return array<string,mixed>
-	 */
-	private function translate_schema( array $payload ): array {
-		foreach ( Plugin_Settings::translated_schema_overrides() as $key => $override ) {
-			if ( isset( $payload['schema'][ $key ] ) ) {
-				$payload['schema'][ $key ] = array_merge( $payload['schema'][ $key ], $override );
-			}
-		}
-
-		foreach ( $payload['schema'] ?? [] as $key => $definition ) {
-			if ( is_array( $definition ) && 'general' === ( $definition['section'] ?? 'general' ) ) {
-				$payload['schema'][ $key ]['section_label'] = __( 'General', 'searcio' );
 			}
 		}
 
