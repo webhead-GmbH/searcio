@@ -6,9 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Help at the top of the settings screen.** WordPress's Help panel now says how Searcio is set up (the four tabs, in order), what to check when the search finds nothing (the last sync, changes that do not arrive, content that is switched off, the language of each page), and offers **help with the setup**: on every paid plan, the Searcio team installs and sets up Searcio on the site free of charge. Beside it are the documentation, the contact page and the plans, in German for a user whose language is German.
+
 ### Changed
 
-- The framework is updated to 1.14.0, and Motion, which animates the settings screen, moves to 15. The two parts of Motion the settings screen loads the first time it needs them are asked for with their version, so after an update a browser fetches them again instead of answering with the copy it kept. The guided tours of the settings screen stay as they are: they start, look and are offered as before.
+- **The guided tours are the framework's.** They point at the same parts of the Connection and Sync tabs, and the tour of connecting ends with the setup a paid plan includes. A tour starts by itself once for each person on a site that starts using Searcio now; on a site that ran Searcio before, an update starts none, and **Show me around this tab** in the Help panel starts the tour of the tab in front, as `&tour=1` on the address does. The Sync tab has its tour once the site is connected. **Guided tour** in the header's menu is gone, and so are the links to the documentation inside a tour's notes: each tab links to its page under its title. What the plugin kept about the tours a person had seen is removed with the update.
+- The framework is updated to 1.14.0, and Motion, which animates the settings screen, moves to 15. The two parts of Motion the settings screen loads the first time it needs them are asked for with their version, so after an update a browser fetches them again instead of answering with the copy it kept.
+- A focused button in a menu or a dialog of the settings screen is ringed in the colour of focus on WordPress 6.8 and 7.0 too, where it had a black ring round its black.
+- The plugin reads the database through the framework's query builder: the list of what a site has in the index, the pages of posts a sync reads, and the search of the sync history. What they find is the same.
 
 ## [1.5.2] - 2026-12-08
 

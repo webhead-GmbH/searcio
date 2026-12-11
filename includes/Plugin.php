@@ -38,13 +38,13 @@ use Webhead\WP\SearchCloud\Lifecycle\Upgrade_Steps\Delete_Legacy_Sync_Options;
 use Webhead\WP\SearchCloud\Lifecycle\Upgrade_Steps\Resync_Capabilities;
 use Webhead\WP\SearchCloud\Lifecycle\Upgrade_Steps\Unindex_Password_Protected_Posts;
 use Webhead\WP\SearchCloud\Lifecycle\Upgrade_Steps\Unindex_Shop_Pages;
+use Webhead\WP\SearchCloud\Lifecycle\Upgrade_Steps\Delete_Legacy_Tours_Seen;
 use Webhead\WP\SearchCloud\Jobs\Scheduled_Sync_Job;
 use Webhead\WP\SearchCloud\Jobs\Sync_Tick_Job;
 use Webhead\WP\SearchCloud\Jobs\Change_Drain_Job;
 use Webhead\WP\SearchCloud\Jobs\Diagnostics_Report_Job;
 use Webhead\WP\SearchCloud\Admin\Deactivation_Feedback;
 use Webhead\WP\SearchCloud\Admin\Settings_Page;
-use Webhead\WP\SearchCloud\Admin\Tours;
 use Webhead\WP\SearchCloud\Admin\Menu_Item;
 use Webhead\WP\SearchCloud\Settings\Plugin_Settings;
 use Webhead\WP\SearchCloud\Database\Tables\Sync_Runs_Table;
@@ -54,7 +54,6 @@ use Webhead\WP\SearchCloud\Routing\Diagnostics_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Feedback_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Verify_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Indexing_Endpoint;
-use Webhead\WP\SearchCloud\Routing\Tours_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Sync_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Settings_Endpoint;
 use Webhead\WP\SearchCloud\Routing\Cache_Endpoint;
@@ -128,6 +127,7 @@ final class Plugin extends Base_Plugin {
 		$upgrade_runner->register( new Delete_Legacy_Sync_Options() );
 		$upgrade_runner->register( new Unindex_Password_Protected_Posts( $container->get( 'change_listener' ) ) );
 		$upgrade_runner->register( new Unindex_Shop_Pages( $container->get( 'change_listener' ) ) );
+		$upgrade_runner->register( new Delete_Legacy_Tours_Seen( $container->get( Database_Manager::class ) ) );
 	}
 
 	protected function register_jobs( Jobs_Manager $jobs_manager, Container $container ): void {
@@ -163,22 +163,9 @@ final class Plugin extends Base_Plugin {
 				return new Settings_Page(
 					$container->get( 'search_cloud_client' ),
 					$container->get( 'connection_state' ),
-					$container->get( 'tours' ),
 					$container->get( 'index_config' ),
 					$container->get( 'error_log' )
 				);
-			}
-		);
-		$container->add(
-			'tours',
-			static function (): Tours {
-				return new Tours();
-			}
-		);
-		$container->add(
-			'tours_endpoint',
-			static function () use ( $container ): Tours_Endpoint {
-				return new Tours_Endpoint( $container->get( 'tours' ) );
 			}
 		);
 		$container->add(
@@ -579,7 +566,6 @@ final class Plugin extends Base_Plugin {
 		$hooks_manager->register( $container->get( 'connection_endpoint' ) );
 		$hooks_manager->register( $container->get( 'verify_endpoint' ) );
 		$hooks_manager->register( $container->get( 'indexing_endpoint' ) );
-		$hooks_manager->register( $container->get( 'tours_endpoint' ) );
 		$hooks_manager->register( $container->get( 'feedback_endpoint' ) );
 		$hooks_manager->register( $container->get( 'diagnostics_endpoint' ) );
 		$hooks_manager->register( $container->get( 'error_log' ) );
@@ -703,11 +689,13 @@ final class Plugin extends Base_Plugin {
 			Uninstall_Manager::GROUP_DATA
 		);
 
-		// Which tours of the settings screen a person has been shown.
+		// Which tours of the settings screen a person had been shown, as the
+		// plugin kept it before the framework's tours: on a site the update has
+		// not reached yet. The framework removes its own record.
 		$uninstall_manager->register_cleanup(
-			'searcio_tours_seen',
-			static function (): void {
-				Tours::forget_everyone();
+			'searcio_legacy_tours_seen',
+			function (): void {
+				Delete_Legacy_Tours_Seen::delete( $this->get_database_manager() );
 			},
 			Uninstall_Manager::GROUP_DATA
 		);

@@ -30,6 +30,9 @@ const baseUse = baseConfig.use || {};
 
 module.exports = {
 	...baseConfig,
+	// The base config's setup signs in; the plugin's own then starts the suite
+	// on a site where no guided tour starts by itself (`tests/e2e/global-setup.js`).
+	globalSetup: [ baseConfig.globalSetup, require.resolve( './tests/e2e/global-setup.js' ) ],
 	testDir: path.join( __dirname, 'tests/e2e/specs' ),
 	projects: [
 		{

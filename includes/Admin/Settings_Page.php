@@ -15,6 +15,7 @@ use Webhead\WP\SearchCloud\Diagnostics\Error_Log;
 use Webhead\WP\SearchCloud\Enums\Feedback_Reason;
 use Webhead\WP\SearchCloud\Indexing\Index_Config;
 use Webhead\WP\SearchCloud\Routing\Connection_Endpoint;
+use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Admin\Help_Tab;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Admin\Page;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,7 +27,6 @@ final class Settings_Page extends Page {
 	public function __construct(
 		private Search_Cloud_Client $client,
 		private Connection_State $connection_state,
-		private Tours $tours,
 		private Index_Config $index_config,
 		private Error_Log $errors
 	) {}
@@ -104,6 +104,100 @@ final class Settings_Page extends Page {
 			: 'https://searcio.com/en/docs/wordpress/';
 	}
 
+	/**
+	 * A page of searcio.com in the language of a person's WordPress: German for
+	 * a German WordPress, English for everybody else, as the documentation is.
+	 */
+	public static function site_page( string $locale, string $german, string $english ): string {
+		return str_starts_with( strtolower( $locale ), 'de' ) ? $german : $english;
+	}
+
+	/**
+	 * The settings screen has a guided tour per tab: the Connection tab of a
+	 * site that is not connected yet, and the Sync tab of one that is. The
+	 * screen names the steps (`src/admin/settings/tours.js`); the framework
+	 * starts it, notes who has seen it and offers it under Help.
+	 */
+	protected function has_tour(): bool {
+		return true;
+	}
+
+	protected function get_tour_link_text(): string {
+		return __( 'Show me around this tab', 'searcio' );
+	}
+
+	/**
+	 * The Help panel at the top of the screen: how the plugin is set up, what
+	 * to look at when the search finds nothing, and the setup a paid plan
+	 * includes.
+	 *
+	 * @return Help_Tab[]
+	 */
+	protected function get_help_tabs(): array {
+		$locale = get_user_locale();
+		$steps  = [
+			[ __( 'Connection', 'searcio' ), __( 'Connect this site with your email address. If the address has no Searcio account yet, a free one is created for it.', 'searcio' ) ],
+			[ __( 'Indexing', 'searcio' ), __( 'Choose what is searched: products, posts, pages and the fields of each.', 'searcio' ) ],
+			[ __( 'Sync', 'searcio' ), __( 'Send your content to Searcio. After the first sync, every change is sent by itself.', 'searcio' ) ],
+			[ __( 'Placement', 'searcio' ), __( 'Put the search on your site: in place of your theme\'s search, as a floating button, or with the Searcio Search block, the Elementor widget or the [searcio] shortcode.', 'searcio' ) ],
+		];
+		$list   = '';
+
+		foreach ( $steps as [ $tab, $text ] ) {
+			$list .= '<li><strong>' . esc_html( $tab ) . '</strong>: ' . esc_html( $text ) . '</li>';
+		}
+
+		$checks = [
+			__( 'Open the Sync tab: it says whether the last sync finished, and what went wrong if it did not.', 'searcio' ),
+			__( 'New and changed content reaches the search shortly after it is saved. When it does not, the Sync tab says so: WordPress sends it through WP-Cron, which only runs while the site is visited.', 'searcio' ),
+			__( 'Content switched off on the Indexing tab is not searched, and neither are private and password-protected items unless "Also index private & password-protected items" is on.', 'searcio' ),
+			__( 'On a multilingual site, each page searches in its own language.', 'searcio' ),
+		];
+
+		return [
+			new Help_Tab(
+				'getting-started',
+				__( 'Getting started', 'searcio' ),
+				'<p>' . esc_html__( 'Searcio is set up in four steps, one tab each:', 'searcio' ) . '</p><ol>' . $list . '</ol>'
+			),
+			new Help_Tab(
+				'nothing-found',
+				__( 'The search finds nothing', 'searcio' ),
+				'<ul><li>' . implode( '</li><li>', array_map( 'esc_html', $checks ) ) . '</li></ul>',
+				20
+			),
+			new Help_Tab(
+				'setup-service',
+				__( 'Help with the setup', 'searcio' ),
+				'<p>' . esc_html__( 'Would you rather not set up Searcio yourself? On every paid plan, we install and set it up on your site for you, free of charge.', 'searcio' ) . '</p>'
+				. '<p>' . self::external_link( self::site_page( $locale, 'https://searcio.com/kontakt', 'https://searcio.com/en/contact' ), __( 'Ask us to set it up', 'searcio' ) )
+				. ' &middot; ' . self::external_link( self::site_page( $locale, 'https://searcio.com/preise', 'https://searcio.com/en/plans-pricing' ), __( 'See the plans', 'searcio' ) ) . '</p>',
+				30
+			),
+		];
+	}
+
+	/**
+	 * Beside the tabs: the documentation, a way to reach Searcio, and the
+	 * plans. The framework adds the link that starts the tour after it.
+	 */
+	protected function get_help_sidebar(): string {
+		$locale = get_user_locale();
+
+		return '<p><strong>' . esc_html__( 'For more information:', 'searcio' ) . '</strong></p>'
+			. '<p>' . self::external_link( self::docs_base( $locale ) . 'introduction', __( 'Documentation', 'searcio' ) ) . '</p>'
+			. '<p>' . self::external_link( self::site_page( $locale, 'https://searcio.com/kontakt', 'https://searcio.com/en/contact' ), __( 'Contact', 'searcio' ) ) . '</p>'
+			. '<p>' . self::external_link( self::site_page( $locale, 'https://searcio.com/preise', 'https://searcio.com/en/plans-pricing' ), __( 'Plans and pricing', 'searcio' ) ) . '</p>';
+	}
+
+	/**
+	 * A link to a page of searcio.com, opened in a new tab so the settings
+	 * screen stays where it was.
+	 */
+	private static function external_link( string $url, string $text ): string {
+		return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $text ) . '</a>';
+	}
+
 	protected function get_position(): ?int {
 		return 90;
 	}
@@ -128,7 +222,6 @@ final class Settings_Page extends Page {
 				'searchConfigPath'    => '/searcio/v1/search-config',
 				'quizzesPath'         => '/searcio/v1/quizzes',
 				'placementPath'       => '/searcio/v1/placement',
-				'toursPath'           => '/searcio/v1/tours/seen',
 				'indexingSummaryPath' => '/searcio/v1/indexing/summary',
 				'indexingStarterPath' => '/searcio/v1/indexing/starter',
 				'diagnosticsPath'     => '/searcio/v1/diagnostics/consent',
@@ -146,8 +239,6 @@ final class Settings_Page extends Page {
 				'connect_pending_claim',
 				'connect_pending_email',
 			],
-			// The guided tours: which this person has been shown already.
-			'tours' => $this->tours->for_reader(),
 			// The documentation, in German for a person who works in German and in English for everybody else.
 			'docs' => [
 				'base' => self::docs_base( get_user_locale() ),

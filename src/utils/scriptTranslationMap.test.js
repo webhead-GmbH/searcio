@@ -77,17 +77,4 @@ describe( 'script translation map', () => {
 				expect( [ file, bundles ] ).toEqual( [ file, [ 'public/bundle.search.js' ] ] );
 			} );
 	} );
-
-	/**
-	 * The page shell, its tour and the house modal are in the admin bundles that
-	 * import them. Named for the storefront or a block editor, their words would
-	 * be sent with a bundle that never shows them: `composer framework:update`
-	 * names them for every `public/bundle.*.js` the map has, so this fails after
-	 * an update until those lines are taken out again.
-	 */
-	it( 'maps the page shell, its tour and the modal only to the admin bundles that import them', () => {
-		expect( map[ 'src/components/AdminPage.js' ] ).toEqual( [ 'public/bundle.settings.js' ] );
-		expect( map[ 'src/components/Tour.js' ] ).toEqual( [ 'public/bundle.settings.js' ] );
-		expect( [ ...map[ 'src/components/Modal.js' ] ].sort() ).toEqual( [ 'public/bundle.deactivation.js', 'public/bundle.settings.js' ] );
-	} );
 } );

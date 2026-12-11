@@ -21,7 +21,7 @@ msgstr "https://wordpress.org/plugins/searcio/"
 
 #. Description of the plugin
 #: searcio.php
-#: includes/Admin/Settings_Page.php:168
+#: includes/Admin/Settings_Page.php:259
 msgid "Connect WordPress and WooCommerce to Searcio."
 msgstr "Łączy WordPress i WooCommerce z Searcio."
 
@@ -38,9 +38,9 @@ msgstr "https://webhead.at"
 #: includes/Admin/Menu_Item.php:35
 #: includes/Admin/Settings_Page.php:42
 #: includes/Admin/Settings_Page.php:46
-#: includes/Admin/Settings_Page.php:167
-#: includes/Plugin.php:622
-#: src/admin/settings/components/SettingsPanel.js:331
+#: includes/Admin/Settings_Page.php:258
+#: includes/Plugin.php:608
+#: src/admin/settings/components/SettingsPanel.js:307
 msgid "Searcio"
 msgstr "Searcio"
 
@@ -1838,10 +1838,6 @@ msgstr "Nie udało się usunąć tego przebiegu. Aktywny przebieg jest chroniony
 msgid "That action is not available for the current run state."
 msgstr "Ta czynność nie jest dostępna w obecnym stanie przebiegu."
 
-#: includes/Routing/Tours_Endpoint.php:41
-msgid "That is not the name of a tour."
-msgstr "To nie jest nazwa przewodnika."
-
 #: includes/Routing/Verify_Endpoint.php:59
 msgid "Not connected."
 msgstr "Brak połączenia."
@@ -1886,7 +1882,7 @@ msgstr "Nie udało się połączyć z Searcio: %s"
 
 #. translators: 1: document id, 2: HTTP status code.
 #: includes/Sync/Incremental_Service.php:253
-#: includes/Sync/Sync_Service.php:805
+#: includes/Sync/Sync_Service.php:803
 #, php-format
 msgid "Could not remove %1$s from the index (HTTP %2$d)."
 msgstr "Nie udało się usunąć %1$s z indeksu (HTTP %2$d)."
@@ -1897,53 +1893,53 @@ msgstr "Nie udało się usunąć %1$s z indeksu (HTTP %2$d)."
 msgid "Searcio rejected the update (HTTP %d)."
 msgstr "Searcio odrzucił aktualizację (HTTP %d)."
 
-#: includes/Sync/Sync_Service.php:121
+#: includes/Sync/Sync_Service.php:122
 msgid "Add and save your Searcio credentials before syncing."
 msgstr "Przed synchronizacją dodaj i zapisz dane uwierzytelniające Searcio."
 
-#: includes/Sync/Sync_Service.php:130
+#: includes/Sync/Sync_Service.php:131
 #: src/admin/settings/components/tabs/SyncTab.js:253
 msgid "No content types are enabled for indexing yet."
 msgstr "Żadne typy treści nie są jeszcze włączone do indeksowania."
 
-#: includes/Sync/Sync_Service.php:137
+#: includes/Sync/Sync_Service.php:138
 msgid "A sync is already in progress."
 msgstr "Synchronizacja jest już w toku."
 
-#: includes/Sync/Sync_Service.php:165
+#: includes/Sync/Sync_Service.php:166
 msgid "Could not start the sync run."
 msgstr "Nie udało się uruchomić przebiegu synchronizacji."
 
 #. translators: 1: plan metric name, 2: plan limit.
-#: includes/Sync/Sync_Service.php:997
+#: includes/Sync/Sync_Service.php:995
 #, php-format
 msgid "Plan limit reached for %1$s (limit %2$s). Upgrade your plan or reduce what you index, then re-run the sync."
 msgstr "Osiągnięto limit planu dla: %1$s (limit %2$s). Ulepsz swój plan lub ogranicz zakres indeksowania, a następnie ponownie uruchom synchronizację."
 
-#: includes/Sync/Sync_Service.php:1003
+#: includes/Sync/Sync_Service.php:1001
 msgid "Your Searcio plan limit was reached. Upgrade your plan or reduce what you index, then re-run the sync."
 msgstr "Osiągnięto limit Twojego planu Searcio. Ulepsz swój plan lub ogranicz zakres indeksowania, a następnie ponownie uruchom synchronizację."
 
 #. translators: %s: a length of time, such as "5 mins".
-#: includes/Sync/Sync_Service.php:1017
+#: includes/Sync/Sync_Service.php:1015
 #, php-format
 msgid "Could not reach Searcio. The sync tries again in %s."
 msgstr "Nie udało się połączyć z Searcio. Synchronizacja spróbuje ponownie za %s."
 
 #. translators: 1: HTTP status code, 2: a length of time, such as "5 mins".
-#: includes/Sync/Sync_Service.php:1024
+#: includes/Sync/Sync_Service.php:1022
 #, php-format
 msgid "Searcio returned an error (HTTP %1$d). The sync tries again in %2$s."
 msgstr "Searcio zwrócił błąd (HTTP %1$d). Synchronizacja spróbuje ponownie za %2$s."
 
 #. translators: %d: number of tries.
-#: includes/Sync/Sync_Service.php:1039
+#: includes/Sync/Sync_Service.php:1037
 #, php-format
 msgid "Could not reach Searcio in %d tries, so this sync was stopped. The next scheduled sync starts again; changes made meanwhile are sent as soon as Searcio answers."
 msgstr "Nie udało się połączyć z Searcio po %d próbach, więc ta synchronizacja została zatrzymana. Następna zaplanowana synchronizacja uruchomi się normalnie; zmiany wprowadzone w międzyczasie zostaną wysłane, gdy tylko Searcio odpowie."
 
 #. translators: 1: HTTP status code, 2: number of tries.
-#: includes/Sync/Sync_Service.php:1046
+#: includes/Sync/Sync_Service.php:1044
 #, php-format
 msgid "Searcio returned an error (HTTP %1$d) in %2$d tries, so this sync was stopped. The next scheduled sync starts again; changes made meanwhile are sent as soon as Searcio answers."
 msgstr "Po %2$d próbach Searcio nadal zwracał błąd (HTTP %1$d), więc ta synchronizacja została zatrzymana. Następna zaplanowana synchronizacja uruchomi się normalnie; zmiany wprowadzone w międzyczasie zostaną wysłane, gdy tylko Searcio odpowie."
@@ -2281,7 +2277,6 @@ msgstr[2] "%d ustawionych"
 msgid "All parts"
 msgstr "Wszystkie części"
 
-#: src/admin/settings/components/GuidedTour.js:294
 #: src/admin/settings/components/look/LookEditor.js:319
 #: src/components/Tour.js:361
 #: src/frontend/search/components/SearchModal.js:1815
@@ -2478,7 +2473,7 @@ msgstr "Dodaj quiz"
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:78
 #: src/admin/settings/components/quiz/QuizList.js:269
-#: src/admin/settings/components/tabs/ConnectionTab.js:494
+#: src/admin/settings/components/tabs/ConnectionTab.js:495
 #: src/admin/settings/components/tabs/SyncHistory.js:301
 #: src/admin/settings/components/tabs/SyncHistory.js:406
 #: src/admin/settings/components/tabs/SyncTab.js:390
@@ -2633,8 +2628,8 @@ msgstr "Nie udało się wczytać quizu."
 #: src/admin/settings/components/quiz/QuizEditor.js:208
 #: src/admin/settings/components/quiz/QuizEditor.js:400
 #: src/admin/settings/components/quiz/QuizList.js:345
-#: src/admin/settings/components/SettingsPanel.js:317
-#: src/admin/settings/components/SettingsPanel.js:367
+#: src/admin/settings/components/SettingsPanel.js:293
+#: src/admin/settings/components/SettingsPanel.js:344
 #: src/admin/settings/components/tabs/IndexingTab.js:668
 #: src/admin/settings/components/tabs/IndexingTab.js:714
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:157
@@ -2788,17 +2783,17 @@ msgstr[1] "%d ścieżki quizu kończą się bez produktów i klient, który prze
 msgstr[2] "%d ścieżek quizu kończy się bez produktów i klient, który przejdzie jedną z nich, nic nie zobaczy."
 
 #: src/admin/settings/components/quiz/QuizEditor.js:453
-#: src/admin/settings/components/SettingsPanel.js:494
+#: src/admin/settings/components/SettingsPanel.js:461
 msgid "Leave without saving?"
 msgstr "Wyjść bez zapisywania?"
 
 #: src/admin/settings/components/quiz/QuizEditor.js:459
-#: src/admin/settings/components/SettingsPanel.js:500
+#: src/admin/settings/components/SettingsPanel.js:467
 msgid "Keep editing"
 msgstr "Edytuj dalej"
 
 #: src/admin/settings/components/quiz/QuizEditor.js:460
-#: src/admin/settings/components/SettingsPanel.js:502
+#: src/admin/settings/components/SettingsPanel.js:469
 msgid "Leave without saving"
 msgstr "Wyjdź bez zapisywania"
 
@@ -2942,71 +2937,72 @@ msgstr "Brak quizów"
 msgid "A quiz asks shoppers a few questions and shows the products that fit their answers."
 msgstr "Quiz zadaje klientom kilka pytań i pokazuje produkty pasujące do ich odpowiedzi."
 
-#: src/admin/settings/components/SettingsPanel.js:115
-msgid "Guided tour"
-msgstr "Przewodnik krok po kroku"
-
-#: src/admin/settings/components/SettingsPanel.js:123
+#: includes/Admin/Settings_Page.php:188
+#: src/admin/settings/components/SettingsPanel.js:109
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-#: src/admin/settings/components/SettingsPanel.js:154
+#: includes/Admin/Settings_Page.php:141
+#: src/admin/settings/components/SettingsPanel.js:139
 #: src/admin/settings/components/tabs/SyncTab.js:227
 msgid "Sync"
 msgstr "Synchronizacja"
 
-#: src/admin/settings/components/SettingsPanel.js:159
+#: includes/Admin/Settings_Page.php:140
+#: src/admin/settings/components/SettingsPanel.js:144
 msgid "Indexing"
 msgstr "Indeksowanie"
 
-#: src/admin/settings/components/SettingsPanel.js:163
+#: src/admin/settings/components/SettingsPanel.js:148
 msgid "Search Config"
 msgstr "Konfiguracja wyszukiwania"
 
-#: src/admin/settings/components/SettingsPanel.js:167
+#: src/admin/settings/components/SettingsPanel.js:152
 #: src/admin/settings/components/tabs/QuizzesTab.js:65
 #: src/frontend/search/components/SearchModal.js:1961
 msgid "Product finder"
 msgstr "Dobór produktu"
 
-#: src/admin/settings/components/SettingsPanel.js:171
+#: includes/Admin/Settings_Page.php:142
+#: src/admin/settings/components/SettingsPanel.js:156
 #: src/admin/settings/components/tabs/PlacementTab.js:923
 msgid "Placement"
 msgstr "Osadzanie"
 
-#: src/admin/settings/components/SettingsPanel.js:175
+#: includes/Admin/Settings_Page.php:139
+#: src/admin/settings/components/SettingsPanel.js:160
 msgid "Connection"
 msgstr "Połączenie"
 
 #. translators: %s: reason the settings request failed.
-#: src/admin/settings/components/SettingsPanel.js:220
-#: src/admin/settings/components/SettingsPanel.js:361
+#: src/admin/settings/components/SettingsPanel.js:205
+#: src/admin/settings/components/SettingsPanel.js:338
 #, js-format
 msgid "The settings could not be loaded: %s"
 msgstr "Nie udało się wczytać ustawień: %s"
 
 #. translators: %s: reason the settings could not be saved, as reported by the REST API.
-#: src/admin/settings/components/SettingsPanel.js:225
-#: src/admin/settings/components/SettingsPanel.js:311
+#: src/admin/settings/components/SettingsPanel.js:210
+#: src/admin/settings/components/SettingsPanel.js:287
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:133
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:151
 #, js-format
 msgid "The settings could not be saved: %s"
 msgstr "Nie udało się zapisać ustawień: %s"
 
-#: src/admin/settings/components/SettingsPanel.js:285
+#: src/admin/settings/components/SettingsPanel.js:261
 msgid "Settings saved successfully."
 msgstr "Ustawienia zostały zapisane."
 
-#: src/admin/settings/components/SettingsPanel.js:300
+#: src/admin/settings/components/SettingsPanel.js:276
 msgid "Saving..."
 msgstr "Zapisywanie..."
 
-#: src/admin/settings/components/SettingsPanel.js:301
+#: src/admin/settings/components/SettingsPanel.js:277
 msgid "Save Settings"
 msgstr "Zapisz ustawienia"
 
-#: src/admin/settings/components/SettingsPanel.js:332
+#: src/admin/settings/components/SettingsPanel.js:308
 msgid "Configure the plugin settings from one shared admin surface."
 msgstr "Konfiguruj ustawienia wtyczki w jednym wspólnym miejscu panelu administracyjnego."
 
@@ -3014,7 +3010,7 @@ msgstr "Konfiguruj ustawienia wtyczki w jednym wspólnym miejscu panelu administ
 msgid "Loading settings"
 msgstr "Wczytywanie ustawień"
 
-#: src/admin/settings/components/TabIntro.js:32
+#: src/admin/settings/components/TabIntro.js:33
 msgid "Read about this tab in the documentation"
 msgstr "Przeczytaj o tej zakładce w dokumentacji"
 
@@ -3043,17 +3039,17 @@ msgid "Clear cache"
 msgstr "Wyczyść pamięć podręczną"
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:20
-#: src/admin/settings/components/tabs/ConnectionTab.js:403
+#: src/admin/settings/components/tabs/ConnectionTab.js:404
 msgid "Terms of Service"
 msgstr "Warunki korzystania z usługi"
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:21
-#: src/admin/settings/components/tabs/ConnectionTab.js:404
+#: src/admin/settings/components/tabs/ConnectionTab.js:405
 msgid "Privacy Policy"
 msgstr "Polityka prywatności"
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:22
-#: src/admin/settings/components/tabs/ConnectionTab.js:416
+#: src/admin/settings/components/tabs/ConnectionTab.js:417
 msgid "Data Processing Agreement"
 msgstr "Umowa powierzenia przetwarzania danych"
 
@@ -3117,7 +3113,7 @@ msgstr "Żądanie testowe nie powiodło się."
 
 #. translators: %s: the email address a confirmation link was sent to.
 #: src/admin/settings/components/tabs/ConnectionTab.js:153
-#: src/admin/settings/components/tabs/ConnectionTab.js:358
+#: src/admin/settings/components/tabs/ConnectionTab.js:359
 #, js-format
 msgid "An account already exists for %s. Check that inbox for a confirmation link, finish connecting on the Searcio dashboard, then paste the resulting keys below."
 msgstr "Konto dla adresu %s już istnieje. Sprawdź tę skrzynkę odbiorczą, znajdź odnośnik potwierdzający, dokończ łączenie w panelu Searcio, a następnie wklej otrzymane klucze poniżej."
@@ -3146,77 +3142,77 @@ msgstr "Zaawansowane: ręczne wprowadzanie kluczy / zmiana kluczy"
 msgid "Advanced: manual key entry"
 msgstr "Zaawansowane: ręczne wprowadzanie kluczy"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:306
+#: src/admin/settings/components/tabs/ConnectionTab.js:307
 msgid "Connect this site to Searcio to start syncing content and enable search."
 msgstr "Połącz tę witrynę z Searcio, aby rozpocząć synchronizację treści i włączyć wyszukiwanie."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:345
+#: src/admin/settings/components/tabs/ConnectionTab.js:346
 msgid "Disconnect"
 msgstr "Odłącz"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:386
+#: src/admin/settings/components/tabs/ConnectionTab.js:387
 msgid "Accept the Terms of Service and Privacy Policy to continue."
 msgstr "Aby kontynuować, zaakceptuj Warunki korzystania z usługi i Politykę prywatności."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:399
+#: src/admin/settings/components/tabs/ConnectionTab.js:400
 msgid "I accept the Terms of Service and Privacy Policy (required)"
 msgstr "Akceptuję Warunki korzystania z usługi i Politykę prywatności (wymagane)"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:412
+#: src/admin/settings/components/tabs/ConnectionTab.js:413
 msgid "I accept the Data Processing Agreement (optional)"
 msgstr "Akceptuję Umowę powierzenia przetwarzania danych (opcjonalnie)"
 
 #. translators: %s: the email address used to connect.
-#: src/admin/settings/components/tabs/ConnectionTab.js:429
+#: src/admin/settings/components/tabs/ConnectionTab.js:430
 #, js-format
 msgid "You'll connect using %s. A new Searcio account is created if it doesn't have one yet; otherwise this site connects to its existing account."
 msgstr "Połączysz się, używając adresu %s. Jeśli nie ma on jeszcze konta Searcio, zostanie ono utworzone; w przeciwnym razie ta witryna połączy się z istniejącym kontem."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:432
+#: src/admin/settings/components/tabs/ConnectionTab.js:433
 msgid "An admin email is required to connect."
 msgstr "Do połączenia wymagany jest adres e-mail administratora."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:444
+#: src/admin/settings/components/tabs/ConnectionTab.js:445
 msgid "Use the default email instead"
 msgstr "Użyj zamiast tego domyślnego adresu e-mail"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:445
+#: src/admin/settings/components/tabs/ConnectionTab.js:446
 msgid "Not this email?"
 msgstr "To nie ten adres e-mail?"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:457
+#: src/admin/settings/components/tabs/ConnectionTab.js:458
 msgid "Email"
 msgstr "E-mail"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:462
+#: src/admin/settings/components/tabs/ConnectionTab.js:463
 msgid "Your name (optional)"
 msgstr "Imię i nazwisko (opcjonalnie)"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:467
+#: src/admin/settings/components/tabs/ConnectionTab.js:468
 msgid "Company name (optional)"
 msgstr "Nazwa firmy (opcjonalnie)"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:468
+#: src/admin/settings/components/tabs/ConnectionTab.js:469
 msgid "Used as the Searcio account name."
 msgstr "Używana jako nazwa konta Searcio."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:487
+#: src/admin/settings/components/tabs/ConnectionTab.js:488
 msgid "Disconnect from Searcio?"
 msgstr "Odłączyć od Searcio?"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:499
+#: src/admin/settings/components/tabs/ConnectionTab.js:500
 msgid "Skip and disconnect"
 msgstr "Pomiń i odłącz"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:506
+#: src/admin/settings/components/tabs/ConnectionTab.js:507
 msgid "Send and disconnect"
 msgstr "Wyślij i odłącz"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:516
+#: src/admin/settings/components/tabs/ConnectionTab.js:517
 msgid "This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted."
 msgstr "Spowoduje to usunięcie witryny z Searcio i trwałe usunięcie jej indeksu wyszukiwania w tej usłudze. Sklep będzie korzystał z wbudowanej wyszukiwarki WordPress, dopóki ponownie się nie połączysz i nie uruchomisz synchronizacji. W WordPress nic nie zostanie usunięte."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:522
+#: src/admin/settings/components/tabs/ConnectionTab.js:523
 msgid "If you have a moment, tell us why you are disconnecting Searcio."
 msgstr "Jeśli masz chwilę, powiedz nam, dlaczego odłączasz Searcio."
 
@@ -5174,11 +5170,11 @@ msgstr "Zakończono"
 msgid "Cancelled"
 msgstr "Anulowano"
 
-#: src/admin/settings/tours.js:22
+#: src/admin/settings/tours.js:23
 msgid "The email this site connects with"
 msgstr "Adres e-mail, z którym łączy się ta witryna"
 
-#: src/admin/settings/tours.js:23
+#: src/admin/settings/tours.js:24
 msgid "This address is used for your Searcio account. If it has no account yet, a free one is created for it at once. If it has, Searcio sends you a confirmation email first."
 msgstr "Ten adres jest używany dla Twojego konta Searcio. Jeśli nie ma jeszcze konta, od razu powstaje bezpłatne. Jeśli ma, Searcio najpierw wyśle Ci e-mail z potwierdzeniem."
 
@@ -5190,35 +5186,35 @@ msgstr "To nie właściwy adres e-mail?"
 msgid "Click here to connect with another address instead. You can also enter your name and a company name, which becomes the name of the Searcio account."
 msgstr "Kliknij tutaj, aby połączyć się z innym adresem. Możesz też wpisać swoje imię i nazwę firmy, która stanie się nazwą konta Searcio."
 
-#: src/admin/settings/tours.js:35
+#: src/admin/settings/tours.js:33
 msgid "Accept the terms"
 msgstr "Zaakceptuj warunki"
 
-#: src/admin/settings/tours.js:36
+#: src/admin/settings/tours.js:34
 msgid "The Terms of Service and the Privacy Policy are needed to connect. The data processing agreement is optional."
 msgstr "Do połączenia potrzebne są Warunki korzystania z usługi i Polityka prywatności. Umowa powierzenia przetwarzania danych jest opcjonalna."
 
-#: src/admin/settings/tours.js:41
+#: src/admin/settings/tours.js:38
 msgid "Connect with one click"
 msgstr "Połącz jednym kliknięciem"
 
-#: src/admin/settings/tours.js:42
+#: src/admin/settings/tours.js:39
 msgid "This connects the site in a few seconds. Searcio then switches on your posts, and your products if you run WooCommerce, and takes you to the Sync tab, where you start the first sync."
 msgstr "To połączy witrynę w kilka sekund. Potem Searcio włączy Twoje wpisy, a jeśli używasz WooCommerce, także produkty, i przeniesie Cię do zakładki Synchronizacja, gdzie rozpoczniesz pierwszą synchronizację."
 
-#: src/admin/settings/tours.js:46
+#: src/admin/settings/tours.js:43
 msgid "Already have an account for this site?"
 msgstr "Masz już konto dla tej witryny?"
 
-#: src/admin/settings/tours.js:47
+#: src/admin/settings/tours.js:44
 msgid "If Searcio says this site is connected already, or sends a confirmation email, open this section and paste the keys from your Searcio dashboard."
 msgstr "Jeśli Searcio pisze, że ta witryna jest już połączona, albo wysyła e-mail z potwierdzeniem, otwórz tę sekcję i wklej klucze z panelu Searcio."
 
-#: src/admin/settings/tours.js:56
+#: src/admin/settings/tours.js:57
 msgid "What will be sent"
 msgstr "Co zostanie wysłane"
 
-#: src/admin/settings/tours.js:57
+#: src/admin/settings/tours.js:58
 msgid "These are the content types that were switched on for you, with how many items each has. You can change them on the Indexing tab at any time."
 msgstr "To typy treści włączone dla Ciebie, z liczbą elementów każdego z nich. Możesz je zmienić w dowolnej chwili w zakładce Indeksowanie."
 
@@ -5230,11 +5226,11 @@ msgstr "Wyślij swoje treści do Searcio"
 msgid "Click Start sync and confirm. Searcio reads your content in the background: about a minute for a small site, longer for a big one. You can leave this page, it keeps going. Later syncs only send what changed."
 msgstr "Kliknij Rozpocznij synchronizację i potwierdź. Searcio czyta Twoje treści w tle: około minuty dla małej witryny, dłużej dla dużej. Możesz opuścić tę stronę, synchronizacja trwa dalej. Kolejne synchronizacje wysyłają tylko to, co się zmieniło."
 
-#: src/admin/settings/tours.js:69
+#: src/admin/settings/tours.js:67
 msgid "Then put the search on your site"
 msgstr "Potem umieść wyszukiwanie w swojej witrynie"
 
-#: src/admin/settings/tours.js:70
+#: src/admin/settings/tours.js:68
 msgid "When the sync has finished, open Placement to add the search to your header, a page or a menu. Until you do, your visitors still see the search WordPress comes with."
 msgstr "Gdy synchronizacja się zakończy, otwórz Osadzanie, aby dodać wyszukiwanie do nagłówka, strony lub menu. Do tego czasu odwiedzający nadal widzą wyszukiwanie dostarczane przez WordPress."
 
@@ -5552,30 +5548,22 @@ msgstr "Więcej działań"
 msgid "Close"
 msgstr "Zamknij"
 
-#: src/admin/settings/components/GuidedTour.js:266
-msgid "Read more in the documentation"
-msgstr "Więcej w dokumentacji"
-
 #. translators: 1: which step of a tour this is, 2: how many steps the tour has.
-#: src/admin/settings/components/GuidedTour.js:275
 #: src/components/Tour.js:342
 #, js-format
 msgid "%1$d of %2$d"
 msgstr "%1$d z %2$d"
 
-#: src/admin/settings/components/GuidedTour.js:283
 #: src/components/Tour.js:350
 msgid "Skip the tour"
 msgstr "Pomiń przewodnik"
 
-#: src/admin/settings/components/GuidedTour.js:289
 #: src/components/Tour.js:356
 #: src/frontend/search/components/QuizPane.js:343
 #: src/frontend/search/components/QuizPane.js:401
 msgid "Back"
 msgstr "Wstecz"
 
-#: src/admin/settings/components/GuidedTour.js:294
 #: src/components/Tour.js:361
 #: src/frontend/search/components/Carousel.js:216
 msgid "Next"
@@ -6094,6 +6082,90 @@ msgstr "Pełnoekranowe wyszukiwanie otwierane z pola lub ikony, działające w o
 msgid "Copied to clipboard"
 msgstr "Skopiowano do schowka"
 
-#: src/admin/settings/components/SettingsPanel.js:512
+#: src/admin/settings/components/SettingsPanel.js:479
 msgid "The changes on this tab since it was last saved are lost."
 msgstr "Zmiany na tej karcie od ostatniego zapisu zostaną utracone."
+
+#: includes/Admin/Settings_Page.php:142
+msgid "Put the search on your site: in place of your theme's search, as a floating button, or with the Searcio Search block, the Elementor widget or the [searcio] shortcode."
+msgstr "Umieść wyszukiwarkę w swojej witrynie: zamiast wyszukiwarki motywu, jako pływający przycisk albo za pomocą bloku Wyszukiwarka Searcio, widżetu Elementor lub shortcode’u [searcio]."
+
+#: includes/Admin/Settings_Page.php:173
+msgid "Ask us to set it up"
+msgstr "Poproś nas o konfigurację"
+
+#: includes/Admin/Settings_Page.php:140
+msgid "Choose what is searched: products, posts, pages and the fields of each."
+msgstr "Wybierz, co ma być przeszukiwane: produkty, wpisy, strony i pola każdego z nich."
+
+#: includes/Admin/Settings_Page.php:139
+msgid "Connect this site with your email address. If the address has no Searcio account yet, a free one is created for it."
+msgstr "Połącz tę witrynę ze swoim adresem e-mail. Jeśli adres nie ma jeszcze konta Searcio, zostanie dla niego utworzone bezpłatne konto."
+
+#: includes/Admin/Settings_Page.php:189
+msgid "Contact"
+msgstr "Kontakt"
+
+#: includes/Admin/Settings_Page.php:153
+msgid "Content switched off on the Indexing tab is not searched, and neither are private and password-protected items unless \"Also index private & password-protected items\" is on."
+msgstr "Treści wyłączone na karcie Indeksowanie nie są przeszukiwane, podobnie jak elementy prywatne i chronione hasłem, chyba że włączona jest opcja \"Indeksuj także elementy prywatne i chronione hasłem\"."
+
+#: includes/Admin/Settings_Page.php:187
+msgid "For more information:"
+msgstr "Więcej informacji:"
+
+#: includes/Admin/Settings_Page.php:160
+msgid "Getting started"
+msgstr "Pierwsze kroki"
+
+#: includes/Admin/Settings_Page.php:171
+msgid "Help with the setup"
+msgstr "Pomoc w konfiguracji"
+
+#: includes/Admin/Settings_Page.php:152
+msgid "New and changed content reaches the search shortly after it is saved. When it does not, the Sync tab says so: WordPress sends it through WP-Cron, which only runs while the site is visited."
+msgstr "Nowe i zmienione treści trafiają do wyszukiwarki krótko po zapisaniu. Jeśli tak się nie dzieje, informuje o tym karta Synchronizacja: WordPress wysyła je przez WP-Cron, który działa tylko wtedy, gdy witryna jest odwiedzana."
+
+#: includes/Admin/Settings_Page.php:154
+msgid "On a multilingual site, each page searches in its own language."
+msgstr "W witrynie wielojęzycznej każda strona wyszukuje we własnym języku."
+
+#: src/admin/settings/tours.js:49
+msgid "On every paid plan, we install and set up Searcio on your site for you, free of charge. Help, at the top of this screen, says how to ask us."
+msgstr "W każdym płatnym planie bezpłatnie zainstalujemy i skonfigurujemy Searcio w Twojej witrynie. \"Pomoc\" u góry tego ekranu podpowiada, jak nas o to poprosić."
+
+#: includes/Admin/Settings_Page.php:151
+msgid "Open the Sync tab: it says whether the last sync finished, and what went wrong if it did not."
+msgstr "Otwórz kartę Synchronizacja: pokazuje, czy ostatnia synchronizacja się zakończyła, a jeśli nie, co poszło nie tak."
+
+#: includes/Admin/Settings_Page.php:190
+msgid "Plans and pricing"
+msgstr "Plany i ceny"
+
+#: src/admin/settings/tours.js:48
+msgid "Rather not set it up yourself?"
+msgstr "Wolisz nie konfigurować samodzielnie?"
+
+#: includes/Admin/Settings_Page.php:161
+msgid "Searcio is set up in four steps, one tab each:"
+msgstr "Searcio konfiguruje się w czterech krokach, każdy na osobnej karcie:"
+
+#: includes/Admin/Settings_Page.php:174
+msgid "See the plans"
+msgstr "Zobacz plany"
+
+#: includes/Admin/Settings_Page.php:141
+msgid "Send your content to Searcio. After the first sync, every change is sent by itself."
+msgstr "Wyślij swoje treści do Searcio. Po pierwszej synchronizacji każda zmiana jest wysyłana automatycznie."
+
+#: includes/Admin/Settings_Page.php:126
+msgid "Show me around this tab"
+msgstr "Oprowadź mnie po tej karcie"
+
+#: includes/Admin/Settings_Page.php:165
+msgid "The search finds nothing"
+msgstr "Wyszukiwarka niczego nie znajduje"
+
+#: includes/Admin/Settings_Page.php:172
+msgid "Would you rather not set up Searcio yourself? On every paid plan, we install and set it up on your site for you, free of charge."
+msgstr "Wolisz nie konfigurować Searcio samodzielnie? W każdym płatnym planie bezpłatnie zainstalujemy i skonfigurujemy je w Twojej witrynie."
