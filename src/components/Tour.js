@@ -16,8 +16,21 @@
  *         },
  *     ];
  *
- * A step names the part it is about by the `data-tour` that part carries. The
- * page's PHP class says it has a tour (`has_tour()`): the server then offers
+ * A step names the part it is about by the `data-tour` that part carries. Two
+ * things a step may say besides:
+ *
+ *     {
+ *         …,
+ *         // Where the note is drawn against its part, for a part beside a
+ *         // narrow column: `right-start`, `left`, `top-end`, … The note is
+ *         // under the part, from its start, when a step says nothing.
+ *         placement: 'right-start',
+ *         // The page of the documentation the step is about, a link under
+ *         // its text that opens in a new tab.
+ *         docs: 'https://example.com/docs/sender',
+ *     }
+ *
+ * The page's PHP class says it has a tour (`has_tour()`): the server then offers
  * it under Help and prints on the screen's root element whether to start it
  * by itself and where to note that it was seen.
  *
@@ -27,11 +40,15 @@
  * `tour=1` in the address. A step whose part is not on the screen is passed
  * over, so a tour never points at nothing. Finishing it and skipping it are
  * the same to the server: this person has been shown it.
+ *
+ * A step can point at a button that opens a dialog. While a dialog is open
+ * the note stands aside, and it comes back when the dialog closes. On a
+ * narrow screen the note moves along its part until it fits the window.
  */
 import { Button, Popover } from '@wordpress/components';
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { Stack, Text } from '@wordpress/ui';
+import { Link, Stack, Text } from '@wordpress/ui';
 
 import './tour.scss';
 
@@ -52,6 +69,21 @@ const EDGE = 48;
 
 // How long a tour waits for the part its first step is about, in milliseconds.
 const PATIENCE = 4000;
+
+// Where a note may be drawn against its part. Under it, from its start, when
+// a step names none of these.
+const PLACEMENTS = [ 'top', 'top-start', 'top-end', 'right', 'right-start', 'right-end', 'bottom', 'bottom-start', 'bottom-end', 'left', 'left-start', 'left-end' ];
+
+const placed = ( step ) => ( PLACEMENTS.includes( step.placement ) ? step.placement : 'bottom-start' );
+
+// The address of the documentation a step links to, a web address only.
+const docsOf = ( step ) => ( 'string' === typeof step.docs && /^https?:\/\//i.test( step.docs ) ? step.docs : null );
+
+// What a dialog of WordPress's components is drawn in, the house modal and
+// `ConfirmDialog` included, and any other dialog that says it is modal.
+const DIALOG = '.components-modal__screen-overlay, [aria-modal="true"]';
+
+const dialogOpen = () => null !== document.querySelector( DIALOG );
 
 // What this person finished or skipped since the page loaded; the page only
 // knows what was true when it was drawn.
@@ -173,6 +205,7 @@ export default function Tour( { name, steps: given } ) {
 	} );
 	const [ at, setAt ] = useState( null );
 	const [ anchor, setAnchor ] = useState( null );
+	const [ aside, setAside ] = useState( dialogOpen );
 	const onward = useRef( null );
 
 	// The link under Help is drawn by the server when the page loads, and a tab
@@ -286,12 +319,31 @@ export default function Tour( { name, steps: given } ) {
 		return () => part.classList.remove( TARGET );
 	}, [ over, at, steps, move ] );
 
+	// A step can point at a button that opens a dialog, a confirmation that
+	// asks before something is done. The note stands aside while a dialog is
+	// open, under it or over it, and comes back as it was when it closes.
+	useEffect( () => {
+		if ( over || null === at ) {
+			return undefined;
+		}
+
+		const look = () => setAside( dialogOpen() );
+
+		look();
+
+		const dialogs = new window.MutationObserver( look );
+
+		dialogs.observe( document.body, { childList: true, subtree: true } );
+
+		return () => dialogs.disconnect();
+	}, [ over, at ] );
+
 	// The way on is what a key pressed next should reach, and never the way out.
 	useEffect( () => {
 		onward.current?.focus();
 	}, [ anchor ] );
 
-	if ( over || null === at || ! anchor ) {
+	if ( over || null === at || ! anchor || aside ) {
 		return null;
 	}
 
@@ -300,17 +352,22 @@ export default function Tour( { name, steps: given } ) {
 	const place = present.indexOf( step );
 	const last = place === present.length - 1;
 	const id = `searcio-tour-${ at }`;
+	const docs = docsOf( step );
 
 	return (
 		<Popover
 			inline
 			anchor={ anchor }
-			placement="bottom-start"
+			placement={ placed( step ) }
 			offset={ 12 }
 			noArrow={ false }
 			// Moved to where there is room, never squeezed into what is left: a
 			// note cut short says nothing.
 			resize={ false }
+			// And moved along its part to stay in the window: on a phone a part
+			// that starts beside the edge put the end of every line, and the
+			// way on, past the other one.
+			shift
 			focusOnMount={ false }
 			className="searcio-tour"
 			onClose={ finish }
@@ -335,6 +392,13 @@ export default function Tour( { name, steps: given } ) {
 					<Text id={ `${ id }-text` } variant="body-md">
 						{ step.text }
 					</Text>
+					{ docs && (
+						<Text variant="body-md">
+							<Link href={ docs } openInNewTab>
+								{ __( 'Read more in the documentation', 'searcio' ) }
+							</Link>
+						</Text>
+					) }
 					<Stack direction="row" align="center" justify="flex-end" gap="sm" wrap="wrap" className="searcio-tour__foot">
 						<Text variant="body-sm" className="searcio-tour__count">
 							{ sprintf(

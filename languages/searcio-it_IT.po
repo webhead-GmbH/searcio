@@ -39,7 +39,7 @@ msgstr "https://webhead.at"
 #: includes/Admin/Settings_Page.php:42
 #: includes/Admin/Settings_Page.php:46
 #: includes/Admin/Settings_Page.php:258
-#: includes/Plugin.php:608
+#: includes/Plugin.php:613
 #: src/admin/settings/components/SettingsPanel.js:307
 msgid "Searcio"
 msgstr "Searcio"
@@ -2277,7 +2277,7 @@ msgid "All parts"
 msgstr "Tutte le parti"
 
 #: src/admin/settings/components/look/LookEditor.js:319
-#: src/components/Tour.js:361
+#: src/components/Tour.js:425
 #: src/frontend/search/components/SearchModal.js:1815
 msgid "Done"
 msgstr "Fatto"
@@ -5144,67 +5144,67 @@ msgstr "Completato"
 msgid "Cancelled"
 msgstr "Annullato"
 
-#: src/admin/settings/tours.js:23
+#: src/admin/settings/tours.js:28
 msgid "The email this site connects with"
 msgstr "L'email con cui si connette questo sito"
 
-#: src/admin/settings/tours.js:24
+#: src/admin/settings/tours.js:29
 msgid "This address is used for your Searcio account. If it has no account yet, a free one is created for it at once. If it has, Searcio sends you a confirmation email first."
 msgstr "Questo indirizzo viene usato per il tuo account Searcio. Se non ha ancora un account, ne viene creato subito uno gratuito. Se ce l'ha, Searcio ti invia prima un'email di conferma."
 
-#: src/admin/settings/tours.js:28
+#: src/admin/settings/tours.js:34
 msgid "Not the right email?"
 msgstr "Non è l'email giusta?"
 
-#: src/admin/settings/tours.js:29
+#: src/admin/settings/tours.js:35
 msgid "Click here to connect with another address instead. You can also enter your name and a company name, which becomes the name of the Searcio account."
 msgstr "Clicca qui per connetterti con un altro indirizzo. Puoi anche inserire il tuo nome e il nome di un'azienda, che diventa il nome dell'account Searcio."
 
-#: src/admin/settings/tours.js:33
+#: src/admin/settings/tours.js:41
 msgid "Accept the terms"
 msgstr "Accetta i termini"
 
-#: src/admin/settings/tours.js:34
+#: src/admin/settings/tours.js:42
 msgid "The Terms of Service and the Privacy Policy are needed to connect. The data processing agreement is optional."
 msgstr "Per connettersi servono i Termini di servizio e l'Informativa sulla privacy. L'accordo sul trattamento dei dati è facoltativo."
 
-#: src/admin/settings/tours.js:38
+#: src/admin/settings/tours.js:47
 msgid "Connect with one click"
 msgstr "Connetti con un clic"
 
-#: src/admin/settings/tours.js:39
+#: src/admin/settings/tours.js:48
 msgid "This connects the site in a few seconds. Searcio then switches on your posts, and your products if you run WooCommerce, and takes you to the Sync tab, where you start the first sync."
 msgstr "Questo connette il sito in pochi secondi. Poi Searcio attiva i tuoi articoli, e i tuoi prodotti se usi WooCommerce, e ti porta alla scheda Sincronizzazione, dove avvii la prima sincronizzazione."
 
-#: src/admin/settings/tours.js:43
+#: src/admin/settings/tours.js:52
 msgid "Already have an account for this site?"
 msgstr "Hai già un account per questo sito?"
 
-#: src/admin/settings/tours.js:44
+#: src/admin/settings/tours.js:53
 msgid "If Searcio says this site is connected already, or sends a confirmation email, open this section and paste the keys from your Searcio dashboard."
 msgstr "Se Searcio dice che questo sito è già connesso, o invia un'email di conferma, apri questa sezione e incolla le chiavi dalla tua dashboard Searcio."
 
-#: src/admin/settings/tours.js:57
+#: src/admin/settings/tours.js:67
 msgid "What will be sent"
 msgstr "Cosa verrà inviato"
 
-#: src/admin/settings/tours.js:58
+#: src/admin/settings/tours.js:68
 msgid "These are the content types that were switched on for you, with how many items each has. You can change them on the Indexing tab at any time."
 msgstr "Questi sono i tipi di contenuto attivati per te, con il numero di elementi di ciascuno. Puoi cambiarli in qualsiasi momento nella scheda Indicizzazione."
 
-#: src/admin/settings/tours.js:62
+#: src/admin/settings/tours.js:73
 msgid "Send your content to Searcio"
 msgstr "Invia i tuoi contenuti a Searcio"
 
-#: src/admin/settings/tours.js:63
+#: src/admin/settings/tours.js:74
 msgid "Click Start sync and confirm. Searcio reads your content in the background: about a minute for a small site, longer for a big one. You can leave this page, it keeps going. Later syncs only send what changed."
 msgstr "Clicca su Avvia sincronizzazione e conferma. Searcio legge i tuoi contenuti in background: circa un minuto per un sito piccolo, di più per uno grande. Puoi lasciare questa pagina, continua da solo. Le sincronizzazioni successive inviano solo ciò che è cambiato."
 
-#: src/admin/settings/tours.js:67
+#: src/admin/settings/tours.js:79
 msgid "Then put the search on your site"
 msgstr "Poi metti la ricerca sul tuo sito"
 
-#: src/admin/settings/tours.js:68
+#: src/admin/settings/tours.js:80
 msgid "When the sync has finished, open Placement to add the search to your header, a page or a menu. Until you do, your visitors still see the search WordPress comes with."
 msgstr "Quando la sincronizzazione è finita, apri Integrazione per aggiungere la ricerca all'intestazione, a una pagina o a un menu. Fino ad allora i tuoi visitatori vedono ancora la ricerca che WordPress include."
 
@@ -5523,22 +5523,22 @@ msgid "Close"
 msgstr "Chiudi"
 
 #. translators: 1: which step of a tour this is, 2: how many steps the tour has.
-#: src/components/Tour.js:342
+#: src/components/Tour.js:406
 #, js-format
 msgid "%1$d of %2$d"
 msgstr "%1$d di %2$d"
 
-#: src/components/Tour.js:350
+#: src/components/Tour.js:414
 msgid "Skip the tour"
 msgstr "Salta il tour"
 
-#: src/components/Tour.js:356
+#: src/components/Tour.js:420
 #: src/frontend/search/components/QuizPane.js:343
 #: src/frontend/search/components/QuizPane.js:401
 msgid "Back"
 msgstr "Indietro"
 
-#: src/components/Tour.js:361
+#: src/components/Tour.js:425
 #: src/frontend/search/components/Carousel.js:216
 msgid "Next"
 msgstr "Successivo"
@@ -6097,7 +6097,7 @@ msgstr "I contenuti nuovi e modificati arrivano nella ricerca poco dopo il salva
 msgid "On a multilingual site, each page searches in its own language."
 msgstr "In un sito multilingue, ogni pagina cerca nella propria lingua."
 
-#: src/admin/settings/tours.js:49
+#: src/admin/settings/tours.js:59
 msgid "On every paid plan, we install and set up Searcio on your site for you, free of charge. Help, at the top of this screen, says how to ask us."
 msgstr "Con ogni piano a pagamento installiamo e configuriamo Searcio sul tuo sito per te, gratuitamente. \"Aiuto\", in alto in questa schermata, spiega come chiedercelo."
 
@@ -6109,7 +6109,7 @@ msgstr "Apri la scheda Sincronizzazione: indica se l'ultima sincronizzazione è 
 msgid "Plans and pricing"
 msgstr "Piani e prezzi"
 
-#: src/admin/settings/tours.js:48
+#: src/admin/settings/tours.js:58
 msgid "Rather not set it up yourself?"
 msgstr "Preferisci non configurarlo in autonomia?"
 
@@ -6136,3 +6136,7 @@ msgstr "La ricerca non trova nulla"
 #: includes/Admin/Settings_Page.php:172
 msgid "Would you rather not set up Searcio yourself? On every paid plan, we install and set it up on your site for you, free of charge."
 msgstr "Preferisci non configurare Searcio in autonomia? Con ogni piano a pagamento lo installiamo e configuriamo sul tuo sito per te, gratuitamente."
+
+#: src/components/Tour.js:398
+msgid "Read more in the documentation"
+msgstr "Altro nella documentazione"

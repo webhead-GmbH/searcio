@@ -74,7 +74,26 @@ describe( 'tours', () => {
 
 	it( 'give a step only what the framework\'s tour reads', () => {
 		steps.forEach( ( { name, ...step } ) => {
-			expect( [ name, Object.keys( step ).sort() ] ).toEqual( [ name, [ 'target', 'text', 'title' ] ] );
+			Object.keys( step ).forEach( ( key ) => {
+				expect( [ name, key ] ).toEqual( [ name, expect.stringMatching( /^(target|title|text|docs|placement)$/ ) ] );
+			} );
+		} );
+	} );
+
+	it( 'link only to the documentation, as pages and not as headings', () => {
+		const linked = steps.filter( ( step ) => step.docs );
+
+		expect( linked.length ).toBeGreaterThan( 0 );
+		linked.forEach( ( step ) => {
+			expect( step.docs ).toMatch( /^https:\/\/searcio\.com\/(en\/)?docs\/wordpress\/[a-z-]+$/ );
+		} );
+	} );
+
+	it( 'ask for a side only that the Popover knows', () => {
+		const sides = [ 'top', 'right', 'bottom', 'left' ].flatMap( ( side ) => [ side, `${ side }-start`, `${ side }-end` ] );
+
+		steps.filter( ( step ) => step.placement ).forEach( ( step ) => {
+			expect( sides ).toContain( step.placement );
 		} );
 	} );
 

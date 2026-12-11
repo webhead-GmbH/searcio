@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T09:21:21+00:00\n"
+"POT-Creation-Date: 2026-12-11T15:22:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: searcio\n"
@@ -44,7 +44,7 @@ msgstr ""
 #: includes/Admin/Settings_Page.php:42
 #: includes/Admin/Settings_Page.php:46
 #: includes/Admin/Settings_Page.php:258
-#: includes/Plugin.php:608
+#: includes/Plugin.php:613
 #: src/admin/settings/components/SettingsPanel.js:307
 msgid "Searcio"
 msgstr ""
@@ -2402,7 +2402,7 @@ msgid "All parts"
 msgstr ""
 
 #: src/admin/settings/components/look/LookEditor.js:319
-#: src/components/Tour.js:361
+#: src/components/Tour.js:425
 #: src/frontend/search/components/SearchModal.js:1815
 msgid "Done"
 msgstr ""
@@ -5233,75 +5233,75 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
-#: src/admin/settings/tours.js:23
+#: src/admin/settings/tours.js:28
 msgid "The email this site connects with"
 msgstr ""
 
-#: src/admin/settings/tours.js:24
+#: src/admin/settings/tours.js:29
 msgid "This address is used for your Searcio account. If it has no account yet, a free one is created for it at once. If it has, Searcio sends you a confirmation email first."
 msgstr ""
 
-#: src/admin/settings/tours.js:28
+#: src/admin/settings/tours.js:34
 msgid "Not the right email?"
 msgstr ""
 
-#: src/admin/settings/tours.js:29
+#: src/admin/settings/tours.js:35
 msgid "Click here to connect with another address instead. You can also enter your name and a company name, which becomes the name of the Searcio account."
 msgstr ""
 
-#: src/admin/settings/tours.js:33
+#: src/admin/settings/tours.js:41
 msgid "Accept the terms"
 msgstr ""
 
-#: src/admin/settings/tours.js:34
+#: src/admin/settings/tours.js:42
 msgid "The Terms of Service and the Privacy Policy are needed to connect. The data processing agreement is optional."
 msgstr ""
 
-#: src/admin/settings/tours.js:38
+#: src/admin/settings/tours.js:47
 msgid "Connect with one click"
 msgstr ""
 
-#: src/admin/settings/tours.js:39
+#: src/admin/settings/tours.js:48
 msgid "This connects the site in a few seconds. Searcio then switches on your posts, and your products if you run WooCommerce, and takes you to the Sync tab, where you start the first sync."
 msgstr ""
 
-#: src/admin/settings/tours.js:43
+#: src/admin/settings/tours.js:52
 msgid "Already have an account for this site?"
 msgstr ""
 
-#: src/admin/settings/tours.js:44
+#: src/admin/settings/tours.js:53
 msgid "If Searcio says this site is connected already, or sends a confirmation email, open this section and paste the keys from your Searcio dashboard."
 msgstr ""
 
-#: src/admin/settings/tours.js:48
+#: src/admin/settings/tours.js:58
 msgid "Rather not set it up yourself?"
 msgstr ""
 
-#: src/admin/settings/tours.js:49
+#: src/admin/settings/tours.js:59
 msgid "On every paid plan, we install and set up Searcio on your site for you, free of charge. Help, at the top of this screen, says how to ask us."
 msgstr ""
 
-#: src/admin/settings/tours.js:57
+#: src/admin/settings/tours.js:67
 msgid "What will be sent"
 msgstr ""
 
-#: src/admin/settings/tours.js:58
+#: src/admin/settings/tours.js:68
 msgid "These are the content types that were switched on for you, with how many items each has. You can change them on the Indexing tab at any time."
 msgstr ""
 
-#: src/admin/settings/tours.js:62
+#: src/admin/settings/tours.js:73
 msgid "Send your content to Searcio"
 msgstr ""
 
-#: src/admin/settings/tours.js:63
+#: src/admin/settings/tours.js:74
 msgid "Click Start sync and confirm. Searcio reads your content in the background: about a minute for a small site, longer for a big one. You can leave this page, it keeps going. Later syncs only send what changed."
 msgstr ""
 
-#: src/admin/settings/tours.js:67
+#: src/admin/settings/tours.js:79
 msgid "Then put the search on your site"
 msgstr ""
 
-#: src/admin/settings/tours.js:68
+#: src/admin/settings/tours.js:80
 msgid "When the sync has finished, open Placement to add the search to your header, a page or a menu. Until you do, your visitors still see the search WordPress comes with."
 msgstr ""
 
@@ -5619,23 +5619,27 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+#: src/components/Tour.js:398
+msgid "Read more in the documentation"
+msgstr ""
+
 #. translators: 1: which step of a tour this is, 2: how many steps the tour has.
-#: src/components/Tour.js:342
+#: src/components/Tour.js:406
 #, js-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: src/components/Tour.js:350
+#: src/components/Tour.js:414
 msgid "Skip the tour"
 msgstr ""
 
-#: src/components/Tour.js:356
+#: src/components/Tour.js:420
 #: src/frontend/search/components/QuizPane.js:343
 #: src/frontend/search/components/QuizPane.js:401
 msgid "Back"
 msgstr ""
 
-#: src/components/Tour.js:361
+#: src/components/Tour.js:425
 #: src/frontend/search/components/Carousel.js:216
 msgid "Next"
 msgstr ""

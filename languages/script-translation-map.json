@@ -115,18 +115,11 @@
         "public/bundle.search-block-editor.js"
     ],
     "src/components/AdminPage.js": [
-        "public/bundle.settings.js",
-        "public/bundle.deactivation.js",
-        "public/bundle.products-block-editor.js",
-        "public/bundle.search-block-editor.js",
-        "public/bundle.search.js"
+        "public/bundle.settings.js"
     ],
     "src/components/Modal.js": [
         "public/bundle.deactivation.js",
-        "public/bundle.settings.js",
-        "public/bundle.products-block-editor.js",
-        "public/bundle.search-block-editor.js",
-        "public/bundle.search.js"
+        "public/bundle.settings.js"
     ],
     "src/frontend/search/components/ActiveFilters.js": [
         "public/bundle.search.js"
@@ -195,11 +188,7 @@
         "public/bundle.settings.js"
     ],
     "src/components/Tour.js": [
-        "public/bundle.settings.js",
-        "public/bundle.deactivation.js",
-        "public/bundle.products-block-editor.js",
-        "public/bundle.search-block-editor.js",
-        "public/bundle.search.js"
+        "public/bundle.settings.js"
     ],
     "src/admin/settings/tours.js": [
         "public/bundle.settings.js"

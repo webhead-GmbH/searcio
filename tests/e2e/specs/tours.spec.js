@@ -7,6 +7,9 @@
  * starts it again; the Help panel also says how the plugin is set up and offers
  * help with the setup.
  *
+ * On a screen up to 782px wide WordPress hides the Help panel's sidebar, which
+ * holds the link that starts a tour: there a tour is asked for with `tour=1`.
+ *
  * The suite runs on a site where no tour starts by itself (`global-setup.js`):
  * the tests that need one offer the tours, and put the site back afterwards.
  *
@@ -15,7 +18,7 @@
  * the Sync tab that opens afterwards has what it needs.
  */
 
-import { test, expect, setConnected, offerTours, withdrawTours, clearIndexConfig } from '../utils';
+import { test, expect, setConnected, offerTours, withdrawTours, clearIndexConfig, isPhoneProject } from '../utils';
 
 const CONNECTION_URL = '/wp-admin/admin.php?page=searcio&tab=connection';
 const SYNC_URL = '/wp-admin/admin.php?page=searcio&tab=sync';
@@ -37,6 +40,24 @@ const openHelp = async ( page ) => {
 };
 
 const tourLink = ( page ) => page.getByRole( 'link', { name: 'Show me around this tab' } );
+
+/**
+ * Ask for the tour of the tab in front again: from the Help panel, or with the
+ * address on a phone, where WordPress hides the sidebar the link is in.
+ */
+const askForTour = async ( page, testInfo, url ) => {
+	if ( isPhoneProject( testInfo ) ) {
+		await page.goto( `${ url }&tour=1` );
+
+		return;
+	}
+
+	await openHelp( page );
+	await tourLink( page ).click();
+	await expect( page.locator( '#contextual-help-wrap' ) ).toBeHidden();
+};
+
+const NARROW = 'WordPress hides the Help panel\'s sidebar, and the link that starts a tour in it, on a screen up to 782px wide.';
 
 /** The legal links are a real round trip to Searcio otherwise. */
 const quietLegal = ( page ) => page.route(
@@ -129,9 +150,11 @@ test.describe( 'the tour of connecting', () => {
 
 		await expect( title( page ) ).toHaveText( 'Not the right email?' );
 		await expect( page.getByRole( 'button', { name: 'Not this email?' } ) ).toHaveClass( /searcio-tour-target/ );
+		await expect( note( page ).getByRole( 'link', { name: /Read more in the documentation/ } ) )
+			.toHaveAttribute( 'href', /^https:\/\/searcio\.com\/en\/docs\/wordpress\/installation$/ );
 	} );
 
-	test( 'is shown once, and the Help panel brings it back', async ( { page } ) => {
+	test( 'is shown once, and the Help panel brings it back', async ( { page }, testInfo ) => {
 		await quietLegal( page );
 		await page.goto( CONNECTION_URL );
 
@@ -151,14 +174,12 @@ test.describe( 'the tour of connecting', () => {
 
 		await expect( note( page ) ).toHaveCount( 0 );
 
-		await openHelp( page );
-		await tourLink( page ).click();
+		await askForTour( page, testInfo, CONNECTION_URL );
 
-		await expect( title( page ) ).toHaveText( 'The email this site connects with' );
-		await expect( page.locator( '#contextual-help-wrap' ) ).toBeHidden();
+		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
 	} );
 
-	test( 'does not start by itself on a site that ran the plugin before tours, and is there when it is asked for', async ( { page } ) => {
+	test( 'does not start by itself on a site that ran the plugin before tours, and is there when it is asked for', async ( { page }, testInfo ) => {
 		withdrawTours();
 		await quietLegal( page );
 		await page.goto( CONNECTION_URL );
@@ -167,10 +188,9 @@ test.describe( 'the tour of connecting', () => {
 		await page.waitForTimeout( 1500 );
 		await expect( note( page ) ).toHaveCount( 0 );
 
-		await openHelp( page );
-		await tourLink( page ).click();
+		await askForTour( page, testInfo, CONNECTION_URL );
 
-		await expect( title( page ) ).toHaveText( 'The email this site connects with' );
+		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
 	} );
 
 	test( 'does not start on a site that is connected, whose Connection tab has no tour to offer', async ( { page } ) => {
@@ -237,8 +257,27 @@ test.describe( 'the tour of the first sync', () => {
 		await expect( page.getByRole( 'tab', { name: 'Placement' } ) ).toHaveClass( /searcio-tour-target/ );
 	} );
 
+	/** The button that starts a sync is what a note points at, and it opens a dialog. */
+	test( 'stands aside while the dialog of the button it points at is open, and comes back after it', async ( { page } ) => {
+		await page.goto( `${ SYNC_URL }&tour=1` );
+
+		await expect( title( page ) ).toHaveText( 'What will be sent', LOADED );
+		await foot( page, 'Next' ).click();
+		await expect( title( page ) ).toHaveText( 'Send your content to Searcio' );
+
+		await page.locator( '[data-tour="sync-start"]' ).getByRole( 'button', { name: 'Start sync' } ).click();
+
+		await expect( page.getByRole( 'dialog' ) ).toBeVisible();
+		await expect( note( page ) ).toHaveCount( 0 );
+
+		await page.getByRole( 'button', { name: 'Not now' } ).click();
+
+		await expect( title( page ) ).toHaveText( 'Send your content to Searcio' );
+	} );
+
 	/** A tab without a tour hides the link, and the tab chosen next brings it back. */
-	test( 'offers under Help the tour of the tab in front only', async ( { page } ) => {
+	test( 'offers under Help the tour of the tab in front only', async ( { page }, testInfo ) => {
+		test.skip( isPhoneProject( testInfo ), NARROW );
 		withdrawTours();
 		await page.goto( SYNC_URL );
 		await expect( page.locator( '[data-tour="sync-start"]' ) ).toBeVisible( LOADED );
@@ -343,7 +382,7 @@ test.describe( 'the Help panel', () => {
 		setConnected( true );
 	} );
 
-	test( 'says how the plugin is set up, and offers help with the setup', async ( { page } ) => {
+	test( 'says how the plugin is set up, and offers help with the setup', async ( { page }, testInfo ) => {
 		await page.goto( SYNC_URL );
 		await expect( page.locator( '[data-tour="sync-start"]' ) ).toBeVisible( LOADED );
 
@@ -353,7 +392,12 @@ test.describe( 'the Help panel', () => {
 
 		await expect( panel.getByRole( 'link', { name: 'Getting started' } ) ).toBeVisible();
 		await expect( panel.getByRole( 'link', { name: 'The search finds nothing' } ) ).toBeVisible();
-		await expect( panel.getByRole( 'link', { name: 'Documentation' } ) ).toHaveAttribute( 'href', 'https://searcio.com/en/docs/wordpress/introduction' );
+
+		// The sidebar, where WordPress shows it.
+		if ( ! isPhoneProject( testInfo ) ) {
+			await expect( panel.getByRole( 'link', { name: 'Documentation' } ) ).toHaveAttribute( 'href', 'https://searcio.com/en/docs/wordpress/introduction' );
+			await expect( panel.getByRole( 'link', { name: 'Contact' } ) ).toHaveAttribute( 'href', 'https://searcio.com/en/contact' );
+		}
 
 		await panel.getByRole( 'link', { name: 'Help with the setup' } ).click();
 

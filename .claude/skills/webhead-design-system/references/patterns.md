@@ -234,7 +234,11 @@ for labels that explain themselves.
 - **The steps come from a function** (`const tourSteps = () => [ … ]`) called as the screen
   renders, so `__()` runs once the translations are there. A step is `{ target, title, text }`,
   and `target` is `[data-tour="…"]`: an attribute the part carries for this alone, never a class
-  name or a component's markup.
+  name or a component's markup. A step may add `placement` (`right-start`, `left`, `top-end`, …)
+  for a part beside a narrow column, where the note would sit badly under it, and `docs`, the
+  address of the documentation page the step is about, drawn as a link under the text that opens
+  in a new tab. Leave `placement` out otherwise: the note is under its part and moves along it to
+  stay in the window.
 - **Three to five steps**, each about one part, in a sentence or two about what it is for. A step
   whose part is not drawn is passed over, so a part some sites never show may still have one.
 - **`Popover`, not `Guide`.** `Guide` is recommended, and it is a modal of pages that takes the
@@ -242,8 +246,9 @@ for labels that explain themselves.
   `@wordpress/components` beside the shell's surface, which clips what leaves it, writes in `Text`
   and `Stack` from `@wordpress/ui`, and rings the part in the focus colour.
 - **The note is not a dialog.** Focus moves to Next and each step is announced; Escape and Skip end
-  the tour, and both count as seen. `Tour.js` is framework-owned: do not restyle the note per
-  screen.
+  the tour, and both count as seen. A step may point at a button that opens a dialog: while a
+  dialog is open the note stands aside, and it comes back when the dialog closes. `Tour.js` is
+  framework-owned: do not restyle the note per screen.
 
 ## States
 

@@ -273,8 +273,16 @@ Each of these runs, answers, and is wrong.
 - **A builder keeps its conditions.** One variable used for two statements
   carries the first one's `where()` into the second. Start a new query for each.
 - **An alias is prefixed too.** `from( 'posts as p' )` is `` `wp_posts` as `wp_p` ``.
-  Write `p.ID`, never `wp_p.ID`, and name a table without its prefix:
-  `from( $wpdb->posts )` reads `wp_wp_posts`.
+  In the builder's own methods write `p.ID`, never `wp_p.ID`, and name a table
+  without its prefix: `from( $wpdb->posts )` reads `wp_wp_posts`. A raw
+  expression is sent as written, so `p.ID` in `select_raw()` or `where_raw()`
+  names a table the statement does not have: write
+  `$query->get_grammar()->wrap( 'p.ID' )` there, which is `` `wp_p`.`ID` ``.
+- **A read the database refuses throws.** `$wpdb` answers it with no rows, as
+  if nothing matched, and the builder throws a `RuntimeException` with the
+  server's reason instead. Read the message; do not catch it into an empty
+  result. In a cron job, where a throw ends the request and every job after
+  it, catch it there, log it and answer `false`.
 - **Numbers come back as integers.** A column holding `'42'` reads as 42, and
   `'007'` stays a string. A strict comparison with the string fails.
 - **A plain builder on a plugin table skips the table.** `( new Builder() )->from( 'my_table' )`
