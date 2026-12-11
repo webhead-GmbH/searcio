@@ -137,6 +137,24 @@ body,
 	content: none;
 }
 
+// And a button, on the releases before WordPress 7.1. The package's stylesheet
+// is the site's own, as old as its WordPress: 7.1 draws a button's focus as an
+// outline in the colour of focus, off its edge, and 6.8 and 7.0 draw it as a
+// shadow in the accent, round a fill of the accent. A primary button in focus
+// had a black ring round its black, and a secondary one lost its border to the
+// same ring. So the whole of focus is stated, as 7.1 states it and as the
+// frontend reset does, and it is one ring on every release. Before 7.1 a
+// secondary button's border is a shadow as well, so in focus it shows the ring
+// without its border, as it did before; on 7.1 the border stays. The package's
+// rules for a primary button that can be focused while it is disabled, as the
+// Save button is, and for a destructive one weigh seven classes: the root's id
+// in the list is what outranks them, on every surface.
+:is(#searcio-root, #{$surfaces}) .components-button:focus:not(:active) {
+	box-shadow: none;
+	outline: var(--wpds-border-width-focus) solid var(--wpds-color-stroke-focus);
+	outline-offset: var(--wpds-border-width-focus);
+}
+
 // Links are green. A `Link` from `@wordpress/ui` reads its colour from the
 // brand's foreground token, which the black brand makes black. The token is
 // set on the anchor itself, so that it is green for a link and stays black for
