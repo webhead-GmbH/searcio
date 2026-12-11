@@ -158,6 +158,8 @@ final class Sync_Runs_Table extends Table {
 
 	/**
 	 * Filtered, sorted, paginated history slice plus the total matching count.
+	 * A read the database refuses throws (framework 1.15): it is not an empty
+	 * history.
 	 *
 	 * @param  array<string,mixed>  $args
 	 * @return array{items:array<int,array<string,mixed>>,total:int}
@@ -176,7 +178,7 @@ final class Sync_Runs_Table extends Table {
 			->get();
 
 		return [
-			'items' => is_array( $items ) ? $items : [],
+			'items' => $items,
 			'total' => $total,
 		];
 	}

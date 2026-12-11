@@ -220,7 +220,12 @@ final class Plugin extends Base_Plugin {
 				return new Error_Log( $container->get( Settings_Manager::class ) );
 			}
 		);
-		$container->add( 'environment', Environment::class );
+		$container->add(
+			'environment',
+			static function () use ( $container ): Environment {
+				return new Environment( $container->get( Database_Manager::class ) );
+			}
+		);
 		$container->add(
 			'reporter',
 			static function () use ( $container ): Reporter {

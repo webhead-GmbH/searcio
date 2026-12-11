@@ -87,6 +87,8 @@ final class Reporter_Test extends Integration_Test_Case {
 		$this->assertSame( get_bloginfo( 'version' ), $body['environment']['wp_version'] );
 		$this->assertSame( \Webhead\WP\SearchCloud\VERSION, $body['environment']['plugin_version'] );
 		$this->assertContains( $body['environment']['db_engine'], [ 'mysql', 'mariadb' ] );
+		// The number alone, as the framework reads it from the server.
+		$this->assertMatchesRegularExpression( '/^\d+\.\d+(\.\d+)?$/', $body['environment']['db_version'] );
 		$this->assertSame( is_multisite(), $body['environment']['is_multisite'] );
 
 		$this->assertSame( [ 'php_error', 'api_error' ], array_column( $body['errors'], 'kind' ) );
