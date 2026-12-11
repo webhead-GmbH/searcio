@@ -70,8 +70,8 @@ package-lock.json
 #
 #     composer install
 #
-# Then confirm includes/Dependencies holds only `Webhead`, `League`, `Psr`, and the
-# prefixed composer autoloader.
+# Then confirm includes/Dependencies holds `Webhead`, `League` and `Psr`, and Mozart's
+# autoload.php and composer directory only where `bundle:prune` kept them.
 composer.json
 composer.lock
 vendor

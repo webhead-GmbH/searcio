@@ -9,7 +9,7 @@ import {motion} from 'motion/react';
 
 import AdminPage from '../../../components/AdminPage';
 import Modal from '../../../components/Modal';
-import Tour from '../../../components/Tour';
+import GuidedTour from './GuidedTour';
 import {showToast} from '../../../toast';
 import {renderAnimatedTabTitle, useFadeInUpProps} from '../../../utils/animation';
 import SettingsContext from '../../../settings/store/context';
@@ -461,7 +461,7 @@ const SettingsPanel = () => {
 			)}
 			{/* The note of the tour is drawn at the end of the document, outside the surface, which clips what leaves it. */}
 			{tourName && !isLoading && !loadError && isKnownTab && (
-				<Tour
+				<GuidedTour
 					key={tourName}
 					name={tourName}
 					steps={tourSteps}

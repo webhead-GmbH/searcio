@@ -2280,8 +2280,9 @@ msgstr[1] "%d definidos"
 msgid "All parts"
 msgstr "Todas las partes"
 
+#: src/admin/settings/components/GuidedTour.js:294
 #: src/admin/settings/components/look/LookEditor.js:319
-#: src/components/Tour.js:294
+#: src/components/Tour.js:361
 #: src/frontend/search/components/SearchModal.js:1815
 msgid "Done"
 msgstr "Listo"
@@ -5517,7 +5518,7 @@ msgstr "Searcio - cuadro de búsqueda"
 msgid "Searcio - search icon"
 msgstr "Searcio - icono de búsqueda"
 
-#: src/components/AdminPage.js:113
+#: src/components/AdminPage.js:155
 msgid "More actions"
 msgstr "Más acciones"
 
@@ -5525,27 +5526,31 @@ msgstr "Más acciones"
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/components/Tour.js:266
+#: src/admin/settings/components/GuidedTour.js:266
 msgid "Read more in the documentation"
 msgstr "Más información en la documentación"
 
 #. translators: 1: which step of a tour this is, 2: how many steps the tour has.
-#: src/components/Tour.js:275
+#: src/admin/settings/components/GuidedTour.js:275
+#: src/components/Tour.js:342
 #, js-format
 msgid "%1$d of %2$d"
 msgstr "%1$d de %2$d"
 
-#: src/components/Tour.js:283
+#: src/admin/settings/components/GuidedTour.js:283
+#: src/components/Tour.js:350
 msgid "Skip the tour"
 msgstr "Omitir el recorrido"
 
-#: src/components/Tour.js:289
+#: src/admin/settings/components/GuidedTour.js:289
+#: src/components/Tour.js:356
 #: src/frontend/search/components/QuizPane.js:343
 #: src/frontend/search/components/QuizPane.js:401
 msgid "Back"
 msgstr "Atrás"
 
-#: src/components/Tour.js:294
+#: src/admin/settings/components/GuidedTour.js:294
+#: src/components/Tour.js:361
 #: src/frontend/search/components/Carousel.js:216
 msgid "Next"
 msgstr "Siguiente"

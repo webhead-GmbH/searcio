@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T09:27:32+00:00\n"
+"POT-Creation-Date: 2026-12-11T07:37:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: searcio\n"
@@ -2094,6 +2094,42 @@ msgstr ""
 msgid "Top up AI credit"
 msgstr ""
 
+#: src/admin/settings/components/GuidedTour.js:266
+msgid "Read more in the documentation"
+msgstr ""
+
+#. translators: 1: which step of a tour this is, 2: how many steps the tour has.
+#: src/admin/settings/components/GuidedTour.js:275
+#: src/components/Tour.js:342
+#, js-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: src/admin/settings/components/GuidedTour.js:283
+#: src/components/Tour.js:350
+msgid "Skip the tour"
+msgstr ""
+
+#: src/admin/settings/components/GuidedTour.js:289
+#: src/components/Tour.js:356
+#: src/frontend/search/components/QuizPane.js:343
+#: src/frontend/search/components/QuizPane.js:401
+msgid "Back"
+msgstr ""
+
+#: src/admin/settings/components/GuidedTour.js:294
+#: src/admin/settings/components/look/LookEditor.js:319
+#: src/components/Tour.js:361
+#: src/frontend/search/components/SearchModal.js:1815
+msgid "Done"
+msgstr ""
+
+#: src/admin/settings/components/GuidedTour.js:294
+#: src/components/Tour.js:361
+#: src/frontend/search/components/Carousel.js:216
+msgid "Next"
+msgstr ""
+
 #: src/admin/settings/components/look/ColorField.js:28
 #: src/admin/settings/components/look/LookControl.js:219
 #: src/admin/settings/components/look/LookControl.js:231
@@ -2300,12 +2336,6 @@ msgstr[1] ""
 
 #: src/admin/settings/components/look/LookEditor.js:285
 msgid "All parts"
-msgstr ""
-
-#: src/admin/settings/components/look/LookEditor.js:319
-#: src/components/Tour.js:294
-#: src/frontend/search/components/SearchModal.js:1815
-msgid "Done"
 msgstr ""
 
 #: src/admin/settings/components/look/LookEditor.js:330
@@ -5530,37 +5560,12 @@ msgstr ""
 msgid "Searcio - search icon"
 msgstr ""
 
-#: src/components/AdminPage.js:113
+#: src/components/AdminPage.js:155
 msgid "More actions"
 msgstr ""
 
 #: src/components/Modal.js:251
 msgid "Close"
-msgstr ""
-
-#: src/components/Tour.js:266
-msgid "Read more in the documentation"
-msgstr ""
-
-#. translators: 1: which step of a tour this is, 2: how many steps the tour has.
-#: src/components/Tour.js:275
-#, js-format
-msgid "%1$d of %2$d"
-msgstr ""
-
-#: src/components/Tour.js:283
-msgid "Skip the tour"
-msgstr ""
-
-#: src/components/Tour.js:289
-#: src/frontend/search/components/QuizPane.js:343
-#: src/frontend/search/components/QuizPane.js:401
-msgid "Back"
-msgstr ""
-
-#: src/components/Tour.js:294
-#: src/frontend/search/components/Carousel.js:216
-msgid "Next"
 msgstr ""
 
 #: src/frontend/search/components/ActiveFilters.js:47

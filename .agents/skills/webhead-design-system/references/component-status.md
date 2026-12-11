@@ -20,7 +20,7 @@ code written before then may still import them from `@wordpress/components`.
 | `CheckboxControl` | `CheckboxControl` from `@wordpress/ui` |
 | `ToggleControl`, `FormToggle` | `SwitchControl` from `@wordpress/ui`; the `Switch` primitive |
 | `RadioControl` | `RadioGroupControl` from `@wordpress/ui` |
-| `BaseControl` | `Field` from `@wordpress/ui`; `Fieldset` + `Fieldset.Legend` for a group |
+| `BaseControl` | `Field.Root` from `@wordpress/ui`; `Fieldset.Root` + `Fieldset.Legend` for a group |
 | `Notice` | `Notice` from `@wordpress/ui` — `Notice.Root` with `intent`, see below |
 | `Tip` | `Notice` from `@wordpress/ui` |
 | `Card` and its subcomponents | `Card` or `CollapsibleCard` from `@wordpress/ui` |
@@ -53,7 +53,8 @@ They are recommended there, and their `@wordpress/ui` counterpart is missing or 
 `RangeControl`, `SearchControl`, `ToggleGroupControl`, `ComboboxControl`,
 `FormTokenField`, `UnitControl`, `DropZone`, `FormFileUpload`, `MenuGroup`, `MenuItem`, and the
 colour pickers. `PanelBody` stays, but **only** in the block inspector — for collapsible sections
-elsewhere use `CollapsibleCard`.
+elsewhere use `CollapsibleCard`. `ConfirmDialog`, `ToggleGroupControl` and `UnitControl` are
+imported under an `__experimental` name: see Props that look right, below.
 
 **Not yet, from `@wordpress/ui`:** `Button`, `ButtonLink`, `IconButton`, `AlertDialog`, `Dialog`,
 `Drawer`, `Popover`, `Menu`, `Breadcrumb`, `Avatar`, `Meter`, `Combobox`, `SearchableSelect`,
@@ -94,10 +95,17 @@ button are one colour. If you see a control that is not, do not set another `--w
 
 - **`intent`, not `status`** — `neutral | info | warning | success | error`.
 - **No `isDismissible`, no `onRemove`, no `actions` prop.** It can be closed when it holds a
-  `Notice.CloseIconButton`; actions are `Notice.ActionButton` and `Notice.ActionLink` inside
-  `Notice.Actions`; text goes in `Notice.Title` and `Notice.Description`.
-- **It does not announce itself.** The code that shows it calls `speak()` from `@wordpress/a11y`,
-  assertively for an error that needs attention now. `patterns.md` has the shape.
+  `Notice.CloseIconButton`; actions are `Notice.ActionButton`, `Notice.ActionLink` and
+  `Notice.ActionButtonLink` inside `Notice.Actions`; text goes in `Notice.Title` and
+  `Notice.Description`.
+- **A `Notice.Root` drawn alone does not announce itself.** The code that shows it calls
+  `speak()` from `@wordpress/a11y`, assertively for an error that needs attention now.
+  `patterns.md` has the shape.
+- **A `Notice.List` does announce what is put into it.** It is a live region: kept mounted, it
+  reads out each notice that appears in it, politely unless the `Notice.Root` says
+  `politeness="assertive"`, and with `spokenMessage` when the title or description holds more
+  than plain text. Announce a notice one way or the other, never both: a notice in a
+  `Notice.List` and a `speak()` for it is read out twice.
 
 ## The Storybook can be ahead of the package
 
@@ -106,6 +114,14 @@ The Storybook documents Gutenberg's trunk; this plugin runs the version in its `
 `Progress`, and the package had `LinkButton`, `Notice.CloseIcon` and no `Progress`. A name the
 package does not export is `undefined`, which React reports only as the minified error #130. Take
 the rule from the Storybook and the name from `node_modules/@wordpress/ui/build-types/index.d.ts`.
+
+## `node_modules` is not what runs, for `@wordpress/components`
+
+`@wordpress/ui` and `@wordpress/theme` are bundled, so `node_modules` is what runs.
+`@wordpress/components` is not: the build leaves it to the `wp-components` script of the site's
+WordPress, which on the oldest WordPress this plugin supports is older than the release in
+`node_modules`. A prop or an export added since is ignored or `undefined` there. Before relying on
+one that is new, open the screen on the oldest WordPress the plugin supports.
 
 ## Props that look right and silently do nothing
 
@@ -121,8 +137,13 @@ Every one of these was written the obvious way first and failed without an error
   `BaseControl`'s. `SwitchControl` takes the prop.
 - **`Badge`'s `intent` values** are `none | stable | draft | informational | low | medium | high`,
   not status words. `intent="success"` is not one of them. A badge holds text, never an icon.
-- **`ToggleGroupControl` is exported as `__experimentalToggleGroupControl`.** The plain name is
-  `undefined`, which React reports only as the minified error #130.
+- **`ToggleGroupControl`, `UnitControl` and `ConfirmDialog` are exported as
+  `__experimentalToggleGroupControl`, `__experimentalUnitControl` and
+  `__experimentalConfirmDialog`.** The plain names are `undefined`, which React reports only as
+  the minified error #130.
+- **`Field` and `Fieldset` are namespaces, not components.** Write `<Fieldset.Root>` with a
+  `<Fieldset.Legend>` inside, and `<Field.Root>` with its `Field.Label`. A bare `<Fieldset>` is an
+  object, which React rejects with the same error #130.
 - **No `@wordpress/ui` control takes `onChange`, and they do not all take the same thing.**
   `InputControl`, `TextareaControl`, `SelectControl` and `RadioGroupControl` take `value` and
   `onValueChange`. `CheckboxControl` and `SwitchControl` take `checked` and `onCheckedChange`. A

@@ -2,7 +2,7 @@
 // that part. The note's own parts carry classes of the plugin's, and nothing of
 // the Popover is restyled through its internal names: the width and the room
 // round the words belong to the body inside it.
-.searcio-tour__body {
+.searcio-guided-tour__body {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-sm);
@@ -14,7 +14,7 @@
 
 // Through two classes, with the spacing zeroed: wp-admin styles a bare heading,
 // and one class loses to it.
-.searcio-tour__body .searcio-tour__title {
+.searcio-guided-tour__body .searcio-guided-tour__title {
 	margin: 0;
 	padding: 0;
 	font-size: var(--wpds-typography-font-size-lg);
@@ -23,20 +23,20 @@
 	color: var(--wpds-color-foreground-content-neutral);
 }
 
-.searcio-tour__body .searcio-tour__text {
+.searcio-guided-tour__body .searcio-guided-tour__text {
 	margin: 0;
 	font-size: var(--wpds-typography-font-size-md);
 	line-height: var(--wpds-typography-line-height-md);
 	color: var(--wpds-color-foreground-content-neutral);
 }
 
-.searcio-tour__body .searcio-tour__docs {
+.searcio-guided-tour__body .searcio-guided-tour__docs {
 	margin: 0;
 	font-size: var(--wpds-typography-font-size-sm);
 	line-height: var(--wpds-typography-line-height-sm);
 }
 
-.searcio-tour__foot {
+.searcio-guided-tour__foot {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -46,7 +46,7 @@
 }
 
 // How far along, at the other end of the row from the way on.
-.searcio-tour__count {
+.searcio-guided-tour__count {
 	margin-inline-end: auto;
 	font-size: var(--wpds-typography-font-size-sm);
 	line-height: var(--wpds-typography-line-height-sm);
@@ -54,7 +54,7 @@
 }
 
 // The part a step is about. Kept clear of the admin bar when it is scrolled to.
-.searcio-tour-target {
+.searcio-guided-tour-target {
 	outline: 2px solid var(--wpds-color-stroke-focus);
 	outline-offset: 4px;
 	scroll-margin-block: 96px;

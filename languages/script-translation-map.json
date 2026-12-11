@@ -187,6 +187,9 @@
     "src/admin/settings/searchKeyCheck.js": [
         "public/bundle.settings.js"
     ],
+    "src/admin/settings/components/GuidedTour.js": [
+        "public/bundle.settings.js"
+    ],
     "src/components/Tour.js": [
         "public/bundle.settings.js"
     ],

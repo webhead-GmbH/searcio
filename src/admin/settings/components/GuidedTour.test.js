@@ -30,7 +30,7 @@ jest.mock( '@wordpress/components', () => {
 
 window.searcioData = { api: { toursPath: '/searcio/v1/tours/seen' } };
 
-const Tour = require( './Tour' ).default;
+const GuidedTour = require( './GuidedTour' ).default;
 
 const STEPS = [
 	{ target: '[data-tour="one"]', title: 'First part', text: 'About the first part.' },
@@ -53,8 +53,8 @@ const parts = ( ...names ) => {
 	document.body.insertAdjacentHTML( 'beforeend', names.map( ( name ) => `<div data-tour="${ name }">${ name }</div>` ).join( '' ) );
 };
 
-const title = () => container.querySelector( '.searcio-tour__title' )?.textContent ?? null;
-const countText = () => container.querySelector( '.searcio-tour__count' )?.textContent ?? null;
+const title = () => container.querySelector( '.searcio-guided-tour__title' )?.textContent ?? null;
+const countText = () => container.querySelector( '.searcio-guided-tour__count' )?.textContent ?? null;
 const button = ( label ) => [ ...container.querySelectorAll( 'button' ) ].find( ( candidate ) => candidate.textContent === label );
 // Inside an act that waits a beat: the tour watches the document, and what it does about a change comes
 // a microtask after the change.
@@ -66,7 +66,7 @@ const click = ( label ) => act( async () => {
 } );
 
 const mount = ( props ) => act( async () => {
-	root.render( <Tour steps={ STEPS } { ...props } /> );
+	root.render( <GuidedTour steps={ STEPS } { ...props } /> );
 	await beat();
 } );
 
@@ -85,7 +85,7 @@ afterEach( () => {
 	window.history.replaceState( {}, '', '/' );
 } );
 
-describe( 'Tour', () => {
+describe( 'GuidedTour', () => {
 	it( 'does not start by itself unless the screen says it is owed', async () => {
 		parts( 'one', 'two', 'three' );
 		await mount( { name: fresh() } );
@@ -206,7 +206,7 @@ describe( 'Tour', () => {
 
 			parts( 'three' );
 			await act( async () => {
-				root.render( <Tour name={ fresh() } auto steps={ steps } /> );
+				root.render( <GuidedTour name={ fresh() } auto steps={ steps } /> );
 				await Promise.resolve();
 			} );
 			await act( async () => {
@@ -241,7 +241,7 @@ describe( 'Tour', () => {
 		try {
 			parts( 'two', 'three' );
 			await act( async () => {
-				root.render( <Tour name={ fresh() } auto steps={ STEPS } /> );
+				root.render( <GuidedTour name={ fresh() } auto steps={ STEPS } /> );
 				await Promise.resolve();
 			} );
 
@@ -277,12 +277,12 @@ describe( 'Tour', () => {
 		await mount( { name: fresh(), auto: true } );
 		await settle();
 
-		expect( document.querySelector( '[data-tour="one"]' ).classList.contains( 'searcio-tour-target' ) ).toBe( true );
+		expect( document.querySelector( '[data-tour="one"]' ).classList.contains( 'searcio-guided-tour-target' ) ).toBe( true );
 
 		await click( 'Next' );
 
-		expect( document.querySelector( '[data-tour="one"]' ).classList.contains( 'searcio-tour-target' ) ).toBe( false );
-		expect( document.querySelector( '[data-tour="two"]' ).classList.contains( 'searcio-tour-target' ) ).toBe( true );
+		expect( document.querySelector( '[data-tour="one"]' ).classList.contains( 'searcio-guided-tour-target' ) ).toBe( false );
+		expect( document.querySelector( '[data-tour="two"]' ).classList.contains( 'searcio-guided-tour-target' ) ).toBe( true );
 	} );
 
 	it( 'offers the page of the documentation that a note names, in a new tab', async () => {
@@ -290,11 +290,11 @@ describe( 'Tour', () => {
 		await mount( { name: fresh(), auto: true } );
 		await settle();
 
-		expect( container.querySelector( '.searcio-tour__docs a' ) ).toBeNull();
+		expect( container.querySelector( '.searcio-guided-tour__docs a' ) ).toBeNull();
 
 		await click( 'Next' );
 
-		const link = container.querySelector( '.searcio-tour__docs a' );
+		const link = container.querySelector( '.searcio-guided-tour__docs a' );
 
 		expect( link.getAttribute( 'href' ) ).toBe( 'https://searcio.com/en/docs/wordpress/sync' );
 		expect( link.getAttribute( 'target' ) ).toBe( '_blank' );

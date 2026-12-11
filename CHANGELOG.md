@@ -4,6 +4,12 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Changed
+
+- The framework is updated to 1.14.0, and Motion, which animates the settings screen, moves to 15. The two parts of Motion the settings screen loads the first time it needs them are asked for with their version, so after an update a browser fetches them again instead of answering with the copy it kept. The guided tours of the settings screen stay as they are: they start, look and are offered as before.
+
 ## [1.5.2] - 2026-12-08
 
 ### Added

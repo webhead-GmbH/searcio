@@ -32,6 +32,20 @@
 	--wp-components-color-accent-inverted: var(--wh-secondary, #fff);
 }
 
+// A button of the screen in focus, stated whole: an outline in the colour of
+// focus, off its edge, and no shadow. WordPress 7.1 draws it so; 6.8 and 7.0
+// draw it as a shadow in the accent, which `default.scss` makes the brand's
+// black, round a button the accent fills. `default.scss` says this for every
+// surface, menus and dialogs included, and it is repeated here for the same
+// reason as the label above. The root's id in the list outranks the package's
+// heaviest rule for a focused button, seven classes; inside the header it is
+// still white, because the header sets the colour of focus.
+:is(#searcio-root, .searcio-admin-page) .components-button:focus:not(:active) {
+	box-shadow: none;
+	outline: var(--wpds-border-width-focus) solid var(--wpds-color-stroke-focus);
+	outline-offset: var(--wpds-border-width-focus);
+}
+
 .searcio-admin-page__surface {
 	// A surface, not a card: `xl` here, `lg` for the cards inside, because a
 	// container and its immediate child must not share a radius.

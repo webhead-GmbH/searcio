@@ -1,6 +1,6 @@
 ---
 name: webhead-plugin-testing
-description: "Use this skill whenever adding, changing, or fixing behavior in Searcio - Fast AI Product Search for WooCommerce. Routes a change to the right test tier, states required coverage, and lists the commands. For wp-env internals use webhead-wp-env-testing; for Playwright use webhead-e2e-testing."
+description: "Use this skill whenever adding, changing, or fixing behavior in Searcio - Fast AI Product Search for WooCommerce. Routes a change to the right test tier, states required coverage, the first run, how a test file is written, and the commands. For wp-env internals use webhead-wp-env-testing; for Playwright use webhead-e2e-testing."
 license: MIT
 metadata:
   author: webhead
@@ -22,9 +22,14 @@ Three suites. Choose the cheapest one that can actually prove the change.
 
 Rules of thumb:
 
-- If a unit test needs a WordPress function polyfill to pass, it is an integration test wearing the wrong hat. Move it.
+- If a unit test needs a WordPress function to pass, move it to `tests/Integration`, where the real function runs. `tests/bootstrap.php` ships with no polyfills on purpose: one belongs there only for pure logic that calls one or two WordPress helpers, added deliberately, never to keep a test in the fast suite.
 - Do not re-prove in a browser what the integration suite already proved. E2E is the slowest and most fragile tier; spend it only on what a browser alone can see.
-- `tests/bootstrap.php` ships with zero polyfills on purpose. Adding one is a deliberate decision, not a reflex.
+
+Where each recipe lives:
+
+- A new REST route: "A New REST Route" in `webhead-wp-env-testing`.
+- Behavior that differs on a network: "Multisite" in `webhead-wp-env-testing`.
+- A new admin screen: "A New Admin Screen" in `webhead-e2e-testing`.
 
 ## Required Coverage
 
@@ -38,6 +43,18 @@ Rules of thumb:
 - DTOs, value objects, and enums: test construction, normalization, invalid inputs, and exported array shapes.
 
 Do not delete tests without explicit approval. If a test cannot reasonably be written, document the concrete reason and the remaining risk.
+
+## First Run
+
+Run every command in these skills from the plugin's root folder, the one with `package.json`, `composer.json` and `.wp-env.json`: wp-env finds its environment by the `.wp-env.json` in the current folder.
+
+On a fresh checkout, in this order:
+
+1. Docker running, PHP 8.3 or newer and Composer on the host, and the Node version that `engines` in `package.json` names.
+2. `composer install`. It installs the framework from the private `webhead/wp-plugin-framework` repository, so it needs a GitHub token that can read it; when Composer asks for credentials, ask the user, never invent one. It also runs Mozart, which writes the framework into this plugin's namespace.
+3. `npm install`. wp-env and Playwright are dev dependencies: before it, `npm run env:start` finds no `wp-env`.
+4. `npm run build`, when `package.json` has a `build` script. The end-to-end suite drives the built bundle.
+5. `npm run env:start`, then the suites below. If it does not start, or the suites run on an older WordPress than you expect, read "When It Will Not Boot" in `webhead-wp-env-testing`.
 
 ## Commands
 
@@ -54,7 +71,13 @@ Run the narrowest useful suite first. Run a broader one when shared contracts, m
 
 The wp-env scripts use `--env-cwd=wp-content/plugins/searcio`, so the plugin directory has to be named `searcio`.
 
-If `npm run env:start` fails with `Could not find the current WordPress version in the cache and the network is not available`, this machine blocks the raw DNS lookup wp-env uses to detect connectivity. Pinning `core` does not help — wp-env resolves the version before reading your configuration. See `webhead-wp-env-testing` for the mechanism and the actual remedies.
+## Writing A Test
+
+- **File names.** A test file's name ends in `Test.php`, as `Activation_Test.php` does. The PHPUnit configurations collect `tests/Unit` and `tests/Integration` by that suffix, so a test named otherwise never runs and nothing says so. Give a shared helper another ending.
+- **Namespaces.** `Webhead\WP\SearchCloud\Tests\Unit\<Area>` for `tests/Unit/<Area>/`, and `Webhead\WP\SearchCloud\Tests\Integration\<Area>` for `tests/Integration/<Area>/`. `autoload-dev` in `composer.json` maps `Webhead\WP\SearchCloud\Tests\` to `tests/`.
+- **The framework's classes come from this plugin's namespace**, `Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\…`, as in `Framework_Test_Case` and the generated tests. `vendor/autoload.php`, which both suites load, also answers the unprefixed `Webhead\WP\Framework\…` from the framework copy in `vendor`, but that is another class: the plugin's container does not know it, `instanceof` is false, and `getAttributes( Setting::class )` finds nothing, so a test that loops over the attributes passes having checked nothing.
+- **PHPUnit is 9.6.** Write `@test`, `@dataProvider` and `@group` as docblock annotations. PHPUnit 9 ignores `#[Test]`, `#[DataProvider]` and the other attributes, so a `#[Test]` method whose name does not start with `test` never runs.
+- **Set-up.** A unit test extends `PHPUnit\Framework\TestCase` and overrides `setUp(): void`. An integration test extends `Integration_Test_Case` and overrides `public function set_up(): void`, calling `parent::set_up()` first. Do not override `setUp()` there: it is what calls `set_up()`, and one that leaves out the parent call skips WordPress's transaction, so the test's rows stay. A `protected set_up()` is a fatal error.
 
 ## Which Files You May Edit
 
@@ -79,7 +102,7 @@ The generated `Example_*` tests guard themselves with `skip_unless_registered()`
 
 ## Release Hygiene
 
-Nothing in the test harness may reach the distributed package. `.distignore` already excludes `tests`, `phpunit*.xml.dist`, `playwright.config.js`, `.wp-env.json`, and the artifact directories. Add any new development-only path there in the same change that creates it.
+Nothing in the test harness may reach the distributed package. `.distignore` already excludes `tests`, `phpunit*.xml.dist`, `playwright.config.js`, `.wp-env.json`, and the artifact directories, so put a new development-only file inside one of those where it fits. When it cannot go there, make `.distignore` the plugin's own in the same change: delete its marker line and add the path. `composer framework:update` then no longer refreshes it, and says so when `vendor` or `composer.json` drops out of it; a line added with the marker left in place is gone after the next update.
 
 If this plugin was scaffolded before the harness existed, `.gitignore` may still be missing these entries. Add them by hand:
 
@@ -99,7 +122,7 @@ The PHP suites run on the newest WordPress and on the oldest the plugin supports
 ## Verification Commands
 
 - Run `composer install` on a fresh checkout before testing runtime behavior.
-- Run `composer dump-autoload` after file moves, namespace changes, or new classes.
+- A new class needs no rebuild: `Webhead\WP\SearchCloud\Foo\Bar` loads from `includes/Foo/Bar.php`, matched letter for letter, because a server tells the case apart. After changing `autoload.psr-4` in `composer.json`, run `composer framework:update`, which rewrites `includes/autoload.php`.
 - Add or update the narrowest useful automated test for each changed behavior.
 - Run `composer test:unit` for WordPress-free logic; it needs no Docker.
 - Run `npm run env:start` then `npm run test:integration` for activation, options, capabilities, REST, cron, tables, or hook timing.
@@ -112,6 +135,6 @@ The PHP suites run on the newest WordPress and on the oldest the plugin supports
 - Run `npm install` and `npm run build` after JavaScript, block-editor, or admin UI changes, and before the end-to-end suite.
 - Open the settings UI in a browser and verify card title sizing, nested card variants, keyboard focus, and responsive wrapping.
 - Check every state of a screen, not the screen at rest: click each action, open each overlay, make a field wrong, empty the list, narrow the window, and switch to a right-to-left language.
-- Measure that nothing a screen stacks touches what is above it. `leaves a gap between everything it stacks` in `tests/e2e/specs/settings-page.spec.js` does it for the settings screen; copy it for every page you add.
+- For every admin page you add, copy the two tests of `tests/e2e/specs/settings-page.spec.js` that measure a screen: `is drawn by the page shell and fills the frame it is given` (at 2400px wide the screen fills its frame, so it starts and ends where the settings screen does) and `leaves a gap between everything it stacks` (nothing a screen stacks touches what is above it). In the copy change `PAGE_QUERY`, `ROOT_SELECTOR` and the `bundle.settings.js` of each `test.skip()` guard to the new page's. A copy that keeps the guard skips on the new page, and one that keeps `PAGE_QUERY` measures the settings screen again: either way the run stays green and proves nothing.
 - Open every admin screen you added beside the settings screen, at a width above 1920px as well as on a phone, and measure both: same left edge, same width, same header. A frame that stops growing at some maximum looks right on any screen narrower than that maximum.
 - Verify REST routes still use `searcio/v1` and permission callbacks remain explicit.

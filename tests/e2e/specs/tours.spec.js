@@ -19,9 +19,9 @@ const LOADED = { timeout: 30000 };
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
-const title = ( page ) => page.locator( '.searcio-tour__title' );
-const count = ( page ) => page.locator( '.searcio-tour__count' );
-const foot = ( page, name ) => page.locator( '.searcio-tour__foot' ).getByRole( 'button', { name, exact: true } );
+const title = ( page ) => page.locator( '.searcio-guided-tour__title' );
+const count = ( page ) => page.locator( '.searcio-guided-tour__count' );
+const foot = ( page, name ) => page.locator( '.searcio-guided-tour__foot' ).getByRole( 'button', { name, exact: true } );
 
 /** The legal links are a real round trip to Searcio otherwise. */
 const quietLegal = ( page ) => page.route(
@@ -106,8 +106,8 @@ test.describe( 'the tour of connecting', () => {
 		await foot( page, 'Next' ).click();
 
 		await expect( title( page ) ).toHaveText( 'Not the right email?' );
-		await expect( page.getByRole( 'button', { name: 'Not this email?' } ) ).toHaveClass( /searcio-tour-target/ );
-		await expect( page.locator( '.searcio-tour__docs a' ) ).toHaveAttribute( 'href', /^https:\/\/searcio\.com\/en\/docs\/wordpress\/installation$/ );
+		await expect( page.getByRole( 'button', { name: 'Not this email?' } ) ).toHaveClass( /searcio-guided-tour-target/ );
+		await expect( page.locator( '.searcio-guided-tour__docs a' ) ).toHaveAttribute( 'href', /^https:\/\/searcio\.com\/en\/docs\/wordpress\/installation$/ );
 	} );
 
 	test( 'is shown once, and the header brings it back', async ( { page } ) => {
@@ -209,7 +209,7 @@ test.describe( 'the tour of the first sync', () => {
 		await foot( page, 'Next' ).click();
 
 		await expect( title( page ) ).toHaveText( 'Then put the search on your site' );
-		await expect( page.getByRole( 'tab', { name: 'Placement' } ) ).toHaveClass( /searcio-tour-target/ );
+		await expect( page.getByRole( 'tab', { name: 'Placement' } ) ).toHaveClass( /searcio-guided-tour-target/ );
 	} );
 } );
 

@@ -20,8 +20,8 @@ Generated files are a framework-owned contract, but product plugins may customiz
 - `package.json` includes framework-owned npm overrides for vulnerable `@wordpress/scripts` transitive build tooling; preserve product-specific custom overrides. `scaffold:update` drops an override the framework has retired, but only when its value is still the one the framework wrote.
 - `composer framework:update` runs `vendor/bin/webhead scaffold:update --path=.`.
 - Older generated plugins may not have that Composer script; use `wh-plugin update --path=.` from the plugin root when the global CLI is installed.
-- Framework-owned config files carry the `Webhead scaffold managed file` marker. Files without that marker are treated as product-owned and must be preserved.
-- AI guidance lives in `AGENTS.md`, `CLAUDE.md`, tool-native files, `.agents/skills/*`, `.claude/skills/*`, and `.codex/*` when selected.
+- Framework-owned config files carry the `Webhead scaffold managed file` marker. Files without that marker are treated as product-owned and must be preserved, with one exception: the AI guidance.
+- AI guidance lives in `AGENTS.md`, `CLAUDE.md`, tool-native files, `.agents/skills/*`, `.claude/skills/*`, and `.codex/*` when selected. It carries no marker and is still the framework's: every update rewrites `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.codex/instructions.md`, the agent rule files under `.cursor`, `.clinerules` and `.windsurf`, `.github/copilot-instructions.md`, and every `webhead-*` skill, whole. Do not edit them. What is true only of this plugin goes into a skill of its own, `.agents/skills/searcio-<topic>/SKILL.md` with a copy under `.claude/skills/`, which no update touches.
 - Legacy `.ai` guidance is removed by the scaffold updater after current agent-native files and `.agents/skills/*` files are written.
 - Generated `Example_*` classes and example block files are reference scaffolds only. Their registrations in `includes/Plugin.php` should remain commented until replaced with real plugin behavior and tests, and unused examples must be deleted before production.
 - `scaffold:update` removes what earlier scaffolds wrote to hold a directory open: an `index.php` that only says "Silence is golden", an empty `.gitkeep`, and then the directories that leaves empty (`templates`, `includes/DTO`, `includes/Enums`, `includes/classes`). It removes a file only while it is still exactly what the scaffold wrote, and it keeps the `index.php` in the plugin root and a `languages` directory that holds nothing else. Do not put those files back.
@@ -32,14 +32,14 @@ Generated files are a framework-owned contract, but product plugins may customiz
 
 ## Update Rules
 
-- Use `vendor/bin/webhead scaffold:update --path=.` after updating the framework package.
+- Take a framework update in this order: `composer update webhead/wp-plugin-framework` (a new major is `composer require --dev webhead/wp-plugin-framework:^<major>.0`); `composer framework:update`, which runs `vendor/bin/webhead scaffold:update --path=.`; `composer update -W` and `npm install` when it changed `composer.json` or `package.json`; `npm run build` where the plugin has a build; then the tests.
 - Use `wh-plugin update --path=.` when the local framework copy is too old to provide `composer framework:update`.
 - Preserve custom Composer packages, dev packages, scripts, and package metadata.
 - Preserve custom npm dependencies, dev dependencies, scripts, and overrides.
-- Preserve custom `.agents/skills/*` files while updating framework-owned AI guide files.
+- The update writes only the `webhead-*` skills and the agent files, and keeps every skill it did not write; that is where this plugin's own guidance belongs.
 - Preserve unmanaged `.editorconfig`, `phpcs.xml`, `phpstan.neon`, and `webpack.config.js` files unless they carry the `Webhead scaffold managed file` marker.
 - Do not delete `composer.json` or `package.json` and recreate them from stubs.
-- Rename the plugin with `wh-plugin rename`, never by hand. The display name is the `Plugin Name` header. The text domain is the `Text Domain` header and the `TEXT_DOMAIN` constant, and names translations only. The slug is the `PLUGIN_SLUG` constant in the main plugin file, and names everything a site stores: options, tables, capabilities, hooks, REST routes, WP-CLI commands, asset handles, CSS classes and the package in Central. `--slug` moves the text domain and keeps the slug. `--unreleased` moves the slug, the namespace and the main file as well, and is for a plugin that is on no site yet. `scaffold:update` reads the slug from `PLUGIN_SLUG`, so keep it written out in the main file.
+- Rename the plugin with `wh-plugin rename`, or `vendor/bin/webhead scaffold:rename` where the global CLI is not installed, never by hand. The display name is the `Plugin Name` header. The text domain is the `Text Domain` header, and names translations only; the main file holds a `TEXT_DOMAIN` constant only when the text domain differs from the slug (`--slug` without `--unreleased` writes it), and without one the text domain is the slug. The slug is the `PLUGIN_SLUG` constant in the main plugin file, and names everything a site stores: options, tables, capabilities, hooks, REST routes, WP-CLI commands, asset handles, CSS classes and the package in Central. `--slug` moves the text domain and keeps the slug. `--unreleased` moves the slug, the namespace and the main file as well, and is for a plugin that is on no site yet. `scaffold:update` reads the slug from `PLUGIN_SLUG`, so keep it written out in the main file.
 - After dependency changes, run `composer update -W` and `npm install` as appropriate.
 
 ## Verification

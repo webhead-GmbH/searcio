@@ -164,6 +164,13 @@ module.exports = {
 	},
 	output: {
 		filename: '[name].js',
+		// A chunk a bundle loads when it runs (`import()`, and motion 15's
+		// `layout` and `drag`, which it loads when a component first uses
+		// them) is asked for by webpack, not enqueued by WordPress, so it gets
+		// no `?ver=`. Named `139.js` alone, the copy a browser cached from the
+		// last release would answer the new bundle. wp-scripts names it with
+		// its hash, as here; this block replaced wp-scripts' own and lost it.
+		chunkFilename: '[name].js?ver=[chunkhash]',
 		path: path.resolve( process.cwd(), 'public' ),
 		clean: true,
 	},

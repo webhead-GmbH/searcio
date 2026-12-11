@@ -3,7 +3,7 @@
 // theme provider's background gets darker, which the SASS variables of
 // @wordpress/base-styles, the values a card took before, do not.
 // The note of the guided tour, which is drawn at the end of the document.
-@use "tour";
+@use "guided-tour";
 
 :root {
 	// Black is the brand. Every control, every fill and every button takes it,

@@ -5,7 +5,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { getQueryArg, removeQueryArgs } from '@wordpress/url';
 import apiFetch from '@wordpress/api-fetch';
 
-import { NARROW, useMediaQuery } from '../utils/mediaQuery';
+import { NARROW, useMediaQuery } from '../../../utils/mediaQuery';
 
 const pluginData = window.searcioData || {};
 
@@ -89,7 +89,7 @@ const useDialogOpen = () => {
  * @param {number}   [props.ask]     Goes up each time somebody asks for the tour.
  * @param {Function} [props.onFinish] Called with the name when the tour is finished or skipped.
  */
-function Tour( { name, steps, auto = false, ask = 0, onFinish } ) {
+function GuidedTour( { name, steps, auto = false, ask = 0, onFinish } ) {
 	const asked = Boolean( getQueryArg( window.location.href, 'tour' ) );
 	const owed = auto && ! seenHere.has( name );
 
@@ -194,11 +194,11 @@ function Tour( { name, steps, auto = false, ask = 0, onFinish } ) {
 			return undefined;
 		}
 
-		part.classList.add( 'searcio-tour-target' );
+		part.classList.add( 'searcio-guided-tour-target' );
 		part.scrollIntoView( { block: fits( part ) ? 'center' : 'start' } );
 		setAnchor( pointedAt( part ) );
 
-		return () => part.classList.remove( 'searcio-tour-target' );
+		return () => part.classList.remove( 'searcio-guided-tour-target' );
 	}, [ over, at, steps, move ] );
 
 	// The part a step is about can leave the screen under the note (a button
@@ -243,7 +243,7 @@ function Tour( { name, steps, auto = false, ask = 0, onFinish } ) {
 			// Moved to where there is room, never squeezed into what is left: a note cut short says nothing.
 			resize={ false }
 			focusOnMount={ false }
-			className="searcio-tour"
+			className="searcio-guided-tour"
 			onClose={ finish }
 			// A tour is read beside the screen it is about; a click on that screen does not end it.
 			onFocusOutside={ () => {} }
@@ -251,25 +251,25 @@ function Tour( { name, steps, auto = false, ask = 0, onFinish } ) {
 			{ /* A note and not a dialog: it takes nothing of the screen away. Named by its own
 			    title, and read out again when the step changes under a way on that kept the focus. */ }
 			<div
-				className="searcio-tour__body"
+				className="searcio-guided-tour__body"
 				role="group"
 				aria-live="polite"
-				aria-labelledby="searcio-tour-title"
-				aria-describedby="searcio-tour-text"
+				aria-labelledby="searcio-guided-tour-title"
+				aria-describedby="searcio-guided-tour-text"
 			>
-				<h3 id="searcio-tour-title" className="searcio-tour__title">{ step.title }</h3>
-				<p id="searcio-tour-text" className="searcio-tour__text">{ step.text }</p>
+				<h3 id="searcio-guided-tour-title" className="searcio-guided-tour__title">{ step.title }</h3>
+				<p id="searcio-guided-tour-text" className="searcio-guided-tour__text">{ step.text }</p>
 
 				{ step.docs ? (
-					<p className="searcio-tour__docs">
+					<p className="searcio-guided-tour__docs">
 						<Link href={ step.docs } openInNewTab>
 							{ __( 'Read more in the documentation', 'searcio' ) }
 						</Link>
 					</p>
 				) : null }
 
-				<div className="searcio-tour__foot">
-					<span className="searcio-tour__count">
+				<div className="searcio-guided-tour__foot">
+					<span className="searcio-guided-tour__count">
 						{ sprintf(
 							/* translators: 1: which step of a tour this is, 2: how many steps the tour has. */
 							__( '%1$d of %2$d', 'searcio' ),
@@ -299,4 +299,4 @@ function Tour( { name, steps, auto = false, ask = 0, onFinish } ) {
 	);
 }
 
-export default Tour;
+export default GuidedTour;

@@ -1,6 +1,6 @@
 ---
 name: webhead-verify-before-you-write
-description: "Read this before writing code against any package, and before reporting that anything works. It is a list of mistakes that were actually made in Searcio - Fast AI Product Search for WooCommerce's codebase and how each one was caught — every entry cost real debugging time, and every one was avoidable by reading instead of recalling."
+description: "Read this before writing code against any package, and before reporting that anything works. It is a list of mistakes that were actually made while building the webhead framework and the plugins generated from it, as Searcio - Fast AI Product Search for WooCommerce was, and how each one was caught — every entry cost real debugging time, and every one was avoidable by reading instead of recalling."
 license: MIT
 metadata:
   author: webhead
@@ -44,7 +44,7 @@ These produce no error at all. Nothing goes red; the thing just does not work.
 | `page.getByLabel( 'Enable Feature' )` on a switch or a radio of `@wordpress/ui` | The control is a `role="switch"` or `role="radio"` element with a hidden input beside it, and the label names both: strict mode stops on two elements. `getByRole( 'switch', { name } )` finds the one a person uses. |
 | `import { LinkButton } from '@wordpress/ui'`, or `<Notice.CloseIcon>` | Names 0.24 took away, for `ButtonLink` and `Notice.CloseIconButton`: `undefined`, and #130 again. |
 | `<Stack direction="column" align="start">` around a button and a notice | `align` applies to every child. The button stays as wide as its label, which was the point, and the notice collapses to 26px with its text one word to a line. It only shows after the button is clicked. Buttons go in `<Stack direction="row">`. |
-| A custom property set on a screen's root, or on `body`, to recolour it | A theme provider writes its values inline on `<html>` and on its own element, and WordPress sets `--wp-admin-theme-color` on `body.admin-color-*`. A value set above either never arrives. Read it back with `getComputedStyle` on the control. |
+| A custom property set on a screen's root, or on `body`, to recolour it | A theme provider writes its values inline on `<html>` and on its own element, and WordPress sets `--wp-admin-theme-color` on `:root` and, for some schemes, on `body.admin-color-*`. A value set above either never arrives. What the provider writes on `<html>` does arrive on `body`, over `:root`: WordPress's own buttons took the brand's black on 6.8, and on 7.1 with the Fresh scheme, until the shell kept the scheme on `body`. Read it back with `getComputedStyle` on the control. |
 | An element rule (`button { color: inherit; }`) outside a cascade layer | `@wordpress/ui` styles are in a layer, and a rule outside one outranks them whatever its specificity: a filled button had its label dark on a dark fill. |
 | `<CheckboxControl onValueChange={…}>` | A checkbox takes `checked` and `onCheckedChange`. Text, select and radio controls take `onValueChange`. Neither takes `onChange`. |
 | `import { DataViews } from '@wordpress/dataviews'` on a second screen | The package's stylesheet is a separate file. The table renders without it: 1275px wide in a 2293px frame, headers centred. Import it from `src/components/DataViews`. |
@@ -250,12 +250,56 @@ it. Filter after collecting, never inside the collector.
   each was gone for a frame. Read what an animation leaves from its `finish`
   event, through a `MessageChannel` message, which asks for no frame.
 
-## Rebuild after you change PHP that adds a class
+## A class that is not found is in the wrong place
 
-A new class added after `composer dump-autoload` is not autoloaded, and the
-symptom is a 404 or a missing service rather than a "class not found". After
-adding a PHP class to a plugin, run `composer dump-autoload` before concluding
-that the registration is wrong.
+WordPress loads this plugin through `includes/autoload.php`, which finds a
+class from its name each time it is asked: a new class needs no rebuild, and
+`composer dump-autoload` changes nothing on a site. When a class is not found,
+and the symptom is often a 404 or a missing service rather than "class not
+found", compare its namespace with its path under `includes/` letter for
+letter: `Webhead\WP\SearchCloud\Foo\Bar` is `includes/Foo/Bar.php`, and a server
+tells `bar.php` from `Bar.php` where a laptop may not. Then check that
+`includes/autoload.php` lists the namespace's prefix: one added to
+`autoload.psr-4` in `composer.json` reaches it only through
+`composer framework:update`.
+
+## The query builder fails quietly where `$wpdb` failed loudly
+
+Each of these runs, answers, and is wrong.
+
+- **A write without a condition writes every row.** `$table->query()->delete()`
+  empties the table, and `update()` without a `where()` changes every row, as
+  SQL does. Read the statement before running it.
+- **A builder keeps its conditions.** One variable used for two statements
+  carries the first one's `where()` into the second. Start a new query for each.
+- **An alias is prefixed too.** `from( 'posts as p' )` is `` `wp_posts` as `wp_p` ``.
+  Write `p.ID`, never `wp_p.ID`, and name a table without its prefix:
+  `from( $wpdb->posts )` reads `wp_wp_posts`.
+- **Numbers come back as integers.** A column holding `'42'` reads as 42, and
+  `'007'` stays a string. A strict comparison with the string fails.
+- **A plain builder on a plugin table skips the table.** `( new Builder() )->from( 'my_table' )`
+  does not cast, does not send emoji as the table stores them, does not refuse
+  a text its column would cut, and does not empty the cache. Start the query on
+  the table: `$table->query()`.
+- **A `like` pattern takes the term as a pattern.** A `%` or `_` a visitor typed
+  is a wildcard until it passes through `Builder::escape_like()`.
+- **`chunk()`, `each()` and `lazy()` read by offset.** A callback that deletes or
+  changes the rows it is given makes the next pages skip rows. `chunk_by_id()`
+  and `lazy_by_id()` page by the id.
+- **Paging by id needs a column named `id`, or the name of another.** The id is
+  read from each row whatever the case of its key, so `posts` (`ID`) pages by
+  default; `postmeta` has `meta_id`: `chunk_by_id( 500, $callback, 'meta_id' )`.
+- **Inside `transaction()` a refused write throws.** Outside one it answers
+  `false`. A callback that catches a duplicate key may go on; after a deadlock
+  the transaction is gone, and the whole of it is rolled back and refused.
+- **A rollback undoes the database, not the object cache.** An option, a post or
+  a meta value written inside a transaction stays cached as it was written, and
+  a table's cache group is emptied when the transaction ends, not at each write.
+- **A table is not created, emptied or dropped inside a transaction.** MySQL
+  commits the transaction first; the framework refuses it instead.
+- **`to_prepared_sql()` and `to_prepared_where_sql()` are for `$wpdb` to run.**
+  `$wpdb->prepare()` writes each `%` as a token that changes on every request:
+  never a cache key, never a line of a log.
 
 ## What only shows up in a real plugin on a real site
 
