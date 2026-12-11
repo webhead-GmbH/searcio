@@ -159,7 +159,9 @@ final class Site_Placement_Test extends Integration_Test_Case {
 
 		$html = $this->site_trigger();
 
-		$this->assertStringContainsString( 'data-whsc-site="floating" data-floating="label"', $html );
+		// Apart: WordPress 7.2's kses writes the attributes in alphabetical order.
+		$this->assertStringContainsString( 'data-whsc-site="floating"', $html );
+		$this->assertStringContainsString( 'data-floating="label"', $html );
 		$this->assertStringContainsString( 'whsc-trigger--floating whsc-floating--start whsc-floating--phones', $html );
 		$this->assertStringContainsString( '--whsc-floating-offset:72px', $this->inline_styles() );
 	}
