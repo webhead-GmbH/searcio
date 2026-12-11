@@ -29,6 +29,7 @@ use Webhead\WP\SearchCloud\Enums\Sync_Trigger;
 use Webhead\WP\SearchCloud\Indexing\Document_Builder;
 use Webhead\WP\SearchCloud\Indexing\Index_Config;
 use Webhead\WP\SearchCloud\Settings\Plugin_Settings;
+use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Query\Builder;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Jobs\Jobs_Manager;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Settings\Settings_Manager;
 
@@ -685,23 +686,20 @@ final class Sync_Service {
 	 * @return array<int,int>
 	 */
 	private function next_ids( string $type, int $after_id, int $limit ): array {
-		global $wpdb;
-
 		// Indexability (incl. the private toggle and product visibility) is decided
-		// per post by Document_Builder; here we just page publish + private posts.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- keyset pagination over the posts table for a batched background sync.
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_status IN ( %s, %s ) AND ID > %d ORDER BY ID ASC LIMIT %d",
-				$type,
-				'publish',
-				'private',
-				$after_id,
-				$limit
-			)
-		);
+		// per post by Document_Builder; here we just page publish + private posts,
+		// each page after the last id of the one before.
+		$ids = ( new Builder() )
+			->from( 'posts' )
+			->select( 'ID' )
+			->where( 'post_type', $type )
+			->where_in( 'post_status', [ 'publish', 'private' ] )
+			->where( 'ID', '>', $after_id )
+			->order_by( 'ID' )
+			->limit( $limit )
+			->pluck( 'ID' );
 
-		return array_map( 'intval', is_array( $ids ) ? $ids : [] );
+		return array_map( 'intval', $ids );
 	}
 
 	/* --------------------------------------------------------------------- */

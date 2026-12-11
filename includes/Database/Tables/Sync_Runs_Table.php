@@ -19,6 +19,7 @@ declare( strict_types=1 );
 namespace Webhead\WP\SearchCloud\Database\Tables;
 
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Blueprint;
+use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Query\Builder;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Table;
 use Webhead\WP\SearchCloud\Enums\Sync_Status;
 use Webhead\WP\SearchCloud\Enums\Sync_Trigger;
@@ -268,16 +269,14 @@ final class Sync_Runs_Table extends Table {
 			if ( ctype_digit( ltrim( $search, '#' ) ) ) {
 				$query->where( 'id', (int) ltrim( $search, '#' ) );
 			} else {
-				global $wpdb;
-
-				$like = '%' . $wpdb->esc_like( str_replace( ' ', '_', $search ) ) . '%';
-				$text = '%' . $wpdb->esc_like( $search ) . '%';
+				$like = '%' . Builder::escape_like( str_replace( ' ', '_', $search ) ) . '%';
+				$text = '%' . Builder::escape_like( $search ) . '%';
 
 				$query->where(
 					static function ( $group ) use ( $like, $text ): void {
-						$group->where( 'last_error', 'like', $text )
-							->or_where( 'status', 'like', $like )
-							->or_where( 'trigger_type', 'like', $like );
+						$group->where_like( 'last_error', $text )
+							->or_where_like( 'status', $like )
+							->or_where_like( 'trigger_type', $like );
 					}
 				);
 			}
