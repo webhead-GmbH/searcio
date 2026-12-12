@@ -281,8 +281,8 @@ Each of these runs, answers, and is wrong.
 - **A read the database refuses throws.** `$wpdb` answers it with no rows, as
   if nothing matched, and the builder throws a `RuntimeException` with the
   server's reason instead. Read the message; do not catch it into an empty
-  result. In a cron job, where a throw ends the request and every job after
-  it, catch it there, log it and answer `false`.
+  result. A job may let it go: the framework catches what a job throws, logs
+  it with the job's hook, and WP-Cron runs the next event.
 - **Numbers come back as integers.** A column holding `'42'` reads as 42, and
   `'007'` stays a string. A strict comparison with the string fails.
 - **A plain builder on a plugin table skips the table.** `( new Builder() )->from( 'my_table' )`

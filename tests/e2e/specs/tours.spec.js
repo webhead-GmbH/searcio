@@ -7,8 +7,8 @@
  * starts it again; the Help panel also says how the plugin is set up and offers
  * help with the setup.
  *
- * On a screen up to 782px wide WordPress hides the Help panel's sidebar, which
- * holds the link that starts a tour: there a tour is asked for with `tour=1`.
+ * The link that starts a tour is in the Help panel's sidebar, and on a screen up
+ * to 782px wide, where WordPress hides the sidebar, at the end of the tab.
  *
  * The suite runs on a site where no tour starts by itself (`global-setup.js`):
  * the tests that need one offer the tours, and put the site back afterwards.
@@ -41,23 +41,12 @@ const openHelp = async ( page ) => {
 
 const tourLink = ( page ) => page.getByRole( 'link', { name: 'Show me around this tab' } );
 
-/**
- * Ask for the tour of the tab in front again: from the Help panel, or with the
- * address on a phone, where WordPress hides the sidebar the link is in.
- */
-const askForTour = async ( page, testInfo, url ) => {
-	if ( isPhoneProject( testInfo ) ) {
-		await page.goto( `${ url }&tour=1` );
-
-		return;
-	}
-
+/** Ask for the tour of the tab in front again, from the Help panel, which closes. */
+const askForTour = async ( page ) => {
 	await openHelp( page );
 	await tourLink( page ).click();
 	await expect( page.locator( '#contextual-help-wrap' ) ).toBeHidden();
 };
-
-const NARROW = 'WordPress hides the Help panel\'s sidebar, and the link that starts a tour in it, on a screen up to 782px wide.';
 
 /** The legal links are a real round trip to Searcio otherwise. */
 const quietLegal = ( page ) => page.route(
@@ -154,7 +143,7 @@ test.describe( 'the tour of connecting', () => {
 			.toHaveAttribute( 'href', /^https:\/\/searcio\.com\/en\/docs\/wordpress\/installation$/ );
 	} );
 
-	test( 'is shown once, and the Help panel brings it back', async ( { page }, testInfo ) => {
+	test( 'is shown once, and the Help panel brings it back', async ( { page } ) => {
 		await quietLegal( page );
 		await page.goto( CONNECTION_URL );
 
@@ -174,12 +163,12 @@ test.describe( 'the tour of connecting', () => {
 
 		await expect( note( page ) ).toHaveCount( 0 );
 
-		await askForTour( page, testInfo, CONNECTION_URL );
+		await askForTour( page );
 
 		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
 	} );
 
-	test( 'does not start by itself on a site that ran the plugin before tours, and is there when it is asked for', async ( { page }, testInfo ) => {
+	test( 'does not start by itself on a site that ran the plugin before tours, and is there when it is asked for', async ( { page } ) => {
 		withdrawTours();
 		await quietLegal( page );
 		await page.goto( CONNECTION_URL );
@@ -188,7 +177,7 @@ test.describe( 'the tour of connecting', () => {
 		await page.waitForTimeout( 1500 );
 		await expect( note( page ) ).toHaveCount( 0 );
 
-		await askForTour( page, testInfo, CONNECTION_URL );
+		await askForTour( page );
 
 		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
 	} );
@@ -276,8 +265,7 @@ test.describe( 'the tour of the first sync', () => {
 	} );
 
 	/** A tab without a tour hides the link, and the tab chosen next brings it back. */
-	test( 'offers under Help the tour of the tab in front only', async ( { page }, testInfo ) => {
-		test.skip( isPhoneProject( testInfo ), NARROW );
+	test( 'offers under Help the tour of the tab in front only', async ( { page } ) => {
 		withdrawTours();
 		await page.goto( SYNC_URL );
 		await expect( page.locator( '[data-tour="sync-start"]' ) ).toBeVisible( LOADED );
