@@ -25,7 +25,7 @@ loaded beside it.
 | `references/component-status.md` | Choosing a component, or a prop that looks right does nothing |
 | `references/tokens.md` | Constructing or checking a `--wpds-*` name; elevation; radius |
 | `references/css-traps.md` | About to restyle anything the packages ship — Button, Card, wp-admin `h1` |
-| `references/patterns.md` | Building tabs, a save flow, errors, a modal, a destructive action, loading states |
+| `references/patterns.md` | Building tabs, a save flow, errors, a modal, a destructive action, loading states, a guided tour |
 | `references/screens.md` | Putting a screen together: a new page, what goes into a card, a card header, a card grid, an empty state, a table |
 
 ## Check a fact instead of recalling it
@@ -50,8 +50,11 @@ For props, read the `.d.ts` under `node_modules/@wordpress/ui/build-types/`.
 
 **The Storybook documents Gutenberg's trunk; this plugin runs the packages in its
 `package.json`.** The two differ. Take the rule from the Storybook and the name of an export or a
-prop from `node_modules`. When a `@wordpress/*` version moves, read the breaking changes in
-`node_modules/@wordpress/<package>/CHANGELOG.md` for every release in between.
+prop from `node_modules`, except for `@wordpress/components`, whose copy on the page is the
+site's own (`references/component-status.md`). When a `@wordpress/*` version moves, read the
+breaking changes for every release in between in
+`https://github.com/WordPress/gutenberg/blob/trunk/packages/<package>/CHANGELOG.md`: the npm
+packages do not ship it.
 
 The design system recommends its "WordPress Design System MCP Server" to AI agents (still
 experimental). When it is connected, ask it for a component's status before opening a browser.
@@ -123,6 +126,8 @@ settings screen is drawn by it. **Use it for every page you register**, so a
 second screen cannot look like a different plugin:
 
 ```jsx
+import { chartBar as ChartIcon, update as UpdateIcon } from '@wordpress/icons';
+
 <AdminPage
     title={ __( 'Reports', 'searcio' ) }
     description={ __( 'What this screen is for.', 'searcio' ) }
@@ -216,7 +221,8 @@ the signature of a card that was expected to space itself; a tab panel returning
 has no `gap`, which is the usual cause.
 
 Vertical rhythm by token: `gap-xs` between a card title and its description, `gap-lg` between a
-tab strip and its panel and between related cards, `gap-xl` between major sections.
+tab strip and its panel, `gap-xl` between cards and between major sections, as the shell and the
+settings grid have it.
 
 ### Three things a card does not do
 
@@ -233,17 +239,16 @@ tab strip and its panel and between related cards, `gap-xl` between major sectio
 `references/screens.md` has each with its sample and what it looked like the other way. Read it
 before putting a second element into anything.
 
-**A card separates one section from another. One section needs no card** — except on a settings
-screen. A screen, a tab, or a section beside a `SectionList` that holds a single region puts it
-straight on the panel: a lone table with no wrapper, a lone form with no card. A box around the
-only thing there says a second section is coming that never does. Reach for cards when there are
-several regions and the reader needs to tell them apart, and count the regions when the tab can
-change: a History tab whose second card shows only once there are repairs is a one-region tab
-until then.
+**A card separates one section from another. One section needs no card.** A screen, a tab, or a
+section beside a `SectionList` that holds a single region puts it straight on the panel: a lone
+table with no wrapper, a lone form with no card. A box around the only thing there says a second
+section is coming that never does. Reach for cards when there are several regions and the reader
+needs to tell them apart, and count the regions when the tab can change: a History tab whose
+second card shows only once there are repairs is a one-region tab until then.
 
-**A settings screen puts every group of related settings in a card, even when there is one**, as
-the design system's Settings Page pattern asks; widths and heading levels are under Settings
-screens in `references/patterns.md`.
+**The one exception, by what the region is, not where: a group of settings the page's Save button
+saves keeps its card when alone**, as the Settings Page pattern asks; the rest is in
+`references/patterns.md`.
 
 **Let the Card be a Card.** `Card.Root` already draws its border, radius and surface;
 `Card.Header` and `Card.Content` already pad themselves, and there is no separator line under a
@@ -265,10 +270,12 @@ rule beats a layered one however specific either is. `references/css-traps.md` h
   them. Style `searcio-card`, `__header`, `__content`.
 - **There is no `Card.Footer`.** A footer is content at the bottom — use `Card.Content`.
 - **There is no `variant` or `elevation` prop.** The variants are the surface classes in
-  `src/components/Default/default.scss`, and they go **by nesting depth**: `--dotted` for a card
-  inside a card, `--secondary` for one inside a dotted card, and `--grid` only for a surface meant
-  to look deliberately different. A second-level card that keeps the default surface disappears
-  into its parent.
+  `src/components/Default/default.scss`, and they go **by nesting depth**, the shell's surface
+  being the first level: a card straight on it, as every settings card is, takes `--dotted`; a
+  card inside a dotted card takes `--secondary`; `--grid` only for a surface meant to look
+  deliberately different. A card with no variant class is white on the shell's white. The
+  variants paint fixed greys over `Card.Root`'s surface, the house's recorded exception to
+  hard-coded colour: use them as they are, and do not copy their values or add a variant.
 - `Card.Title` takes `render={ <h2 /> }` for the semantic level. Do not nest heading markup in the
   header.
 - **One heading level per card row.** Cards in one region share a `Card.Title` level, so they
@@ -292,34 +299,10 @@ of your own. The rules are under Tabs in `references/patterns.md`.
 
 ## Verify by measuring, not by looking
 
-```js
-// A token that resolves to nothing looks like a rule you forgot to write.
-getComputedStyle( document.documentElement ).getPropertyValue( '--wpds-typography-font-weight-emphasis' );
-
-// Does any card supply its own separating margin?
-[ ...document.querySelectorAll( '[class*="card"]' ) ].map( ( c ) => getComputedStyle( c ).marginBottom );
-
-// Heading levels across a row — a different size means a different rank.
-[ ...document.querySelectorAll( '[class*="card"] h2, [class*="card"] h3' ) ].map( ( h ) => h.tagName );
-
-// At a narrow viewport: the strip scrolls, the page does not.
-const list = document.querySelector( '[role="tablist"]' );
-list.scrollWidth > list.clientWidth && document.documentElement.scrollWidth <= document.documentElement.clientWidth;
-
-// Where a screen starts and how wide it is. Run it on two screens of the plugin
-// and compare the two results; they must be the same.
-( ( s ) => [ s.getBoundingClientRect().x, s.getBoundingClientRect().width ] )(
-    document.querySelector( '.searcio-admin-page__surface' ) );
-
-// What a card's content stacks: the top and the bottom of each child. A bottom
-// equal to the next top means the two touch.
-[ ...document.querySelector( '.searcio-card__content' ).children ]
-    .map( ( c ) => c.getBoundingClientRect() ).map( ( r ) => [ Math.round( r.top ), Math.round( r.bottom ) ] );
-
-// The tab strip under the header: as wide as the surface, with a line under it.
-( ( l ) => [ l.getBoundingClientRect().width, getComputedStyle( l ).borderBottomWidth ] )(
-    document.querySelector( '[role="tablist"]' ) );
-```
+A token that resolves to nothing, a card with a margin of its own, a heading level out of step, a
+tab strip that pushes the page sideways, two screens that start in different places, two children
+that touch: each looks right in the source. Measure them with the snippets under Measuring a
+screen in `references/screens.md`.
 
 **Measure at more than one width, and one of them wider than any laptop.** A frame
 that stops growing at some maximum looks right on every screen narrower than that

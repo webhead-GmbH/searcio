@@ -20,6 +20,7 @@ declare( strict_types=1 );
 namespace Webhead\WP\SearchCloud\Sync;
 
 use WP_Post;
+use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Query\Builder;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -47,20 +48,23 @@ final class Dirty_Tracker {
 	 * @return array<int,string>
 	 */
 	public function indexed_document_ids(): array {
-		global $wpdb;
+		// Read once per full sync: the meta API cannot list posts by a key
+		// without loading each one. Two columns, and the id is put together
+		// here: the builder prefixes a table's alias as it prefixes the table,
+		// so an expression written in SQL would name an alias that is not there.
+		$rows = ( new Builder() )
+			->from( 'postmeta as m' )
+			->join( 'posts as p', 'p.ID', '=', 'm.post_id' )
+			->where( 'm.meta_key', Sync_Keys::META_DOC_HASH )
+			->where( 'm.meta_value', '<>', '' )
+			->order_by( 'p.ID' )
+			->select( [ 'p.post_type', 'p.ID' ] )
+			->get();
 
-		// One column, built in SQL: this can list the whole catalogue, so each
-		// row should cost a single string rather than a row object and an array.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- read once per full sync; the meta API cannot list posts by key without loading each one.
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT CONCAT( p.post_type, '-', p.ID ) FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND m.meta_value <> '' ORDER BY p.ID ASC",
-				Sync_Keys::META_DOC_HASH
-			)
-		);
+		$ids = array_map( static fn ( array $row ): string => $row['post_type'] . '-' . $row['ID'], $rows );
 
 		// A post can carry the key twice if something added it with add_post_meta().
-		return is_array( $ids ) ? array_values( array_unique( array_map( 'strval', $ids ) ) ) : [];
+		return array_values( array_unique( $ids ) );
 	}
 
 	public function mark_synced( int $post_id, string $hash, int $config_version ): void {

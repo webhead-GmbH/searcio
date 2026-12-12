@@ -13,10 +13,12 @@ Loaded from `webhead-design-system` when building one of these surfaces.
   expect every link to be tabbable while `Tabs.List` is a single tab stop.
 - **Tabs that top a page are full-bleed with a light bottom border**: the line spans the whole
   panel and each label stays as wide as its text. `Tabs.List` draws neither, so the shell does —
-  inside `<AdminPage tabbed>` every `[role="tablist"]` reaches the edges of the surface and
-  carries the line. Do not style a strip per screen. A loading placeholder for the strip takes the
+  inside `<AdminPage tabbed>` the strip that opens the content (the first child of the content
+  area, or the first thing `Tabs.Root` holds) reaches the edges of the surface and carries the
+  line. A tab list further in, in a card or a table, keeps the component's own shape, and so does
+  a vertical one. Do not style a strip per screen. A loading placeholder for the strip takes the
   shell's `searcio-admin-page__tab-strip` class and gets the same line, so nothing appears
-  when the tabs do. Tabs inside a card leave `tabbed` off.
+  when the tabs do. A page whose only tabs sit inside a card does not pass `tabbed`.
 - **A tab strip must never make the page scroll sideways.** `overflow-x: auto` on the list, tabs
   sized to their labels. Verify at a narrow viewport rather than assuming.
 - **Do not render a placeholder tab while data loads** and then swap it for the real set — that
@@ -56,7 +58,9 @@ import SectionList from '../../../components/SectionList';
   beside it. A fact that does not hold is `''`, which the list leaves out.
 - **Each section fills its panel.** Merge a section of one short card with a related one. Inside
   a section the card rules hold: **one region goes straight on the panel, in no card**, and
-  several are cards. Count them when the section can change.
+  several are cards. Count them when the section can change. Being beside a `SectionList`, or on
+  a settings screen, changes nothing: only a group of settings the page's Save button saves keeps
+  its card when it is alone (see Cards in `SKILL.md`).
 - **A section with nothing to show is not listed.**
 - **The section is in the address** (`section=`) and leaves it with the list. When sections
   merge, map each old name to the one it went into with `aliases`, so an old link still lands.
@@ -109,6 +113,23 @@ group: an `h2` under the page's `h1`, or an `h3` under a section heading, which 
 form card is no wider than `--wpds-dimension-surface-width-xl`, so its fields stay a readable
 length; a card holding a table of records takes `--wpds-dimension-surface-width-2xl`.
 
+The generated settings grid does not cap its cards: it fits as many columns as the width holds and
+lets them share what is left, so a tab with one setting draws its card as wide as the surface. Cap
+a lone form card with a class of yours in `src/components/Default/default.scss`, beside its card
+classes on `Card.Root`:
+
+```scss
+.searcio-form-card {
+	max-width: var(--wpds-dimension-surface-width-xl);
+}
+```
+
+**The exception is what the region is, not where it is.** It covers a group of settings that the
+page's Save button saves, drawn as the settings screen draws its groups. It does not make every
+section beside a `SectionList` a card, and it does not cover a log, a table or controls that take
+effect at once on a screen called Settings: those are one region like any other. A section beside
+a `SectionList` keeps a card only when it is such a group of settings.
+
 ## Copy to clipboard
 
 A standalone copy button confirms on itself: a check icon for two seconds (an error icon if the
@@ -146,12 +167,14 @@ otherwise — with its title and description and nothing else. The notice does n
 `@wordpress/ui` 0.24 the code that shows it calls `speak( message, 'assertive' )` from
 `@wordpress/a11y`, in an effect that runs when the message appears, with the same string the
 notice prints. The settings screen does it for a failed load and a failed save. Do not add
-`role="alert"` or an `aria-live` region as well: that makes two.
+`role="alert"` or an `aria-live` region as well: that makes two. A `Notice.List` is such a region:
+it announces the notices put into it, so a notice shown in one gets no `speak()`
+(`component-status.md`).
 
 ## Forms
 
 - Each control keeps its own label. Hide one only when other visible text already identifies it.
-- Several controls under one visible group label take a `Fieldset` with a `Fieldset.Legend`.
+- Several controls under one visible group label take a `Fieldset.Root` with a `Fieldset.Legend`.
 - `Card.Content` does not space what is in it: fields, their help and their notices go in a
   `Stack direction="column"` with a `gap`.
 
@@ -159,7 +182,7 @@ notice prints. The settings screen does it for a failed load and a failed save. 
 
 Reach for `src/components/Modal.js`, not `Modal` from `@wordpress/components`. It carries the
 blurred backdrop, the open/close motion, the size presets and a focus trap that returns focus to
-whatever opened it, and its shadow comes from `$elevation-large` — the level the design system
+whatever opened it, and its shadow is `--wpds-shadow-outer-lg` — the level the design system
 assigns to "components that confirm an action or require a decision".
 
 It is **mounted always and told whether it is open**:
@@ -191,6 +214,41 @@ If the plugin predates it, install it with `wh-plugin components:add modal`.
    action and a `variant="tertiary"` cancel. Label it for what it does — "Delete permanently",
    not "Delete". For the worst cases add an initially unchecked acknowledgement checkbox that
    gates the button.
+
+## Guided tours
+
+A guided tour is a few notes, each pointing at one part of a screen. It is for a screen of several
+parts a newcomer has to find their way around, not for a screen of one card, and never a stand-in
+for labels that explain themselves.
+
+- **Two sides say a screen has one.** The page's PHP class returns `true` from `has_tour()` and its
+  translated link text from `get_tour_link_text()`; the screen passes
+  `tour={ { name, steps } }` to `AdminPage`. The class is what makes the server offer the tour
+  under Help, remember who has seen it, and start it by itself once per person on a site that
+  started using the plugin with tours. Without it the tour starts only from `?tour=1` and is
+  remembered nowhere.
+- **A tour per tab**, named `screen.tab` (`settings.general`), so the link under Help starts the
+  tour of what is showing. A name is lowercase letters, digits, `.`, `_` and `-`, at most 40.
+  `has_tour()` is the page's: on a screen of it that passes no `tour`, another view or a tab
+  without one, the shell hides the link, and the Help button when the link is all Help holds.
+- **The steps come from a function** (`const tourSteps = () => [ … ]`) called as the screen
+  renders, so `__()` runs once the translations are there. A step is `{ target, title, text }`,
+  and `target` is `[data-tour="…"]`: an attribute the part carries for this alone, never a class
+  name or a component's markup. A step may add `placement` (`right-start`, `left`, `top-end`, …)
+  for a part beside a narrow column, where the note would sit badly under it, and `docs`, the
+  address of the documentation page the step is about, drawn as a link under the text that opens
+  in a new tab. Leave `placement` out otherwise: the note is under its part and moves along it to
+  stay in the window.
+- **Three to five steps**, each about one part, in a sentence or two about what it is for. A step
+  whose part is not drawn is passed over, so a part some sites never show may still have one.
+- **`Popover`, not `Guide`.** `Guide` is recommended, and it is a modal of pages that takes the
+  screen away; a tour points at the screen. `Tour.js` draws a `Popover` from
+  `@wordpress/components` beside the shell's surface, which clips what leaves it, writes in `Text`
+  and `Stack` from `@wordpress/ui`, and rings the part in the focus colour.
+- **The note is not a dialog.** Focus moves to Next and each step is announced; Escape and Skip end
+  the tour, and both count as seen. A step may point at a button that opens a dialog: while a
+  dialog is open the note stands aside, and it comes back when the dialog closes. `Tour.js` is
+  framework-owned: do not restyle the note per screen.
 
 ## States
 

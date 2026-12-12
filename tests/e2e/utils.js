@@ -449,11 +449,21 @@ export function setConnected( connected = true ) {
 }
 
 /**
- * Forget which guided tours anybody has been shown, so the next visit to a tab
- * starts its tour by itself. See `seed-tours.php`.
+ * Make the site one that started using the plugin with tours, where nobody has
+ * been shown one yet: the next visit to a tab starts its tour by itself. See
+ * `seed-tours.php`.
  */
-export function forgetTours() {
-	wpEvalFile( 'seed-tours.php' );
+export function offerTours() {
+	wpEvalFile( 'seed-tours.php', 'offer' );
+}
+
+/**
+ * Make the site one that ran the plugin before tours, where nobody has been
+ * shown one: a tour starts only when it is asked for. The suite starts so
+ * (`global-setup.js`), and a spec that offered the tours puts it back.
+ */
+export function withdrawTours() {
+	wpEvalFile( 'seed-tours.php', 'withdraw' );
 }
 
 /**

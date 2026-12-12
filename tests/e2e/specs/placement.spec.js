@@ -292,7 +292,9 @@ test.describe( 'On the site', () => {
 	test( 'the Search block is the block\'s own while the takeover is off', async ( { page } ) => {
 		await page.goto( pageUrl );
 
-		await expect( page.locator( '.wp-block-search' ) ).toBeVisible();
+		// The page's own block: a theme may put a Search block of its own in
+		// the header, as WordPress 7.2's default theme does.
+		await expect( page.locator( ':is(.wp-block-post-content, .entry-content) .wp-block-search' ) ).toBeVisible();
 		await expect( page.locator( '.searcio-placement' ) ).toHaveCount( 0 );
 	} );
 
@@ -331,9 +333,14 @@ test.describe( 'On the site', () => {
 
 		const button = page.getByRole( 'button', { name: 'Search', exact: true } ).and( page.locator( '.whsc-trigger-floating-button' ) );
 		const box = await button.boundingBox();
+		// The button stands above a bar a theme pins to the bottom of the
+		// screen (WordPress 7.2's default theme pins its footer there): the
+		// distance is counted from the top of that bar, which the plugin
+		// writes as `--whsc-floating-lift`.
+		const lift = await page.locator( '[data-whsc-site="floating"]' ).evaluate( ( trigger ) => parseFloat( window.getComputedStyle( trigger ).getPropertyValue( '--whsc-floating-lift' ) ) || 0 );
 
 		expect( Math.round( 375 - ( box.x + box.width ) ) ).toBe( 16 );
-		expect( Math.round( 740 - ( box.y + box.height ) ) ).toBe( 80 );
+		expect( Math.round( 740 - ( box.y + box.height ) - lift ) ).toBe( 80 );
 
 		await button.click();
 		await expect( page.locator( '.whsc-modal-overlay' ) ).toBeVisible();

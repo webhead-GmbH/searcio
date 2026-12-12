@@ -23,12 +23,42 @@ use WP_REST_Response;
 use WP_UnitTestCase;
 use Webhead\WP\SearchCloud\Plugin;
 use Webhead\WP\SearchCloud\Dependencies\League\Container\Container;
+use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Transactions;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Settings\Settings_Manager;
 
 /**
  * @since 1.0.0
  */
 abstract class Framework_Test_Case extends WP_UnitTestCase {
+	/* --------------------------------------------------------------------- */
+	/* The transaction around each test                                      */
+	/* --------------------------------------------------------------------- */
+
+	/**
+	 * WordPress's test library opens a transaction around every test and
+	 * rolls it back afterwards. Declared, a transaction the code under test
+	 * opens is a savepoint inside it, and the test's rows still go away with
+	 * it; undeclared, its `START TRANSACTION` would commit them for good.
+	 *
+	 * No return type, as WordPress's test case declares none: a test that
+	 * overrides it the way WordPress's own tests do stays compatible.
+	 */
+	public function set_up() {
+		parent::set_up();
+
+		if ( class_exists( Transactions::class ) ) {
+			Transactions::declare_open( $GLOBALS['wpdb'] );
+		}
+	}
+
+	public function tear_down() {
+		if ( class_exists( Transactions::class ) ) {
+			Transactions::declare_open( $GLOBALS['wpdb'], false );
+		}
+
+		parent::tear_down();
+	}
+
 	/* --------------------------------------------------------------------- */
 	/* Plugin access                                                         */
 	/* --------------------------------------------------------------------- */

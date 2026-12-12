@@ -8,17 +8,29 @@ first, and looked acceptable until it was measured or clicked.
 
 Four things, and a page is missing if any one of them is:
 
-1. A class in `includes/Admin/` that extends the framework's `Admin\Page`: its
-   menu slug, `get_menu_parent()` returning the settings page's slug, its title,
-   its capability, the two asset paths copied from `Settings_Page`, and
+1. A class in `includes/Admin/` that extends `Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Admin\Page`,
+   the prefixed copy `Settings_Page.php` imports. The unprefixed
+   `Webhead\WP\Framework\…` is only in `vendor/`, which a release does not ship.
+   The class gives `get_menu_slug()` returning `'searcio-reports'`,
+   `get_menu_parent()` returning the settings page's slug, its title, its
+   capability, the two asset paths copied from `Settings_Page`, and
    `get_asset_key()` returning the name of its bundle, `bundle.reports`.
-2. `$page_registry->add( … )` for it in `register_admin_pages()`.
+2. `$page_registry->add( new Reports_Page() );` in `register_admin_pages()`, or
+   through the container, as the settings page is added.
 3. An entry in `webpack.config.js`: `'bundle.reports'` pointing at
-   `src/admin/reports/index.js`.
+   `src/admin/reports/index.js`. The file carries the managed-file marker, but its
+   `entry` map is yours: `composer framework:update` keeps the entries you add.
 4. That file, mounting the screen on the page's root element. The root id is the
    menu slug followed by `-root` unless the class says otherwise:
 
 ```jsx
+import { createRoot } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import { chartBar as ChartIcon } from '@wordpress/icons';
+import { ThemeProvider } from '@wordpress/theme';
+
+import AdminPage from '../../components/AdminPage';
+
 const container = document.getElementById( 'searcio-reports-root' );
 
 if ( container ) {
@@ -33,10 +45,19 @@ if ( container ) {
 ```
 
 The shell draws the snackbars `showToast()` raises; a screen draws none of its
-own. Then copy the last two tests of `tests/e2e/specs/settings-page.spec.js` for the
-new page. One measures the screen in a browser 2400px wide, and two screens that
-both pass it start at the same place and are the same width. The other measures
-that nothing the screen stacks touches what is above it.
+own. Then copy two tests of `tests/e2e/specs/settings-page.spec.js` for the new page:
+
+- `is drawn by the page shell and fills the frame it is given` measures the screen
+  in a browser 2400px wide; two screens that both pass it start at the same place
+  and are the same width;
+- `leaves a gap between everything it stacks` measures that nothing the screen
+  stacks touches what is above it.
+
+In each copy change three things: `PAGE_QUERY` to `page=searcio-reports`, the
+`test.skip()` guard to `script[src*="/public/bundle.reports.js"]`, and, in the gap
+test, the wait for the `Enable Feature` checkbox to something the new screen shows
+once its data has loaded. Left as they are, the guard skips both tests on the new
+page and the suite still passes.
 
 ## Nothing spaces what you put inside a card
 
@@ -122,6 +143,8 @@ menu, a switch — holds both in one row:
 parent puts it, which in a page is the left edge:
 
 ```jsx
+import { inbox as InboxIcon } from '@wordpress/icons';
+
 <Stack direction="column" align="center">
     <EmptyState.Root>
         <EmptyState.Icon icon={ InboxIcon } />
@@ -144,3 +167,140 @@ brings the package's stylesheet and the house rules, and a table rendered withou
 renders: as wide as its content, with centred headers, and with nothing to report a missing
 stylesheet. Column widths, the clamp for a long cell and the class for a dataset without media are
 in `webhead-react-admin`.
+
+### A table reads one page at a time from the server
+
+The table never holds the whole dataset. Each change of its `view` (a page, a search, a sort, a
+filter) is a request, and the server answers one page and how many rows there are in all. The
+route is a method of a `Rest_API` class; `webhead-plugin-architecture` has the rules for routes,
+their permission callbacks and their `args`. It reads through the query builder of the plugin's
+table, here passed to the endpoint's constructor as `$this->table`; `Builder` is
+`Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Query\Builder`:
+
+```php
+#[Route( '/bookings', methods: 'GET', permission_callback: 'can_view_bookings', args: [
+	'page'     => [ 'type' => 'integer', 'minimum' => 1, 'default' => 1 ],
+	'per_page' => [ 'type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 20 ],
+	'search'   => [ 'type' => 'string', 'default' => '' ],
+	'orderby'  => [ 'type' => 'string', 'enum' => [ 'title', 'date' ], 'default' => 'date' ],
+	'order'    => [ 'type' => 'string', 'enum' => [ 'asc', 'desc' ], 'default' => 'desc' ],
+] )]
+public function list_bookings( WP_REST_Request $request ): WP_REST_Response {
+	$query = $this->table->query()
+		->when( $request['search'], fn ( Builder $builder, string $term ) => $builder->where_like( 'title', '%' . Builder::escape_like( $term ) . '%' ) )
+		->order_by( $request['orderby'], $request['order'] )
+		->for_page( $request['page'], $request['per_page'] );
+
+	$total    = $query->get_count_for_pagination();
+	$response = new WP_REST_Response( $query->get() );
+
+	$response->header( 'X-WP-Total', (string) $total );
+	$response->header( 'X-WP-TotalPages', (string) ceil( $total / $request['per_page'] ) );
+
+	return $response;
+}
+```
+
+The screen maps the `view` to those arguments, asks with `parse: false` to read the two headers,
+and hands DataViews the page and the totals:
+
+```jsx
+import apiFetch from '@wordpress/api-fetch';
+import { useEffect, useState } from '@wordpress/element';
+import { addQueryArgs } from '@wordpress/url';
+
+import { DataViews } from '../../components/DataViews';
+
+const DEFAULT_VIEW = {
+    type: 'table',
+    page: 1,
+    perPage: 20,
+    search: '',
+    filters: [],
+    sort: { field: 'date', direction: 'desc' },
+    titleField: 'title',
+    fields: [ 'date' ],
+    layout: { styles: { date: { width: '20%', minWidth: 160 } } },
+};
+
+function BookingsTable( { fields } ) {
+    const [ view, setView ] = useState( DEFAULT_VIEW );
+    const [ result, setResult ] = useState( { items: [], totalItems: 0, totalPages: 0 } );
+    const [ isLoading, setIsLoading ] = useState( true );
+
+    useEffect( () => {
+        setIsLoading( true );
+        apiFetch( {
+            path: addQueryArgs( '/searcio/v1/bookings', {
+                page: view.page,
+                per_page: view.perPage,
+                search: view.search || undefined,
+                orderby: view.sort?.field,
+                order: view.sort?.direction,
+            } ),
+            parse: false,
+        } )
+            .then( async ( response ) => setResult( {
+                items: await response.json(),
+                totalItems: Number( response.headers.get( 'X-WP-Total' ) ),
+                totalPages: Number( response.headers.get( 'X-WP-TotalPages' ) ),
+            } ) )
+            .finally( () => setIsLoading( false ) );
+    }, [ view ] );
+
+    return (
+        <DataViews
+            view={ view }
+            onChangeView={ setView }
+            fields={ fields }
+            data={ result.items }
+            isLoading={ isLoading }
+            paginationInfo={ { totalItems: result.totalItems, totalPages: result.totalPages } }
+            defaultLayouts={ { table: {} } }
+            getItemId={ ( item ) => String( item.id ) }
+        />
+    );
+}
+```
+
+- **`paginationInfo` is required.** Without it the table cannot draw its pager.
+- **A filter is a query argument too.** Each entry of `view.filters` is
+  `{ field, operator, value }`; send the ones the route declares in its `args`, and nothing else.
+- **A request that fails is one `Notice` at the top of the screen**, with the reason the REST API
+  gave and "Try again" (Error messages in `patterns.md`). Catch the rejection; `apiFetch` rejects
+  with the response when `parse` is `false`.
+- **Search, sort, filter and page on the server**, never on the rows the browser already has.
+
+## Measuring a screen
+
+Each of these reads what the browser drew. Run them in the console of the screen.
+
+```js
+// A token that resolves to nothing looks like a rule you forgot to write.
+getComputedStyle( document.documentElement ).getPropertyValue( '--wpds-typography-font-weight-emphasis' );
+
+// Does any card supply its own separating margin?
+[ ...document.querySelectorAll( '[class*="card"]' ) ].map( ( c ) => getComputedStyle( c ).marginBottom );
+
+// Heading levels across a row — a different size means a different rank.
+[ ...document.querySelectorAll( '[class*="card"] h2, [class*="card"] h3' ) ].map( ( h ) => h.tagName );
+
+// At a narrow viewport: the strip scrolls, the page does not.
+const list = document.querySelector( '[role="tablist"]' );
+list.scrollWidth > list.clientWidth && document.documentElement.scrollWidth <= document.documentElement.clientWidth;
+
+// Where a screen starts and how wide it is. Run it on two screens of the plugin
+// and compare the two results; they must be the same.
+( ( s ) => [ s.getBoundingClientRect().x, s.getBoundingClientRect().width ] )(
+    document.querySelector( '.searcio-admin-page__surface' ) );
+
+// What a card's content stacks: the top and the bottom of each child. A bottom
+// equal to the next top means the two touch. Name your own card's content class;
+// the settings screen's is `.searcio-settings-card-content`.
+[ ...document.querySelector( '.searcio-card__content' ).children ]
+    .map( ( c ) => c.getBoundingClientRect() ).map( ( r ) => [ Math.round( r.top ), Math.round( r.bottom ) ] );
+
+// The tab strip under the header: as wide as the surface, with a line under it.
+( ( l ) => [ l.getBoundingClientRect().width, getComputedStyle( l ).borderBottomWidth ] )(
+    document.querySelector( '[role="tablist"]' ) );
+```

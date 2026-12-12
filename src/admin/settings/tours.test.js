@@ -29,21 +29,22 @@ const screen = () => {
 
 describe( 'tourFor', () => {
 	it( 'is the tour of how to connect for the Connection tab of a site that is not connected', () => {
-		expect( tourFor( 'connection', false ) ).toBe( 'connect' );
+		expect( tourFor( 'connection', false ) ).toBe( 'settings.connection' );
 	} );
 
 	it( 'is none for the Connection tab of a site that is connected: it needs no telling how', () => {
 		expect( tourFor( 'connection', true ) ).toBe( '' );
 	} );
 
-	it( 'is the tour of the first sync for the Sync tab, connected or not', () => {
-		expect( tourFor( 'sync', true ) ).toBe( 'sync' );
-		expect( tourFor( 'sync', false ) ).toBe( 'sync' );
+	it( 'is the tour of the first sync for the Sync tab of a site that is connected, and none before', () => {
+		expect( tourFor( 'sync', true ) ).toBe( 'settings.sync' );
+		expect( tourFor( 'sync', false ) ).toBe( '' );
 	} );
 
 	it( 'is none for a tab with no tour', () => {
 		[ 'indexing', 'search-config', 'quizzes', 'placement', 'general' ].forEach( ( tab ) => {
 			expect( tourFor( tab, true ) ).toBe( '' );
+			expect( tourFor( tab, false ) ).toBe( '' );
 		} );
 	} );
 
@@ -71,43 +72,21 @@ describe( 'tours', () => {
 		} );
 	} );
 
-	it( 'name what they call a tour in a way the server keeps', () => {
-		Object.keys( all ).forEach( ( name ) => {
-			expect( name ).toMatch( /^[a-z0-9][a-z0-9._-]{0,39}$/ );
-		} );
-	} );
-
-	it( 'point at parts the screen draws: every data-tour a note names is on a component', () => {
-		const source = screen();
-
-		steps
-			.map( ( step ) => /^\[data-tour="([a-z-]+)"\]$/.exec( step.target )?.[ 1 ] )
-			.filter( Boolean )
-			.forEach( ( part ) => {
-				expect( source ).toContain( `data-tour="${ part }"` );
+	it( 'give a step only what the framework\'s tour reads', () => {
+		steps.forEach( ( { name, ...step } ) => {
+			Object.keys( step ).forEach( ( key ) => {
+				expect( [ name, key ] ).toEqual( [ name, expect.stringMatching( /^(target|title|text|docs|placement)$/ ) ] );
 			} );
-	} );
-
-	it( 'point at the Placement tab by the class the tab strip gives it', () => {
-		const source = screen();
-
-		expect( steps.some( ( step ) => step.target === '[role="tab"].tab-placement' ) ).toBe( true );
-		expect( source ).toContain( "const PLACEMENT_TAB = 'placement';" );
-		expect( source ).toContain( 'tab-${tab.name}' );
+		} );
 	} );
 
 	it( 'link only to the documentation, as pages and not as headings', () => {
-		steps.filter( ( step ) => step.docs ).forEach( ( step ) => {
+		const linked = steps.filter( ( step ) => step.docs );
+
+		expect( linked.length ).toBeGreaterThan( 0 );
+		linked.forEach( ( step ) => {
 			expect( step.docs ).toMatch( /^https:\/\/searcio\.com\/(en\/)?docs\/wordpress\/[a-z-]+$/ );
 		} );
-	} );
-
-	it( 'never begin a tour at a note that only points on', () => {
-		Object.values( all ).forEach( ( list ) => {
-			expect( list[ 0 ].follows ).toBeFalsy();
-		} );
-
-		expect( all.sync.find( ( step ) => step.target === '[role="tab"].tab-placement' ).follows ).toBe( true );
 	} );
 
 	it( 'ask for a side only that the Popover knows', () => {
@@ -118,16 +97,55 @@ describe( 'tours', () => {
 		} );
 	} );
 
-	it( 'say where the email is changed, which is what people did not see', () => {
-		const connect = all.connect;
-
-		expect( connect.some( ( step ) => step.target === '[data-tour="connect-change-email"]' ) ).toBe( true );
+	it( 'are named per tab, in a way the framework keeps', () => {
+		Object.keys( all ).forEach( ( name ) => {
+			expect( name ).toMatch( /^settings\.[a-z-]+$/ );
+			expect( name ).toMatch( /^[a-z0-9][a-z0-9._-]{0,39}$/ );
+		} );
 	} );
 
-	it( 'end the tour of the first sync on the step that follows it: the search goes on the site', () => {
-		const sync = all.sync;
+	it( 'name each part by the data-tour it carries', () => {
+		steps.forEach( ( step ) => {
+			expect( step.target ).toMatch( /^\[data-tour="[a-z-]+"\]$/ );
+		} );
+	} );
 
-		expect( sync[ sync.length - 1 ].target ).toBe( '[role="tab"].tab-placement' );
+	it( 'point at parts the screen draws: every data-tour a note names is on a component', () => {
+		const source = screen();
+
+		steps
+			.map( ( step ) => /^\[data-tour="([a-z-]+)"\]$/.exec( step.target )?.[ 1 ] )
+			.filter( ( part ) => part && ! part.startsWith( 'tab-' ) )
+			.forEach( ( part ) => {
+				expect( source ).toMatch( new RegExp( `(data-tour|tour)="${ part }"` ) );
+			} );
+	} );
+
+	it( 'point at the Placement tab by the data-tour the tab strip gives each tab', () => {
+		const source = screen();
+
+		expect( steps.some( ( step ) => step.target === '[data-tour="tab-placement"]' ) ).toBe( true );
+		expect( source ).toContain( "const PLACEMENT_TAB = 'placement';" );
+		expect( source ).toContain( 'data-tour={`tab-${tab.name}`}' );
+	} );
+
+	it( 'say where the email is changed, which is what people did not see', () => {
+		expect( all[ 'settings.connection' ].some( ( step ) => step.target === '[data-tour="connect-change-email"]' ) ).toBe( true );
+	} );
+
+	it( 'end the tour of how to connect with the setup a paid plan includes, for those who would rather not', () => {
+		const connection = all[ 'settings.connection' ];
+		const last = connection[ connection.length - 1 ];
+
+		expect( last.target ).toBe( '[data-tour="connect-intro"]' );
+		expect( last.text ).toMatch( /paid plan/ );
+		expect( last.text ).toMatch( /free of charge/ );
+	} );
+
+	it( 'end the tour of the first sync on what comes after it: the search goes on the site', () => {
+		const sync = all[ 'settings.sync' ];
+
+		expect( sync[ sync.length - 1 ].target ).toBe( '[data-tour="tab-placement"]' );
 		expect( sync.map( ( step ) => step.target ) ).toContain( '[data-tour="sync-start"]' );
 	} );
 } );

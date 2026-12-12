@@ -34,8 +34,9 @@ is `strong | weak`; state is `active | disabled`.
   code when the name is right, and when it is wrong it is what stops the build from telling you,
   while pinning a value that no longer follows the theme.
 
-`@wordpress/theme` ships a Stylelint rule for each of those three: `plugin-wpds/no-unknown-ds-tokens`,
-`plugin-wpds/no-setting-wpds-custom-properties` and `plugin-wpds/no-token-fallback-values`.
+`@wordpress/theme-build-tools` ships a Stylelint rule for each of those three: `plugin-wpds/no-unknown-ds-tokens`,
+`plugin-wpds/no-setting-wpds-custom-properties` and `plugin-wpds/no-token-fallback-values`. This
+plugin does not run Stylelint; the build's check above is what runs.
 
 The stylesheets this plugin was generated with set a short list of `--wpds-*` properties, each on
 purpose. The focus ring on the black page header (`src/components/admin-page.scss`). In
