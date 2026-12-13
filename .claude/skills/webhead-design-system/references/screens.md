@@ -45,8 +45,11 @@ if ( container ) {
 ```
 
 The shell draws the snackbars `showToast()` raises; a screen draws none of its
-own. Then copy two tests of `tests/e2e/specs/settings-page.spec.js` for the new page:
+own. Then copy three tests of `tests/e2e/specs/settings-page.spec.js` for the new page:
 
+- `follows the layout rules on every tab` opens every tab and section at three
+  widths and on a phone, and names each place the screen breaks a rule of
+  `references/composition.md`;
 - `is drawn by the page shell and fills the frame it is given` measures the screen
   in a browser 2400px wide; two screens that both pass it start at the same place
   and are the same width;
@@ -56,7 +59,7 @@ own. Then copy two tests of `tests/e2e/specs/settings-page.spec.js` for the new 
 In each copy change three things: `PAGE_QUERY` to `page=searcio-reports`, the
 `test.skip()` guard to `script[src*="/public/bundle.reports.js"]`, and, in the gap
 test, the wait for the `Enable Feature` checkbox to something the new screen shows
-once its data has loaded. Left as they are, the guard skips both tests on the new
+once its data has loaded. Left as they are, the guard skips the tests on the new
 page and the suite still passes.
 
 ## Nothing spaces what you put inside a card

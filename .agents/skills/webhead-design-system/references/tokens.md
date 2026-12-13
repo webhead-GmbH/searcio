@@ -51,7 +51,8 @@ the design system, and that is a question for the person you are working for, no
 Beyond colour: `--wpds-dimension-padding-{xs…3xl}` and `--wpds-dimension-gap-{xs…3xl}`;
 `--wpds-dimension-size-{5xs…lg}` (4px to 40px) for the size of a control, an icon or a
 placeholder; `--wpds-dimension-surface-width-{xs…2xl}` (240px to 960px) for the maximum width of
-a layout surface, which is the token for a screen that wants a narrower measure inside the shell;
+a layout surface, which the shell applies, centred, for `AdminPage width="form"` (`xl`) and
+`"wide"` (`2xl`): never as a `max-width` of your own, which leaves the rest of the row empty;
 `--wpds-border-width-{xs,sm,md,lg,focus}`; and `--wpds-cursor-control` for the cursor of a
 control that is not a link.
 

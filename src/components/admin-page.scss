@@ -443,6 +443,74 @@
 	}
 }
 
+// How the content of a tab arrives, on every screen alike: it comes in from the
+// side the strip is read from, and not at all under reduced motion. A screen
+// animates no tab of its own. Nothing is held once it has arrived: a transform
+// that stayed would be the containing block of a dialog drawn inside the panel,
+// and the dialog would be placed against the panel and not the window.
+@media (prefers-reduced-motion: no-preference) {
+	.searcio-admin-page__content [role="tabpanel"] {
+		animation: searcio-tab-in var(--wpds-motion-duration-lg) var(--wpds-motion-easing-expressive) backwards;
+	}
+
+	[dir="rtl"] .searcio-admin-page__content [role="tabpanel"] {
+		animation-name: searcio-tab-in-rtl;
+	}
+
+	// A panel in a panel, the sections of a section list in a tab, arrives
+	// with the tab that holds it. Sliding as well, it would travel twice as
+	// far; it fades, and fades again as its own sections switch.
+	.searcio-admin-page__content [role="tabpanel"] [role="tabpanel"],
+	[dir="rtl"] .searcio-admin-page__content [role="tabpanel"] [role="tabpanel"] {
+		animation-name: searcio-tab-fade;
+	}
+}
+
+@keyframes searcio-tab-in {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+}
+
+@keyframes searcio-tab-in-rtl {
+	from {
+		opacity: 0;
+		transform: translateX(20px);
+	}
+}
+
+@keyframes searcio-tab-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+// A screen that reads as one column, a form or an article, asks for a measure
+// with `width`, and the column is centred: the space it does not use is shared
+// by both sides and never left over on one. Capped at the left edge, a form of
+// three fields left more than half of a wide surface empty beside it. A tab
+// strip that opens the content still runs from edge to edge; its panels are
+// what is centred.
+.searcio-admin-page__content--form {
+	--searcio-measure: var(--wpds-dimension-surface-width-xl);
+}
+
+.searcio-admin-page__content--wide {
+	--searcio-measure: var(--wpds-dimension-surface-width-2xl);
+}
+
+.searcio-admin-page__content--form,
+.searcio-admin-page__content--wide {
+	> :not([role="tablist"]):not(:has(> [role="tablist"])),
+	> :has(> [role="tablist"]) > [role="tabpanel"] {
+		box-sizing: border-box;
+		inline-size: 100%;
+		max-inline-size: var(--searcio-measure);
+		margin-inline: auto;
+	}
+}
+
 // A tab strip that opens the content belongs to the header above it, so the
 // content gives up its top padding and the strip sits directly under the bar.
 // Asked for with the `tabbed` prop rather than detected, because the strip is a
@@ -485,6 +553,49 @@
 .searcio-admin-page__content--tabbed > [role="tablist"]:not([aria-orientation="vertical"]) > [role="tab"],
 .searcio-admin-page__content--tabbed > * > [role="tablist"]:not([aria-orientation="vertical"]) > [role="tab"] {
 	flex: 0 0 auto;
+}
+
+// `isBusy` scrolls stripes of the accent and of the accent 20% darker across a
+// primary button. The brand's black has no darker: the stripes were black on
+// black, and a Save that was saving looked like one that was not. They are
+// the black and a grey mixed from it and what is written on it, 3:1 apart, as
+// a part of a control that has to be seen is. The id in the
+// list outranks the package's rules for a busy button that is also disabled.
+:is(#searcio-root, .panel-container, [role="dialog"], .components-popover) .components-button.is-primary.is-busy {
+	&,
+	&:disabled,
+	&[aria-disabled="true"] {
+		color: var(--wp-components-color-accent-inverted);
+		background-color: var(--wp-components-color-accent);
+		background-size: 100px 100%;
+		background-image: linear-gradient(
+			-45deg,
+			var(--wp-components-color-accent) 33%,
+			color-mix(in srgb, var(--wp-components-color-accent) 65%, var(--wp-components-color-accent-inverted)) 33%,
+			color-mix(in srgb, var(--wp-components-color-accent) 65%, var(--wp-components-color-accent-inverted)) 70%,
+			var(--wp-components-color-accent) 70%
+		);
+	}
+}
+
+// The page's one Save (`save`), at the end of the surface. It rests under the
+// content, and stays at the bottom of the window while the page is longer than
+// the window: sticky, which the surface's `overflow: clip` leaves working.
+.searcio-admin-page__save {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 1;
+	display: flex;
+	justify-content: flex-end;
+	padding-block: var(--wpds-dimension-padding-lg);
+	padding-inline: var(--wpds-dimension-padding-2xl);
+	background: var(--wpds-color-background-surface-neutral-strong);
+	border-block-start: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+}
+
+// A field the keyboard moves to scrolls clear of the bar instead of under it.
+:root:has(.searcio-admin-page__save) {
+	scroll-padding-block-end: calc(var(--wpds-dimension-size-lg) + 2 * var(--wpds-dimension-padding-lg));
 }
 
 // On a narrow screen the actions go under the title and take the width, rather

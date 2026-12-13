@@ -20,8 +20,19 @@
  *         …cards…
  *     </AdminPage>
  *
+ * A page that saves passes `save`, `{ label, onClick, disabled, isBusy, ref }`,
+ * and the shell draws its one Save in a bar at the end of the surface: under
+ * the content, and at the bottom of the window while the page is longer than
+ * the window. Never a Save of the screen's own, in a card or under one.
+ *
  * A page whose content opens with a tab strip passes `tabbed`, and the strip
  * sits directly under the header instead of a padding below it.
+ *
+ * `width` is how wide the content may be: `full` (the default) for a table, a
+ * grid of cards or a page of columns, which use the whole surface; `wide` (960px)
+ * and `form` (720px) for a page that is one column, a form or a text, which is
+ * then centred on the surface. Never cap a column at its left edge yourself.
+ * Every tab panel arrives with the same short movement, which the shell draws.
  *
  * A screen with a guided tour passes `tour`, its name and its steps, and the
  * page's PHP class says `has_tour()`. A screen with tabs names a tour per tab
@@ -181,7 +192,7 @@ function HeaderActions( { actions } ) {
 	);
 }
 
-function AdminPage( { title, description, icon = PageIcon, actions, tabbed = false, tour = null, children, className = '' } ) {
+function AdminPage( { title, description, icon = PageIcon, actions, save = null, tabbed = false, width = 'full', tour = null, children, className = '' } ) {
 	// Both collapse to the finished state when the visitor has asked their
 	// system for reduced motion.
 	const headerMotion = useFadeInUpProps( 0, -12 );
@@ -222,11 +233,34 @@ function AdminPage( { title, description, icon = PageIcon, actions, tabbed = fal
 					className={ [
 						'searcio-admin-page__content',
 						tabbed ? 'searcio-admin-page__content--tabbed' : '',
+						[ 'form', 'wide' ].includes( width ) ? `searcio-admin-page__content--${ width }` : '',
 					].filter( Boolean ).join( ' ' ) }
 					{ ...contentMotion }
 				>
 					{ children }
 				</motion.div>
+				{ save ? (
+					// One Save for the page, at the end of what it saves. The design
+					// system's Settings Page pattern puts it in the `Page` header,
+					// which stays in view while the content scrolls under it. In
+					// wp-admin the whole page scrolls, and a Save in the header went
+					// with it as soon as a form was longer than the window; a
+					// header that stayed would take a third of a phone.
+					<div className="searcio-admin-page__save">
+						<Button
+							ref={ save.ref }
+							__next40pxDefaultSize
+							// Reached and read while there is nothing to save.
+							accessibleWhenDisabled
+							variant="primary"
+							isBusy={ save.isBusy }
+							disabled={ save.disabled }
+							onClick={ save.onClick }
+						>
+							{ save.label }
+						</Button>
+					</div>
+				) : null }
 			</div>
 			{ /* What `showToast()` says, drawn once for the screen. */ }
 			<Snackbars />

@@ -101,7 +101,7 @@ Use `isPluginActive( requestUtils, 'elementor' )` for specs that need a companio
 
 ## Viewports
 
-`playwright.config.js` defines one desktop project. A commented mobile project sits next to it — enable it once this plugin has a public-facing surface worth proving in both layouts, and accept that it doubles the run time.
+`playwright.config.js` runs every spec in five projects: `desktop-chrome`, `mobile-chrome` (Pixel 5), `desktop-firefox`, `desktop-webkit` (Safari) and `mobile-safari` (iPhone 13). Write a spec once, for all of them: no viewport of its own, no test that only one engine passes. `npm run test:e2e -- --project=desktop-chrome` runs one project while you work; `npx playwright install` puts the three engines on the machine once. The CI runs one job per engine from these projects, so a project added here is run there with no change to the workflow.
 
 ## Debugging
 

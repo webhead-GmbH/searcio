@@ -9,6 +9,10 @@ Loaded from `webhead-design-system` when building one of these surfaces.
 - **Never key `Tabs.Root` on the active tab.** It is controlled through `value`, so a key that
   changes on every switch remounts the whole tree and replays every entrance animation — which
   reads as a flicker.
+- **The shell animates a panel as it opens**, the same on every screen. Do not wrap a panel's
+  content in a motion of your own.
+- **Tabs are views of one thing.** Jobs that have nothing to do with each other are pages of their
+  own, not tabs of one page (`references/composition.md`, section 1).
 - **Do not use tabs for links.** Upstream is explicit: the semantics do not match, and users
   expect every link to be tabbable while `Tabs.List` is a single tab stop.
 - **Tabs that top a page are full-bleed with a light bottom border**: the line spans the whole
@@ -56,11 +60,12 @@ import SectionList from '../../../components/SectionList';
   minutes"), so the list reads as a summary of the whole tab. Work the lines out from the state
   the section edits, so they change with it. A line must make sense without its section's name
   beside it. A fact that does not hold is `''`, which the list leaves out.
-- **Each section fills its panel.** Merge a section of one short card with a related one. Inside
-  a section the card rules hold: **one region goes straight on the panel, in no card**, and
-  several are cards. Count them when the section can change. Being beside a `SectionList`, or on
-  a settings screen, changes nothing: only a group of settings the page's Save button saves keeps
-  its card when it is alone (see Cards in `SKILL.md`).
+- **Each section fills its panel**: the whole width beside the list, never one narrow column at
+  its left (`references/composition.md`, "Settings, many groups"). Merge a section of one short
+  card with a related one. Inside a section the card rules hold: **one region goes straight on the
+  panel, in no card**, and several are cards. Count them when the section can change. Being beside
+  a `SectionList`, or on a settings screen, changes nothing: a card around the only region of a
+  panel is always wrong (see Cards in `SKILL.md`).
 - **A section with nothing to show is not listed.**
 - **The section is in the address** (`section=`) and leaves it with the list. When sections
   merge, map each old name to the one it went into with `aliases`, so an old link still lands.
@@ -83,7 +88,9 @@ tell what is stored, and a leave-prompt that covers only some fields reassures f
 **Manual save is the usual choice in WordPress**: changes that depend on each other, side effects
 worth batching, a form posted whole. The generated settings screen is this model. Then:
 
-- one primary "Save changes" button, busy while saving; a snackbar confirms;
+- one "Save changes" button for the page, **in the shell's Save bar** (`AdminPage save`), which
+  rests under the content and stays at the bottom of the window while the page is longer; busy
+  while saving; a snackbar confirms. Never a button of the screen's own, in a card or under one;
 - disabled only when there is nothing to save, and **no tooltip** to say so: tooltips reach neither
   screen readers nor touch screens (inline text if it ever needs explaining);
 - **invalid fields do not disable Save**: clicking it shows each error below its field, moves focus
@@ -106,29 +113,21 @@ put the explanation in the description or the card title.
 
 ## Settings screens
 
-Every group of related settings is in a card, even when a page has one, "so every settings page
-reads the same way" (the design system's Settings Page pattern). Each card is titled after its
-group: an `h2` under the page's `h1`, or an `h3` under a section heading, which is
-`Text variant="heading-lg"` as an `h2` on the canvas. Never pick a heading level for its size. A
-form card is no wider than `--wpds-dimension-surface-width-xl`, so its fields stay a readable
-length; a card holding a table of records takes `--wpds-dimension-surface-width-2xl`.
+Several groups of related settings: a card each, titled after its group, side by side in
+`Grid auto` (`references/composition.md`, "Settings, a few groups"). Each card's title is an `h2`
+under the page's `h1`, or an `h3` under a section heading, which is `Text variant="heading-lg"` as an
+`h2` on the canvas. Never pick a heading level for its size.
 
-The generated settings grid does not cap its cards: it fits as many columns as the width holds and
-lets them share what is left, so a tab with one setting draws its card as wide as the surface. Cap
-a lone form card with a class of yours in `src/components/Default/default.scss`, beside its card
-classes on `Card.Root`:
+**One group: no card.** Its fields go on the panel as rows, what a setting is beside its control,
+from the edge the page's other tabs start at; the generated settings screen draws a tab of one
+setting that way. Never centre it among tabs that start at the edge. This
+departs from the design system's Settings Page pattern, which keeps a card around a single group,
+and the house has no exception for it: a card around the only region of a panel is always wrong.
 
-```scss
-.searcio-form-card {
-	max-width: var(--wpds-dimension-surface-width-xl);
-}
-```
-
-**The exception is what the region is, not where it is.** It covers a group of settings that the
-page's Save button saves, drawn as the settings screen draws its groups. It does not make every
-section beside a `SectionList` a card, and it does not cover a log, a table or controls that take
-effect at once on a screen called Settings: those are one region like any other. A section beside
-a `SectionList` keeps a card only when it is such a group of settings.
+**Never cap a card with a `max-width`.** The pattern caps its whole column at
+`--wpds-dimension-surface-width-xl` *and centres it*; a card capped at its left edge left half the
+screen empty. The shell's `width="form"` is the cap with the centring, for a page that is nothing
+but a column of text, and a grid of cards needs no cap: its columns are as wide as the width allows.
 
 ## Copy to clipboard
 

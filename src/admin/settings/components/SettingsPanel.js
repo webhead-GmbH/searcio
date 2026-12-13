@@ -5,12 +5,11 @@ import {__, sprintf} from '@wordpress/i18n';
 import {addQueryArgs} from '@wordpress/url';
 import apiFetch from '@wordpress/api-fetch';
 import {external} from '@wordpress/icons';
-import {motion} from 'motion/react';
 
 import AdminPage from '../../../components/AdminPage';
 import Modal from '../../../components/Modal';
 import {showToast} from '../../../toast';
-import {renderAnimatedTabTitle, useFadeInUpProps} from '../../../utils/animation';
+import {renderAnimatedTabTitle} from '../../../utils/animation';
 import SettingsContext from '../../../settings/store/context';
 import {useUpgradeAction} from '../upgradeAction';
 import {useStatisticsAction} from '../statisticsAction';
@@ -91,9 +90,6 @@ const SettingsPanel = () => {
 	const [dirtyTabs, setDirtyTabs] = useState({});
 	const [pendingTab, setPendingTab] = useState(null);
 	const saveButtonRef = useRef(null);
-	// A hook, so it can ask for the reduced-motion preference: called once here
-	// rather than inline, since one of the panels renders inside a map.
-	const panelMotion = useFadeInUpProps(0.04);
 	const upgradeAction = useUpgradeAction();
 	const statisticsAction = useStatisticsAction();
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
@@ -368,71 +364,57 @@ const SettingsPanel = () => {
 					</Tabs.List>
 
 					<Tabs.Panel value={SYNC_TAB} className="tab-content">
-						<motion.div {...panelMotion}>
-							<SyncTab/>
-						</motion.div>
+						<SyncTab/>
 					</Tabs.Panel>
 
 					{canManageSettings && (
 						<Tabs.Panel value={INDEXING_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<IndexingTab/>
-							</motion.div>
+							<IndexingTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={SEARCH_CONFIG_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<SearchConfigTab/>
-							</motion.div>
+							<SearchConfigTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={QUIZZES_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<QuizzesTab/>
-							</motion.div>
+							<QuizzesTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={PLACEMENT_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<PlacementTab/>
-							</motion.div>
+							<PlacementTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={CONNECTION_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<ConnectionTab onConnected={handleConnected}/>
-							</motion.div>
+							<ConnectionTab onConnected={handleConnected}/>
 						</Tabs.Panel>
 					)}
 
 					{otherGroups.map((group) => (
 						<Tabs.Panel key={group.name} value={group.name} className="tab-content">
-							<motion.div {...panelMotion}>
-								<Stack direction="column" gap="lg">
-								{saveErrorNotice}
-								<SettingsGroupTab
-									fields={group.fields || []}
-									settings={settings}
-									updateSetting={updateSetting}
-								>
-									{'general' === group.name && (
-										<>
-											<SupportSearcioCard settings={settings} updateSetting={updateSetting}/>
-											<DiagnosticsCard isConnected={isConnected}/>
-											<CacheClearCard/>
-										</>
-									)}
-								</SettingsGroupTab>
-								</Stack>
-							</motion.div>
+							<Stack direction="column" gap="lg">
+							{saveErrorNotice}
+							<SettingsGroupTab
+								fields={group.fields || []}
+								settings={settings}
+								updateSetting={updateSetting}
+							>
+								{'general' === group.name && (
+									<>
+										<SupportSearcioCard settings={settings} updateSetting={updateSetting}/>
+										<DiagnosticsCard isConnected={isConnected}/>
+										<CacheClearCard/>
+									</>
+								)}
+							</SettingsGroupTab>
+							</Stack>
 						</Tabs.Panel>
 					))}
 				</Tabs.Root>

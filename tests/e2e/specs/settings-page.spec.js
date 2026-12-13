@@ -11,6 +11,7 @@
  */
 
 import { test, expect, setConnected, touchingInShell } from '../utils';
+import { expectSoundLayout } from '../layout';
 
 const SETTINGS_URL = '/wp-admin/admin.php?page=searcio';
 
@@ -30,6 +31,32 @@ const TABS = [
 	{ tab: 'connection', ready: ( page ) => page.getByRole( 'button', { name: 'Connect to Searcio' } ) },
 	{ tab: 'general', ready: ( page ) => page.getByRole( 'button', { name: 'Save Settings' } ) },
 ];
+
+/**
+ * The Search Config tab and the Product finder draw nothing until Searcio has
+ * answered, and the test site's keys are not Searcio's: each route is answered
+ * here so that their sections are on the screen to be measured.
+ */
+const answerSearcio = async ( page ) => {
+	const answer = ( part, body ) => page.route(
+		( url ) => decodeURIComponent( url.href ).includes( part ),
+		( route ) => route.fulfill( { status: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( body ) } )
+	);
+
+	await answer( '/searcio/v1/search-config', {
+		searchable_fields: [ { field: 'title', weight: 5 } ],
+		type_boosts: [],
+		facet_fields: [],
+		suggest_fields: [ 'title' ],
+		synonyms: [],
+		languages: [],
+		merchandising: [],
+		redirects: [],
+		features: {},
+	} );
+	await answer( '/searcio/v1/connection/test', { ok: true, status: 200, site_id: 1, documents: { used: 0, limit: 1000 }, usage: {}, plan: { name: 'Free', is_free: true, upgrade_url: '' } } );
+	await answer( '/searcio/v1/quizzes', { items: [], total: 0 } );
+};
 
 test.describe( 'Settings screen', () => {
 	test.beforeAll( () => {
@@ -71,6 +98,26 @@ test.describe( 'Settings screen', () => {
 		expect( measured.insetEnd ).toBe( measured.insetStart );
 		expect( Math.abs( measured.surfaceStart - ( measured.frameStart + measured.insetStart ) ) ).toBeLessThanOrEqual( 1 );
 		expect( Math.abs( measured.surfaceWidth - ( measured.frameWidth - 2 * measured.insetStart ) ) ).toBeLessThanOrEqual( 1 );
+	} );
+
+	/**
+	 * The framework's layout rules (`references/composition.md` of the design
+	 * system skill), on every tab and section: no side of a panel left empty, no
+	 * card around the only region of a panel, two columns that end close
+	 * together, no short value in a field as wide as a line.
+	 */
+	test( 'follows the layout rules on every tab', async ( { page, admin }, testInfo ) => {
+		await answerSearcio( page );
+
+		for ( const width of testInfo.project.use.isMobile ? [ null ] : [ 1280, 1920, 2560 ] ) {
+			if ( null !== width ) {
+				await page.setViewportSize( { width, height: 1000 } );
+			}
+
+			await admin.visitAdminPage( 'admin.php', 'page=searcio' );
+			await expect( page.locator( '.searcio-admin-page__content' ) ).toBeVisible( LOADED );
+			await expectSoundLayout( page, { eachTab: true } );
+		}
 	} );
 
 	/**

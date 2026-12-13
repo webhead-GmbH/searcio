@@ -12,7 +12,8 @@ These are the WordPress Design System's rules, taken from its documentation and 
 pinned in this plugin's `package.json` — not from memory, which is unreliable for packages that
 move this fast.
 
-**Read this before the first line of a new screen, card, table or control.**
+**Read this before the first line of a new screen, card, table or control**, and for a new screen
+`references/composition.md` first: rejected screens were mostly correct components, badly composed.
 
 ## Where the rest of it is
 
@@ -22,6 +23,7 @@ loaded beside it.
 
 | Read this | When |
 | --- | --- |
+| `references/composition.md` | **Before any new screen or page**: menu pages or tabs, the shape of a page, filling the width, cards, columns, fields, where Save goes |
 | `references/component-status.md` | Choosing a component, or a prop that looks right does nothing |
 | `references/tokens.md` | Constructing or checking a `--wpds-*` name; elevation; radius |
 | `references/css-traps.md` | About to restyle anything the packages ship — Button, Card, wp-admin `h1` |
@@ -153,9 +155,13 @@ What follows from the shell drawing every screen:
 
 - **Never give a screen a frame of its own.** No wrapper with a `max-width`, its
   own padding, or a header beside the shell's. The shell is as wide as the window
-  lets it be and inset the same on every side; a screen that wants a narrower
-  measure narrows what it puts *inside*. A frame of its own is how a second page
+  lets it be and inset the same on every side. A frame of its own is how a second page
   ended up 1440px wide beside a settings screen of 2340px, and 20px to its left.
+- **`width="form"` (720px) or `"wide"` (960px)** centres a page of text. A form is rows. **Never
+  cap a card or a column with a `max-width` of your own**: at its left edge it left
+  half a wide screen empty.
+- **The shell animates every tab panel as it opens**, `SectionList` sections too.
+  Do not animate one yourself.
 - **`tabbed`** when the content opens with a tab strip: the strip then sits
   directly under the header, as it does on the settings screen, and the shell
   draws it the way the design system asks for tabs that top a panel — as wide as
@@ -174,7 +180,7 @@ What follows from the shell drawing every screen:
 
 **Adding a page takes four things**: a class that extends `Admin\Page`, its registration, a
 webpack entry, and the file that mounts the screen. `references/screens.md` has the recipe and
-the two tests to copy for the new page.
+the three tests to copy for the new page.
 
 The shell is a **surface** (`xl` radius); the cards inside it are cards (`lg`).
 
@@ -194,16 +200,12 @@ The shell is a **surface** (`xl` radius); the cards inside it are cards (`lg`).
   the button does, so one header never shows two competing primaries. The third
   descriptor onwards collapses into a single `moreVertical` toggle backed by a
   Popover menu. Do not add a third button; add a third descriptor.
-- **The overflow toggle is not a third button.** It is `size="compact"`,
-  `variant="tertiary"`, borderless and 32px square, so it reads as the way in to
-  the rest rather than as another action. Bordered and full height it crowded the
-  header, which is the thing the overflow menu exists to prevent.
+- **The overflow toggle is not a third button**: compact, tertiary, borderless and
+  32px square, so it reads as the way to the rest and does not crowd the header.
 - **Hover lifts; it does not invert.** The outlined button takes a translucent
-  white wash and keeps its white text — filling it solid white made the secondary
-  action louder than the primary beside it. The filled one dims to
-  `--wh-secondary-dark`. Transition everything the hover touches — the package
-  transitions `border-color` alone, so a background swap snaps — and drop the
-  transition under `prefers-reduced-motion`.
+  white wash and keeps its white text (solid white made it louder than the primary);
+  the filled one dims to `--wh-secondary-dark`. Transition everything the hover
+  touches, and nothing under `prefers-reduced-motion`.
 
 ### Before you restyle any of it
 
@@ -214,7 +216,9 @@ cover only the resting state, and it looks right in the source and wrong on the 
 
 ## Layout, cards and rhythm
 
-An admin page is a **content frame** holding cards as siblings on a rhythm. The frame owns the
+`references/composition.md` decides a screen's layout; this is how its parts are spaced.
+
+An admin page is a **content frame** holding regions as siblings on a rhythm. The frame owns the
 page padding, and **a card never supplies the gap that separates it from the next one** — the
 container does, so the gap cannot change depending on which card is above. Two cards touching is
 the signature of a card that was expected to space itself; a tab panel returning a bare fragment
@@ -239,16 +243,16 @@ settings grid have it.
 `references/screens.md` has each with its sample and what it looked like the other way. Read it
 before putting a second element into anything.
 
-**A card separates one section from another. One section needs no card.** A screen, a tab, or a
-section beside a `SectionList` that holds a single region puts it straight on the panel: a lone
-table with no wrapper, a lone form with no card. A box around the only thing there says a second
-section is coming that never does. Reach for cards when there are several regions and the reader
-needs to tell them apart, and count the regions when the tab can change: a History tab whose
-second card shows only once there are repairs is a one-region tab until then.
+**A card separates one region from another. A card around the only region of a panel is always
+wrong**, with no exception. A panel is the page's content, a tab, or a section beside a
+`SectionList`; a region is a form, a table, a list, a chart or a group of settings. One region goes
+straight on the panel, under a heading when the page title does not name it.
 
-**The one exception, by what the region is, not where: a group of settings the page's Save button
-saves keeps its card when alone**, as the Settings Page pattern asks; the rest is in
-`references/patterns.md`.
+- **Settings are no exception**, unlike the design system's Settings Page pattern: with that
+  exception, agents wrapped the only form of every tab in a card.
+- **Count the regions of the panel**: a tab whose second card shows only once there is history is a
+  one-region tab until then.
+- **`tests/e2e/layout.js` fails it** (`references/composition.md`, section 9).
 
 **Let the Card be a Card.** `Card.Root` already draws its border, radius and surface;
 `Card.Header` and `Card.Content` already pad themselves, and there is no separator line under a
@@ -298,6 +302,10 @@ stack the sections down the page, fold them into collapsible cards, or build a v
 of your own. The rules are under Tabs in `references/patterns.md`.
 
 ## Verify by measuring, not by looking
+
+**Run the layout rules first**: copy `follows the layout rules on every tab` from
+`tests/e2e/specs/settings-page.spec.js` for each page. `tests/e2e/layout.js` measures every tab and
+section at three widths and on a phone.
 
 A token that resolves to nothing, a card with a margin of its own, a heading level out of step, a
 tab strip that pushes the page sideways, two screens that start in different places, two children
