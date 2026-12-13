@@ -13,6 +13,7 @@ import {tabDocsUrl} from '../../docs';
 import IndexingSkeleton from './IndexingSkeleton';
 import {useAnnounce} from '../../../../utils/announce';
 import {useUnsavedChanges} from '../../unsavedChanges';
+import {useShellSave} from '../../shellSave';
 import {forget, readOnce} from '../../remote';
 
 const pluginData = window.searcioData || {};
@@ -560,6 +561,17 @@ const IndexingTab = () => {
 
 	useUnsavedChanges('indexing', hasUnsavedChanges);
 
+	// The page shell draws this tab's Save, in the bar at the end of the screen.
+	// Disabled only while there is nothing to save, which needs no explanation,
+	// and none is given: a tooltip reaches neither a screen reader nor a touch
+	// screen.
+	useShellSave('indexing', !isLoading && !loadError && catalog ? {
+		label: isSaving ? __('Saving…', 'searcio') : __('Save indexing configuration', 'searcio'),
+		disabled: isSaving || !hasUnsavedChanges,
+		isBusy: isSaving,
+		ref: saveButtonRef,
+	} : null, () => onSave());
+
 	useEffect(() => {
 		let isCurrentAttempt = true;
 
@@ -673,20 +685,12 @@ const IndexingTab = () => {
 	}
 
 	const enabledCount = Object.values(config).filter((block) => block?.enabled).length;
-	// Disabled only while there is nothing to save, which needs no explanation,
-	// and none is given: a tooltip reaches neither a screen reader nor a touch
-	// screen.
-	const indexingSaveDisabled = isSaving || !hasUnsavedChanges;
-
 	// "Try again" goes away with the notice it is in, so the focus moves to the
 	// Save button first rather than falling back to the page.
 	const retrySave = () => {
 		saveButtonRef.current?.focus();
 		onSave();
 	};
-	const indexingSaveLabel = isSaving
-		? __('Saving…', 'searcio')
-		: __('Save indexing configuration', 'searcio');
 
 	return (
 		<Stack direction="column" gap="lg" className="searcio-indexing">
@@ -740,18 +744,7 @@ const IndexingTab = () => {
 				))}
 			</Stack>
 
-			<Stack direction="row" gap="md" align="center" wrap="wrap" className="whsc-save-bar">
-				<Button
-					__next40pxDefaultSize
-					accessibleWhenDisabled
-					variant="primary"
-					isBusy={isSaving}
-					ref={saveButtonRef}
-					disabled={indexingSaveDisabled}
-					onClick={onSave}
-				>
-					{indexingSaveLabel}
-				</Button>
+			<Stack direction="row" gap="md" align="center" wrap="wrap">
 				<Text className="whsc-save-summary">
 					{sprintf(
 						/* translators: %d: number of enabled content types. */

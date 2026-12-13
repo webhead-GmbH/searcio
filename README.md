@@ -50,7 +50,7 @@
   plugin's built-in card layout.
 - **Configurable indexing** - choose which post types and WooCommerce products to index, and map custom fields,
   taxonomies, and built-in properties to searchable data.
-- **Guided setup** - a tour of the Connection tab and of the first sync, a link to the documentation on every tab, and posts, and products with WooCommerce, switched on for you when the site connects.
+- **Guided setup** - a tour of the Connection tab and of the first sync, a Help panel with the first steps, what to check when the search finds nothing and the free setup on a paid plan, a link to the documentation on every tab, and posts, and products with WooCommerce, switched on for you when the site connects.
 - **Search relevance control** - tune searchable fields and weights, per-type ranking boosts, facet and suggestion
   fields, and synonyms - all from Searcio's own configuration, editable from the plugin's admin screen in sections you
   open one at a time.

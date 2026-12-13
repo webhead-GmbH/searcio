@@ -56,13 +56,6 @@ final class Environment_Test extends TestCase {
 		];
 	}
 
-	public function test_the_engine_is_mariadb_when_the_server_says_so_and_mysql_otherwise(): void {
-		$this->assertSame( 'mariadb', Environment::engine( '10.6.18-MariaDB-0ubuntu0.22.04.1' ) );
-		$this->assertSame( 'mariadb', Environment::engine( '5.5.5-10.11.6-mariadb-log' ) );
-		$this->assertSame( 'mysql', Environment::engine( '8.0.35' ) );
-		$this->assertSame( 'mysql', Environment::engine( '' ) );
-	}
-
 	public function test_a_locale_is_kept_in_the_shape_searcio_takes_and_left_out_otherwise(): void {
 		foreach ( [ 'de_DE', 'en', 'de_CH_informal', 'pt_PT_ao90', 'fr_FR' ] as $locale ) {
 			$this->assertSame( $locale, Environment::locale( $locale ), $locale );

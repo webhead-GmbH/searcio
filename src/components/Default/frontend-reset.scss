@@ -216,7 +216,7 @@ $families: (
 // a section of a page can be any colour: on a dark one it could not be read.
 // `:where()` gives the rule no weight, so a class of the plugin's own takes the
 // background away for a surface that sets its colours for where it is, with
-// the `color.bg` of `ThemeProvider`.
+// the `color.background` of `ThemeProvider`.
 :where(#{$attr}) {
 	background-color: var(--wpds-color-background-surface-neutral-strong);
 }
@@ -272,14 +272,14 @@ $families: (
 // What the package writes when it runs cannot be told from its stylesheet by
 // a class. The copy WordPress 7.1 ships writes most of it with Emotion, on a
 // class that begins with `css-`, and some of it with CSS modules already. The
-// copy the Gutenberg plugin ships, `@wordpress/components` 43, has no Emotion:
-// it writes all of it with CSS modules, on classes shaped as those of
-// `@wordpress/ui` are, beside the `components-` ones. This rule once knew the
-// package's controls by `css-`, and under that copy it took the layout off an
-// option of ToggleGroupControl, showed the native slider of a RangeControl
-// over its track and left its number field 19px tall. A control the list
-// does not name is drawn as the package draws it; one that the package moves
-// out of its stylesheet has to leave the list.
+// copy WordPress 7.2 ships, `@wordpress/components` 43 as the Gutenberg plugin
+// did before it, has no Emotion: it writes all of it with CSS modules, on
+// classes shaped as those of `@wordpress/ui` are, beside the `components-`
+// ones. This rule once knew the package's controls by `css-`, and under that
+// copy it took the layout off an option of ToggleGroupControl, showed the
+// native slider of a RangeControl over its track and left its number field
+// 19px tall. A control the list does not name is drawn as the package draws
+// it; one that the package moves out of its stylesheet has to leave the list.
 //
 // The rule weighs two ids and no more. Every other rule of this file is above
 // it, and a rule a plugin writes for an element with no class is below it:
@@ -881,6 +881,18 @@ $static: ".components-checkbox-control__label, .components-modal__header-heading
 
 #{$root}#{$attr} .components-checkbox-control__input[type='checkbox']::before {
 	content: none;
+}
+
+// The tick of a checked box, and the dash of a mixed one, in the colour the
+// package gives them: white on the brand, grey while the box is disabled. The
+// package's stylesheet sets only `color` and leaves the rest to the icon, and
+// the icon is the site's: WordPress 7.1 writes `fill="currentColor"` on it, the
+// Gutenberg plugin draws a stroke and writes `fill: none` inline, and WordPress
+// 6.8 writes no fill at all, so its tick was the browser's black on the black
+// box. Aimed at the `<svg>` and never at its paths: the inline `fill: none`
+// outranks a rule on the `<svg>`, and a rule on a path would fill the stroke.
+#{$scope} svg:is(.components-checkbox-control__checked, .components-checkbox-control__indeterminate) {
+	fill: currentColor;
 }
 
 #{$root}#{$attr} .components-checkbox-control__input[type='checkbox']:hover:not(:disabled) {

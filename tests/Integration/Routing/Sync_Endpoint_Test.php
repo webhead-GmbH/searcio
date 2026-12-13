@@ -211,6 +211,31 @@ final class Sync_Endpoint_Test extends Integration_Test_Case {
 	}
 
 	/**
+	 * What is typed is looked for as it is written: a `%` or a `_` is that
+	 * sign, not a wildcard that matches every run.
+	 */
+	public function test_the_history_search_takes_a_percent_sign_as_it_is_typed(): void {
+		$this->login_operator();
+
+		$state = $this->service( 'sync_state' );
+		$full  = $state->create( Sync_Trigger::Manual, null, false, 0, [] );
+		$other = $state->create( Sync_Trigger::Manual, null, false, 0, [] );
+
+		$GLOBALS['wpdb']->update( $GLOBALS['wpdb']->prefix . 'searcio_sync_runs', [ 'status' => 'failed', 'last_error' => 'Disk 100% full.' ], [ 'id' => $full ] );
+		$GLOBALS['wpdb']->update( $GLOBALS['wpdb']->prefix . 'searcio_sync_runs', [ 'status' => 'failed', 'last_error' => 'Could not reach Searcio.' ], [ 'id' => $other ] );
+
+		$ids = function ( string $search ): array {
+			$request = new WP_REST_Request( 'GET', '/searcio/v1/sync/history' );
+			$request->set_query_params( [ 'search' => $search ] );
+
+			return array_map( 'intval', array_column( $this->server->dispatch( $request )->get_data()['items'], 'id' ) );
+		};
+
+		$this->assertSame( [ $full ], $ids( '100%' ) );
+		$this->assertSame( [], $ids( '%' . 'reach_' ) );
+	}
+
+	/**
 	 * The words the table shows in its own columns found nothing: "Completed"
 	 * over rows that all said so, "manual" over rows started by hand.
 	 */

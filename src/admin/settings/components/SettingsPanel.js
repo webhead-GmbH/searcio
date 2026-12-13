@@ -1,17 +1,15 @@
 import {useCallback, useContext, useEffect, useMemo, useRef, useState} from '@wordpress/element';
-import {Button} from '@wordpress/components';
+import {ShellSaveContext} from '../shellSave';
 import {Notice, Skeleton, Stack, Tabs, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
 import {addQueryArgs} from '@wordpress/url';
 import apiFetch from '@wordpress/api-fetch';
-import {external, help} from '@wordpress/icons';
-import {motion} from 'motion/react';
+import {external} from '@wordpress/icons';
 
 import AdminPage from '../../../components/AdminPage';
 import Modal from '../../../components/Modal';
-import Tour from '../../../components/Tour';
 import {showToast} from '../../../toast';
-import {renderAnimatedTabTitle, useFadeInUpProps} from '../../../utils/animation';
+import {renderAnimatedTabTitle} from '../../../utils/animation';
 import SettingsContext from '../../../settings/store/context';
 import {useUpgradeAction} from '../upgradeAction';
 import {useStatisticsAction} from '../statisticsAction';
@@ -92,30 +90,14 @@ const SettingsPanel = () => {
 	const [dirtyTabs, setDirtyTabs] = useState({});
 	const [pendingTab, setPendingTab] = useState(null);
 	const saveButtonRef = useRef(null);
-	// The guided tours: asked for again from the header, which of them this
-	// person has been shown, and whether the site was connected a moment ago, which
-	// is when the tour of the Sync tab is owed.
-	const [tourAsk, setTourAsk] = useState(0);
-	const [seenTours, setSeenTours] = useState(pluginData?.tours?.seen || []);
-	const [justConnected, setJustConnected] = useState(false);
-	// A hook, so it can ask for the reduced-motion preference: called once here
-	// rather than inline, since one of the panels renders inside a map.
-	const panelMotion = useFadeInUpProps(0.04);
 	const upgradeAction = useUpgradeAction();
 	const statisticsAction = useStatisticsAction();
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
+	// The guided tour of the tab in front, which the shell draws: the framework
+	// starts it once for each person on a site that began with tours, and the
+	// link under Help starts it again.
 	const tourName = tourFor(activeTab, isConnected);
-	const tourSteps = useMemo(() => (tourName ? tours()[tourName] : []), [tourName]);
-	// The tour of how to connect is owed to a person who has not seen it, on a
-	// site that is not connected; the tour of the Sync tab is owed once, right
-	// after the site was connected. Each is shown again whenever it is asked for.
-	const tourAuto = ('connect' === tourName && !seenTours.includes('connect')) || ('sync' === tourName && justConnected);
-	const tourAction = tourName ? {
-		key: 'tour',
-		label: __('Guided tour', 'searcio'),
-		icon: help,
-		onClick: () => setTourAsk((count) => count + 1),
-	} : null;
+	const tour = useMemo(() => (tourName ? {name: tourName, steps: tours()[tourName]} : null), [tourName]);
 	// Every tab links to its own page in its intro; this one is the front page, for
 	// a person who wants more than the tab in front of them.
 	const docsAction = {
@@ -126,10 +108,9 @@ const SettingsPanel = () => {
 	};
 	// The shell draws the first two outlined and solid, the statistics beside the
 	// upgrade, which stays the stronger of the two, and puts the rest behind the
-	// three dots. The documentation comes before the tour, which needs no place in
-	// view: it sits in the menu where the statistics and the upgrade take the two
-	// places, and on a site that is not connected, where neither exists, both fit.
-	const headerActions = [statisticsAction, upgradeAction, docsAction, tourAction].filter(Boolean);
+	// three dots: the documentation sits in the menu where the statistics and the
+	// upgrade take the two places, and in view on a site that is not connected.
+	const headerActions = [statisticsAction, upgradeAction, docsAction].filter(Boolean);
 
 	// All settings tabs require manage-settings; a view/run-sync-only user
 	// (e.g. a shop manager granted only "run sync") only sees the Sync tab.
@@ -238,16 +219,25 @@ const SettingsPanel = () => {
 			// Said on the Sync tab.
 		}
 
-		setJustConnected(true);
 		setActiveTab(SYNC_TAB);
 	}, []);
 
-	const handleTourFinished = useCallback((name) => {
-		setSeenTours((seen) => (seen.includes(name) ? seen : [...seen, name]));
+	// Each tab with a Save of its own says what it is, for the shell to draw.
+	const [tabSaves, setTabSaves] = useState({});
+	const reportSave = useCallback((key, save) => {
+		setTabSaves((current) => {
+			if (save) {
+				return {...current, [key]: save};
+			}
 
-		if ('sync' === name) {
-			setJustConnected(false);
-		}
+			if (!(key in current)) {
+				return current;
+			}
+
+			const {[key]: gone, ...rest} = current;
+
+			return rest;
+		});
 	}, []);
 
 	// Each tab with a Save button of its own says whether it holds unsaved edits.
@@ -300,6 +290,11 @@ const SettingsPanel = () => {
 		? __('Saving...', 'searcio')
 		: __('Save Settings', 'searcio');
 	const hasSaveButton = !isLoading && !loadError && isKnownTab && !SELF_MANAGED_TABS.includes(activeTab);
+	// The shell draws one Save, for the tab in front: the screen's own for a tab
+	// of settings, and the tab's for one that saves what it collects itself.
+	const shellSave = hasSaveButton
+		? {label: saveButtonLabel, onClick: handleSave, disabled: isSaveDisabled, isBusy: isSaving, ref: saveButtonRef}
+		: (!isLoading && !loadError && isKnownTab ? tabSaves[activeTab] || null : null);
 
 	// A save that failed keeps every edit and says why at the top of the form,
 	// with a way to try again. The reason is the REST API's own.
@@ -326,6 +321,7 @@ const SettingsPanel = () => {
 		// the surface and the page padding, so this component owns only what is
 		// particular to settings: the tabs and the save action.
 		<UnsavedChangesContext.Provider value={reportUnsaved}>
+		<ShellSaveContext.Provider value={reportSave}>
 		<AdminPage
 			className="settings"
 			title={__('Searcio', 'searcio')}
@@ -335,6 +331,8 @@ const SettingsPanel = () => {
 			// The tab strip sits directly under the header. A load that failed has
 			// no strip, and its error notice wants the padding back.
 			tabbed={!loadError}
+			tour={!isLoading && !loadError && isKnownTab ? tour : null}
+			save={shellSave}
 		>
 			{isLoading ? (
 				// The strip cannot be complete before the schema names its
@@ -383,6 +381,7 @@ const SettingsPanel = () => {
 								key={tab.name}
 								value={tab.name}
 								className={`settings-tabs__tab tab-${tab.name}`}
+								data-tour={`tab-${tab.name}`}
 							>
 								{tab.title}
 							</Tabs.Tab>
@@ -390,101 +389,60 @@ const SettingsPanel = () => {
 					</Tabs.List>
 
 					<Tabs.Panel value={SYNC_TAB} className="tab-content">
-						<motion.div {...panelMotion}>
-							<SyncTab/>
-						</motion.div>
+						<SyncTab/>
 					</Tabs.Panel>
 
 					{canManageSettings && (
 						<Tabs.Panel value={INDEXING_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<IndexingTab/>
-							</motion.div>
+							<IndexingTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={SEARCH_CONFIG_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<SearchConfigTab/>
-							</motion.div>
+							<SearchConfigTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={QUIZZES_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<QuizzesTab/>
-							</motion.div>
+							<QuizzesTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={PLACEMENT_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<PlacementTab/>
-							</motion.div>
+							<PlacementTab/>
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={CONNECTION_TAB} className="tab-content">
-							<motion.div {...panelMotion}>
-								<ConnectionTab onConnected={handleConnected}/>
-							</motion.div>
+							<ConnectionTab onConnected={handleConnected}/>
 						</Tabs.Panel>
 					)}
 
 					{otherGroups.map((group) => (
 						<Tabs.Panel key={group.name} value={group.name} className="tab-content">
-							<motion.div {...panelMotion}>
-								<Stack direction="column" gap="lg">
-								{saveErrorNotice}
-								<SettingsGroupTab
-									fields={group.fields || []}
-									settings={settings}
-									updateSetting={updateSetting}
-								>
-									{'general' === group.name && (
-										<>
-											<SupportSearcioCard settings={settings} updateSetting={updateSetting}/>
-											<DiagnosticsCard isConnected={isConnected}/>
-											<CacheClearCard/>
-										</>
-									)}
-								</SettingsGroupTab>
-								</Stack>
-							</motion.div>
+							<Stack direction="column" gap="lg">
+							{saveErrorNotice}
+							<SettingsGroupTab
+								fields={group.fields || []}
+								settings={settings}
+								updateSetting={updateSetting}
+							>
+								{'general' === group.name && (
+									<>
+										<SupportSearcioCard settings={settings} updateSetting={updateSetting}/>
+										<DiagnosticsCard isConnected={isConnected}/>
+										<CacheClearCard/>
+									</>
+								)}
+							</SettingsGroupTab>
+							</Stack>
 						</Tabs.Panel>
 					))}
 				</Tabs.Root>
-			)}
-			{/* The note of the tour is drawn at the end of the document, outside the surface, which clips what leaves it. */}
-			{tourName && !isLoading && !loadError && isKnownTab && (
-				<Tour
-					key={tourName}
-					name={tourName}
-					steps={tourSteps}
-					auto={tourAuto}
-					ask={tourAsk}
-					onFinish={handleTourFinished}
-				/>
-			)}
-			{hasSaveButton && (
-				// Its own row, so the column does not stretch the button.
-				<Stack direction="row" gap="sm">
-					<Button
-						ref={saveButtonRef}
-						__next40pxDefaultSize
-						accessibleWhenDisabled
-						variant="primary"
-						isBusy={isSaving}
-						disabled={isSaveDisabled}
-						onClick={handleSave}
-					>
-						{saveButtonLabel}
-					</Button>
-				</Stack>
 			)}
 			{/* Switching away drops the edits of the tab for good, so it is asked
 			    in a dialog that only its own buttons close. */}
@@ -512,6 +470,7 @@ const SettingsPanel = () => {
 				<Text>{__('The changes on this tab since it was last saved are lost.', 'searcio')}</Text>
 			</Modal>
 		</AdminPage>
+		</ShellSaveContext.Provider>
 		</UnsavedChangesContext.Provider>
 	);
 };

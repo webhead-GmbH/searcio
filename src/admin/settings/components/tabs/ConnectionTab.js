@@ -303,6 +303,7 @@ const ConnectionTab = ({onConnected}) => {
 			<TabIntro
 				title={__('Searcio connection', 'searcio')}
 				docs={tabDocsUrl('connection', isConnected)}
+				tour="connect-intro"
 				description={__(
 					'Connect this site to Searcio to start syncing content and enable search.',
 					'searcio'

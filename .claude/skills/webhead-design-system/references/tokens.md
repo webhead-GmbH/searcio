@@ -34,8 +34,9 @@ is `strong | weak`; state is `active | disabled`.
   code when the name is right, and when it is wrong it is what stops the build from telling you,
   while pinning a value that no longer follows the theme.
 
-`@wordpress/theme` ships a Stylelint rule for each of those three: `plugin-wpds/no-unknown-ds-tokens`,
-`plugin-wpds/no-setting-wpds-custom-properties` and `plugin-wpds/no-token-fallback-values`.
+`@wordpress/theme-build-tools` ships a Stylelint rule for each of those three: `plugin-wpds/no-unknown-ds-tokens`,
+`plugin-wpds/no-setting-wpds-custom-properties` and `plugin-wpds/no-token-fallback-values`. This
+plugin does not run Stylelint; the build's check above is what runs.
 
 The stylesheets this plugin was generated with set a short list of `--wpds-*` properties, each on
 purpose. The focus ring on the black page header (`src/components/admin-page.scss`). In
@@ -50,7 +51,8 @@ the design system, and that is a question for the person you are working for, no
 Beyond colour: `--wpds-dimension-padding-{xs…3xl}` and `--wpds-dimension-gap-{xs…3xl}`;
 `--wpds-dimension-size-{5xs…lg}` (4px to 40px) for the size of a control, an icon or a
 placeholder; `--wpds-dimension-surface-width-{xs…2xl}` (240px to 960px) for the maximum width of
-a layout surface, which is the token for a screen that wants a narrower measure inside the shell;
+a layout surface, which the shell applies, centred, for `AdminPage width="form"` (`xl`) and
+`"wide"` (`2xl`): never as a `max-width` of your own, which leaves the rest of the row empty;
 `--wpds-border-width-{xs,sm,md,lg,focus}`; and `--wpds-cursor-control` for the cursor of a
 control that is not a link.
 
