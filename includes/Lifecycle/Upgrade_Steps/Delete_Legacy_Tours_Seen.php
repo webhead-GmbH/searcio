@@ -23,7 +23,7 @@ use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Database_M
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @since 1.5.2
+ * @since 1.6.0
  */
 final class Delete_Legacy_Tours_Seen implements Upgrade_Step {
 	/** The user option the plugin's own tours were noted in. */
@@ -37,7 +37,7 @@ final class Delete_Legacy_Tours_Seen implements Upgrade_Step {
 	 * introduced ahead of the plugin header would never run.
 	 */
 	public function version(): string {
-		return '1.5.2';
+		return '1.6.0';
 	}
 
 	public function run(): void {

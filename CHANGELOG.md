@@ -4,19 +4,25 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
-## [Unreleased]
+## [1.6.0] - 2026-12-13
+
+Compatible with WordPress 7.2 and PHP 8.6.
 
 ### Added
 
-- **Help at the top of the settings screen.** WordPress's Help panel now says how Searcio is set up (the four tabs, in order), what to check when the search finds nothing (the last sync, changes that do not arrive, content that is switched off, the language of each page), and offers **help with the setup**: on every paid plan, the Searcio team installs and sets up Searcio on the site free of charge. Beside it are the documentation, the contact page and the plans, in German for a user whose language is German.
+- **Help at the top of the settings screen.** WordPress's Help panel says how Searcio is set up (the four tabs, in order), what to check when the search finds nothing (the last sync, changes that do not arrive, content that is switched off, the language of each page) and offers **help with the setup**: on every paid plan, the Searcio team installs and sets up Searcio on the site free of charge. Beside it are the documentation, the contact page and the plans, in German for a user whose language is German.
 
 ### Changed
 
-- **The guided tours are the framework's.** They point at the same parts of the Connection and Sync tabs, and the tour of connecting ends with the setup a paid plan includes. A tour starts by itself once for each person on a site that starts using Searcio now; on a site that ran Searcio before, an update starts none, and **Show me around this tab** in the Help panel starts the tour of the tab in front, as `&tour=1` on the address does. The Sync tab has its tour once the site is connected. **Guided tour** in the header's menu is gone. A note still links to its page of the documentation, stands aside while a dialog it points at is open, and stays inside a phone's screen. On a phone, where WordPress hides the side of the Help panel, **Show me around this tab** is at the end of each tab of the panel. What the plugin kept about the tours a person had seen is removed with the update.
-- The framework is updated to 1.17.0: each tab of the settings screen slides in as it is opened (not under reduced motion), and a busy primary button shows moving stripes, which black on black used to hide. Motion, which animates the settings screen, moves to 15. The two parts of Motion the settings screen loads the first time it needs them are asked for with their version, so after an update a browser fetches them again instead of answering with the copy it kept.
-- The settings screen's **Save** is in one bar at the end of the screen, which stays in view at the bottom of the window while a tab is longer than the window, on the General, Indexing, Search Config and Placement tabs. It was under the content of each tab before.
-- A focused button in a menu or a dialog of the settings screen is ringed in the colour of focus on WordPress 6.8 and 7.0 too, where it had a black ring round its black.
-- The plugin reads the database through the framework's query builder: the list of what a site has in the index, the pages of posts a sync reads, and the search of the sync history. What they find is the same. A read the database refuses, a table that is missing for instance, is now an error the screen and the error log show, where it used to read as an empty sync history or queue. Technical diagnostics take the database server's name and version from the framework.
+- **Guided tours.** They point at the same parts of the Connection and Sync tabs, and the tour of connecting ends with the setup a paid plan includes. A tour starts by itself once for each person on a site that starts using Searcio now. On a site that used Searcio before, an update starts none: **Show me around this tab** in the Help panel starts the tour of the tab in front (on a phone at the end of each tab of the panel), as `&tour=1` on the address does. The Sync tab has its tour once the site is connected. **Guided tour** in the header's menu is gone. A note still links to its page of the documentation, stands aside while a dialog is open and stays inside a phone's screen. The record of the tours a person had seen is removed with the update.
+- The settings screen's **Save** is in one bar at the end of the screen, which stays in view at the bottom of the window while a tab is longer than it, on the General, Indexing, Search Config and Placement tabs.
+- Settings tabs slide in as they are opened, unless reduced motion is asked for, and a busy primary button shows moving stripes.
+- A read of the plugin's data that the database refuses, a missing table for instance, is reported as an error on the screen and in the error log, where it used to read as an empty sync history or queue.
+- The plugin framework is updated to 1.17.0, with Motion 15, which animates the settings screen. The parts Motion loads when first needed are asked for with their version, so after an update a browser fetches them again.
+
+### Fixed
+
+- A focused button in a menu or a dialog of the settings screen is ringed in the colour of focus on WordPress 6.8 and 7.0, where it had a black ring round its black.
 
 ## [1.5.2] - 2026-12-08
 
@@ -366,6 +372,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Language restriction for indexing and search with WPML and Polylang.
 - WP-CLI commands for running and monitoring syncs.
 
+[1.6.0]: https://github.com/webhead-GmbH/searcio/compare/1.5.2...1.6.0
 [1.5.2]: https://github.com/webhead-GmbH/searcio/compare/1.5.1...1.5.2
 [1.5.1]: https://github.com/webhead-GmbH/searcio/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/webhead-GmbH/searcio/compare/1.4.2...1.5.0

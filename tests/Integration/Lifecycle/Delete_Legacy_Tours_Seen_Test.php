@@ -87,7 +87,7 @@ final class Delete_Legacy_Tours_Seen_Test extends Integration_Test_Case {
 	 * step above the version it upgrades to, and runs one at or below it once.
 	 */
 	public function test_it_is_pinned_to_the_release_that_introduces_it(): void {
-		$this->assertSame( '1.5.2', $this->step()->version() );
+		$this->assertSame( '1.6.0', $this->step()->version() );
 	}
 
 	private function step(): Delete_Legacy_Tours_Seen {
