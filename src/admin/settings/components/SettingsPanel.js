@@ -1,5 +1,5 @@
 import {useCallback, useContext, useEffect, useMemo, useRef, useState} from '@wordpress/element';
-import {Button} from '@wordpress/components';
+import {ShellSaveContext} from '../shellSave';
 import {Notice, Skeleton, Stack, Tabs, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
 import {addQueryArgs} from '@wordpress/url';
@@ -222,6 +222,24 @@ const SettingsPanel = () => {
 		setActiveTab(SYNC_TAB);
 	}, []);
 
+	// Each tab with a Save of its own says what it is, for the shell to draw.
+	const [tabSaves, setTabSaves] = useState({});
+	const reportSave = useCallback((key, save) => {
+		setTabSaves((current) => {
+			if (save) {
+				return {...current, [key]: save};
+			}
+
+			if (!(key in current)) {
+				return current;
+			}
+
+			const {[key]: gone, ...rest} = current;
+
+			return rest;
+		});
+	}, []);
+
 	// Each tab with a Save button of its own says whether it holds unsaved edits.
 	const reportUnsaved = useCallback((key, dirty) => {
 		setDirtyTabs((current) => (Boolean(current[key]) === dirty ? current : {...current, [key]: dirty}));
@@ -272,6 +290,11 @@ const SettingsPanel = () => {
 		? __('Saving...', 'searcio')
 		: __('Save Settings', 'searcio');
 	const hasSaveButton = !isLoading && !loadError && isKnownTab && !SELF_MANAGED_TABS.includes(activeTab);
+	// The shell draws one Save, for the tab in front: the screen's own for a tab
+	// of settings, and the tab's for one that saves what it collects itself.
+	const shellSave = hasSaveButton
+		? {label: saveButtonLabel, onClick: handleSave, disabled: isSaveDisabled, isBusy: isSaving, ref: saveButtonRef}
+		: (!isLoading && !loadError && isKnownTab ? tabSaves[activeTab] || null : null);
 
 	// A save that failed keeps every edit and says why at the top of the form,
 	// with a way to try again. The reason is the REST API's own.
@@ -298,6 +321,7 @@ const SettingsPanel = () => {
 		// the surface and the page padding, so this component owns only what is
 		// particular to settings: the tabs and the save action.
 		<UnsavedChangesContext.Provider value={reportUnsaved}>
+		<ShellSaveContext.Provider value={reportSave}>
 		<AdminPage
 			className="settings"
 			title={__('Searcio', 'searcio')}
@@ -308,6 +332,7 @@ const SettingsPanel = () => {
 			// no strip, and its error notice wants the padding back.
 			tabbed={!loadError}
 			tour={!isLoading && !loadError && isKnownTab ? tour : null}
+			save={shellSave}
 		>
 			{isLoading ? (
 				// The strip cannot be complete before the schema names its
@@ -419,22 +444,6 @@ const SettingsPanel = () => {
 					))}
 				</Tabs.Root>
 			)}
-			{hasSaveButton && (
-				// Its own row, so the column does not stretch the button.
-				<Stack direction="row" gap="sm">
-					<Button
-						ref={saveButtonRef}
-						__next40pxDefaultSize
-						accessibleWhenDisabled
-						variant="primary"
-						isBusy={isSaving}
-						disabled={isSaveDisabled}
-						onClick={handleSave}
-					>
-						{saveButtonLabel}
-					</Button>
-				</Stack>
-			)}
 			{/* Switching away drops the edits of the tab for good, so it is asked
 			    in a dialog that only its own buttons close. */}
 			<Modal
@@ -461,6 +470,7 @@ const SettingsPanel = () => {
 				<Text>{__('The changes on this tab since it was last saved are lost.', 'searcio')}</Text>
 			</Modal>
 		</AdminPage>
+		</ShellSaveContext.Provider>
 		</UnsavedChangesContext.Provider>
 	);
 };

@@ -29,6 +29,7 @@ import SectionList from '../../../../components/SectionList';
 import { showToast } from '../../../../toast';
 import { useAnnounce } from '../../../../utils/announce';
 import { useUnsavedChanges } from '../../unsavedChanges';
+import { useShellSave } from '../../shellSave';
 import TabIntro from '../TabIntro';
 import {tabDocsUrl} from '../../docs';
 import PlainSection from '../PlainSection';
@@ -170,6 +171,14 @@ const PlacementTab = () => {
 	const saveButtonRef = useRef( null );
 
 	useUnsavedChanges( 'placement', hasUnsavedChanges );
+
+	// The page shell draws this tab's Save, in the bar at the end of the screen.
+	useShellSave( 'placement', ! isLoading && ! loadError && placement ? {
+		label: isSaving ? __( 'Saving…', 'searcio' ) : __( 'Save placement', 'searcio' ),
+		disabled: isSaving || ! hasUnsavedChanges,
+		isBusy: isSaving,
+		ref: saveButtonRef,
+	} : null, () => onSave() );
 
 	const set = ( key, value ) => setPlacement( ( current ) => ( { ...current, [ key ]: value } ) );
 	const setSearch = ( key, value ) => setPlacement( ( current ) => ( { ...current, search: { ...current.search, [ key ]: value } } ) );
@@ -965,19 +974,6 @@ const PlacementTab = () => {
 				} }
 			/>
 
-			<Stack direction="row" gap="md" align="center" wrap="wrap" className="whsc-save-bar">
-				<Button
-					__next40pxDefaultSize
-					accessibleWhenDisabled
-					variant="primary"
-					isBusy={ isSaving }
-					ref={ saveButtonRef }
-					disabled={ saveDisabled }
-					onClick={ onSave }
-				>
-					{ saveLabel }
-				</Button>
-			</Stack>
 		</Stack>
 	);
 };
