@@ -15,9 +15,10 @@ import { __ } from '@wordpress/i18n';
  * @param {string} props.title
  * @param {string} [props.description]
  * @param {string} [props.docs] The address of the documentation page about this tab.
+ * @param {string} [props.tour] The `data-tour` a step of the tab's guided tour names it by.
  */
-const TabIntro = ( { title, description, docs } ) => (
-	<Stack direction="column" gap="xs" className="whsc-tab-intro">
+const TabIntro = ( { title, description, docs, tour } ) => (
+	<Stack direction="column" gap="xs" className="whsc-tab-intro" data-tour={ tour }>
 		<Text render={ <h2 /> } variant="heading-lg" className="whsc-tab-intro__title">
 			{ title }
 		</Text>

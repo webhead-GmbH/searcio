@@ -1,0 +1,31 @@
+// Webhead scaffold managed file. scaffold:update may refresh this file.
+//
+// `Tour`: a note beside the part of a screen it is about, and the line drawn
+// around that part. The note's type comes from `Text` and its rhythm from
+// `Stack`; this sizes it, pads it, and greys the count.
+
+.searcio-tour__body {
+	box-sizing: border-box;
+	// As wide as a few sentences read well at, and never wider than the window.
+	width: min(360px, calc(100vw - 2 * var(--wpds-dimension-padding-lg)));
+	padding: var(--wpds-dimension-padding-lg);
+	color: var(--wpds-color-foreground-content-neutral);
+}
+
+.searcio-tour__foot {
+	margin-block-start: var(--wpds-dimension-gap-xs);
+}
+
+// How far along, at the other end of the row from the way on.
+.searcio-tour__count {
+	margin-inline-end: auto;
+	color: var(--wpds-color-foreground-content-neutral-weak);
+}
+
+// The part a step is about, ringed in the colour of focus: it is where the
+// reader is asked to look. Kept clear of the admin bar when it is scrolled to.
+.searcio-tour-target {
+	outline: 2px solid var(--wpds-color-stroke-focus);
+	outline-offset: 4px;
+	scroll-margin-block: 96px;
+}

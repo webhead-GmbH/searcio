@@ -104,7 +104,9 @@ final class Placement_Shortcode_Test extends Integration_Test_Case {
 	/**
 	 * WordPress prints a shortcode through `wp_kses()` with the list the
 	 * shortcode allows. Both print an empty `div` with valueless and encoded
-	 * `data-*` attributes, and the filter takes nothing from it.
+	 * `data-*` attributes, and the filter takes nothing from it. Compared tag
+	 * by tag, each with its attributes: WordPress 7.2's kses writes them in
+	 * alphabetical order.
 	 */
 	public function test_wordpress_prints_the_markup_the_shortcodes_draw(): void {
 		$this->config()->save( [ 'search' => [ 'mode' => 'box', 'placeholder' => 'Søk & finn "alt"', 'voice' => true ] ] );
@@ -114,7 +116,8 @@ final class Placement_Shortcode_Test extends Integration_Test_Case {
 			$drawn = $manager->render( $tag, $attributes );
 
 			$this->assertStringContainsString( 'data-webhead-frontend-root', $drawn );
-			$this->assertSame( $drawn, do_shortcode( '[' . $shortcode . ']' ), $tag );
+			$this->assertNotSame( [], self::tags( $drawn ), $tag );
+			$this->assertSame( self::tags( $drawn ), self::tags( do_shortcode( '[' . $shortcode . ']' ) ), $tag );
 		}
 	}
 
@@ -141,6 +144,31 @@ final class Placement_Shortcode_Test extends Integration_Test_Case {
 		$this->assertStringContainsString( 'data-filter-field="brand"', $html );
 		$this->assertStringContainsString( 'data-filter-value="Fjellmark"', $html );
 		$this->assertStringContainsString( 'data-show-banner="0"', $html );
+	}
+
+	/**
+	 * Every tag of a piece of markup, opening and closing, in order, each with
+	 * its attributes sorted by name: a valueless one as `true`, the others
+	 * decoded.
+	 *
+	 * @return array<int, array{0: string, 1: array<string, string|true>}>
+	 */
+	private static function tags( string $html ): array {
+		$tags      = [];
+		$processor = new \WP_HTML_Tag_Processor( $html );
+
+		while ( $processor->next_tag( [ 'tag_closers' => 'visit' ] ) ) {
+			$attributes = [];
+
+			foreach ( $processor->get_attribute_names_with_prefix( '' ) ?? [] as $name ) {
+				$attributes[ $name ] = $processor->get_attribute( $name );
+			}
+
+			ksort( $attributes );
+			$tags[] = [ ( $processor->is_tag_closer() ? '/' : '' ) . $processor->get_tag(), $attributes ];
+		}
+
+		return $tags;
 	}
 
 	private function config(): Placement_Config {

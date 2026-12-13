@@ -25,7 +25,9 @@ What happens next depends on the email address:
 - **It has no Searcio account yet.** One is created, the site is connected at once and its keys are stored for you. The tab shows *Connected* with your document count and this month's usage.
 - **It already has a Searcio account.** Nothing is created or changed. Searcio emails a confirmation link to that address; its owner clicks it and chooses which account the site belongs to. Then come back to the tab and paste the keys the dashboard shows under **Advanced: manual key entry**.
 
-A tour walks a site that is not connected yet through the tab: the email the site connects with, **Not this email?**, the terms, the button and the section for keys you already have. It starts by itself once, and **Guided tour** in the header shows it again.
+A tour walks a site that is not connected yet through the tab: the email the site connects with, **Not this email?**, the terms, the button, the section for keys you already have, and the setup a paid plan includes. It starts by itself once on a new site, and **Show me around this tab** in WordPress's **Help** panel at the top of the screen shows it again.
+
+Would you rather not set it up yourself? On every paid plan, the Searcio team installs and sets up the plugin on your site free of charge: **Help with the setup** in the Help panel links to the contact page.
 
 When the site is connected, and has not saved an Indexing configuration yet, Searcio switches on your posts, and your products if WooCommerce is active, and opens the **Sync** tab. Nothing is sent before you click **Start sync**.
 
@@ -49,7 +51,7 @@ Sending a field here makes its data available to Searcio. To let visitors actual
 
 ## 4. Run the first sync
 
-The tab opens by itself right after connecting. It says which content will be sent and how many items there are of each type (*Content that will be sent: Posts (120), Products (340)*), with a link to the Indexing tab, and a short tour points at **Start sync** and at the Placement tab, which comes next.
+The tab opens by itself right after connecting. It says which content will be sent and how many items there are of each type (*Content that will be sent: Posts (120), Products (340)*), with a link to the Indexing tab, and a short tour points at **Start sync** and at the Placement tab, which comes next. It starts by itself on a new site, and **Show me around this tab** under **Help** shows it again.
 
 Go to **Searcio → Sync** and click **Start sync**. This sends your currently-enabled content to Searcio. The sync runs in the background in resumable batches; you can pause, resume, or cancel it, and watch live progress on the same screen.
 

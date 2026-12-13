@@ -18,6 +18,8 @@ declare( strict_types=1 );
 
 namespace Webhead\WP\SearchCloud\Diagnostics;
 
+use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Database\Database_Manager;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -27,11 +29,15 @@ final class Environment {
 	/** The most Searcio accepts for a memory limit, in megabytes. */
 	private const MEMORY_LIMIT = 1048576;
 
+	public function __construct( private Database_Manager $database ) {}
+
 	/**
 	 * @return array<string,string|bool|int>
 	 */
 	public function collect(): array {
-		global $wpdb;
+		// The engine (`mysql` or `mariadb`) and the version alone, as the
+		// framework reads them from the server: no statement is sent.
+		$server = $this->database->server();
 
 		$environment = [
 			'plugin_version' => self::version( defined( 'Webhead\WP\SearchCloud\VERSION' ) ? (string) \Webhead\WP\SearchCloud\VERSION : '' ),
@@ -40,8 +46,8 @@ final class Environment {
 			// which are not part of the shape Searcio takes.
 			'php_version'    => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION,
 			'wc_version'     => defined( 'WC_VERSION' ) ? self::version( (string) WC_VERSION ) : '',
-			'db_engine'      => self::engine( (string) $wpdb->db_server_info() ),
-			'db_version'     => self::version( (string) $wpdb->db_version() ),
+			'db_engine'      => $server->engine(),
+			'db_version'     => self::version( $server->version() ),
 			'locale'         => self::locale( (string) get_locale() ),
 			'is_multisite'   => is_multisite(),
 		];
@@ -63,13 +69,6 @@ final class Environment {
 		$version = trim( $version );
 
 		return 1 === preg_match( '/^[0-9A-Za-z.\-+_]{1,32}$/', $version ) ? $version : '';
-	}
-
-	/**
-	 * `mariadb` when the server says so, `mysql` for everything else.
-	 */
-	public static function engine( string $server_info ): string {
-		return str_contains( strtolower( $server_info ), 'mariadb' ) ? 'mariadb' : 'mysql';
 	}
 
 	/**

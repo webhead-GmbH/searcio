@@ -14,6 +14,7 @@ import { addQueryArgs } from '@wordpress/url';
 
 import SettingsContext from '../../../../settings/store/context';
 import { useUnsavedChanges } from '../../unsavedChanges';
+import { useShellSave } from '../../shellSave';
 import {
 	changedSince,
 	enabledTypeLabels,
@@ -1042,6 +1043,16 @@ const SearchConfigTab = () => {
 
 	useUnsavedChanges( 'search-config', hasUnsavedChanges );
 
+	// The page shell draws this tab's Save, in the bar at the end of the screen.
+	// Disabled only while there is nothing to save; a field that is not right
+	// yet does not disable it.
+	useShellSave( 'search-config', ! isLoading && ! loadError && config ? {
+		label: isSaving ? __( 'Saving…', 'searcio' ) : __( 'Save search configuration', 'searcio' ),
+		disabled: isSaving || ! hasUnsavedChanges,
+		isBusy: isSaving,
+		ref: saveButtonRef,
+	} : null, () => onSave() );
+
 	const set = ( key, value ) => {
 		setSaveError( null );
 		setConfig( ( current ) => ( { ...current, [ key ]: value } ) );
@@ -1228,14 +1239,6 @@ const SearchConfigTab = () => {
 			</Notice.Root>
 		);
 	}
-
-	// Disabled only while there is nothing to save, which needs no explanation,
-	// and none is given: a tooltip reaches neither a screen reader nor a touch
-	// screen. A field that is not right yet does not disable it.
-	const saveDisabled = isSaving || ! hasUnsavedChanges;
-	const saveLabel = isSaving
-		? __( 'Saving…', 'searcio' )
-		: __( 'Save search configuration', 'searcio' );
 
 	// A section to each thing the search can be told, listed down the side as the
 	// Placement tab lists its own: every one of them one click away, none of them
@@ -1744,20 +1747,6 @@ const SearchConfigTab = () => {
 				label={ __( 'Search configuration', 'searcio' ) }
 				sections={ sections }
 			/>
-
-			<Stack direction="row" gap="md" align="center" wrap="wrap" className="whsc-save-bar">
-				<Button
-					__next40pxDefaultSize
-					accessibleWhenDisabled
-					variant="primary"
-					isBusy={ isSaving }
-					ref={ saveButtonRef }
-					disabled={ saveDisabled }
-					onClick={ onSave }
-				>
-					{ saveLabel }
-				</Button>
-			</Stack>
 
 			{ /* What the field inputs above offer as they are typed in. */ }
 			<datalist id="whsc-field-suggestions">

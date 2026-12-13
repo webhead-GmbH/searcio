@@ -1,297 +1,337 @@
+# Webhead scaffold managed file. scaffold:update may refresh this file.
+#
 # Setup required once per repository: add a COMPOSER_AUTH secret with
 # credentials that can read the private webhead/wp-plugin-framework repository.
 # Without it, `composer install` fails on the very first run.
 name: Run Tests
 
 on:
-  # Work is merged into the major version's branch (1.x), and that branch
-  # into master for a release: both get the tests.
+  # Pull requests to the default branch, and to a major version's branch (1.x)
+  # where work is merged before it goes to the default branch.
   pull_request:
-    branches: [ master, '*.x' ]
+    branches: [ main, master, '*.x' ]
+  # The deploy workflow runs the tests before a release ships.
   workflow_call:
 
 jobs:
-  unit-tests:
-    name: Execute Unit Tests (PHP ${{ matrix.php }}, WP ${{ matrix.wp }})
+  php-tests:
+    name: PHPUnit (PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }})
     runs-on: ubuntu-latest
-    # The repository is named searcio, and wp-env mounts a plugin under the
-    # name of the folder it is checked out in. The plugin's scripts, tests and
-    # seeds name it by its slug, searcio, so it is checked out
-    # into a folder of that name and every step runs there.
+
+    # wp-env mounts a plugin under the name of the folder it is checked out in,
+    # and the plugin's scripts and tests name it by its slug: checked out under
+    # the repository's name, which may differ, every command in the container
+    # fails with "chdir to cwd". So it is checked out into a folder named after
+    # the slug, and every step runs there.
     defaults:
       run:
         working-directory: searcio
 
     strategy:
       matrix:
-        php: [ "8.4", "8.3" ]
+        php: [ "8.3", "8.4" ]
+        # The newest WordPress, and the oldest the plugin says it supports
+        # (Requires at least).
         wp: [ "latest", "6.8" ]
+        # PHP the oldest WordPress does not support, on the newest alone, a
+        # leg each: WordPress 6.9 is the first to support PHP 8.5, and 7.2
+        # the first to support 8.6.
+        include: [ { php: "8.5", wp: "latest" }, { php: "8.6", wp: "latest" } ]
       fail-fast: false
 
+    env:
+      # The PHP and the WordPress of wp-env's containers: without them the
+      # integration suites run on wp-env's default PHP whatever the matrix says.
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+      WP_ENV_CORE: ${{ matrix.wp != 'latest' && format( 'https://wordpress.org/wordpress-{0}.zip', matrix.wp ) || '' }}
+
     steps:
-      -   name: Checkout repository
-          uses: actions/checkout@v7
-          with:
-            path: searcio
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          path: searcio
 
-      # package.json asks for Node 22: the webpack configuration loads the
-      # design system's token plugin, an ES module, with require().
-      -   name: Setup Node.js
-          uses: actions/setup-node@v7
-          with:
-            node-version: '22'
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
 
-      -   name: Setup PHP ${{ matrix.php }}
-          uses: shivammathur/setup-php@v2
-          with:
-            php-version: '${{ matrix.php }}'
-            extensions: mbstring, intl
-            coverage: none
+      - name: Setup PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ matrix.php }}'
+          extensions: mbstring, intl
+          coverage: none
 
       # Scoped to this step: a job-level secret is visible to every step,
       # including third-party actions.
-      -   name: Install Composer dependencies
-          env:
-            COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-          run: composer install --no-progress --prefer-dist
+      - name: Install Composer dependencies
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+        run: composer install --no-progress --prefer-dist
 
-      -   name: Install NPM dependencies
-          run: npm ci
+      - name: Install NPM dependencies
+        run: npm ci
 
-      # The integration suite (which is the only thing that exercises Elementor
-      # and WooCommerce) runs on WP "latest" only - wp-phpunit targets current
-      # WordPress. So the "latest" leg installs current Elementor + WooCommerce,
-      # while the "6.8" leg, the oldest WordPress the plugin supports, installs
-      # the plugin alone: it runs unit tests only, and current WooCommerce
-      # (needs WP 6.9+) would abort `wp-env start` there. If integration is
-      # ever extended to the 6.8 leg, pin a WooCommerce release that still
-      # supports it.
-      #
-      # The unversioned downloads on purpose: wp-env names a plugin's folder
-      # after its zip, and `elementor.latest-stable.zip` lands in
-      # `elementor.latest-stable/`, which nothing looks for. The updater is off
-      # so that a WordPress one minor release behind does not put the site into
-      # maintenance mode while the suite runs.
-      #
-      # The memory limit is raised for the same kind of reason: the
-      # `wordpress:cli` image, which wp-env runs WP-CLI in, went from WP-CLI
-      # 2.12.0 to 3.0.1 on 3 December 2026, and since then `wp-env start` dies
-      # with "Allowed memory size of 134217728 bytes exhausted" once Elementor
-      # and WooCommerce are loaded (on 1.x as it stood as well). PHP's limit in
-      # that image is 128 MB; WordPress raises it to WP_MEMORY_LIMIT as it loads.
-      -   name: Generate .wp-env.json for WP ${{ matrix.wp }}
-          run: |
-            if [ "${{ matrix.wp }}" = "latest" ]; then
-              PLUGINS='"https://downloads.wordpress.org/plugin/elementor.zip", "https://downloads.wordpress.org/plugin/woocommerce.zip", "."'
-            else
-              PLUGINS='"."'
+      - name: Run unit suite
+        run: composer test:unit
+
+      # An override file, which wp-env reads after .wp-env.json: its `plugins`
+      # replace the list and its `config` adds to it. On the oldest WordPress
+      # wp-env starts the plugin with only the plugins its header requires: an
+      # optional companion's newest release may need a newer WordPress and
+      # refuse to activate, which would stop wp-env before the plugin is looked
+      # at. The memory limit, on both legs: the WP-CLI image wp-env runs gives
+      # PHP 128 MB since WP-CLI 3.0.1 (December 2026), which a site with
+      # WooCommerce and Elementor active runs out of while it starts, and
+      # WordPress raises it to WP_MEMORY_LIMIT as it loads.
+      - name: Configure wp-env for WordPress ${{ matrix.wp }}
+        run: |
+          if [ "${{ matrix.wp }}" = 'latest' ]; then
+            echo '{ "config": { "WP_MEMORY_LIMIT": "256M" } }' > .wp-env.override.json
+          else
+            echo '{ "plugins": [ "." ], "config": { "WP_MEMORY_LIMIT": "256M" } }' > .wp-env.override.json
+          fi
+
+      # wp-env pulls several images and starts two database servers, so a first
+      # attempt failing is normal noise rather than a real failure.
+      - name: Start wp-env
+        run: |
+          set -euo pipefail
+          started=false
+          for i in {1..3}; do
+            echo "wp-env start attempt #$i"
+            if npx wp-env start; then
+              started=true
+              break
             fi
-            cat > .wp-env.json <<EOF
-            {
-              "core": "https://wordpress.org/wordpress-${{ matrix.wp }}.zip",
-              "plugins": [
-                ${PLUGINS}
-              ],
-              "config": {
-                "AUTOMATIC_UPDATER_DISABLED": true,
-                "WP_MEMORY_LIMIT": "256M"
-              },
-              "env": {
-                "tests": {
-                  "phpVersion": "${{ matrix.php }}"
-                }
-              }
-            }
-            EOF
+            echo "wp-env start failed; stopping containers and retrying."
+            npx wp-env stop || true
+            sleep 10
+          done
 
-      -   name: Start wp-env
-          run: |
-            set -euo pipefail
-            started=false
-            for i in {1..3}; do
-              echo "🟢 wp-env start attempt #$i"
-              if npm run wp-env -- start; then
-                started=true
-                break
-              fi
-              echo "❌ wp-env start failed, stopping containers and retrying..."
-              npm run wp-env -- stop || true
-              sleep 10
-            done
-
-            if [ "${started}" != "true" ]; then
-              echo "::error::wp-env did not start after 3 attempts."
-              exit 1
-            fi
-
-      -   name: Wait for tests-cli and database to be ready
-          run: |
-            set -uo pipefail
-            for i in $(seq 1 30); do
-              if npm run wp-env -- run tests-cli wp db check; then
-                echo "tests-cli and MySQL are ready."
-                exit 0
-              fi
-              echo "Waiting for tests-cli and MySQL… ($i/30)"
-              sleep 5
-            done
-            echo "::error::tests-cli or MySQL did not become ready."
-            npm run wp-env -- run tests-cli wp db check || true
+          if [ "${started}" != "true" ]; then
+            echo "::error::wp-env did not start after 3 attempts."
             exit 1
+          fi
 
-      -   name: Run PHPUnit unit suite
-          run: npm run test:unit
+      # `wp-env start` returns before MySQL finishes accepting connections, so
+      # the integration suite can otherwise fail on a cold database.
+      - name: Wait for the tests database
+        run: |
+          set -uo pipefail
+          for i in $(seq 1 30); do
+            if npx wp-env run tests-cli wp db check; then
+              echo "tests-cli and MySQL are ready."
+              exit 0
+            fi
+            echo "Waiting for tests-cli and MySQL... ($i/30)"
+            sleep 5
+          done
+          echo "::error::tests-cli or MySQL did not become ready."
+          exit 1
 
-      # The wp-phpunit test framework targets current WordPress, so the
-      # integration suite runs on WP "latest" across both PHP versions. The unit
-      # suite above still covers the full PHP x WP (incl. 6.8) compatibility matrix.
-      -   name: Run PHPUnit integration suite (wp-env)
-          if: matrix.wp == 'latest'
-          run: npm run test:integration
+      # wp-env activates its plugins at the end of one chain of setup
+      # commands, and a command that fails before it leaves them inactive
+      # without stopping `wp-env start`: since the WP-CLI image moved to WP-CLI
+      # 3.0.1 (December 2026) plugins were found inactive on the tests site.
+      # So they are activated here, the plugins this one requires first.
+      - name: Activate the plugin on the tests site
+        run: npx wp-env run tests-cli wp plugin activate searcio
 
-      -   name: Run PHPUnit integration suite, multisite (wp-env)
-          if: matrix.wp == 'latest'
-          run: npm run test:integration:multisite
+      # On the oldest WordPress, the plugin is loaded with WordPress and must
+      # be active: a function or a class newer than that release stops it here.
+      - name: Load the plugin on WordPress ${{ matrix.wp }}
+        run: |
+          npx wp-env run tests-cli wp plugin is-active searcio
+          npx wp-env run tests-cli wp eval 'echo get_bloginfo( "version" ), PHP_EOL;'
 
-      -   name: Stop wp-env
-          if: always()
-          run: npm run wp-env -- stop
+      # wp-phpunit, the test library the integration suites run on, follows the
+      # newest WordPress: on an older release they fail on the library, not on
+      # the plugin.
+      - name: Run integration suite
+        if: matrix.wp == 'latest'
+        run: npm run test:integration
 
-  # One job per browser engine, side by side: Chrome (a desktop and a phone),
-  # Firefox (a desktop) and WebKit, the engine of Safari (a desktop and an
-  # iPhone). The Chrome job keeps the name it has always had, which the
-  # branch's required checks name.
-  e2e-tests:
-    name: ${{ matrix.name }}
+      - name: Run integration suite (multisite)
+        if: matrix.wp == 'latest'
+        run: npm run test:integration:multisite
+
+      - name: Stop wp-env
+        if: always()
+        run: npx wp-env stop
+
+  # The browser engines the projects of playwright.config.js use, each with
+  # its projects: the end-to-end suite runs one job per engine, installing
+  # that engine alone. A project added to the config is run, in its engine's
+  # job, with no change here.
+  e2e-engines:
+    name: Playwright engines
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: searcio
+
+    outputs:
+      legs: ${{ steps.legs.outputs.legs }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          path: searcio
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # The config is read as Playwright reads it, and it requires
+      # @playwright/test and @wordpress/scripts.
+      - name: Install NPM dependencies
+        run: npm ci --ignore-scripts
+
+      - name: List the engines of the Playwright projects
+        id: legs
+        run: |
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const config = require( require( 'path' ).resolve( 'playwright.config.js' ) );
+          const names = { chromium: 'Chromium', firefox: 'Firefox', webkit: 'WebKit' };
+          const projects = Array.isArray( config.projects ) && config.projects.length > 0 ? config.projects : [ { name: '' } ];
+          const legs = new Map();
+
+          for ( const project of projects ) {
+            const use = { ...( config.use || {} ), ...( project.use || {} ) };
+            const engine = names[ use.browserName ] ? use.browserName : ( names[ use.defaultBrowserType ] ? use.defaultBrowserType : 'chromium' );
+            const leg = legs.get( engine ) || { engine, label: 'chromium' === engine ? '' : ` (${ names[ engine ] })`, install: new Set(), projects: [] };
+
+            // A branded channel (chrome, msedge) is installed as itself.
+            leg.install.add( use.channel && ! use.channel.startsWith( 'chromium' ) ? use.channel : engine );
+            leg.projects.push( String( project.name || '' ) );
+            legs.set( engine, leg );
+          }
+
+          let out = [ ...legs.values() ];
+
+          // A project without a name cannot be picked with --project: every
+          // project then runs in one job, with every engine installed.
+          if ( out.some( ( leg ) => leg.projects.includes( '' ) ) ) {
+            out = [ { engine: 'all', label: '', install: new Set( out.flatMap( ( leg ) => [ ...leg.install ] ) ), projects: [] } ];
+          }
+
+          const legsJson = JSON.stringify( out.map( ( leg ) => ( { engine: leg.engine, label: leg.label, install: [ ...leg.install ].join( ' ' ), projects: leg.projects } ) ) );
+
+          process.stdout.write( `legs=${ legsJson }\n` );
+          NODE
+
+  # Named "Playwright E2E" for Chromium as before, and "Playwright E2E
+  # (Firefox)" and "(WebKit)" beside it: a branch protection names the checks
+  # it requires, and an update of the framework must not rename them.
+  e2e-tests:
+    name: Playwright E2E${{ matrix.label }}
+    needs: e2e-engines
+    runs-on: ubuntu-latest
+
     strategy:
       matrix:
-        include:
-          - name: Playwright E2E (WP latest)
-            browser: chromium
-            projects: --project=desktop-chrome --project=mobile-chrome
-          - name: Playwright E2E (WP latest, Firefox)
-            browser: firefox
-            projects: --project=desktop-firefox
-          - name: Playwright E2E (WP latest, WebKit)
-            browser: webkit
-            projects: --project=desktop-webkit --project=mobile-safari
+        include: ${{ fromJSON( needs.e2e-engines.outputs.legs ) }}
       fail-fast: false
-    # The repository is named searcio, and wp-env mounts a plugin under the
-    # name of the folder it is checked out in. The plugin's scripts, tests and
-    # seeds name it by its slug, searcio, so it is checked out
-    # into a folder of that name and every step runs there.
+
     defaults:
       run:
         working-directory: searcio
 
     steps:
-      -   name: Checkout repository
-          uses: actions/checkout@v7
-          with:
-            path: searcio
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          path: searcio
 
-      -   name: Setup Node.js
-          uses: actions/setup-node@v7
-          with:
-            node-version: '22'
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
 
-      -   name: Setup PHP
-          uses: shivammathur/setup-php@v2
-          with:
-            php-version: '8.3'
-            extensions: mbstring, intl
-            coverage: none
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl
+          coverage: none
 
       # Scoped to this step: a job-level secret is visible to every step,
       # including third-party actions.
-      -   name: Install Composer dependencies
-          env:
-            COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-          run: composer install --no-progress --prefer-dist
+      - name: Install Composer dependencies
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+        run: composer install --no-progress --prefer-dist
 
-      -   name: Install NPM dependencies
-          run: npm ci
+      - name: Install NPM dependencies
+        run: npm ci
 
-      # E2E drives the real built front-end bundle in a browser, so it must be
-      # built before wp-env serves the plugin.
-      -   name: Build assets
-          run: npm run build
+      # E2E drives the real built bundle in a browser, so assets must exist
+      # before wp-env serves the plugin. Skipped for plugins with no build step.
+      - name: Build assets
+        if: hashFiles( 'searcio/webpack.config.js' ) != ''
+        run: npm run build
 
-      # Runs on WP latest with Elementor + WooCommerce so both embed points are
-      # exercised (current Elementor needs WP 6.8+, WooCommerce needs WP 6.9+).
-      # The memory limit is raised as in the unit job above.
-      -   name: Generate .wp-env.json (WP latest + Elementor + WooCommerce)
-          run: |
-            cat > .wp-env.json <<'EOF'
-            {
-              "core": "https://wordpress.org/wordpress-latest.zip",
-              "plugins": [
-                "https://downloads.wordpress.org/plugin/elementor.zip",
-                "https://downloads.wordpress.org/plugin/woocommerce.zip",
-                "."
-              ],
-              "config": {
-                "AUTOMATIC_UPDATER_DISABLED": true,
-                "WP_MEMORY_LIMIT": "256M"
-              },
-              "env": {
-                "tests": {
-                  "phpVersion": "8.3"
-                }
-              }
-            }
-            EOF
+      # The memory limit, as in the PHPUnit job.
+      - name: Configure wp-env
+        run: |
+          echo '{ "config": { "WP_MEMORY_LIMIT": "256M" } }' > .wp-env.override.json
 
-      -   name: Start wp-env
-          run: |
-            set -euo pipefail
-            started=false
-            for i in {1..3}; do
-              echo "🟢 wp-env start attempt #$i"
-              if npm run wp-env -- start; then
-                started=true
-                break
-              fi
-              echo "❌ wp-env start failed, stopping containers and retrying..."
-              npm run wp-env -- stop || true
-              sleep 10
-            done
-            if [ "${started}" != "true" ]; then
-              echo "::error::wp-env did not start after 3 attempts."
-              exit 1
+      - name: Start wp-env
+        run: |
+          set -euo pipefail
+          started=false
+          for i in {1..3}; do
+            echo "wp-env start attempt #$i"
+            if npx wp-env start; then
+              started=true
+              break
             fi
+            echo "wp-env start failed; stopping containers and retrying."
+            npx wp-env stop || true
+            sleep 10
+          done
 
-      # wp-env is meant to activate the plugins it mounts, and since the
-      # `wordpress:cli` image moved to WP-CLI 3.0.1 (3 December 2026) it leaves
-      # this one inactive on the tests site while Elementor and WooCommerce are
-      # active: every route of the plugin answers 404 and the seed scripts die
-      # on a class that is not loaded. Activating by hand does nothing when it
-      # is already active.
-      -   name: Activate the plugin
-          run: npm run wp-env -- run tests-cli wp plugin activate searcio
+          if [ "${started}" != "true" ]; then
+            echo "::error::wp-env did not start after 3 attempts."
+            exit 1
+          fi
 
-      -   name: Install Playwright browser (${{ matrix.browser }})
-          run: npx playwright install ${{ matrix.browser }} --with-deps
+      # As in the PHPUnit job: wp-env may leave its plugins inactive.
+      - name: Activate the plugin on the tests site
+        run: npx wp-env run tests-cli wp plugin activate searcio
 
-      # The browser this job needs is installed above with its system
-      # libraries; `wp-scripts` would otherwise download every browser again.
-      -   name: Run Playwright E2E suite (${{ matrix.browser }})
-          env:
-            PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-          run: npm run test:e2e -- ${{ matrix.projects }}
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps ${{ matrix.install }}
 
-      # `wp-scripts test-playwright` writes the screenshots, traces and error
-      # contexts of a failed spec to `artifacts/` under GITHUB_WORKSPACE, the
-      # folder the checkout sits in, not under the checkout itself.
-      -   name: Upload Playwright artifacts
-          if: ${{ failure() }}
-          uses: actions/upload-artifact@v7
-          with:
-            name: playwright-artifacts-${{ matrix.browser }}
-            path: artifacts/
-            retention-days: 7
+      # The project names come through the environment and jq, so no name is
+      # ever read as a command.
+      - name: Run E2E suite
+        env:
+          PROJECTS: ${{ toJSON( matrix.projects ) }}
+        run: |
+          set -euo pipefail
+          args=()
+          while IFS= read -r project; do
+            if [ -n "$project" ]; then
+              args+=( "--project=$project" )
+            fi
+          done < <( jq -r '.[]' <<< "$PROJECTS" )
+          npm run test:e2e -- "${args[@]}"
 
-      -   name: Stop wp-env
-          if: always()
-          run: npm run wp-env -- stop
+      # actions/upload-artifact does not read the working directory.
+      - name: Upload Playwright artifacts
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-artifacts-${{ matrix.engine }}
+          path: searcio/artifacts/
+          retention-days: 7
+
+      - name: Stop wp-env
+        if: always()
+        run: npx wp-env stop

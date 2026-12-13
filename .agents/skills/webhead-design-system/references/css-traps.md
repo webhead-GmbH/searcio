@@ -172,8 +172,13 @@ rules. Each of them is where it is for a reason that cannot be seen by reading i
   A custom property set on the root of a screen never arrives: the provider's element is below
   it. Set it on `.panel-container`, which is inside the provider, and on `body` for what is drawn
   outside the screen.
-- **WordPress sets `--wp-admin-theme-color` on `body.admin-color-*`**, and its own buttons and
-  links read it. Do not set it on `body`. It is set on the shell and on overlays.
+- **WordPress writes `--wp-admin-theme-color` on `:root`, and some schemes again on
+  `body.admin-color-*`** (6.8 none of them, 7.1 all but Fresh, 7.2 all), and its own buttons and
+  links read it. A root provider writes the brand's black on `<html>`, over `:root`, so on
+  WordPress 6.8, whatever the scheme, and on 7.1 with the Fresh scheme, `body` read the black.
+  The shell (`AdminPage.js`) writes every shade `body` has onto `body` when its module loads,
+  before any screen is drawn. Do not set the house colours on `body`. They are set on the shell
+  and on overlays.
 - **An overlay is not inside the shell.** The overlays of `@wordpress/ui` are drawn in
   `[data-wp-compat-overlay-slot]`, a popover of `@wordpress/components` is `.components-popover`
   and is not always a dialog, and its menus are `[data-dialog]`. A list that names only
@@ -181,14 +186,18 @@ rules. Each of them is where it is for a reason that cannot be seen by reading i
 - **For a black brand the provider's darkest fill is `#2d2d2d`,** whatever black it is given, and
   that is also the fill of a neutral button. So the fill tokens of both tones are set to
   `--wh-primary`, with what is written on them.
-- **`@wordpress/components` draws four of its rings in the accent,** which is the brand: the
+- **`@wordpress/components` draws five of its rings in the accent,** which is the brand: the
   border of an input in focus (its backdrop), the ring of a switch (its track), a modal that
-  scrolls and the halo of a slider (round its thumb). The first takes the focus colour as its
-  own accent; the next two are the package's rules with the colour changed. A slider is a field
-  nobody sees, over a track, and what the package marks its focus with is the accent at 0.4
-  round a thumb the accent fills: grey on black. The halo is taken off, and the ring every other
-  control has is drawn round the thumb, the element beside the field, while the field is
-  `:focus-visible`. The frontend reset has the same two rules.
+  scrolls, the halo of a slider (round its thumb) and, before WordPress 7.1, the focus of every
+  button. The first takes the focus colour as its own accent; the next two are the package's
+  rules with the colour changed. A slider is a field nobody sees, over a track, and what the
+  package marks its focus with is the accent at 0.4 round a thumb the accent fills: grey on
+  black. The halo is taken off, and the ring every other control has is drawn round the thumb,
+  the element beside the field, while the field is `:focus-visible`. The frontend reset has the
+  same two rules. A button's focus is stated whole, as 7.1 states it and as the frontend reset
+  does: `box-shadow: none` and an outline in the colour of focus, off its edge. The root's id is
+  in the rule's list of surfaces because the package's rules for a primary button that is
+  disabled but can be focused, and for a destructive one, weigh seven classes.
 - **Read it back.** `getComputedStyle( control ).backgroundColor` on a checked box, a switch and
   a button, and the ring with the control in focus from the keyboard. A ring is not in a
   screenshot of a page at rest.
@@ -196,7 +205,7 @@ rules. Each of them is where it is for a reason that cannot be seen by reading i
   the frontend had lost it, because no admin screen that was measured held one. Before a screen
   uses a control of this package for the first time, walk to it with the keyboard and read its
   ring, and what is drawn `::before` and `::after` its parts. If it is not the green, say what
-  you saw and let the person decide: a fifth rule is not written in passing.
+  you saw and let the person decide: a sixth rule is not written in passing.
 
 ## The components stylesheet is WordPress's own
 
@@ -204,7 +213,7 @@ rules. Each of them is where it is for a reason that cannot be seen by reading i
 handle of the WordPress the site runs, so they are as old as that WordPress, whatever
 `package.json` pins. Two releases do not draw a button the same way:
 
-| | WordPress 7.1 | WordPress 7.0 and before |
+| | WordPress 7.1 and later | WordPress 7.0 and before |
 | --- | --- | --- |
 | a button's border | `1px solid transparent` | `0` |
 | the ring of a secondary button | `border-color` | an inset `box-shadow` |
@@ -217,17 +226,18 @@ ring at all on 7.0. So:
 - **State the whole of what you restyle.** `border-style` and `border-width` beside
   `border-color`; `box-shadow: none` beside an `outline` for focus. The shell does this for every
   header button.
-- **On a release before 7.1 a button in the content draws its focus in the accent, which is the
-  brand's black.** It can be seen, on white, and it is not green. Nothing in the generated
-  stylesheet changes that: doing it for every variant is a copy of the newer stylesheet. It is a
-  known difference, kept until the plugin's minimum WordPress is 7.1; do not patch it per
-  component.
-- **WordPress 6.8, the oldest a new plugin supports, has two more of these.** A checked
-  `CheckboxControl` in a frontend form is a black square without its tick (checked and unchecked
-  still differ), and the brand colour reaches WordPress's own accent on `body`. Together with the
-  focus ring above they are documented in the admin components guide ("On WordPress 6.8") and
-  kept on purpose: none of them happens on 7.1. Do not restyle WordPress's components for them; a
-  plugin that cannot live with them raises its `Requires at least` to 7.1.
+- **On a release before 7.1 a button draws its focus as a shadow in the accent, which is the
+  brand's black.** One rule states the whole of a button's focus for every variant at once, as
+  7.1 draws it (above, with the rings in the accent). On 7.1 and 7.2 it says what the package
+  says already: every control of the skill pages reads the same with it and without it. Before
+  7.1 a secondary button's border is a shadow too, so in focus it shows the ring without its
+  border, as it did before.
+- **WordPress 6.8, the oldest a new plugin supports, had two more of these.** The tick of a
+  checked `CheckboxControl` on a frontend surface was black on the black box: 6.8's icon writes no
+  `fill`, and the package's stylesheet, which the frontend reset loads, sets only `color`. The
+  reset sets `fill: currentColor` on the `<svg>`, never on its paths. And the brand's black
+  reached WordPress's own accent on `body`, on 7.1 too with the Fresh scheme; the shell keeps
+  WordPress's scheme there (above).
 - **Run the end-to-end suite on the oldest WordPress the plugin supports.** The generated
   `settings-page.spec.js` measures the header ring on whatever the test site runs, which is how
   this was found.

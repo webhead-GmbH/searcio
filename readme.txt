@@ -2,9 +2,9 @@
 Contributors: webheadgmbh, mohammad425
 Tags: search, woocommerce search, product search, ajax search, ai search
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.5.2
+Stable tag: 1.6.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -207,6 +207,14 @@ Legal notice: https://searcio.com/impressum
 
 == Changelog ==
 
+= 1.6.0 =
+- Compatible with WordPress 7.2 and PHP 8.6.
+- New Help panel on the settings screen (the Help tab at the top): how to set Searcio up, what to check when a search finds nothing, and help with the setup, which every paid plan includes free of charge.
+- The guided tour of the Connection tab ends with how to get help with the setup. On a site that already used Searcio no tour starts by itself after the update: choose "Show me around this tab" under Help to see one.
+- The Save button of the settings screen is in a bar that stays in view, so a long tab can be saved without scrolling to its end.
+- Settings tabs open with a short animation, unless your system asks for reduced motion, and a focused button is easier to see on WordPress 6.8 and 7.0.
+- A problem reading the plugin's own data, such as a missing table, is shown as an error instead of an empty list.
+
 = 1.5.2 =
 - Leaving a settings tab with changes not yet saved asks first, and the browser warns before the settings page is left with them.
 - A setting saved by a button is a checkbox instead of a switch.
@@ -232,18 +240,5 @@ Legal notice: https://searcio.com/impressum
 - AI assistant: the comparison counts the products it shows, leaves out rows that read as nothing (the list of variations, a rating of 0, a row nobody has a value in) and shows two fields that say the same as one row.
 - A product row given a product ID that does not exist shows nothing, and the editor says why, where it showed the products like the page it was on.
 - Search Config: a synonym group listed twice is pointed out.
-
-= 1.4.1 =
-- Security: password-protected posts and pages are no longer indexed unless "Also index private & password-protected items" is on, and the update takes the ones already indexed out.
-- Profit ranking: send your products' purchase price (Indexing tab, from WooCommerce's Cost of goods or a plugin's field, entered without tax) and set "Profitable products first" on the Search Config tab, which checks its numbers and warns when nothing can be lifted yet. A change to a variation's price, stock or purchase price now reaches the search index.
-- Category filter: categories of the same name under different parents are told apart and listed in WooCommerce's order, by name or by number of products (add "category_paths" to the facet fields after the next sync). WooCommerce brands can be indexed and filtered.
-- Your own number fields can be filtered as a range, colour and size filters can match one variation in stock, every merchandising rule that matches applies, and a redirect can be kept to one language.
-- In the search window: "20 of about 173 results" and counts on the type buttons for a search by meaning, highlights that show the newest products when the featured ones cannot be asked for, and a comparison of up to four products.
-- On a multilingual site each page searches its own language, card templates can be made per language, and a new quiz starts in the language you work in.
-- Saving the Indexing tab sends only what the change altered. The Sync tab says when WP-Cron does not run a sync and offers to run its next step, Site Health lists overdue tasks, and the Connection tab warns when the index is empty.
-- Pages with a search button load about 1.2 MB less JavaScript, so they are ready sooner on phones.
-- The Search Config tab lists its sections down the side instead of on one long page, and its repeated rows are easier to read and delete on a phone.
-- WooCommerce's cart, checkout, account and shop pages are no longer indexed. Tested up to WooCommerce 11.3.
-- Many smaller fixes to phones and tablets, error messages, the product finder, product rows and the German texts: see CHANGELOG.md.
 
 The changelog of every release is CHANGELOG.md in the plugin's repository: https://github.com/webhead-GmbH/searcio/blob/master/CHANGELOG.md

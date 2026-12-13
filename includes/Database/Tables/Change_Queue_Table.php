@@ -67,7 +67,8 @@ final class Change_Queue_Table extends Table {
 	}
 
 	/**
-	 * Returns oldest-first so the drain job processes changes in order.
+	 * Returns oldest-first so the drain job processes changes in order. A read
+	 * the database refuses throws (framework 1.15): it is not an empty queue.
 	 *
 	 * @return array<int,Queued_Change>
 	 */
@@ -76,10 +77,6 @@ final class Change_Queue_Table extends Table {
 			->order_by( 'id', 'asc' )
 			->limit( max( 1, $limit ) )
 			->get();
-
-		if ( ! is_array( $rows ) ) {
-			return [];
-		}
 
 		return array_map(
 			static fn( array $row ): Queued_Change => Queued_Change::from_row( $row ),

@@ -1,6 +1,5 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
-	"core": "WordPress/WordPress",
 	"plugins": [
 		"https://downloads.wordpress.org/plugin/elementor.zip",
 		"https://downloads.wordpress.org/plugin/woocommerce.zip",

@@ -3,19 +3,25 @@ import { __ } from '@wordpress/i18n';
 import { docsUrl } from './docs';
 
 /**
- * The guided tours of the settings screen, by name. A step names the part it is
- * about by the `data-tour` that part carries, or by a selector of the tab strip.
+ * The guided tours of the settings screen, by the name the framework keeps
+ * them under: one per tab, `settings.<tab>`. The shell draws a tour with the
+ * framework's `Tour`, which starts it once for each person on a site that
+ * began using the plugin with tours, and the link under Help starts it again.
+ *
+ * A step names the part it is about by the `data-tour` that part carries. It
+ * may link to the page of the documentation it is about (`docs`), and say on
+ * which side of a part beside a narrow column its note is drawn (`placement`).
  *
  * A function, so the words are asked for when a tour is drawn and not when the
  * script loads, and the addresses are the ones for this person's language.
  *
- * @return {Object<string, Array<{target: string, title: string, text: string, docs?: string, follows?: boolean, placement?: string}>>} The steps of each tour.
+ * @return {Object<string, Array<{target: string, title: string, text: string, docs?: string, placement?: string}>>} The steps of each tour.
  */
 export const tours = () => ( {
 	// A site that is not connected: what the tab asks for and what each part is
 	// for, including the way out of a wrong email address, which people did not
-	// see.
-	connect: [
+	// see, and the setup a paid plan includes for those who would rather not.
+	'settings.connection': [
 		{
 			target: '[data-tour="connect-email"]',
 			placement: 'right',
@@ -47,10 +53,15 @@ export const tours = () => ( {
 			text: __( 'If Searcio says this site is connected already, or sends a confirmation email, open this section and paste the keys from your Searcio dashboard.', 'searcio' ),
 			docs: docsUrl( 'installation' ),
 		},
+		{
+			target: '[data-tour="connect-intro"]',
+			title: __( 'Rather not set it up yourself?', 'searcio' ),
+			text: __( 'On every paid plan, we install and set up Searcio on your site for you, free of charge. Help, at the top of this screen, says how to ask us.', 'searcio' ),
+		},
 	],
-	// A site that has just been connected: what was switched on, how to send it,
-	// and what comes after.
-	sync: [
+	// A site that is connected: what was switched on, how to send it, and what
+	// comes after.
+	'settings.sync': [
 		{
 			target: '[data-tour="sync-content"]',
 			title: __( 'What will be sent', 'searcio' ),
@@ -64,8 +75,7 @@ export const tours = () => ( {
 			docs: docsUrl( 'sync' ),
 		},
 		{
-			target: '[role="tab"].tab-placement',
-			follows: true,
+			target: '[data-tour="tab-placement"]',
 			title: __( 'Then put the search on your site', 'searcio' ),
 			text: __( 'When the sync has finished, open Placement to add the search to your header, a page or a menu. Until you do, your visitors still see the search WordPress comes with.', 'searcio' ),
 			docs: docsUrl( 'placement' ),
@@ -78,13 +88,14 @@ export const tours = () => ( {
  *
  * @param {string}  tab       The tab.
  * @param {boolean} connected Whether the site is connected: a site that is
- *                            connected needs no tour of how to connect.
+ *                            connected needs no tour of how to connect, and one
+ *                            that is not has nothing to sync yet.
  * @return {string} Its name, or '' for a tab with no tour.
  */
 export const tourFor = ( tab, connected ) => {
-	if ( 'connection' === tab && ! connected ) {
-		return 'connect';
+	if ( 'connection' === tab ) {
+		return connected ? '' : 'settings.connection';
 	}
 
-	return 'sync' === tab ? 'sync' : '';
+	return 'sync' === tab && connected ? 'settings.sync' : '';
 };
