@@ -10,7 +10,7 @@
  * Needs a build: run `npm run build` before the suite.
  */
 
-import { test, expect, setConnected, touchingInShell } from '../utils';
+import { test, expect, setConnected, touchingInShell, isPhoneProject } from '../utils';
 import { expectSoundLayout } from '../layout';
 
 const SETTINGS_URL = '/wp-admin/admin.php?page=searcio';
@@ -105,19 +105,28 @@ test.describe( 'Settings screen', () => {
 	 * system skill), on every tab and section: no side of a panel left empty, no
 	 * card around the only region of a panel, two columns that end close
 	 * together, no short value in a field as wide as a line.
+	 *
+	 * A test per width: the screen opens some twenty panels, and all the widths
+	 * in one test took longer than a test is given in WebKit.
 	 */
-	test( 'follows the layout rules on every tab', async ( { page, admin }, testInfo ) => {
+	const checkLayout = async ( page, admin ) => {
 		await answerSearcio( page );
+		await admin.visitAdminPage( 'admin.php', 'page=searcio' );
+		await expect( page.locator( '.searcio-admin-page__content' ) ).toBeVisible( LOADED );
+		await expectSoundLayout( page, { eachTab: true } );
+	};
 
-		for ( const width of testInfo.project.use.isMobile ? [ null ] : [ 1280, 1920, 2560 ] ) {
-			if ( null !== width ) {
-				await page.setViewportSize( { width, height: 1000 } );
-			}
+	for ( const width of [ 1280, 1920, 2560 ] ) {
+		test( `follows the layout rules on every tab at ${ width }px`, async ( { page, admin }, testInfo ) => {
+			test.skip( isPhoneProject( testInfo ), 'A phone keeps its own width, which the test below measures.' );
+			await page.setViewportSize( { width, height: 1000 } );
+			await checkLayout( page, admin );
+		} );
+	}
 
-			await admin.visitAdminPage( 'admin.php', 'page=searcio' );
-			await expect( page.locator( '.searcio-admin-page__content' ) ).toBeVisible( LOADED );
-			await expectSoundLayout( page, { eachTab: true } );
-		}
+	test( 'follows the layout rules on every tab on a phone', async ( { page, admin }, testInfo ) => {
+		test.skip( ! isPhoneProject( testInfo ), 'The widths of a desktop are measured above.' );
+		await checkLayout( page, admin );
 	} );
 
 	/**
