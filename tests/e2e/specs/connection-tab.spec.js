@@ -433,4 +433,61 @@ test.describe( 'Connection tab before the site is connected', () => {
 		await expect( page.getByRole( 'dialog', { name: 'How connecting to Searcio works' } ) )
 			.toContainText( 'under "Not this email?"' );
 	} );
+
+	/**
+	 * A disabled button said nothing about why, least of all on a phone: it
+	 * can be pressed, and says what is missing under the box it is missing in.
+	 */
+	test( 'says what is missing when Connect is pressed before the terms are accepted, and sends nothing', async ( { page } ) => {
+		const sent = [];
+
+		await page.route(
+			( url ) => decodeURIComponent( url.href ).includes( '/connection/legal' ),
+			( route ) => route.fulfill( { status: 200, headers: { 'Content-Type': 'application/json' }, body: '{}' } )
+		);
+		page.on( 'request', ( request ) => {
+			if ( decodeURIComponent( request.url() ).includes( '/connection/connect' ) ) {
+				sent.push( request.url() );
+			}
+		} );
+		await page.goto( CONNECTION_URL );
+
+		const connect = page.getByRole( 'button', { name: 'Connect to Searcio' } );
+		const terms = page.getByRole( 'checkbox', { name: /Terms of Service/ } );
+
+		await expect( connect ).toBeEnabled( LOADED );
+		await connect.click();
+
+		await expect( terms ).toBeFocused();
+		await expect( page.getByText( 'Accept the Terms of Service and Privacy Policy to connect.' ) ).toBeVisible();
+		expect( sent ).toEqual( [] );
+
+		await terms.check();
+		await expect( page.getByText( 'Accept the Terms of Service and Privacy Policy to connect.' ) ).toHaveCount( 0 );
+	} );
+
+	/** What connecting costs, what it does next, and a shop to try first, before the button. */
+	test( 'says that it is free and what happens next, and links to the demo shop', async ( { page } ) => {
+		await page.goto( CONNECTION_URL );
+
+		await expect( page.getByText( 'the Free plan needs no payment details', { exact: false } ) ).toBeVisible( LOADED );
+		await expect( page.getByText( 'your published content is sent to Searcio', { exact: false } ) ).toBeVisible();
+		await expect( page.getByRole( 'link', { name: /Try the search on a demo shop first/ } ) )
+			.toHaveAttribute( 'href', 'https://wordpress.demo.searcio.com/en/' );
+	} );
+
+	/** The tabs that show what is on Searcio say to connect, not that a request failed. */
+	for ( const tab of [ 'sync', 'search-config', 'quizzes' ] ) {
+		test( `says to connect first on the ${ tab } tab, and opens the Connection tab from it`, async ( { page } ) => {
+			await page.goto( `/wp-admin/admin.php?page=searcio&tab=${ tab }` );
+
+			await expect( page.getByText( 'Connect this site to Searcio first.', { exact: false } ).first() ).toBeVisible( LOADED );
+			await expect( page.locator( '#searcio-root' ) ).not.toContainText( 'could not be loaded' );
+
+			await page.getByRole( 'button', { name: 'Connect this site' } ).click();
+
+			await expect( page ).toHaveURL( /tab=connection/ );
+			await expect( page.getByRole( 'button', { name: 'Connect to Searcio' } ) ).toBeVisible();
+		} );
+	}
 } );

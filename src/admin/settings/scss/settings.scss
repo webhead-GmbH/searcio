@@ -235,6 +235,14 @@
   text-align: center;
 }
 
+.searcio-connect-hero .searcio-email-override {
+  align-self: stretch;
+}
+
+.searcio-consent-error {
+  color: var(--wpds-color-foreground-content-error-weak);
+}
+
 /* -------------------------------------------------------------------------
  * Indexing tab
  * ---------------------------------------------------------------------- */

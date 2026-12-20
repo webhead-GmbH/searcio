@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Searcio - Fast AI Product Search for WooCommerce
  * Plugin URI: https://wordpress.org/plugins/searcio/
- * Description: Connect WordPress and WooCommerce to Searcio.
+ * Description: Fast search for your site and your WooCommerce shop, with suggestions while visitors type.
  * Version: 1.6.0
  * Author: webhead GmbH
  * Author URI: https://webhead.at

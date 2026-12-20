@@ -100,16 +100,14 @@ const walk = async ( page, expected ) => {
 	await expect( note( page ) ).toHaveCount( 0 );
 };
 
-const CONNECTION_TOUR = [
-	'The email this site connects with',
-	'Not the right email?',
-	'Accept the terms',
-	'Connect with one click',
-	'Already have an account for this site?',
+const SYNC_TOUR = [
+	'What is sent',
+	'Sending your content',
+	'Then put the search on your site',
 	'Rather not set it up yourself?',
 ];
 
-test.describe( 'the tour of connecting', () => {
+test.describe( 'the Connection tab of a site that is not connected', () => {
 	test.beforeAll( () => {
 		setConnected( false );
 	} );
@@ -122,80 +120,17 @@ test.describe( 'the tour of connecting', () => {
 		withdrawTours();
 	} );
 
-	test( 'starts by itself on a site that is not connected, walks every part of the tab, and ends with help with the setup', async ( { page } ) => {
-		await quietLegal( page );
-		await page.goto( CONNECTION_URL );
-
-		await walk( page, CONNECTION_TOUR );
-	} );
-
-	/** People did not see the way out of a wrong email address. */
-	test( 'points at the link that changes the email', async ( { page } ) => {
-		await quietLegal( page );
-		await page.goto( CONNECTION_URL );
-
-		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
-		await foot( page, 'Next' ).click();
-
-		await expect( title( page ) ).toHaveText( 'Not the right email?' );
-		await expect( page.getByRole( 'button', { name: 'Not this email?' } ) ).toHaveClass( /searcio-tour-target/ );
-		await expect( note( page ).getByRole( 'link', { name: /Read more in the documentation/ } ) )
-			.toHaveAttribute( 'href', /^https:\/\/searcio\.com\/en\/docs\/wordpress\/installation$/ );
-	} );
-
-	test( 'is shown once, and the Help panel brings it back', async ( { page } ) => {
-		await quietLegal( page );
-		await page.goto( CONNECTION_URL );
-
-		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
-
-		// What was seen is noted on the server, and the page that loads next is told it:
-		// a reload that does not wait for the note is a race the test would lose on a slow server.
-		const noted = page.waitForResponse( ( response ) => decodeURIComponent( response.url() ).includes( '/framework-tours/v1/seen' ) );
-
-		await foot( page, 'Skip the tour' ).click();
-		await expect( note( page ) ).toHaveCount( 0 );
-		await noted;
-
-		await page.reload();
-		await expect( page.getByRole( 'button', { name: 'Connect to Searcio' } ) ).toBeVisible( LOADED );
-		await page.waitForTimeout( 1500 );
-
-		await expect( note( page ) ).toHaveCount( 0 );
-
-		await askForTour( page );
-
-		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
-	} );
-
-	test( 'does not start by itself on a site that ran the plugin before tours, and is there when it is asked for', async ( { page } ) => {
-		withdrawTours();
+	/** A tour that started by itself stood between a new person and the button they came for. */
+	test( 'has no tour, on a site that offers tours either', async ( { page } ) => {
 		await quietLegal( page );
 		await page.goto( CONNECTION_URL );
 
 		await expect( page.getByRole( 'button', { name: 'Connect to Searcio' } ) ).toBeVisible( LOADED );
 		await page.waitForTimeout( 1500 );
-		await expect( note( page ) ).toHaveCount( 0 );
-
-		await askForTour( page );
-
-		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
-	} );
-
-	test( 'does not start on a site that is connected, whose Connection tab has no tour to offer', async ( { page } ) => {
-		setConnected( true );
-		await quietLegal( page );
-		await page.goto( CONNECTION_URL );
-
-		await expect( page.getByRole( 'button', { name: 'Disconnect' } ) ).toBeVisible( LOADED );
-		await page.waitForTimeout( 1500 );
-
 		await expect( note( page ) ).toHaveCount( 0 );
 
 		await openHelp( page );
 		await expect( tourLink( page ) ).toBeHidden();
-
-		setConnected( false );
 	} );
 } );
 
@@ -221,24 +156,20 @@ test.describe( 'the tour of the first sync', () => {
 	test( 'is asked for with the address, and walks the parts of the tab', async ( { page } ) => {
 		await page.goto( `${ SYNC_URL }&tour=1` );
 
-		await walk( page, [
-			'What will be sent',
-			'Send your content to Searcio',
-			'Then put the search on your site',
-		] );
+		await walk( page, SYNC_TOUR );
 	} );
 
 	test( 'says what will be sent, with how many items there are of each', async ( { page } ) => {
 		await page.goto( SYNC_URL );
 
-		await expect( page.locator( '.whsc-sync-content' ) ).toContainText( /Content that will be sent: .*Posts \(\d+\)/, LOADED );
+		await expect( page.locator( '.whsc-sync-content' ) ).toContainText( /Content sent to Searcio: .*Posts \(\d+\)/, LOADED );
 		await expect( page.locator( '.whsc-sync-content' ).getByRole( 'link', { name: 'Change what is sent' } ) ).toHaveAttribute( 'href', /tab=indexing/ );
 	} );
 
 	test( 'ends on the Placement tab, which is what comes after a sync', async ( { page } ) => {
 		await page.goto( `${ SYNC_URL }&tour=1` );
 
-		await expect( title( page ) ).toHaveText( 'What will be sent', LOADED );
+		await expect( title( page ) ).toHaveText( 'What is sent', LOADED );
 		await foot( page, 'Next' ).click();
 		await foot( page, 'Next' ).click();
 
@@ -250,9 +181,9 @@ test.describe( 'the tour of the first sync', () => {
 	test( 'stands aside while the dialog of the button it points at is open, and comes back after it', async ( { page } ) => {
 		await page.goto( `${ SYNC_URL }&tour=1` );
 
-		await expect( title( page ) ).toHaveText( 'What will be sent', LOADED );
+		await expect( title( page ) ).toHaveText( 'What is sent', LOADED );
 		await foot( page, 'Next' ).click();
-		await expect( title( page ) ).toHaveText( 'Send your content to Searcio' );
+		await expect( title( page ) ).toHaveText( 'Sending your content' );
 
 		await page.locator( '[data-tour="sync-start"]' ).getByRole( 'button', { name: 'Start sync' } ).click();
 
@@ -261,7 +192,7 @@ test.describe( 'the tour of the first sync', () => {
 
 		await page.getByRole( 'button', { name: 'Not now' } ).click();
 
-		await expect( title( page ) ).toHaveText( 'Send your content to Searcio' );
+		await expect( title( page ) ).toHaveText( 'Sending your content' );
 	} );
 
 	/** A tab without a tour hides the link, and the tab chosen next brings it back. */
@@ -283,7 +214,7 @@ test.describe( 'the tour of the first sync', () => {
 		await openHelp( page );
 		await tourLink( page ).click();
 
-		await expect( title( page ) ).toHaveText( 'What will be sent', LOADED );
+		await expect( title( page ) ).toHaveText( 'What is sent', LOADED );
 	} );
 } );
 
@@ -299,13 +230,23 @@ test.describe( 'right after a site has been connected', () => {
 		withdrawTours();
 	} );
 
-	test( 'switches on the posts, opens the Sync tab and starts its tour', async ( { page, requestUtils } ) => {
+	test( 'switches on the posts, starts the first sync, opens the Sync tab and starts its tour', async ( { page, requestUtils } ) => {
 		offerTours();
 		await requestUtils.rest( { path: '/searcio/v1/indexing/config', method: 'POST', data: { config: {} } } );
 
 		let connected = false;
+		const started = [];
 
 		await quietLegal( page );
+		// Nothing is sent from here: the test site's keys are not Searcio's.
+		await page.route(
+			( url ) => decodeURIComponent( url.href ).includes( '/searcio/v1/sync/start' ),
+			( route ) => {
+				started.push( route.request().postDataJSON() );
+
+				return route.fulfill( { status: 200, headers: JSON_HEADERS, body: JSON.stringify( { ok: true } ) } );
+			}
+		);
 		await page.route(
 			( url ) => decodeURIComponent( url.href ).includes( '/searcio/v1/connection/connect' ),
 			( route ) => {
@@ -347,16 +288,13 @@ test.describe( 'right after a site has been connected', () => {
 
 		await page.goto( CONNECTION_URL );
 
-		// The tour of how to connect starts by itself: it is put away to connect.
-		await expect( title( page ) ).toHaveText( 'The email this site connects with', LOADED );
-		await foot( page, 'Skip the tour' ).click();
-
 		await page.getByRole( 'checkbox', { name: /Terms of Service/ } ).check();
 		await page.getByRole( 'button', { name: 'Connect to Searcio' } ).click();
 
 		// What the site was given to send, and the tab where it is sent.
 		await expect( page ).toHaveURL( /tab=sync/, LOADED );
-		await expect( title( page ) ).toHaveText( 'What will be sent', LOADED );
+		expect( started ).toEqual( [ { force: false } ] );
+		await expect( title( page ) ).toHaveText( 'What is sent', LOADED );
 		await expect( page.locator( '.whsc-sync-content' ) ).toContainText( /Posts \(\d+\)/ );
 
 		const summary = await requestUtils.rest( { path: '/searcio/v1/indexing/summary' } );

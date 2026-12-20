@@ -67,11 +67,11 @@ AI search and similar products come with every paid plan, and the AI shopping as
 
 = Get started in minutes =
 
-1. Install the plugin and open **Searcio** in your WordPress admin.
+1. Install and activate the plugin, then click **Set up Searcio**.
 2. Accept the terms and click **Connect to Searcio**. Your free Searcio account is set up for you in one click. If your email already has one, Searcio emails you a link to confirm it instead.
-3. Posts, and products if you run WooCommerce, are switched on for you. Change what is searchable on the **Indexing** tab.
-4. Start your first sync on the **Sync** tab, where a short tour points the way.
-5. Add the **Searcio Search** block or Elementor widget where your visitors look for search, or, with any other theme or builder, turn on a way on the **Placement** tab.
+3. Your posts, and your products if you run WooCommerce, are sent to Searcio by themselves. Change what is searchable on the **Indexing** tab.
+4. Click **Turn on the search**: Searcio takes over your theme's search boxes and adds a search button in the corner of every page.
+5. Want it elsewhere? Add the **Searcio Search** block or Elementor widget where your visitors look for search, or choose a way on the **Placement** tab.
 
 = Support Searcio =
 
@@ -86,11 +86,11 @@ If you would like to support Searcio, you can show a small Searcio logo, linked 
 == Installation ==
 
 1. In your WordPress admin, go to **Plugins > Add New Plugin**, search for **Searcio**, then install and activate it. Or upload the plugin zip under **Plugins > Add New Plugin > Upload Plugin**.
-2. Go to **Searcio** in the WordPress admin menu. A site that is not connected yet opens on the **Connection** tab.
+2. Click **Set up Searcio** on the Plugins screen, or go to **Searcio** in the WordPress admin menu. A site that is not connected yet opens on the **Connection** tab.
 3. Accept the terms and click **Connect to Searcio**. Your free Searcio account is set up with your site's admin email address, or another one you enter under **Not this email?**. If that email already has a Searcio account, Searcio emails it a confirmation link: finish connecting on the Searcio dashboard, then paste the keys under **Advanced: manual key entry**. Keys you already have for this site go there too.
-4. Open the **Indexing** tab and choose which content should be searchable.
-5. Open the **Sync** tab and start your first sync.
-6. Add the **Searcio Search** block to a page or template part (or the **Searcio Search** widget in Elementor) to place the search box or icon anywhere on your site. With any other theme or builder, open the **Placement** tab: let Searcio take over your theme's search, add a floating search button, or use the `[searcio]` shortcode.
+4. The **Sync** tab opens and your content is sent to Searcio by itself. Change which content is searchable on the **Indexing** tab.
+5. Click **Turn on the search** on the Sync tab to take over your theme's search and add a search button to every page.
+6. To place the search yourself, add the **Searcio Search** block to a page or template part (or the **Searcio Search** widget in Elementor) to place the search box or icon anywhere on your site. With any other theme or builder, open the **Placement** tab: let Searcio take over your theme's search, add a floating search button, or use the `[searcio]` shortcode.
 
 == Frequently Asked Questions ==
 
@@ -183,7 +183,7 @@ This plugin sends data to Searcio, the hosted service that powers the search. Se
 
 * **Before you connect:** opening the Connection tab asks Searcio for the current addresses of its terms of use, privacy policy and data processing agreement, to link them beside the consent boxes. Nothing about your site is sent.
 * **When you connect:** the site's name and address, whether it runs WooCommerce, the site's admin email address (or the one you enter under "Not this email?"), the name of the admin who connects, which agreements you accepted, and an address on your site with a one-time code. Searcio uses them to create your account, or to find the one you have, and calls that address once to confirm that the site is yours.
-* **When you sync:** the content you chose to index - for example a post's title, text and link - and, if you turn on the purchase price on the Indexing tab, what each product costs your shop, which Searcio uses to rank and never shows or returns.
+* **When you sync** - a first sync starts by itself as soon as the site is connected, and later changes are sent after you make them: the content you chose to index - for example a post's title, text and link - and, if you turn on the purchase price on the Indexing tab, what each product costs your shop, which Searcio uses to rank and never shows or returns.
 * **When you make or change a quiz on the Product finder tab:** the quiz - its name, language, questions, answers and the conditions each answer filters by - which Searcio stores and shows in the product finder. Opening the tab asks Searcio for the site's quizzes and for the values of its filters, and checking a quiz's endings sends its questions to count the products at the end of each way through it. These requests carry the site's keys.
 * **When you save the Search Config tab:** the search configuration you set there - weights, filters, synonyms, the searches never offered as popular searches, merchandising rules and redirects - and the shop's currency, which Searcio stores and applies.
 * **While you are connected:** the Connection and Search Config tabs, Site Health and the daily sync ask Searcio for the site's status, its search configuration and what your plan has used this month. These requests carry the site's keys and nothing else, except that the daily sync also sends the shop's currency, which the AI shopping assistant writes prices in.

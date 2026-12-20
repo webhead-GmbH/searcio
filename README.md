@@ -50,7 +50,7 @@
   plugin's built-in card layout.
 - **Configurable indexing** - choose which post types and WooCommerce products to index, and map custom fields,
   taxonomies, and built-in properties to searchable data.
-- **Guided setup** - a tour of the Connection tab and of the first sync, a Help panel with the first steps, what to check when the search finds nothing and the free setup on a paid plan, a link to the documentation on every tab, and posts, and products with WooCommerce, switched on for you when the site connects.
+- **Guided setup** - a link on the Plugins screen, a first sync that starts by itself when the site connects, one button that turns the search on for visitors, a tour of the Sync tab, a Help panel with the first steps, what to check when the search finds nothing and the free setup on a paid plan, a link to the documentation on every tab, and posts, and products with WooCommerce, switched on for you when the site connects.
 - **Search relevance control** - tune searchable fields and weights, per-type ranking boosts, facet and suggestion
   fields, and synonyms - all from Searcio's own configuration, editable from the plugin's admin screen in sections you
   open one at a time.
@@ -102,9 +102,9 @@ The AI Assistant, search by photo and the quiz appear when your Searcio plan and
 3. Accept the terms and click **Connect to Searcio**. If your email already has a Searcio account, Searcio emails a
    confirmation link, and you paste the keys it gives you under **Advanced: manual key entry**, where keys you already
    have for this site go too.
-4. Open the **Indexing** tab and choose which content should be searchable.
-5. Open the **Sync** tab and start your first sync.
-6. Add the **Searcio Search** block to a page (or the **Searcio Search** widget in Elementor) to place the search trigger
+4. The **Sync** tab opens and your content is sent to Searcio by itself. Change which content is searchable on the **Indexing** tab.
+5. Click **Turn on the search** on the Sync tab to take over your theme's search and add a search button to every page.
+6. To place the search yourself, add the **Searcio Search** block to a page (or the **Searcio Search** widget in Elementor) to place the search trigger
    anywhere on your site. With another theme or builder, use the **Placement** tab.
 
 See [`docs/installation.md`](docs/installation.md) for a more detailed walkthrough.

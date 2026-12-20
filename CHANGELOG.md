@@ -4,6 +4,21 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Added
+
+- **A way in from the Plugins screen.** A **Set up** link in the plugin's row and, while the site is not connected, a notice with **Set up Searcio**.
+- **One button that turns the search on.** Once the content is in Searcio, the Sync tab offers **Turn on the search**: it takes over the theme's search forms and adds a floating search button on every screen size.
+- A link on the Connection tab to a demo shop, to try the search before connecting.
+
+### Changed
+
+- **Connecting starts the first sync.** The Connection tab says so before the button, and the Sync tab shows the progress.
+- **A simpler Connection tab.** It says that the Free plan needs no payment details, puts the button below the agreements and says what is missing when it is pressed too early, instead of being disabled. Its guided tour is gone.
+- The Sync, Search Config and Product finder tabs of a site that is not connected ask to connect first.
+- The plugin's description says what it does: fast search for the site and the WooCommerce shop.
+
 ## [1.6.0] - 2026-12-13
 
 Compatible with WordPress 7.2 and PHP 8.6.
