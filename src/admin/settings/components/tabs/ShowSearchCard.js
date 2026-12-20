@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from '@wordpress/element';
+import {useEffect, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
 import {Card, Link, Stack, Text} from '@wordpress/ui';
 import {__} from '@wordpress/i18n';
@@ -61,7 +61,6 @@ const ShowSearchCard = ({signal, onShown}) => {
 	const [busy, setBusy] = useState(false);
 	const [turnedOn, setTurnedOn] = useState(false);
 	const [dismissed, setDismissed] = useState(wasDismissed);
-	const waited = useRef(0);
 
 	const offered = !dismissed && null !== placement && !isPlaced(placement);
 
@@ -92,6 +91,10 @@ const ShowSearchCard = ({signal, onShown}) => {
 
 		let timer;
 		let cancelled = false;
+		// Counted for each run of its own: Searcio indexes what it is sent
+		// after the sync that sent it, so a sync that took longer than these
+		// waits must be waited for again when it ends.
+		let waited = 0;
 
 		const ask = async () => {
 			let health = null;
@@ -112,9 +115,9 @@ const ShowSearchCard = ({signal, onShown}) => {
 				return;
 			}
 
-			waited.current += 1;
+			waited += 1;
 
-			if (waited.current < WAITS) {
+			if (waited < WAITS) {
 				timer = setTimeout(ask, WAIT_MS);
 			}
 		};
