@@ -298,10 +298,17 @@ test.describe( 'offering to show the search', () => {
 
 	const card = ( page ) => page.locator( '.searcio-show-search' );
 
+	// The offer is made to the browser that connected the site.
+	const connectedHere = async ( page ) => {
+		await page.goto( SETTINGS_URL );
+		await page.evaluate( () => window.localStorage.setItem( `searcio-show-search:${ window.searcioData.site.homeUrl }`, '1' ) );
+		await page.reload();
+	};
+
 	test( 'switches it on in one press, keeping what else was chosen', async ( { page } ) => {
 		const saved = await answer( page, OFF, 12 );
 
-		await page.goto( SETTINGS_URL );
+		await connectedHere( page );
 		await card( page ).getByRole( 'button', { name: 'Turn on the search' } ).click();
 
 		await expect( card( page ) ).toContainText( 'The search is on your site now' );
@@ -316,7 +323,7 @@ test.describe( 'offering to show the search', () => {
 
 	test( 'waits for something to find, and says nothing on a site that shows it already', async ( { page } ) => {
 		await answer( page, OFF, 0 );
-		await page.goto( SETTINGS_URL );
+		await connectedHere( page );
 
 		await expect( page.getByRole( 'button', { name: 'Start sync' } ) ).toBeVisible( { timeout: 30000 } );
 		await page.waitForTimeout( 1000 );
@@ -325,6 +332,15 @@ test.describe( 'offering to show the search', () => {
 		await page.unrouteAll();
 		await answer( page, { ...OFF, takeover: true }, 12 );
 		await page.reload();
+
+		await expect( page.getByRole( 'button', { name: 'Start sync' } ) ).toBeVisible( { timeout: 30000 } );
+		await page.waitForTimeout( 1000 );
+		await expect( card( page ) ).toHaveCount( 0 );
+	} );
+
+	test( 'says nothing on a site that was connected before', async ( { page } ) => {
+		await answer( page, OFF, 12 );
+		await page.goto( SETTINGS_URL );
 
 		await expect( page.getByRole( 'button', { name: 'Start sync' } ) ).toBeVisible( { timeout: 30000 } );
 		await page.waitForTimeout( 1000 );

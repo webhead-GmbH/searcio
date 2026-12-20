@@ -9,7 +9,7 @@ import { createRoot } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 
 import { readOnce } from '../../remote';
-import ShowSearchCard from './ShowSearchCard';
+import ShowSearchCard, { offerSearch } from './ShowSearchCard';
 
 // `@wordpress/components` loads packages that ship as ES modules only, which this
 // suite does not run through Babel. The card takes only its button from there.
@@ -44,6 +44,7 @@ beforeEach( () => {
 	globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 	jest.useFakeTimers();
 	window.localStorage.clear();
+	offerSearch();
 	indexed = 0;
 	saved = [];
 	readOnce.mockResolvedValue( { placement: OFF } );
@@ -94,5 +95,26 @@ describe( 'ShowSearchCard', () => {
 
 		expect( saved ).toEqual( [ { placement: { ...OFF, takeover: true, floating: { enabled: true, devices: 'all' } } } ] );
 		expect( container.textContent ).toContain( 'The search is on your site now' );
+	} );
+
+	it( 'says nothing on a site this browser did not connect', async () => {
+		window.localStorage.clear();
+		indexed = 12;
+		await draw( 0 );
+		await wait( 60000 );
+
+		expect( container.textContent ).toBe( '' );
+		expect( asked() ).toBe( 0 );
+	} );
+
+	it( 'is not offered again once it was answered', async () => {
+		indexed = 12;
+		await draw( 0 );
+		await act( async () => container.querySelector( 'button' ).click() );
+		act( () => root.unmount() );
+		root = createRoot( container );
+		await draw( 0 );
+
+		expect( container.textContent ).toBe( '' );
 	} );
 } );

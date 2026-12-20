@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **A way in from the Plugins screen.** A **Set up** link in the plugin's row and, while the site is not connected, a notice with **Set up Searcio**.
-- **One button that turns the search on.** Once the content is in Searcio, the Sync tab offers **Turn on the search**: it takes over the theme's search forms and adds a floating search button on every screen size.
+- **One button that turns the search on.** After you connect a site, once its content is in Searcio, the Sync tab offers **Turn on the search**: it takes over the theme's search forms and adds a floating search button on every screen size.
 
 ### Changed
 

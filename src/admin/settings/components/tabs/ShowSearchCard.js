@@ -12,7 +12,8 @@ const pluginData = window.searcioData || {};
 const PLACEMENT_PATH = pluginData?.api?.placementPath || '/searcio/v1/placement';
 const TEST_CONNECTION_PATH = pluginData?.api?.testConnectionPath || '/searcio/v1/connection/test';
 const HOME_URL = pluginData?.site?.homeUrl || '/';
-const DISMISSED = 'searcio-show-search-dismissed';
+/** This browser's note about the offer on this site: '1' once it connected it, '0' once answered. */
+const OFFER = `searcio-show-search:${HOME_URL}`;
 
 /** How often, and how many times, to ask whether the content has arrived. */
 const WAIT_MS = 10000;
@@ -38,18 +39,34 @@ export const isSearchable = (health) => {
 	return null === indexed || indexed > 0;
 };
 
-const wasDismissed = () => {
+const isOpen = () => {
 	try {
-		return '1' === window.localStorage.getItem(DISMISSED);
+		return '1' === window.localStorage.getItem(OFFER);
 	} catch (error) {
 		return false;
 	}
 };
 
+const remember = (value) => {
+	try {
+		window.localStorage.setItem(OFFER, value);
+	} catch (error) {
+		// Without storage there is no offer; the Placement tab is there.
+	}
+};
+
+/**
+ * Opens the offer: called when this screen has just connected the site. A site
+ * that was connected before is not asked, as it may show the search by a
+ * block, a widget or a shortcode, which the placement settings do not tell.
+ */
+export const offerSearch = () => remember('1');
+
 /**
  * Connecting and syncing changes nothing a visitor sees: every way of placing
  * the search is off until somebody turns it on. Once there is content to find,
- * this offers it in one press, and goes away for good once it is on.
+ * this offers it in one press to whoever just connected the site, and goes
+ * away once it is on or declined.
  *
  * @param {Object}   props
  * @param {*}        props.signal    Changes when a sync has finished: the content is asked about again.
@@ -60,11 +77,15 @@ const ShowSearchCard = ({signal, onShown}) => {
 	const [searchable, setSearchable] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const [turnedOn, setTurnedOn] = useState(false);
-	const [dismissed, setDismissed] = useState(wasDismissed);
+	const [open, setOpen] = useState(isOpen);
 
-	const offered = !dismissed && null !== placement && !isPlaced(placement);
+	const offered = open && null !== placement && !isPlaced(placement);
 
 	useEffect(() => {
+		if (!open) {
+			return undefined;
+		}
+
 		let cancelled = false;
 
 		(async () => {
@@ -82,7 +103,7 @@ const ShowSearchCard = ({signal, onShown}) => {
 		return () => {
 			cancelled = true;
 		};
-	}, []);
+	}, [open]);
 
 	useEffect(() => {
 		if (!offered || searchable) {
@@ -161,6 +182,7 @@ const ShowSearchCard = ({signal, onShown}) => {
 				},
 			});
 			forget(PLACEMENT_PATH);
+			remember('0');
 			setTurnedOn(true);
 		} catch (error) {
 			showToast(error?.message || __('That action could not be completed.', 'searcio'), 'error');
@@ -170,13 +192,8 @@ const ShowSearchCard = ({signal, onShown}) => {
 	};
 
 	const dismiss = () => {
-		try {
-			window.localStorage.setItem(DISMISSED, '1');
-		} catch (error) {
-			// It is offered again next time.
-		}
-
-		setDismissed(true);
+		remember('0');
+		setOpen(false);
 	};
 
 	if (!shown) {

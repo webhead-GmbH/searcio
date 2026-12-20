@@ -24,6 +24,7 @@ import DiagnosticsCard from './tabs/DiagnosticsCard';
 import ConnectionTab from './tabs/ConnectionTab';
 import IndexingTab from './tabs/IndexingTab';
 import SyncTab from './tabs/SyncTab';
+import {offerSearch} from './tabs/ShowSearchCard';
 import SearchConfigTab from './tabs/SearchConfigTab';
 import QuizzesTab from './tabs/QuizzesTab';
 import PlacementTab from './tabs/PlacementTab';
@@ -218,6 +219,8 @@ const SettingsPanel = () => {
 	// awaited, as the tab reads them when it opens; a failure of either is the
 	// tab's to say, with a button that tries again.
 	const handleConnected = useCallback(async () => {
+		offerSearch();
+
 		try {
 			await apiFetch({path: STARTER_PATH, method: 'POST'});
 
