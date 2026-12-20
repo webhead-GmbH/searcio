@@ -155,6 +155,22 @@ final class Connection_State {
 		];
 	}
 
+	/**
+	 * The answer to the challenge Searcio puts to this site before it hands out
+	 * the keys of a claim: an HMAC of the challenge keyed with the SHA-256 of
+	 * the claim's token, which Searcio keeps in place of the token. Null when
+	 * no claim is waiting.
+	 */
+	public function claim_proof( string $challenge ): ?string {
+		$claim = $this->claim();
+
+		if ( null === $claim || $claim['expired'] ) {
+			return null;
+		}
+
+		return hash_hmac( 'sha256', $challenge, hash( 'sha256', $claim['token'] ) );
+	}
+
 	public function forget_claim(): void {
 		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_TOKEN, '' );
 		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_SITE_URL, '' );

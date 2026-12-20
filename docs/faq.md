@@ -18,6 +18,7 @@ The test is under **Advanced: manual key entry** on the Connection tab and check
 
 - *An account already exists for …* - the email address already has a Searcio account, so nothing was created. Open the confirmation link Searcio sent to that address, choose the account there, then paste the keys the dashboard shows under **Advanced: manual key entry**. This message is shown where the plugin cannot pick the keys up by itself.
 - *Check your email* - the same, and nothing to paste: open the link, and the tab connects by itself.
+- *Searcio could not reach this site to confirm it* - before it hands the keys out, Searcio asks your site to show that it is the one that asked. A site on your own computer, one behind a password, or one where a security plugin closes the WordPress REST API cannot answer. Copy the keys from the dashboard and paste them under **Advanced: manual key entry**.
 - *The time to connect by itself has run out* - the link was not pressed in time, or the tab was not open afterwards. Press **Connect for free** for a new email, or paste the keys from the dashboard.
 - *This domain is already connected* - the site exists in a Searcio account already. Log into the dashboard, copy its keys and paste them under **Advanced: manual key entry**.
 - *Too many connect attempts* - connecting is rate-limited. Wait a while and try again.

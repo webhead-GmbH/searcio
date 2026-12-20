@@ -578,6 +578,14 @@ test.describe( 'Connection tab, waiting for the emailed link', () => {
 		await expect( page.getByLabel( 'Write secret' ) ).toBeVisible();
 	} );
 
+	test( 'says when Searcio could not reach the site, and asks for the keys', async ( { page } ) => {
+		await waitingSite( page, [ { ok: true, flow: 'unproven' } ] );
+		await page.goto( CONNECTION_URL );
+
+		await expect( page.locator( '.searcio-connection' ) ).toContainText( 'Searcio could not reach this site to confirm it.', LOADED );
+		await expect( page.getByLabel( 'Write secret' ) ).toBeVisible();
+	} );
+
 	test( 'keeps the pasted keys as the way for a service that cannot hand them out', async ( { page } ) => {
 		await waitingSite( page, [ { ok: true, flow: 'manual' } ] );
 		await page.goto( CONNECTION_URL );

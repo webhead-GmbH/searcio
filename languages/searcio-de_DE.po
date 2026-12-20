@@ -6201,3 +6201,7 @@ msgstr "Andere E-Mail-Adresse verwenden"
 #, js-format
 msgid "The time to connect by itself has run out. Press Connect for free to get a new email at %s, or paste the keys from your Searcio dashboard below."
 msgstr "Die Zeit für die automatische Verbindung ist abgelaufen. Klicke auf „Kostenlos verbinden“, um eine neue E-Mail an %s zu erhalten, oder füge unten die Schlüssel aus deinem Searcio-Dashboard ein."
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:409
+msgid "Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below."
+msgstr "Searcio konnte diese Website nicht erreichen, um sie zu bestätigen. Kopiere die Schlüssel der Website aus deinem Searcio-Dashboard und füge sie unten ein."

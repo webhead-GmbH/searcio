@@ -7,6 +7,9 @@ const CLAIM_PATH = pluginData?.api?.claimPath || '/searcio/v1/connection/claim';
 /** Searcio answers a server thirty times a minute, and sites share servers. */
 export const ASK_MS = 5000;
 
+/** The answers after which there is nothing left to ask. */
+export const ENDS = ['expired', 'unproven', 'manual'];
+
 /**
  * Asks whether the owner of an email that already has an account has confirmed
  * the connection, and hands on the answer that connected the site.
@@ -15,8 +18,9 @@ export const ASK_MS = 5000;
  * @param {boolean}  options.active      Whether such a confirmation is being waited for.
  * @param {number}   options.attempt     Raised by every email sent, which starts the waiting anew.
  * @param {Function} options.onConnected Given the answer that says the site is connected.
- * @return {string} Empty before the first answer, then `waiting`, `expired`, or
- *                  `manual` where the keys can only be pasted in.
+ * @return {string} Empty before the first answer, then `waiting`, or one of the
+ *                  ends where the keys are pasted in: `expired`, `unproven`
+ *                  (Searcio could not reach the site) and `manual`.
  */
 const useClaimPickup = ({active, attempt, onConnected}) => {
 	const [flow, setFlow] = useState('');
@@ -46,7 +50,7 @@ const useClaimPickup = ({active, attempt, onConnected}) => {
 
 			try {
 				answer = await apiFetch({path: CLAIM_PATH, method: 'POST'});
-			} catch (error) {
+			} catch {
 				// Asked again below.
 			}
 
@@ -63,7 +67,7 @@ const useClaimPickup = ({active, attempt, onConnected}) => {
 				return;
 			}
 
-			if ('expired' === answer?.flow || 'manual' === answer?.flow) {
+			if (ENDS.includes(answer?.flow)) {
 				over = true;
 				setFlow(answer.flow);
 

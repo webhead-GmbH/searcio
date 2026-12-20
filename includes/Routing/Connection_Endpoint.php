@@ -164,9 +164,10 @@ final class Connection_Endpoint extends Rest_API {
 	 * Asked by the Connection tab while an email that already has an account
 	 * waits to be confirmed. `flow` answers where the claim stands:
 	 * `connected`, `waiting` (with `retry_after` when Searcio asks for one),
-	 * `expired`, or `manual` when there is nothing to ask about and the keys
-	 * are pasted by hand. Searcio hands the keys out once, so the request that
-	 * receives them saves them.
+	 * `expired`, `unproven` when Searcio could not get this site's proof, or
+	 * `manual` when there is nothing to ask about; after the last three the
+	 * keys are pasted by hand. Searcio hands the keys out once, so the request
+	 * that receives them saves them.
 	 */
 	#[Route( '/connection/claim', methods: 'POST', permission_callback: 'can_manage_settings' )]
 	public function claim(): WP_REST_Response {
@@ -198,14 +199,21 @@ final class Connection_Endpoint extends Rest_API {
 			return $this->claimed();
 		}
 
-		// Gone for good: the claim ran out, or Searcio knows nothing to hand out.
+		// Gone for good: the claim ran out, Searcio could not get this site's
+		// proof, or it knows nothing to hand out.
 		if ( in_array( $response->status, [ 404, 410, 422 ], true ) ) {
 			$this->connection_state->forget_claim();
+
+			$flow = 'manual';
+
+			if ( 410 === $response->status ) {
+				$flow = 'not_proven' === ( $body['status'] ?? '' ) ? 'unproven' : 'expired';
+			}
 
 			return new WP_REST_Response(
 				[
 					'ok'   => true,
-					'flow' => 410 === $response->status ? 'expired' : 'manual',
+					'flow' => $flow,
 				]
 			);
 		}

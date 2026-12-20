@@ -16,7 +16,7 @@ import BillingNotice from '../BillingNotice';
 import ManualConnectionEntry from './ManualConnectionEntry';
 import FeedbackForm from '../../../feedback/FeedbackForm';
 import AwaitingConfirmation from './AwaitingConfirmation';
-import useClaimPickup from './useClaimPickup';
+import useClaimPickup, {ENDS} from './useClaimPickup';
 import {useAnnounce} from '../../../../utils/announce';
 import {forgetAll, readOnce} from '../../remote';
 import {checkSearchKey} from '../../searchKeyCheck';
@@ -220,7 +220,7 @@ const ConnectionTab = ({onConnected}) => {
 	});
 
 	// Where the page cannot connect by itself, the keys are pasted in.
-	const pasteNeeded = pendingClaim && ('manual' === claim || 'expired' === claim);
+	const pasteNeeded = pendingClaim && ENDS.includes(claim);
 
 	useEffect(() => {
 		if (pasteNeeded) {
@@ -398,6 +398,17 @@ const ConnectionTab = ({onConnected}) => {
 										'searcio'
 									),
 									pendingClaimEmail
+								)}
+							</Notice.Description>
+						</Notice.Root>
+					)}
+
+					{'unproven' === claim && (
+						<Notice.Root intent="warning">
+							<Notice.Description>
+								{__(
+									'Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below.',
+									'searcio'
 								)}
 							</Notice.Description>
 						</Notice.Root>

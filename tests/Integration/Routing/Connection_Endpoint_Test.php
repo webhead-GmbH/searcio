@@ -801,6 +801,30 @@ final class Connection_Endpoint_Test extends Integration_Test_Case {
 		$this->assertTrue( (bool) $this->settings()->get( Plugin_Settings::CONNECT_PENDING_CLAIM ) );
 	}
 
+	public function test_claim_says_when_searcio_could_not_reach_this_site(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$this->fake_http( fn ( string $url ): array => $this->http_ok( [ 'status' => 'not_proven' ], 410 ) );
+
+		$this->assertSame( 'unproven', $this->ask_about_the_claim()['flow'] );
+		$this->assertSame( 'manual', $this->ask_about_the_claim()['flow'], 'There is nothing left to ask about.' );
+	}
+
+	/** The `verify_url` a connect sends is the address that proves its claim. */
+	public function test_a_connect_that_left_a_claim_answers_its_challenge(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$code    = (string) $this->settings()->get( Plugin_Settings::VERIFICATION_CODE );
+		$request = new WP_REST_Request( 'GET', '/search-cloud/v1/verify/' . $code );
+		$request->set_param( 'claim_challenge', 'a-challenge' );
+		wp_set_current_user( 0 );
+
+		$this->assertSame(
+			[ 'claim_proof' => hash_hmac( 'sha256', 'a-challenge', hash( 'sha256', 'claim-token-1' ) ) ],
+			$this->server->dispatch( $request )->get_data()
+		);
+	}
+
 	public function test_claim_pauses_as_long_as_searcio_asks(): void {
 		$this->login_admin();
 		$this->start_a_claim();

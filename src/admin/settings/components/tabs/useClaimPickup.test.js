@@ -75,7 +75,7 @@ describe( 'useClaimPickup', () => {
 		expect( apiFetch ).toHaveBeenCalledTimes( 2 );
 	} );
 
-	it.each( [ 'expired', 'manual' ] )( 'stops on %s, also when the tab is seen again', async ( flow ) => {
+	it.each( [ 'expired', 'unproven', 'manual' ] )( 'stops on %s, also when the tab is seen again', async ( flow ) => {
 		apiFetch.mockResolvedValue( { flow } );
 
 		await draw();
