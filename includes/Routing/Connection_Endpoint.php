@@ -155,8 +155,67 @@ final class Connection_Endpoint extends Rest_API {
 		$response = $this->client->connect( $connect_request->to_payload() );
 
 		return new WP_REST_Response(
-			$this->present_connect( $response, $connect_request->admin_email ),
+			$this->present_connect( $response, $connect_request->admin_email, $connect_request->site_url ),
 			$this->connect_status_code( $response )
+		);
+	}
+
+	/**
+	 * Asked by the Connection tab while an email that already has an account
+	 * waits to be confirmed. `flow` answers where the claim stands:
+	 * `connected`, `waiting` (with `retry_after` when Searcio asks for one),
+	 * `expired`, or `manual` when there is nothing to ask about and the keys
+	 * are pasted by hand. Searcio hands the keys out once, so the request that
+	 * receives them saves them.
+	 */
+	#[Route( '/connection/claim', methods: 'POST', permission_callback: 'can_manage_settings' )]
+	public function claim(): WP_REST_Response {
+		if ( $this->client->is_configured() ) {
+			$this->connection_state->forget_claim();
+
+			return $this->claimed();
+		}
+
+		$claim = $this->connection_state->claim();
+
+		if ( null === $claim || $claim['expired'] ) {
+			$this->connection_state->forget_claim();
+
+			return new WP_REST_Response(
+				[
+					'ok'   => true,
+					'flow' => null === $claim ? 'manual' : 'expired',
+				]
+			);
+		}
+
+		$response = $this->client->claim_status( $claim['token'], $claim['site_url'] );
+		$body     = $response->body();
+
+		if ( $response->ok() && '' !== (string) ( $body['write_key'] ?? '' ) ) {
+			$this->save_issued_keys( $body );
+
+			return $this->claimed();
+		}
+
+		// Gone for good: the claim ran out, or Searcio knows nothing to hand out.
+		if ( in_array( $response->status, [ 404, 410, 422 ], true ) ) {
+			$this->connection_state->forget_claim();
+
+			return new WP_REST_Response(
+				[
+					'ok'   => true,
+					'flow' => 410 === $response->status ? 'expired' : 'manual',
+				]
+			);
+		}
+
+		return new WP_REST_Response(
+			[
+				'ok'          => true,
+				'flow'        => 'waiting',
+				'retry_after' => $response->retry_after,
+			]
 		);
 	}
 
@@ -369,9 +428,31 @@ final class Connection_Endpoint extends Rest_API {
 	}
 
 	/**
+	 * The keys Searcio issued, from `/connect` or from a confirmed claim.
+	 *
+	 * @param  array<string,mixed>  $body
+	 */
+	private function save_issued_keys( array $body ): void {
+		$this->connection_state->save_credentials(
+			(string) ( $body['write_key'] ?? '' ),
+			(string) ( $body['write_secret'] ?? '' ),
+			(string) ( $body['search_key'] ?? '' )
+		);
+	}
+
+	private function claimed(): WP_REST_Response {
+		return new WP_REST_Response(
+			array_merge(
+				[ 'flow' => 'connected' ],
+				$this->present( $this->client->health() )
+			)
+		);
+	}
+
+	/**
 	 * @return array<string,mixed>
 	 */
-	private function present_connect( Api_Response $response, string $email ): array {
+	private function present_connect( Api_Response $response, string $email, string $site_url ): array {
 		if ( $response->transport_error ) {
 			return [
 				'ok'      => false,
@@ -396,6 +477,13 @@ final class Connection_Endpoint extends Rest_API {
 		if ( 'pending_claim' === ( $body['status'] ?? '' ) ) {
 			$this->connection_state->set_pending_claim( $email );
 
+			$token = (string) ( $body['claim_token'] ?? '' );
+
+			// A service without the token is finished by pasting the keys.
+			if ( '' !== $token ) {
+				$this->connection_state->keep_claim( $token, $site_url );
+			}
+
 			return [
 				'ok'    => true,
 				'flow'  => 'pending_claim',
@@ -403,11 +491,7 @@ final class Connection_Endpoint extends Rest_API {
 			];
 		}
 
-		$this->connection_state->save_credentials(
-			(string) ( $body['write_key'] ?? '' ),
-			(string) ( $body['write_secret'] ?? '' ),
-			(string) ( $body['search_key'] ?? '' )
-		);
+		$this->save_issued_keys( $body );
 
 		return array_merge(
 			[ 'flow' => 'connected' ],

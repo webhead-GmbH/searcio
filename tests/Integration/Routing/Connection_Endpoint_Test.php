@@ -732,6 +732,162 @@ final class Connection_Endpoint_Test extends Integration_Test_Case {
 		$this->assertSame( \Webhead\WP\SearchCloud\LEGAL_DPA_URL, $data['dpa'] );
 	}
 
+	public function test_claim_requires_the_manage_settings_capability(): void {
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
+
+		$response = $this->server->dispatch( new WP_REST_Request( 'POST', '/searcio/v1/connection/claim' ) );
+
+		$this->assertSame( 403, $response->get_status() );
+	}
+
+	public function test_a_pending_claim_keeps_what_asking_for_its_keys_needs(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+
+		$stored = (string) $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN );
+
+		$this->assertStringNotContainsString( 'claim-token-1', $stored, 'The token is stored encrypted.' );
+		$this->assertSame( 'claim-token-1', Plugin_Settings::decrypt_secret( $stored ) );
+		$this->assertSame( home_url(), $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_SITE_URL ) );
+	}
+
+	public function test_claim_waits_while_the_owner_has_not_confirmed(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+
+		$sent = [];
+		$this->fake_http( function ( string $url, array $args ) use ( &$sent ): array {
+			$sent[ $url ] = json_decode( (string) $args['body'], true );
+
+			return $this->http_ok( [ 'status' => 'pending' ] );
+		} );
+
+		$data = $this->ask_about_the_claim();
+
+		$this->assertSame( 'waiting', $data['flow'] );
+		$this->assertSame(
+			[ untrailingslashit( \Webhead\WP\SearchCloud\SERVICE_URL ) . '/api/v1/connect/claim-status' => [ 'claim_token' => 'claim-token-1', 'site_url' => home_url() ] ],
+			$sent
+		);
+		$this->assertNotSame( '', $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+	}
+
+	public function test_claim_saves_the_keys_searcio_hands_out_once(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$this->fake_http( fn ( string $url ): array => str_ends_with( $url, '/connect/claim-status' )
+			? $this->http_ok( [ 'status' => 'provisioning', 'write_key' => 'wk_claimed', 'write_secret' => 'secret_claimed', 'search_key' => 'sk_claimed' ] )
+			: $this->http_ok( [ 'site' => [ 'id' => 7, 'status' => 'connected' ] ] ) );
+
+		$data = $this->ask_about_the_claim();
+
+		$this->assertSame( 'connected', $data['flow'] );
+		$this->assertTrue( $data['ok'] );
+		$this->assertSame( 'wk_claimed', Plugin_Settings::decrypt_secret( $this->settings()->get( Plugin_Settings::WRITE_KEY ) ) );
+		$this->assertSame( 'secret_claimed', Plugin_Settings::decrypt_secret( $this->settings()->get( Plugin_Settings::WRITE_SECRET ) ) );
+		$this->assertSame( 'sk_claimed', $this->settings()->get( Plugin_Settings::SEARCH_KEY ) );
+		$this->assertFalse( (bool) $this->settings()->get( Plugin_Settings::CONNECT_PENDING_CLAIM ) );
+		$this->assertSame( '', $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+	}
+
+	public function test_claim_is_over_when_searcio_says_it_expired(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$this->fake_http( fn (): array => $this->http_ok( [ 'status' => 'expired' ], 410 ) );
+
+		$this->assertSame( 'expired', $this->ask_about_the_claim()['flow'] );
+		$this->assertSame( '', $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+		// The keys can still be pasted, so the notice about the email stays.
+		$this->assertTrue( (bool) $this->settings()->get( Plugin_Settings::CONNECT_PENDING_CLAIM ) );
+	}
+
+	public function test_claim_pauses_as_long_as_searcio_asks(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$this->fake_http( function (): array {
+			$response            = $this->http_ok( [], 429 );
+			$response['headers'] = [ 'retry-after' => '40' ];
+
+			return $response;
+		} );
+
+		$data = $this->ask_about_the_claim();
+
+		$this->assertSame( 'waiting', $data['flow'] );
+		$this->assertSame( 40, $data['retry_after'] );
+		$this->assertNotSame( '', $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+	}
+
+	public function test_claim_keeps_waiting_when_searcio_cannot_be_reached(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		add_filter( 'pre_http_request', static fn () => new \WP_Error( 'http_request_failed', 'timed out' ), 10, 3 );
+
+		$this->assertSame( 'waiting', $this->ask_about_the_claim()['flow'] );
+		$this->assertNotSame( '', $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+	}
+
+	/**
+	 * A service that hands out no token leaves the keys to be pasted, and is
+	 * not asked about the claim.
+	 */
+	public function test_claim_has_nothing_to_ask_about_without_a_token(): void {
+		$this->login_admin();
+		$this->start_a_claim( '' );
+		$this->fake_http( fn ( string $url ): array => $this->fail( 'Asked ' . $url ) );
+
+		$this->assertSame( 'manual', $this->ask_about_the_claim()['flow'] );
+	}
+
+	public function test_claim_is_not_asked_about_once_its_keys_can_no_longer_be_had(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$this->settings()->set( Plugin_Settings::CONNECT_CLAIM_DEADLINE, time() - 1 );
+		$this->fake_http( fn ( string $url ): array => $this->fail( 'Asked ' . $url ) );
+
+		$this->assertSame( 'expired', $this->ask_about_the_claim()['flow'] );
+		$this->assertSame( '', $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+	}
+
+	public function test_claim_of_a_connected_site_answers_connected(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$this->settings()->set( Plugin_Settings::WRITE_KEY, 'wk_pasted' );
+		$this->settings()->set( Plugin_Settings::WRITE_SECRET, 'secret_pasted' );
+		$this->fake_http( function ( string $url ): array {
+			$this->assertStringEndsNotWith( '/connect/claim-status', $url );
+
+			return $this->http_ok( [ 'site' => [ 'id' => 7, 'status' => 'connected' ] ] );
+		} );
+
+		$this->assertSame( 'connected', $this->ask_about_the_claim()['flow'] );
+		$this->assertSame( '', $this->settings()->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+	}
+
+	private function start_a_claim( string $token = 'claim-token-1' ): void {
+		$body = [ 'status' => 'pending_claim' ];
+
+		if ( '' !== $token ) {
+			$body += [ 'claim_token' => $token, 'expires_at' => gmdate( 'c', time() + 1800 ) ];
+		}
+
+		$this->fake_http( fn (): array => $this->http_ok( $body, 201 ) );
+
+		$request = new WP_REST_Request( 'POST', '/searcio/v1/connection/connect' );
+		$request->set_param( 'terms_privacy', true );
+		$request->set_param( 'email', 'owner@example.com' );
+		$this->server->dispatch( $request );
+
+		remove_all_filters( 'pre_http_request' );
+	}
+
+	/**
+	 * @return array<string,mixed>
+	 */
+	private function ask_about_the_claim(): array {
+		return $this->server->dispatch( new WP_REST_Request( 'POST', '/searcio/v1/connection/claim' ) )->get_data();
+	}
+
 	private function login_admin(): void {
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
 	}

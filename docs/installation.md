@@ -22,7 +22,7 @@ The site connects with the email address of the site's admin, which the tab name
 What happens next depends on the email address:
 
 - **It has no Searcio account yet.** One is created, the site is connected at once and its keys are stored for you. The tab shows *Connected* with your document count and this month's usage.
-- **It already has a Searcio account.** Nothing is created or changed. Searcio emails a confirmation link to that address; its owner clicks it and chooses which account the site belongs to. Then come back to the tab and paste the keys the dashboard shows under **Advanced: manual key entry**.
+- **It already has a Searcio account.** Nothing is created or changed. Searcio emails a confirmation link to that address; its owner clicks it and chooses which account the site belongs to. The tab, which says that it is waiting, then connects by itself. It waits while it is open, for up to 30 minutes after the email and as long again after the link is pressed; **Send the email again** starts over. Should it not connect, paste the keys the dashboard shows under **Advanced: manual key entry**.
 
 Would you rather not set it up yourself? On every paid plan, the Searcio team installs and sets up the plugin on your site free of charge: **Help with the setup** in the Help panel links to the contact page.
 

@@ -495,3 +495,94 @@ test.describe( 'Connection tab before the site is connected', () => {
 		} );
 	}
 } );
+
+/**
+ * An email that already has an account is confirmed by a link in the inbox.
+ * The tab waits for it and connects by itself; where it cannot, it asks for
+ * the keys.
+ */
+test.describe( 'Connection tab, waiting for the emailed link', () => {
+	test.beforeAll( () => {
+		setConnected( false );
+	} );
+
+	const json = ( body ) => ( { status: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( body ) } );
+
+	const on = ( page, path, handler ) => page.route( ( url ) => decodeURIComponent( url.href ).includes( path ), handler );
+
+	/**
+	 * A site whose connection waits to be confirmed, answered by `answers` in
+	 * turn, the last one for good.
+	 *
+	 * @param {import('@playwright/test').Page} page
+	 * @param {Array<Object>}                   answers What `/connection/claim` answers.
+	 */
+	async function waitingSite( page, answers ) {
+		let asked = 0;
+		let connected = false;
+
+		await on( page, '/searcio/v1/settings', async ( route ) => {
+			const response = await route.fetch();
+			const body = await response.json();
+
+			Object.assign( body.settings, connected
+				? { write_key: '••••', write_secret: '••••', search_key: 'sk_claimed', connect_pending_claim: false }
+				: { connect_pending_claim: true, connect_pending_email: 'owner@example.com' } );
+
+			return route.fulfill( { response, json: body } );
+		} );
+		await on( page, '/connection/claim', ( route ) => {
+			const answer = answers[ Math.min( asked, answers.length - 1 ) ];
+			asked += 1;
+			connected = 'connected' === answer.flow;
+
+			return route.fulfill( json( answer ) );
+		} );
+		await on( page, '/connection/legal', ( route ) => route.fulfill( json( {} ) ) );
+		await on( page, '/indexing/starter', ( route ) => route.fulfill( json( { applied: false, types: [] } ) ) );
+		await on( page, '/sync/start', ( route ) => route.fulfill( json( {} ) ) );
+		await mockHealth( page );
+	}
+
+	test( 'says where the link went, and connects once it is pressed', async ( { page } ) => {
+		await waitingSite( page, [ { ok: true, flow: 'waiting' }, { ...HEALTH, flow: 'connected' } ] );
+		await page.goto( CONNECTION_URL );
+
+		await expect( page.getByRole( 'heading', { name: 'Check your email' } ) ).toBeVisible( LOADED );
+		await expect( page.locator( '.searcio-connect-hero' ) ).toContainText( 'owner@example.com already has a Searcio account.' );
+		// One thing to do, and it is in the inbox: nothing here competes with it.
+		await expect( page.getByRole( 'button', { name: 'Connect for free' } ) ).toHaveCount( 0 );
+		await expect( page.getByLabel( 'Write secret' ) ).toBeHidden();
+		expect( await touchingInShell( page ) ).toEqual( [] );
+
+		// Asked again after a few seconds, and on to the sync.
+		await expect( page.getByRole( 'tab', { name: 'Sync', selected: true } ) ).toBeVisible( { timeout: 30000 } );
+	} );
+
+	test( 'lets another email be chosen while it waits', async ( { page } ) => {
+		await waitingSite( page, [ { ok: true, flow: 'waiting' } ] );
+		await page.goto( CONNECTION_URL );
+
+		await page.getByRole( 'button', { name: 'Use another email' } ).click( LOADED );
+
+		await expect( page.getByRole( 'textbox', { name: 'Email' } ) ).toBeVisible();
+		await expect( page.getByRole( 'button', { name: 'Connect for free' } ) ).toBeVisible();
+	} );
+
+	test( 'asks for the keys when the time to connect by itself has run out', async ( { page } ) => {
+		await waitingSite( page, [ { ok: true, flow: 'expired' } ] );
+		await page.goto( CONNECTION_URL );
+
+		await expect( page.locator( '.searcio-connection' ) ).toContainText( 'The time to connect by itself has run out.', LOADED );
+		await expect( page.getByRole( 'button', { name: 'Connect for free' } ) ).toBeVisible();
+		await expect( page.getByLabel( 'Write secret' ) ).toBeVisible();
+	} );
+
+	test( 'keeps the pasted keys as the way for a service that cannot hand them out', async ( { page } ) => {
+		await waitingSite( page, [ { ok: true, flow: 'manual' } ] );
+		await page.goto( CONNECTION_URL );
+
+		await expect( page.locator( '.searcio-connection' ) ).toContainText( 'paste the resulting keys below', LOADED );
+		await expect( page.getByLabel( 'Write secret' ) ).toBeVisible();
+	} );
+} );

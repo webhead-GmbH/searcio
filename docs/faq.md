@@ -16,7 +16,9 @@ The test is under **Advanced: manual key entry** on the Connection tab and check
 
 ### "Connect for free" did not connect the site
 
-- *An account already exists for …* - the email address already has a Searcio account, so nothing was created. Open the confirmation link Searcio sent to that address, choose the account there, then paste the keys the dashboard shows under **Advanced: manual key entry**.
+- *An account already exists for …* - the email address already has a Searcio account, so nothing was created. Open the confirmation link Searcio sent to that address, choose the account there, then paste the keys the dashboard shows under **Advanced: manual key entry**. This message is shown where the plugin cannot pick the keys up by itself.
+- *Check your email* - the same, and nothing to paste: open the link, and the tab connects by itself.
+- *The time to connect by itself has run out* - the link was not pressed in time, or the tab was not open afterwards. Press **Connect for free** for a new email, or paste the keys from the dashboard.
 - *This domain is already connected* - the site exists in a Searcio account already. Log into the dashboard, copy its keys and paste them under **Advanced: manual key entry**.
 - *Too many connect attempts* - connecting is rate-limited. Wait a while and try again.
 

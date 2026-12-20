@@ -6173,3 +6173,31 @@ msgstr "Connecter gratuitement"
 #, js-format
 msgid "You'll connect using %s. An account is created if it has none yet."
 msgstr "Vous vous connecterez avec %s. Un compte est créé si cette adresse n’en a pas encore."
+
+#. translators: %s: the email address a confirmation link was sent to.
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:21
+#, js-format
+msgid "%s already has a Searcio account. Open the email we sent there and press the link. This page then connects by itself."
+msgstr "%s a déjà un compte Searcio. Ouvrez l’e-mail que nous y avons envoyé et cliquez sur le lien. Cette page se connecte ensuite toute seule."
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:31
+msgid "Check your email"
+msgstr "Consultez vos e-mails"
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:37
+msgid "Waiting for your confirmation…"
+msgstr "En attente de votre confirmation…"
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:50
+msgid "Send the email again"
+msgstr "Renvoyer l’e-mail"
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:53
+msgid "Use another email"
+msgstr "Utiliser une autre adresse e-mail"
+
+#. translators: %s: the email address a confirmation link was sent to.
+#: src/admin/settings/components/tabs/ConnectionTab.js:396
+#, js-format
+msgid "The time to connect by itself has run out. Press Connect for free to get a new email at %s, or paste the keys from your Searcio dashboard below."
+msgstr "Le délai de connexion automatique est dépassé. Cliquez sur « Connecter gratuitement » pour recevoir un nouvel e-mail à %s, ou collez ci-dessous les clés de votre tableau de bord Searcio."

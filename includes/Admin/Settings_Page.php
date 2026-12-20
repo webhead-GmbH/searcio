@@ -215,6 +215,7 @@ final class Settings_Page extends Page {
 				'connectPath'         => '/searcio/v1/connection/connect',
 				'disconnectPath'      => '/searcio/v1/connection/disconnect',
 				'connectionLegalPath' => '/searcio/v1/connection/legal',
+				'claimPath'           => '/searcio/v1/connection/claim',
 				'indexingConfigPath'  => '/searcio/v1/indexing/config',
 				'syncBase'            => '/searcio/v1/sync',
 				'cacheClearPath'      => '/searcio/v1/cache/clear',

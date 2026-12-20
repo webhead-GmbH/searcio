@@ -100,8 +100,8 @@ The AI Assistant, search by photo and the quiz appear when your Searcio plan and
 2. Go to **Searcio** in the WordPress admin menu. A site that is not connected yet opens on the **Connection**
    tab.
 3. Click **Connect for free**, which accepts the terms linked under the button. If your email already has a Searcio account, Searcio emails a
-   confirmation link, and you paste the keys it gives you under **Advanced: manual key entry**, where keys you already
-   have for this site go too.
+   confirmation link, and the tab finishes connecting once you press it. Keys you already have for this site go under
+   **Advanced: manual key entry**.
 4. The **Sync** tab opens and your content is sent to Searcio by itself. Change which content is searchable on the **Indexing** tab.
 5. Click **Turn on the search** on the Sync tab to take over your theme's search and add a search button to every page.
 6. To place the search yourself, add the **Searcio Search** block to a page (or the **Searcio Search** widget in Elementor) to place the search trigger

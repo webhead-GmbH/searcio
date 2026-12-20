@@ -108,14 +108,57 @@ final class Connection_State {
 		];
 	}
 
+	/**
+	 * A claim of its own replaces the one before it: its email is the one
+	 * whose link finishes the connection.
+	 */
 	public function set_pending_claim( string $email ): void {
+		$this->forget_claim();
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_CLAIM, true );
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_EMAIL, $email );
 	}
 
 	public function clear_pending_claim(): void {
+		$this->forget_claim();
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_CLAIM, false );
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_EMAIL, '' );
+	}
+
+	/**
+	 * Keeps what asking for the keys of a claim needs, for as long as they can
+	 * be had: the link in the email works for half an hour, and the keys wait
+	 * half an hour after it was pressed. Counted on this server's clock, so a
+	 * clock that differs from Searcio's changes nothing.
+	 */
+	public function keep_claim( string $token, string $site_url ): void {
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_TOKEN, $token );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_SITE_URL, $site_url );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_DEADLINE, time() + HOUR_IN_SECONDS );
+	}
+
+	/**
+	 * The claim this site can still ask about, or null when it keeps none.
+	 *
+	 * @return array{token:string,site_url:string,expired:bool}|null
+	 */
+	public function claim(): ?array {
+		$token = Plugin_Settings::decrypt_secret( (string) $this->settings->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+
+		if ( '' === $token ) {
+			return null;
+		}
+
+		return [
+			'token'    => $token,
+			'site_url' => (string) $this->settings->get( Plugin_Settings::CONNECT_CLAIM_SITE_URL ),
+			'expired'  => time() >= (int) $this->settings->get( Plugin_Settings::CONNECT_CLAIM_DEADLINE ),
+		];
+	}
+
+	public function forget_claim(): void {
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_TOKEN, '' );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_SITE_URL, '' );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_DEADLINE, 0 );
 	}
 
 	/**

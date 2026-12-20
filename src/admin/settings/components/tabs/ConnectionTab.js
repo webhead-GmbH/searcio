@@ -1,6 +1,6 @@
 import {createInterpolateElement, useCallback, useContext, useEffect, useRef, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
-import {Card, CollapsibleCard, InputControl, Link, Notice, Stack, Text} from '@wordpress/ui';
+import {Card, CollapsibleCard, InputControl, Link, Notice, Skeleton, Stack, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -15,6 +15,8 @@ import UsageCard from './UsageCard';
 import BillingNotice from '../BillingNotice';
 import ManualConnectionEntry from './ManualConnectionEntry';
 import FeedbackForm from '../../../feedback/FeedbackForm';
+import AwaitingConfirmation from './AwaitingConfirmation';
+import useClaimPickup from './useClaimPickup';
 import {useAnnounce} from '../../../../utils/announce';
 import {forgetAll, readOnce} from '../../remote';
 import {checkSearchKey} from '../../searchKeyCheck';
@@ -63,6 +65,9 @@ const ConnectionTab = ({onConnected}) => {
 	// which would take it out of the comment field with every letter typed there.
 	const closeDisconnectConfirm = useCallback(() => setDisconnectConfirmOpen(false), []);
 	const [legalLinks, setLegalLinks] = useState(FALLBACK_LEGAL_LINKS);
+	// Every confirmation email sent is waited for anew.
+	const [claimAttempt, setClaimAttempt] = useState(0);
+	const [changingEmail, setChangingEmail] = useState(false);
 
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
 	const pendingClaim = Boolean(settings.connect_pending_claim);
@@ -154,13 +159,6 @@ const ConnectionTab = ({onConnected}) => {
 		pendingClaimEmail
 	) : '');
 
-	// A pending claim always needs the pasted-keys path to finish.
-	useEffect(() => {
-		if (pendingClaim) {
-			setManualEntryExpanded(true);
-		}
-	}, [pendingClaim]);
-
 	// Live Searcio-configured legal links (GET /connect), fetched here
 	// rather than localized on page load so an unreachable Searcio never
 	// delays opening any other settings tab. The plugin's own constants keep
@@ -191,7 +189,8 @@ const ConnectionTab = ({onConnected}) => {
 
 	const handleConnectOutcome = async (outcome) => {
 		if ('pending_claim' === outcome?.flow) {
-			setManualEntryExpanded(true);
+			setChangingEmail(false);
+			setClaimAttempt((attempt) => attempt + 1);
 			await reloadSettings();
 
 			return;
@@ -211,7 +210,26 @@ const ConnectionTab = ({onConnected}) => {
 		}
 	};
 
-	const onConnect = async () => {
+	const claim = useClaimPickup({
+		active: !isLoading && !isConnected && pendingClaim,
+		attempt: claimAttempt,
+		onConnected: (answer) => {
+			forgetAll();
+			void handleConnectOutcome(answer);
+		},
+	});
+
+	// Where the page cannot connect by itself, the keys are pasted in.
+	const pasteNeeded = pendingClaim && ('manual' === claim || 'expired' === claim);
+
+	useEffect(() => {
+		if (pasteNeeded) {
+			setManualEntryExpanded(true);
+		}
+	}, [pasteNeeded]);
+
+	// Another email goes to the address the last one went to.
+	const onConnect = async (sameEmail) => {
 		setIsConnecting(true);
 		setConnectError(null);
 
@@ -220,7 +238,7 @@ const ConnectionTab = ({onConnected}) => {
 				path: CONNECT_PATH,
 				method: 'POST',
 				data: {
-					email: showEmailOverride ? overrideEmail : '',
+					email: sameEmail || (showEmailOverride ? overrideEmail : ''),
 					admin_name: showEmailOverride ? overrideAdminName : '',
 					site_name: showEmailOverride ? overrideCompanyName : '',
 					// Pressing the button accepts the three documents the line
@@ -355,7 +373,7 @@ const ConnectionTab = ({onConnected}) => {
 				</>
 			) : (
 				<>
-					{pendingClaim && (
+					{'manual' === claim && (
 						<Notice.Root intent="info">
 							<Notice.Description>
 								{sprintf(
@@ -370,14 +388,44 @@ const ConnectionTab = ({onConnected}) => {
 						</Notice.Root>
 					)}
 
+					{'expired' === claim && (
+						<Notice.Root intent="warning">
+							<Notice.Description>
+								{sprintf(
+									/* translators: %s: the email address a confirmation link was sent to. */
+									__(
+										'The time to connect by itself has run out. Press Connect for free to get a new email at %s, or paste the keys from your Searcio dashboard below.',
+										'searcio'
+									),
+									pendingClaimEmail
+								)}
+							</Notice.Description>
+						</Notice.Root>
+					)}
+
 					{connectError && (
 						<Notice.Root intent="error">
 							<Notice.Description>{connectError}</Notice.Description>
 						</Notice.Root>
 					)}
 
-					{/* The one column that centres what is in it, in the order it is
-					    read: who the account is for, then the action, set apart. */}
+					{/* Nothing is offered until it is known whether an email is
+					    being waited for. */}
+					{pendingClaim && '' === claim ? (
+						<Skeleton className="whsc-skeleton__line"/>
+					) : 'waiting' === claim && !changingEmail ? (
+						<AwaitingConfirmation
+							email={pendingClaimEmail}
+							isBusy={isConnecting}
+							onResend={() => void onConnect(pendingClaimEmail)}
+							onChange={() => {
+								setChangingEmail(true);
+								setShowEmailOverride(true);
+							}}
+						/>
+					) : (
+					/* The one column that centres what is in it, in the order it is
+					   read: who the account is for, then the action, set apart. */
 					<Stack direction="column" align="center" gap="3xl" className="searcio-connect-hero">
 						<Stack direction="column" align="center" gap="md" className="searcio-connect-account">
 							<Text render={<p/>} variant="body-md" className="searcio-connection-hint">
@@ -456,6 +504,7 @@ const ConnectionTab = ({onConnected}) => {
 							</Stack>
 						</Stack>
 					</Stack>
+					)}
 
 					{manualEntry}
 				</>
