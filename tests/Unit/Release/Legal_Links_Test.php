@@ -1,6 +1,6 @@
 <?php
 /**
- * The legal documents the consent checkboxes link to on their own.
+ * The legal documents the Connect button names, as the plugin links them on its own.
  *
  * Searcio supplies the links, and the plugin's three are what the
  * Connection tab shows until they arrive and whenever the service cannot be

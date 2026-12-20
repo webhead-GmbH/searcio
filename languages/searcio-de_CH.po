@@ -3055,10 +3055,6 @@ msgstr "Hat diese E-Mail-Adresse noch kein Searcio-Konto, wird automatisch eins 
 msgid "If that email already has a Searcio account, nothing is created or changed yet. Searcio emails a confirmation link to that address; once its owner clicks it, they choose which account to connect this site to. Come back here afterwards and paste the resulting keys into \"Advanced: manual key entry\" below."
 msgstr "Hat diese E-Mail-Adresse bereits ein Searcio-Konto, wird vorerst nichts erstellt oder geändert. Searcio sendet einen Bestätigungslink an diese Adresse; nach dem Klick darauf lässt sich auswählen, mit welchem Konto diese Website verbunden wird. Kommen Sie danach hierher zurück und fügen Sie die erhaltenen Schlüssel unten unter \"Erweitert: Schlüssel manuell eingeben\" ein."
 
-#: src/admin/settings/components/tabs/ConnectionExplainer.js:61
-msgid "Accepting the Terms of Service and Privacy Policy is required to continue. Accepting the Data Processing Agreement is optional."
-msgstr "Um fortzufahren, müssen Sie die Nutzungsbedingungen und die Datenschutzerklärung akzeptieren. Der Auftragsverarbeitungsvertrag ist optional."
-
 #. translators: 1: used documents, 2: document limit.
 #: src/admin/settings/components/tabs/ConnectionResultNotice.js:98
 #, js-format
@@ -3112,10 +3108,6 @@ msgstr "Die Verbindung konnte nicht getrennt werden."
 msgid "Connecting…"
 msgstr "Wird verbunden …"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:278
-msgid "Connect to Searcio"
-msgstr "Mit Searcio verbinden"
-
 #: src/admin/settings/components/tabs/ConnectionTab.js:291
 msgid "Advanced: manual key entry / rotate keys"
 msgstr "Erweitert: Schlüssel manuell eingeben / erneuern"
@@ -3127,20 +3119,6 @@ msgstr "Erweitert: Schlüssel manuell eingeben"
 #: src/admin/settings/components/tabs/ConnectionTab.js:346
 msgid "Disconnect"
 msgstr "Trennen"
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:400
-msgid "I accept the Terms of Service and Privacy Policy (required)"
-msgstr "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung (erforderlich)"
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:413
-msgid "I accept the Data Processing Agreement (optional)"
-msgstr "Ich akzeptiere den Auftragsverarbeitungsvertrag (optional)"
-
-#. translators: %s: the email address used to connect.
-#: src/admin/settings/components/tabs/ConnectionTab.js:430
-#, js-format
-msgid "You'll connect using %s. A new Searcio account is created if it doesn't have one yet; otherwise this site connects to its existing account."
-msgstr "Sie verbinden sich mit %s. Gibt es dafür noch kein Searcio-Konto, wird ein neues erstellt; andernfalls wird diese Website mit dem vorhandenen Konto verbunden."
 
 #: src/admin/settings/components/tabs/ConnectionTab.js:433
 msgid "An admin email is required to connect."
@@ -6113,18 +6091,6 @@ msgstr "Sobald die Website verbunden ist, werden ihre veröffentlichten Inhalte 
 msgid "This site is connected to Searcio."
 msgstr "Diese Website ist mit Searcio verbunden."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:395
-msgid "Try the search on a demo shop first"
-msgstr "Die Suche zuerst in einem Demo-Shop ausprobieren"
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:457
-msgid "Accept the Terms of Service and Privacy Policy to connect."
-msgstr "Akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung, um zu verbinden."
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:505
-msgid "Once connected, your published content is sent to Searcio so that it can be searched. The Indexing tab says what is sent, and you can disconnect at any time."
-msgstr "Nach dem Verbinden werden Ihre veröffentlichten Inhalte an Searcio gesendet, damit sie durchsucht werden können. Was gesendet wird, steht im Tab „Indexierung“, und Sie können die Verbindung jederzeit trennen."
-
 #: src/admin/settings/components/tabs/ShowSearchCard.js:129
 msgid "The search is on your site now."
 msgstr "Die Suche ist jetzt auf Ihrer Website."
@@ -6179,12 +6145,31 @@ msgstr "Ihre Inhalte werden beim Verbinden an Searcio gesendet, und jede später
 msgid "Content sent to Searcio: %s."
 msgstr "An Searcio gesendete Inhalte: %s."
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:324
-msgid "Searcio helps your visitors find what they are looking for, with suggestions while they type. Connect this site to switch it on: it takes about a minute, and the Free plan needs no payment details."
-msgstr "Searcio hilft Ihren Besuchern zu finden, was sie suchen, mit Vorschlägen schon beim Tippen. Verbinden Sie diese Website, um die Suche einzuschalten: Das dauert etwa eine Minute, und der Free-Plan braucht keine Zahlungsdaten."
-
 #. Description of the plugin
 #: searcio.php:5
 #: includes/Admin/Settings_Page.php:258
 msgid "Fast search for your site and your WooCommerce shop, with suggestions while visitors type."
 msgstr "Schnelle Suche für Ihre Website und Ihren WooCommerce-Shop, mit Vorschlägen schon beim Tippen."
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:460
+msgid "Your published content is then sent to Searcio so that it can be searched. You can disconnect at any time."
+msgstr "Danach werden Ihre veröffentlichten Inhalte an Searcio gesendet, damit sie durchsucht werden können. Sie können die Verbindung jederzeit trennen."
+
+#. translators: the tags wrap the names of the three legal documents, which link to them.
+#: src/admin/settings/components/tabs/ConnectionTab.js:276
+msgid "By connecting, you accept the <terms>Terms of Service</terms>, <privacy>Privacy Policy</privacy> and <dpa>Data Processing Agreement</dpa>."
+msgstr "Mit dem Verbinden akzeptieren Sie die <terms>Nutzungsbedingungen</terms>, die <privacy>Datenschutzerklärung</privacy> und den <dpa>Auftragsverarbeitungsvertrag</dpa>."
+
+#: src/admin/settings/components/tabs/ConnectionExplainer.js:67
+msgid "Clicking Connect also accepts the Terms of Service, the Privacy Policy and the Data Processing Agreement."
+msgstr "Mit einem Klick auf \"Verbinden\" akzeptieren Sie auch die Nutzungsbedingungen, die Datenschutzerklärung und den Auftragsverarbeitungsvertrag."
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:286
+msgid "Connect for free"
+msgstr "Kostenlos verbinden"
+
+#. translators: %s: the email address used to connect.
+#: src/admin/settings/components/tabs/ConnectionTab.js:388
+#, js-format
+msgid "You'll connect using %s. An account is created if it has none yet."
+msgstr "Sie verbinden sich mit %s. Gibt es dafür noch kein Konto, wird eines erstellt."

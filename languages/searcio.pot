@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T11:32:56+00:00\n"
+"POT-Creation-Date: 2026-12-20T12:35:48+00:00\n"
 "Project-Id-Version: Searcio - Fast AI Product Search for WooCommerce 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/searcio\n"
 "X-Domain: searcio\n"
@@ -191,6 +191,7 @@ msgid "Searcio is almost ready."
 msgstr ""
 
 #: includes/Admin/Setup_Prompt.php:73
+#: src/admin/settings/components/tabs/ConnectionTab.js:314
 msgid "Connect this site to switch on the search. It takes about a minute, and the Free plan needs no payment details."
 msgstr ""
 
@@ -1654,7 +1655,7 @@ msgid "This row shows the products like the product being viewed, and this page 
 msgstr ""
 
 #: includes/Health/Health_Tests.php:94
-#: src/admin/settings/components/tabs/ConnectionTab.js:320
+#: src/admin/settings/components/tabs/ConnectionTab.js:310
 msgid "Searcio connection"
 msgstr ""
 
@@ -1851,53 +1852,53 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:122
+#: includes/Routing/Connection_Endpoint.php:123
 msgid "You must accept the Terms of Service and Privacy Policy to connect."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:198
+#: includes/Routing/Connection_Endpoint.php:199
 #: includes/Routing/Diagnostics_Endpoint.php:56
 msgid "Could not reach Searcio. Try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:205
+#: includes/Routing/Connection_Endpoint.php:206
 msgid "Could not disconnect from Searcio. Try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:232
-#: includes/Routing/Connection_Endpoint.php:379
+#: includes/Routing/Connection_Endpoint.php:233
+#: includes/Routing/Connection_Endpoint.php:380
 #: includes/Routing/Quizzes_Endpoint.php:172
 #: includes/Routing/Search_Config_Endpoint.php:139
 msgid "Could not reach Searcio."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:429
+#: includes/Routing/Connection_Endpoint.php:430
 msgid "This domain is already connected. Log into the Searcio dashboard to retrieve your keys and paste them below."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:433
+#: includes/Routing/Connection_Endpoint.php:434
 msgid "Too many connect attempts. Wait a while and try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:437
+#: includes/Routing/Connection_Endpoint.php:438
 msgid "Searcio cannot provision new accounts right now. Try again later."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:445
-#: includes/Routing/Connection_Endpoint.php:484
+#: includes/Routing/Connection_Endpoint.php:446
+#: includes/Routing/Connection_Endpoint.php:485
 #: src/admin/settings/components/tabs/ConnectionResultNotice.js:84
 msgid "Connection failed."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:481
+#: includes/Routing/Connection_Endpoint.php:482
 msgid "Invalid write credentials. Check the write key and secret."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:482
+#: includes/Routing/Connection_Endpoint.php:483
 msgid "Site is disabled in Searcio."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:483
+#: includes/Routing/Connection_Endpoint.php:484
 msgid "No site found for these credentials."
 msgstr ""
 
@@ -2630,7 +2631,7 @@ msgstr ""
 
 #: src/admin/settings/components/quiz/NewQuizModal.js:78
 #: src/admin/settings/components/quiz/QuizList.js:269
-#: src/admin/settings/components/tabs/ConnectionTab.js:526
+#: src/admin/settings/components/tabs/ConnectionTab.js:477
 #: src/admin/settings/components/tabs/SyncHistory.js:301
 #: src/admin/settings/components/tabs/SyncHistory.js:406
 #: src/admin/settings/components/tabs/SyncTab.js:395
@@ -3170,17 +3171,14 @@ msgid "Clear cache"
 msgstr ""
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:20
-#: src/admin/settings/components/tabs/ConnectionTab.js:464
 msgid "Terms of Service"
 msgstr ""
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:21
-#: src/admin/settings/components/tabs/ConnectionTab.js:465
 msgid "Privacy Policy"
 msgstr ""
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:22
-#: src/admin/settings/components/tabs/ConnectionTab.js:483
 msgid "Data Processing Agreement"
 msgstr ""
 
@@ -3209,7 +3207,7 @@ msgid "Once the site is connected, its published content is sent to Searcio by i
 msgstr ""
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:67
-msgid "Accepting the Terms of Service and Privacy Policy is required to continue. Accepting the Data Processing Agreement is optional."
+msgid "Clicking Connect also accepts the Terms of Service, the Privacy Policy and the Data Processing Agreement."
 msgstr ""
 
 #. translators: 1: used documents, 2: document limit.
@@ -3236,130 +3234,115 @@ msgstr ""
 msgid "The search index of this site is empty, so every search finds nothing. Run a full sync on the Sync tab to fill it again."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:39
+#: src/admin/settings/components/tabs/ConnectionTab.js:37
 msgid "The connection request failed."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:101
-#: src/admin/settings/components/tabs/ConnectionTab.js:146
+#: src/admin/settings/components/tabs/ConnectionTab.js:95
+#: src/admin/settings/components/tabs/ConnectionTab.js:140
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:102
 msgid "The test request failed."
 msgstr ""
 
 #. translators: %s: the email address a confirmation link was sent to.
-#: src/admin/settings/components/tabs/ConnectionTab.js:156
-#: src/admin/settings/components/tabs/ConnectionTab.js:373
+#: src/admin/settings/components/tabs/ConnectionTab.js:150
+#: src/admin/settings/components/tabs/ConnectionTab.js:363
 #, js-format
 msgid "An account already exists for %s. Check that inbox for a confirmation link, finish connecting on the Searcio dashboard, then paste the resulting keys below."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:268
+#: src/admin/settings/components/tabs/ConnectionTab.js:261
 msgid "Disconnected from Searcio."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:271
+#: src/admin/settings/components/tabs/ConnectionTab.js:264
 msgid "Could not disconnect."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:294
+#. translators: the tags wrap the names of the three legal documents, which link to them.
+#: src/admin/settings/components/tabs/ConnectionTab.js:275
+msgid "By connecting, you accept the <terms>Terms of Service</terms>, <privacy>Privacy Policy</privacy> and <dpa>Data Processing Agreement</dpa>."
+msgstr ""
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:284
 msgid "Connecting…"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:295
-msgid "Connect to Searcio"
+#: src/admin/settings/components/tabs/ConnectionTab.js:285
+msgid "Connect for free"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:307
+#: src/admin/settings/components/tabs/ConnectionTab.js:297
 msgid "Advanced: manual key entry / rotate keys"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:308
+#: src/admin/settings/components/tabs/ConnectionTab.js:298
 msgid "Advanced: manual key entry"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:323
+#: src/admin/settings/components/tabs/ConnectionTab.js:313
 msgid "This site is connected to Searcio."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:324
-msgid "Searcio helps your visitors find what they are looking for, with suggestions while they type. Connect this site to switch it on: it takes about a minute, and the Free plan needs no payment details."
-msgstr ""
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:360
+#: src/admin/settings/components/tabs/ConnectionTab.js:350
 msgid "Disconnect"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:395
-msgid "Try the search on a demo shop first"
-msgstr ""
-
 #. translators: %s: the email address used to connect.
-#: src/admin/settings/components/tabs/ConnectionTab.js:403
+#: src/admin/settings/components/tabs/ConnectionTab.js:387
 #, js-format
-msgid "You'll connect using %s. A new Searcio account is created if it doesn't have one yet; otherwise this site connects to its existing account."
+msgid "You'll connect using %s. An account is created if it has none yet."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:406
+#: src/admin/settings/components/tabs/ConnectionTab.js:390
 msgid "An admin email is required to connect."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:417
+#: src/admin/settings/components/tabs/ConnectionTab.js:401
 msgid "Use the default email instead"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:418
+#: src/admin/settings/components/tabs/ConnectionTab.js:402
 msgid "Not this email?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:429
+#: src/admin/settings/components/tabs/ConnectionTab.js:413
 msgid "Email"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:434
+#: src/admin/settings/components/tabs/ConnectionTab.js:418
 msgid "Your name (optional)"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:439
+#: src/admin/settings/components/tabs/ConnectionTab.js:423
 msgid "Company name (optional)"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:440
+#: src/admin/settings/components/tabs/ConnectionTab.js:424
 msgid "Used as the Searcio account name."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:452
-msgid "I accept the Terms of Service and Privacy Policy (required)"
+#: src/admin/settings/components/tabs/ConnectionTab.js:454
+msgid "Your published content is then sent to Searcio so that it can be searched. You can disconnect at any time."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:457
-msgid "Accept the Terms of Service and Privacy Policy to connect."
-msgstr ""
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:479
-msgid "I accept the Data Processing Agreement (optional)"
-msgstr ""
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:505
-msgid "Once connected, your published content is sent to Searcio so that it can be searched. The Indexing tab says what is sent, and you can disconnect at any time."
-msgstr ""
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:519
+#: src/admin/settings/components/tabs/ConnectionTab.js:470
 msgid "Disconnect from Searcio?"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:531
+#: src/admin/settings/components/tabs/ConnectionTab.js:482
 msgid "Skip and disconnect"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:538
+#: src/admin/settings/components/tabs/ConnectionTab.js:489
 msgid "Send and disconnect"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:548
+#: src/admin/settings/components/tabs/ConnectionTab.js:499
 msgid "This removes the site from Searcio and permanently deletes its search index there. The storefront falls back to WordPress's own search until you connect again and run a sync. Nothing in WordPress is deleted."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:554
+#: src/admin/settings/components/tabs/ConnectionTab.js:505
 msgid "If you have a moment, tell us why you are disconnecting Searcio."
 msgstr ""
 
@@ -4954,45 +4937,45 @@ msgstr ""
 msgid "No settings are registered for this tab yet."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:130
+#: src/admin/settings/components/tabs/ShowSearchCard.js:133
 msgid "The search is on your site now."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:163
+#: src/admin/settings/components/tabs/ShowSearchCard.js:166
 #: src/admin/settings/components/tabs/SyncTab.js:144
 #: src/admin/settings/components/tabs/SyncTab.js:169
 msgid "That action could not be completed."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:188
+#: src/admin/settings/components/tabs/ShowSearchCard.js:191
 msgid "The search is on your site now"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:189
+#: src/admin/settings/components/tabs/ShowSearchCard.js:192
 msgid "Next: show the search to your visitors"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:196
+#: src/admin/settings/components/tabs/ShowSearchCard.js:199
 msgid "Searcio now stands in for your theme's search boxes, and a search button sits in the corner of every page. Open your site and try it."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:197
+#: src/admin/settings/components/tabs/ShowSearchCard.js:200
 msgid "Your content is in Searcio, but your visitors still see the search WordPress comes with. Turn it on to replace your theme's search boxes and to add a search button in the corner of every page. You can change either at any time."
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:208
+#: src/admin/settings/components/tabs/ShowSearchCard.js:211
 msgid "View your site"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:212
+#: src/admin/settings/components/tabs/ShowSearchCard.js:215
 msgid "Turn on the search"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:215
+#: src/admin/settings/components/tabs/ShowSearchCard.js:218
 msgid "Choose where it appears"
 msgstr ""
 
-#: src/admin/settings/components/tabs/ShowSearchCard.js:218
+#: src/admin/settings/components/tabs/ShowSearchCard.js:221
 #: src/admin/settings/components/tabs/SyncTab.js:438
 msgid "Not now"
 msgstr ""

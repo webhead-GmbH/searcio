@@ -435,45 +435,49 @@ test.describe( 'Connection tab before the site is connected', () => {
 	} );
 
 	/**
-	 * A disabled button said nothing about why, least of all on a phone: it
-	 * can be pressed, and says what is missing under the box it is missing in.
+	 * There is nothing to tick: the three documents are named under the button,
+	 * and pressing it is what accepts them.
 	 */
-	test( 'says what is missing when Connect is pressed before the terms are accepted, and sends nothing', async ( { page } ) => {
+	test( 'names the three documents under the button and sends their acceptance with the press', async ( { page } ) => {
 		const sent = [];
 
 		await page.route(
 			( url ) => decodeURIComponent( url.href ).includes( '/connection/legal' ),
 			( route ) => route.fulfill( { status: 200, headers: { 'Content-Type': 'application/json' }, body: '{}' } )
 		);
-		page.on( 'request', ( request ) => {
-			if ( decodeURIComponent( request.url() ).includes( '/connection/connect' ) ) {
-				sent.push( request.url() );
+		await page.route(
+			( url ) => decodeURIComponent( url.href ).includes( '/connection/connect' ),
+			( route ) => {
+				sent.push( route.request().postDataJSON() );
+
+				return route.fulfill( { status: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { ok: false, flow: 'error', message: 'Not this time.' } ) } );
 			}
-		} );
+		);
 		await page.goto( CONNECTION_URL );
 
-		const connect = page.getByRole( 'button', { name: 'Connect to Searcio' } );
-		const terms = page.getByRole( 'checkbox', { name: /Terms of Service/ } );
+		const connect = page.getByRole( 'button', { name: 'Connect for free' } );
 
 		await expect( connect ).toBeEnabled( LOADED );
+		await expect( page.getByText( 'By connecting, you accept the', { exact: false } ) ).toBeVisible();
+
+		for ( const name of [ /^Terms of Service/, /^Privacy Policy/, /^Data Processing Agreement/ ] ) {
+			await expect( page.locator( '.searcio-connect-hero' ).getByRole( 'link', { name } ) ).toHaveAttribute( 'href', /^https:\/\// );
+		}
+
+		await expect( page.locator( '.searcio-connect-hero' ).getByRole( 'checkbox' ) ).toHaveCount( 0 );
+
 		await connect.click();
 
-		await expect( terms ).toBeFocused();
-		await expect( page.getByText( 'Accept the Terms of Service and Privacy Policy to connect.' ) ).toBeVisible();
-		expect( sent ).toEqual( [] );
-
-		await terms.check();
-		await expect( page.getByText( 'Accept the Terms of Service and Privacy Policy to connect.' ) ).toHaveCount( 0 );
+		await expect.poll( () => sent.length ).toBe( 1 );
+		expect( sent[ 0 ] ).toMatchObject( { terms_privacy: true, dpa: true } );
 	} );
 
-	/** What connecting costs, what it does next, and a shop to try first, before the button. */
-	test( 'says that it is free and what happens next, and links to the demo shop', async ( { page } ) => {
+	/** What connecting costs and what it does next, on the screen with the button. */
+	test( 'says that it is free and what happens next', async ( { page } ) => {
 		await page.goto( CONNECTION_URL );
 
 		await expect( page.getByText( 'the Free plan needs no payment details', { exact: false } ) ).toBeVisible( LOADED );
-		await expect( page.getByText( 'your published content is sent to Searcio', { exact: false } ) ).toBeVisible();
-		await expect( page.getByRole( 'link', { name: /Try the search on a demo shop first/ } ) )
-			.toHaveAttribute( 'href', 'https://wordpress.demo.searcio.com/en/' );
+		await expect( page.getByText( 'Your published content is then sent to Searcio', { exact: false } ) ).toBeVisible();
 	} );
 
 	/** The tabs that show what is on Searcio say to connect, not that a request failed. */
@@ -487,7 +491,7 @@ test.describe( 'Connection tab before the site is connected', () => {
 			await page.getByRole( 'button', { name: 'Connect this site' } ).click();
 
 			await expect( page ).toHaveURL( /tab=connection/ );
-			await expect( page.getByRole( 'button', { name: 'Connect to Searcio' } ) ).toBeVisible();
+			await expect( page.getByRole( 'button', { name: 'Connect for free' } ) ).toBeVisible();
 		} );
 	}
 } );

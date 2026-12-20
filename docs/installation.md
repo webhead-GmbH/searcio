@@ -14,11 +14,10 @@ Install the package of a release, `searcio-<version>.zip`, with **Upload Plugin*
 
 ## 2. Connect to Searcio
 
-1. In WordPress, click **Set up Searcio** on the Plugins screen, or go to **Searcio**. A site that is not connected yet opens on the **Connection** tab, which links to a demo shop to try the search on first.
-2. Tick **I accept the Terms of Service and Privacy Policy** (required) and, if you want it, **I accept the Data Processing Agreement**.
-3. Click **Connect to Searcio**.
+1. In WordPress, click **Set up Searcio** on the Plugins screen, or go to **Searcio**. A site that is not connected yet opens on the **Connection** tab.
+2. Click **Connect for free**. By connecting you accept the Terms of Service, the Privacy Policy and the Data Processing Agreement, which are linked under the button.
 
-The site connects with the email address of the site's admin, which the tab names before you click. **Not this email?** lets you enter another address, with your name and a company name; the company name becomes the name of the Searcio account. Connecting sends that email address and name, the site's name and address, and your two answers to the consent boxes to Searcio.
+The site connects with the email address of the site's admin, which the tab names before you click. **Not this email?** lets you enter another address, with your name and a company name; the company name becomes the name of the Searcio account. Connecting sends that email address and name, the site's name and address, and your acceptance of those three documents to Searcio.
 
 What happens next depends on the email address:
 

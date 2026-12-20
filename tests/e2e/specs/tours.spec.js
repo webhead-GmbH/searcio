@@ -125,7 +125,7 @@ test.describe( 'the Connection tab of a site that is not connected', () => {
 		await quietLegal( page );
 		await page.goto( CONNECTION_URL );
 
-		await expect( page.getByRole( 'button', { name: 'Connect to Searcio' } ) ).toBeVisible( LOADED );
+		await expect( page.getByRole( 'button', { name: 'Connect for free' } ) ).toBeVisible( LOADED );
 		await page.waitForTimeout( 1500 );
 		await expect( note( page ) ).toHaveCount( 0 );
 
@@ -288,8 +288,7 @@ test.describe( 'right after a site has been connected', () => {
 
 		await page.goto( CONNECTION_URL );
 
-		await page.getByRole( 'checkbox', { name: /Terms of Service/ } ).check();
-		await page.getByRole( 'button', { name: 'Connect to Searcio' } ).click();
+		await page.getByRole( 'button', { name: 'Connect for free' } ).click();
 
 		// What the site was given to send, and the tab where it is sent.
 		await expect( page ).toHaveURL( /tab=sync/, LOADED );

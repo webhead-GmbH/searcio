@@ -65,7 +65,7 @@ const ConnectionExplainer = ({legal}) => {
 				</Text>
 				<Text render={<p/>} variant="body-md">
 					{__(
-						'Accepting the Terms of Service and Privacy Policy is required to continue. Accepting the Data Processing Agreement is optional.',
+						'Clicking Connect also accepts the Terms of Service, the Privacy Policy and the Data Processing Agreement.',
 						'searcio'
 					)}
 				</Text>

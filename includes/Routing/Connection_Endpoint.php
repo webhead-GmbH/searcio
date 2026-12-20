@@ -92,7 +92,8 @@ final class Connection_Endpoint extends Rest_API {
 	/**
 	 * `email`, `admin_name`, and `site_name` are optional overrides of the site
 	 * admin email / current user / blog name defaults; `terms_privacy` and
-	 * `dpa` are the two consent checkboxes.
+	 * `dpa` are what pressing Connect accepts, as the screen says under the
+	 * button.
 	 */
 	#[Route(
 		'/connection/connect',
@@ -110,9 +111,9 @@ final class Connection_Endpoint extends Rest_API {
 		$terms_privacy = (bool) $request->get_param( 'terms_privacy' );
 		$dpa           = (bool) $request->get_param( 'dpa' );
 
-		// Enforced client-side too, but checked again here so an unaccepted
-		// required consent never burns a call against /connect's much tighter
-		// rate limit (20/hour per IP).
+		// The screen always sends it; checked here so a request without it
+		// never burns a call against /connect's much tighter rate limit
+		// (20/hour per IP).
 		if ( ! $terms_privacy ) {
 			return new WP_REST_Response(
 				[

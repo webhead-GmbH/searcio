@@ -28,7 +28,7 @@ const LOADED = { timeout: 30000 };
 const TABS = [
 	{ tab: 'sync', ready: ( page ) => page.getByRole( 'button', { name: 'Connect this site' } ) },
 	{ tab: 'indexing', ready: ( page ) => page.getByRole( 'button', { name: 'Save indexing configuration' } ) },
-	{ tab: 'connection', ready: ( page ) => page.getByRole( 'button', { name: 'Connect to Searcio' } ) },
+	{ tab: 'connection', ready: ( page ) => page.getByRole( 'button', { name: 'Connect for free' } ) },
 	{ tab: 'general', ready: ( page ) => page.getByRole( 'button', { name: 'Save Settings' } ) },
 ];
 

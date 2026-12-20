@@ -274,8 +274,6 @@ final class Settings_Page extends Page {
 			],
 			'site' => [
 				'homeUrl' => home_url( '/' ),
-				// A shop with Searcio's search, to try before connecting.
-				'demoUrl' => self::site_page( get_user_locale(), 'https://wordpress.demo.searcio.com/', 'https://wordpress.demo.searcio.com/en/' ),
 			],
 			// Synchronous, no-network fallback shown until the Connection tab's
 			// own GET /connection/legal call resolves with Searcio's live

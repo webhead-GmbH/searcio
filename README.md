@@ -99,7 +99,7 @@ The AI Assistant, search by photo and the quiz appear when your Searcio plan and
    [release](https://github.com/webhead-GmbH/searcio/releases).
 2. Go to **Searcio** in the WordPress admin menu. A site that is not connected yet opens on the **Connection**
    tab.
-3. Accept the terms and click **Connect to Searcio**. If your email already has a Searcio account, Searcio emails a
+3. Click **Connect for free**, which accepts the terms linked under the button. If your email already has a Searcio account, Searcio emails a
    confirmation link, and you paste the keys it gives you under **Advanced: manual key entry**, where keys you already
    have for this site go too.
 4. The **Sync** tab opens and your content is sent to Searcio by itself. Change which content is searchable on the **Indexing** tab.
