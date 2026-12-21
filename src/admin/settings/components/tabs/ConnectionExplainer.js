@@ -59,7 +59,13 @@ const ConnectionExplainer = ({legal}) => {
 				</Text>
 				<Text render={<p/>} variant="body-md">
 					{__(
-						'Accepting the Terms of Service and Privacy Policy is required to continue. Accepting the Data Processing Agreement is optional.',
+						'Once the site is connected, its published content is sent to Searcio by itself, so that it can be searched: posts, and products if you use WooCommerce, unless you chose other content on the Indexing tab. Every later change follows.',
+						'searcio'
+					)}
+				</Text>
+				<Text render={<p/>} variant="body-md">
+					{__(
+						'Clicking Connect also accepts the Terms of Service, the Privacy Policy and the Data Processing Agreement.',
 						'searcio'
 					)}
 				</Text>

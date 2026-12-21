@@ -26,9 +26,9 @@ const LOADED = { timeout: 30000 };
  * A tab, and something that is only on screen once it has drawn what it loads.
  */
 const TABS = [
-	{ tab: 'sync', ready: ( page ) => page.getByRole( 'heading', { level: 3, name: 'Sync history' } ) },
+	{ tab: 'sync', ready: ( page ) => page.getByRole( 'button', { name: 'Connect this site' } ) },
 	{ tab: 'indexing', ready: ( page ) => page.getByRole( 'button', { name: 'Save indexing configuration' } ) },
-	{ tab: 'connection', ready: ( page ) => page.getByRole( 'button', { name: 'Connect to Searcio' } ) },
+	{ tab: 'connection', ready: ( page ) => page.getByRole( 'button', { name: 'Connect for free' } ) },
 	{ tab: 'general', ready: ( page ) => page.getByRole( 'button', { name: 'Save Settings' } ) },
 ];
 
@@ -116,17 +116,30 @@ test.describe( 'Settings screen', () => {
 		await expectSoundLayout( page, { eachTab: true } );
 	};
 
-	for ( const width of [ 1280, 1920, 2560 ] ) {
-		test( `follows the layout rules on every tab at ${ width }px`, async ( { page, admin }, testInfo ) => {
-			test.skip( isPhoneProject( testInfo ), 'A phone keeps its own width, which the test below measures.' );
-			await page.setViewportSize( { width, height: 1000 } );
+	// A connected site has every tab's sections to measure: one that is not
+	// connected has a single sentence on three of them, which the gap tests
+	// below see.
+	test.describe( 'on a connected site', () => {
+		test.beforeAll( () => {
+			setConnected( true );
+		} );
+
+		test.afterAll( () => {
+			setConnected( false );
+		} );
+
+		for ( const width of [ 1280, 1920, 2560 ] ) {
+			test( `follows the layout rules on every tab at ${ width }px`, async ( { page, admin }, testInfo ) => {
+				test.skip( isPhoneProject( testInfo ), 'A phone keeps its own width, which the test below measures.' );
+				await page.setViewportSize( { width, height: 1000 } );
+				await checkLayout( page, admin );
+			} );
+		}
+
+		test( 'follows the layout rules on every tab on a phone', async ( { page, admin }, testInfo ) => {
+			test.skip( ! isPhoneProject( testInfo ), 'The widths of a desktop are measured above.' );
 			await checkLayout( page, admin );
 		} );
-	}
-
-	test( 'follows the layout rules on every tab on a phone', async ( { page, admin }, testInfo ) => {
-		test.skip( ! isPhoneProject( testInfo ), 'The widths of a desktop are measured above.' );
-		await checkLayout( page, admin );
 	} );
 
 	/**

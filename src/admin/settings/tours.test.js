@@ -28,11 +28,8 @@ const screen = () => {
 };
 
 describe( 'tourFor', () => {
-	it( 'is the tour of how to connect for the Connection tab of a site that is not connected', () => {
-		expect( tourFor( 'connection', false ) ).toBe( 'settings.connection' );
-	} );
-
-	it( 'is none for the Connection tab of a site that is connected: it needs no telling how', () => {
+	it( 'is none for the Connection tab, connected or not: nothing stands before the button', () => {
+		expect( tourFor( 'connection', false ) ).toBe( '' );
 		expect( tourFor( 'connection', true ) ).toBe( '' );
 	} );
 
@@ -51,7 +48,7 @@ describe( 'tourFor', () => {
 	it( 'names tours that exist', () => {
 		const all = tours();
 
-		[ tourFor( 'connection', false ), tourFor( 'sync', true ) ].forEach( ( name ) => {
+		[ tourFor( 'sync', true ) ].forEach( ( name ) => {
 			expect( Array.isArray( all[ name ] ) ).toBe( true );
 			expect( all[ name ].length ).toBeGreaterThan( 0 );
 		} );
@@ -129,23 +126,19 @@ describe( 'tours', () => {
 		expect( source ).toContain( 'data-tour={`tab-${tab.name}`}' );
 	} );
 
-	it( 'say where the email is changed, which is what people did not see', () => {
-		expect( all[ 'settings.connection' ].some( ( step ) => step.target === '[data-tour="connect-change-email"]' ) ).toBe( true );
-	} );
+	it( 'end the tour of the first sync with the setup a paid plan includes, for those who would rather not', () => {
+		const sync = all[ 'settings.sync' ];
+		const last = sync[ sync.length - 1 ];
 
-	it( 'end the tour of how to connect with the setup a paid plan includes, for those who would rather not', () => {
-		const connection = all[ 'settings.connection' ];
-		const last = connection[ connection.length - 1 ];
-
-		expect( last.target ).toBe( '[data-tour="connect-intro"]' );
+		expect( last.target ).toBe( '[data-tour="sync-intro"]' );
 		expect( last.text ).toMatch( /paid plan/ );
 		expect( last.text ).toMatch( /free of charge/ );
 	} );
 
-	it( 'end the tour of the first sync on what comes after it: the search goes on the site', () => {
-		const sync = all[ 'settings.sync' ];
+	it( 'say what comes after the first sync: the search goes on the site', () => {
+		const targets = all[ 'settings.sync' ].map( ( step ) => step.target );
 
-		expect( sync[ sync.length - 1 ].target ).toBe( '[data-tour="tab-placement"]' );
-		expect( sync.map( ( step ) => step.target ) ).toContain( '[data-tour="sync-start"]' );
+		expect( targets ).toContain( '[data-tour="sync-start"]' );
+		expect( targets.indexOf( '[data-tour="tab-placement"]' ) ).toBeGreaterThan( targets.indexOf( '[data-tour="sync-start"]' ) );
 	} );
 } );

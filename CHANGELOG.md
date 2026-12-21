@@ -4,6 +4,24 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Added
+
+- **A way in from the Plugins screen.** A **Set up** link in the plugin's row and, while the site is not connected, a notice with **Set up Searcio**.
+- **One button that turns the search on.** After you connect a site, once its content is in Searcio, the Sync tab offers **Turn on the search**: it takes over the theme's search forms and adds a floating search button on every screen size.
+
+### Changed
+
+- **An email that already has an account no longer means copying keys.** The Connection tab says where the confirmation link went and connects by itself once it is pressed, after Searcio has checked with the site that it is the one that asked; pasting the keys stays as the way out, as on a site Searcio cannot reach.
+- **The tour of the Sync tab no longer opens by itself** over the first sync, which is what that tab is for right after connecting. It is under Help.
+- **Connecting starts the first sync.** The Connection tab says so before the button, and the Sync tab shows the progress.
+- **A simpler Connection tab.** There are no boxes to tick: a line under the button names the Terms of Service, the Privacy Policy and the Data Processing Agreement, and pressing the button, now **Connect for free**, accepts them. It says that the Free plan needs no payment details, its texts are shorter and the button stands apart from the rest. Its guided tour is gone.
+- **The plugin runs on PHP 8.2.** It needed PHP 8.3; it now runs on 8.2 and later.
+- The plugin framework is updated to 1.18.0.
+- The Sync, Search Config and Product finder tabs of a site that is not connected ask to connect first.
+- The plugin's description says what it does: fast search for the site and the WooCommerce shop.
+
 ## [1.6.0] - 2026-12-13
 
 Compatible with WordPress 7.2 and PHP 8.6.

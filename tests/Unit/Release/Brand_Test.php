@@ -129,11 +129,13 @@ final class Brand_Test extends TestCase {
 		$this->assertGreaterThan( 100, count( $files ) );
 
 		// The slug where it is a name for code: a text domain, the shortcode's
-		// tag, the context the framework's snackbars keep their notices in, and
-		// what the encryption key of the saved credentials is derived from.
+		// tag, the context the framework's snackbars keep their notices in, what
+		// the encryption key of the saved credentials is derived from, and the key
+		// under which the framework's shell finds the documentation shown on the
+		// plugin's screens.
 		foreach ( $files as $file ) {
 			$code = (string) preg_replace(
-				[ '/,\s*([\'"])searcio\1/', '/"textdomain": "searcio"/', "/TAG = 'searcio'/", "/SNACKBAR_CONTEXT = 'searcio'/", "/ENCRYPTION_CONTEXT = 'searcio'/", '/^ \* Text Domain: searcio\s*$/m' ],
+				[ '/,\s*([\'"])searcio\1/', '/"textdomain": "searcio"/', "/TAG = 'searcio'/", "/SNACKBAR_CONTEXT = 'searcio'/", "/ENCRYPTION_CONTEXT = 'searcio'/", '/^ \* Text Domain: searcio\s*$/m', "/webheadDocs\?\.\[ 'searcio' \]/" ],
 				'',
 				(string) file_get_contents( $file )
 			);

@@ -113,9 +113,8 @@ final class Settings_Page extends Page {
 	}
 
 	/**
-	 * The settings screen has a guided tour per tab: the Connection tab of a
-	 * site that is not connected yet, and the Sync tab of one that is. The
-	 * screen names the steps (`src/admin/settings/tours.js`); the framework
+	 * The settings screen has a guided tour: the Sync tab of a connected site.
+	 * The screen names the steps (`src/admin/settings/tours.js`); the framework
 	 * starts it, notes who has seen it and offers it under Help.
 	 */
 	protected function has_tour(): bool {
@@ -136,10 +135,10 @@ final class Settings_Page extends Page {
 	protected function get_help_tabs(): array {
 		$locale = get_user_locale();
 		$steps  = [
-			[ __( 'Connection', 'searcio' ), __( 'Connect this site with your email address. If the address has no Searcio account yet, a free one is created for it.', 'searcio' ) ],
+			[ __( 'Connection', 'searcio' ), __( 'Connect this site with your email address. If the address has no Searcio account yet, a free one is created for it. Your content is then sent to Searcio by itself.', 'searcio' ) ],
 			[ __( 'Indexing', 'searcio' ), __( 'Choose what is searched: products, posts, pages and the fields of each.', 'searcio' ) ],
-			[ __( 'Sync', 'searcio' ), __( 'Send your content to Searcio. After the first sync, every change is sent by itself.', 'searcio' ) ],
-			[ __( 'Placement', 'searcio' ), __( 'Put the search on your site: in place of your theme\'s search, as a floating button, or with the Searcio Search block, the Elementor widget or the [searcio] shortcode.', 'searcio' ) ],
+			[ __( 'Sync', 'searcio' ), __( 'See how the sending went. Every later change is sent by itself.', 'searcio' ) ],
+			[ __( 'Placement', 'searcio' ), __( 'Put the search on your site: with one click on the Sync tab, or here, in place of your theme\'s search, as a floating button, or with the Searcio Search block, the Elementor widget or the [searcio] shortcode.', 'searcio' ) ],
 		];
 		$list   = '';
 
@@ -216,6 +215,7 @@ final class Settings_Page extends Page {
 				'connectPath'         => '/searcio/v1/connection/connect',
 				'disconnectPath'      => '/searcio/v1/connection/disconnect',
 				'connectionLegalPath' => '/searcio/v1/connection/legal',
+				'claimPath'           => '/searcio/v1/connection/claim',
 				'indexingConfigPath'  => '/searcio/v1/indexing/config',
 				'syncBase'            => '/searcio/v1/sync',
 				'cacheClearPath'      => '/searcio/v1/cache/clear',
@@ -256,7 +256,7 @@ final class Settings_Page extends Page {
 			'popularSearchesKeys' => [ 'popular_searches', 'category_filter', 'category_filter_depth', 'category_filter_order' ],
 			'plugin' => [
 				'name'        => __( 'Searcio', 'searcio' ),
-				'description' => __( 'Connect WordPress and WooCommerce to Searcio.', 'searcio' ),
+				'description' => __( 'Fast search for your site and your WooCommerce shop, with suggestions while visitors type.', 'searcio' ),
 			],
 			// Drives the Connection tab's default-open behavior and its initial
 			// state before the settings/health REST calls resolve.
@@ -272,6 +272,9 @@ final class Settings_Page extends Page {
 				'defaults'      => [
 					'email' => (string) get_option( 'admin_email' ),
 				],
+			],
+			'site' => [
+				'homeUrl' => home_url( '/' ),
 			],
 			// Synchronous, no-network fallback shown until the Connection tab's
 			// own GET /connection/legal call resolves with Searcio's live

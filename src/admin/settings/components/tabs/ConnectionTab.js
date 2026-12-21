@@ -1,6 +1,6 @@
-import {useCallback, useContext, useEffect, useRef, useState} from '@wordpress/element';
+import {createInterpolateElement, useCallback, useContext, useEffect, useRef, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
-import {Card, CheckboxControl, CollapsibleCard, InputControl, Notice, Stack, Text} from '@wordpress/ui';
+import {Card, CollapsibleCard, InputControl, Link, Notice, Skeleton, Stack, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -11,11 +11,12 @@ import {showToast} from '../../../../toast';
 import TabIntro from '../TabIntro';
 import ConnectionExplainer from './ConnectionExplainer';
 import ConnectionResultNotice, {accountRefusal} from './ConnectionResultNotice';
-import LegalLinks from './LegalLinks';
 import UsageCard from './UsageCard';
 import BillingNotice from '../BillingNotice';
 import ManualConnectionEntry from './ManualConnectionEntry';
 import FeedbackForm from '../../../feedback/FeedbackForm';
+import AwaitingConfirmation from './AwaitingConfirmation';
+import useClaimPickup, {ENDS} from './useClaimPickup';
 import {useAnnounce} from '../../../../utils/announce';
 import {forgetAll, readOnce} from '../../remote';
 import {checkSearchKey} from '../../searchKeyCheck';
@@ -48,8 +49,6 @@ const GENERIC_CONNECT_ERROR = __('The connection request failed.', 'searcio');
 const ConnectionTab = ({onConnected}) => {
 	const {settings, isLoading, reloadSettings} = useContext(SettingsContext);
 
-	const [termsPrivacy, setTermsPrivacy] = useState(false);
-	const [dpa, setDpa] = useState(false);
 	const [showEmailOverride, setShowEmailOverride] = useState(false);
 	const [overrideEmail, setOverrideEmail] = useState('');
 	const [overrideAdminName, setOverrideAdminName] = useState('');
@@ -66,6 +65,9 @@ const ConnectionTab = ({onConnected}) => {
 	// which would take it out of the comment field with every letter typed there.
 	const closeDisconnectConfirm = useCallback(() => setDisconnectConfirmOpen(false), []);
 	const [legalLinks, setLegalLinks] = useState(FALLBACK_LEGAL_LINKS);
+	// Every confirmation email sent is waited for anew.
+	const [claimAttempt, setClaimAttempt] = useState(0);
+	const [changingEmail, setChangingEmail] = useState(false);
 
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
 	const pendingClaim = Boolean(settings.connect_pending_claim);
@@ -157,13 +159,6 @@ const ConnectionTab = ({onConnected}) => {
 		pendingClaimEmail
 	) : '');
 
-	// A pending claim always needs the pasted-keys path to finish.
-	useEffect(() => {
-		if (pendingClaim) {
-			setManualEntryExpanded(true);
-		}
-	}, [pendingClaim]);
-
 	// Live Searcio-configured legal links (GET /connect), fetched here
 	// rather than localized on page load so an unreachable Searcio never
 	// delays opening any other settings tab. The plugin's own constants keep
@@ -194,7 +189,8 @@ const ConnectionTab = ({onConnected}) => {
 
 	const handleConnectOutcome = async (outcome) => {
 		if ('pending_claim' === outcome?.flow) {
-			setManualEntryExpanded(true);
+			setChangingEmail(false);
+			setClaimAttempt((attempt) => attempt + 1);
 			await reloadSettings();
 
 			return;
@@ -214,7 +210,26 @@ const ConnectionTab = ({onConnected}) => {
 		}
 	};
 
-	const onConnect = async () => {
+	const claim = useClaimPickup({
+		active: !isLoading && !isConnected && pendingClaim,
+		attempt: claimAttempt,
+		onConnected: (answer) => {
+			forgetAll();
+			void handleConnectOutcome(answer);
+		},
+	});
+
+	// Where the page cannot connect by itself, the keys are pasted in.
+	const pasteNeeded = pendingClaim && ENDS.includes(claim);
+
+	useEffect(() => {
+		if (pasteNeeded) {
+			setManualEntryExpanded(true);
+		}
+	}, [pasteNeeded]);
+
+	// Another email goes to the address the last one went to.
+	const onConnect = async (sameEmail) => {
 		setIsConnecting(true);
 		setConnectError(null);
 
@@ -223,11 +238,13 @@ const ConnectionTab = ({onConnected}) => {
 				path: CONNECT_PATH,
 				method: 'POST',
 				data: {
-					email: showEmailOverride ? overrideEmail : '',
+					email: sameEmail || (showEmailOverride ? overrideEmail : ''),
 					admin_name: showEmailOverride ? overrideAdminName : '',
 					site_name: showEmailOverride ? overrideCompanyName : '',
-					terms_privacy: termsPrivacy,
-					dpa,
+					// Pressing the button accepts the three documents the line
+					// under it names; there is nothing else to tick.
+					terms_privacy: true,
+					dpa: true,
 				},
 			});
 
@@ -257,8 +274,6 @@ const ConnectionTab = ({onConnected}) => {
 
 			setConnectedResult(null);
 			setManualEntryExpanded(false);
-			setTermsPrivacy(false);
-			setDpa(false);
 			setShowEmailOverride(false);
 
 			showToast(__('Disconnected from Searcio.', 'searcio'), 'success');
@@ -272,10 +287,20 @@ const ConnectionTab = ({onConnected}) => {
 		}
 	};
 
-	const connectDisabled = isConnecting || !termsPrivacy;
+	const legalDocument = (url) => (url ? <Link href={url} tone="neutral" openInNewTab/> : <span/>);
+	const acceptance = createInterpolateElement(
+		/* translators: the tags wrap the names of the three legal documents, which link to them. */
+		__('By connecting, you accept the <terms>Terms of Service</terms>, <privacy>Privacy Policy</privacy> and <dpa>Data Processing Agreement</dpa>.', 'searcio'),
+		{
+			terms: legalDocument(legalLinks.termsUrl),
+			privacy: legalDocument(legalLinks.privacyUrl),
+			dpa: legalDocument(legalLinks.dpaUrl),
+		}
+	);
+
 	const connectLabel = isConnecting
 		? __('Connecting…', 'searcio')
-		: __('Connect to Searcio', 'searcio');
+		: __('Connect for free', 'searcio');
 
 	// One disclosure for the pasted-keys path, whichever state the tab is in.
 	const manualEntry = (
@@ -283,7 +308,6 @@ const ConnectionTab = ({onConnected}) => {
 			open={manualEntryExpanded}
 			onOpenChange={setManualEntryExpanded}
 			className="whsc-card whsc-card--dotted searcio-manual-entry-card"
-			data-tour="connect-manual"
 		>
 			<CollapsibleCard.Header role="heading" aria-level={3}>
 				<Text variant="heading-md">
@@ -303,11 +327,9 @@ const ConnectionTab = ({onConnected}) => {
 			<TabIntro
 				title={__('Searcio connection', 'searcio')}
 				docs={tabDocsUrl('connection', isConnected)}
-				tour="connect-intro"
-				description={__(
-					'Connect this site to Searcio to start syncing content and enable search.',
-					'searcio'
-				)}
+				description={isConnected
+					? __('This site is connected to Searcio.', 'searcio')
+					: __('Connect this site to switch on the search. It takes about a minute, and the Free plan needs no payment details.', 'searcio')}
 			/>
 
 			{isConnected ? (
@@ -351,7 +373,7 @@ const ConnectionTab = ({onConnected}) => {
 				</>
 			) : (
 				<>
-					{pendingClaim && (
+					{'manual' === claim && (
 						<Notice.Root intent="info">
 							<Notice.Description>
 								{sprintf(
@@ -366,113 +388,133 @@ const ConnectionTab = ({onConnected}) => {
 						</Notice.Root>
 					)}
 
+					{'expired' === claim && (
+						<Notice.Root intent="warning">
+							<Notice.Description>
+								{sprintf(
+									/* translators: %s: the email address a confirmation link was sent to. */
+									__(
+										'The time to connect by itself has run out. Press Connect for free to get a new email at %s, or paste the keys from your Searcio dashboard below.',
+										'searcio'
+									),
+									pendingClaimEmail
+								)}
+							</Notice.Description>
+						</Notice.Root>
+					)}
+
+					{'unproven' === claim && (
+						<Notice.Root intent="warning">
+							<Notice.Description>
+								{__(
+									'Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below.',
+									'searcio'
+								)}
+							</Notice.Description>
+						</Notice.Root>
+					)}
+
 					{connectError && (
 						<Notice.Root intent="error">
 							<Notice.Description>{connectError}</Notice.Description>
 						</Notice.Root>
 					)}
 
-					{/* The one column that centres what is in it: the connect
-					    moment is a button, two consents and a sentence, and each
-					    is meant to be as wide as it is. */}
-					<Stack direction="column" align="center" gap="lg" className="searcio-connect-hero">
-						<Button
-							__next40pxDefaultSize
-							accessibleWhenDisabled
-							variant="primary"
+					{/* Nothing is offered until it is known whether an email is
+					    being waited for. */}
+					{pendingClaim && '' === claim ? (
+						<Skeleton className="whsc-skeleton__line"/>
+					) : 'waiting' === claim && !changingEmail ? (
+						<AwaitingConfirmation
+							email={pendingClaimEmail}
 							isBusy={isConnecting}
-							disabled={connectDisabled}
-							description={
-								!termsPrivacy
-									? __('Accept the Terms of Service and Privacy Policy to continue.', 'searcio')
-									: undefined
-							}
-							showTooltip={!termsPrivacy}
-							onClick={onConnect}
-							className="searcio-connect-cta"
-							data-tour="connect-button"
-						>
-							{connectLabel}
-						</Button>
+							onResend={() => void onConnect(pendingClaimEmail)}
+							onChange={() => {
+								setChangingEmail(true);
+								setShowEmailOverride(true);
+							}}
+						/>
+					) : (
+					/* The one column that centres what is in it, in the order it is
+					   read: who the account is for, then the action, set apart. */
+					<Stack direction="column" align="center" gap="3xl" className="searcio-connect-hero">
+						<Stack direction="column" align="center" gap="md" className="searcio-connect-account">
+							<Text render={<p/>} variant="body-md" className="searcio-connection-hint">
+								{effectiveEmail
+									? sprintf(
+										/* translators: %s: the email address used to connect. */
+										__("You'll connect using %s. An account is created if it has none yet.", 'searcio'),
+										effectiveEmail
+									)
+									: __('An admin email is required to connect.', 'searcio')}
+							</Text>
 
-						<Stack direction="column" gap="md" className="searcio-connect-consents" data-tour="connect-consent">
-							<CheckboxControl
-								label={__('I accept the Terms of Service and Privacy Policy (required)', 'searcio')}
-								details={
-									<LegalLinks
-										links={[
-											{url: legalLinks.termsUrl, label: __('Terms of Service', 'searcio')},
-											{url: legalLinks.privacyUrl, label: __('Privacy Policy', 'searcio')},
-										]}
-									/>
-								}
-								checked={termsPrivacy}
-								onCheckedChange={(checked) => setTermsPrivacy(Boolean(checked))}
-							/>
-							<CheckboxControl
-								label={__('I accept the Data Processing Agreement (optional)', 'searcio')}
-								details={
-									<LegalLinks
-										links={[
-											{url: legalLinks.dpaUrl, label: __('Data Processing Agreement', 'searcio')},
-										]}
-									/>
-								}
-								checked={dpa}
-								onCheckedChange={(checked) => setDpa(Boolean(checked))}
-							/>
+							<Stack direction="row" gap="lg" justify="center" align="center" wrap="wrap">
+								<Button
+									variant="link"
+									className="searcio-email-override-toggle"
+									aria-expanded={showEmailOverride}
+									onClick={() => setShowEmailOverride((open) => !open)}
+								>
+									{showEmailOverride
+										? __('Use the default email instead', 'searcio')
+										: __('Not this email?', 'searcio')}
+								</Button>
+								<ConnectionExplainer legal={legalLinks}/>
+							</Stack>
+
+							{showEmailOverride && (
+								<Card.Root className="whsc-card whsc-card--dotted searcio-email-override">
+									<Card.Content className="whsc-card__content">
+										<Grid minColumnWidth={{base: 200, md: 220}} gap="var(--wpds-dimension-gap-md)" align="start">
+											<InputControl
+												type="email"
+												label={__('Email', 'searcio')}
+												value={overrideEmail}
+												onValueChange={setOverrideEmail}
+											/>
+											<InputControl
+												label={__('Your name (optional)', 'searcio')}
+												value={overrideAdminName}
+												onValueChange={setOverrideAdminName}
+											/>
+											<InputControl
+												label={__('Company name (optional)', 'searcio')}
+												description={__('Used as the Searcio account name.', 'searcio')}
+												value={overrideCompanyName}
+												onValueChange={setOverrideCompanyName}
+											/>
+										</Grid>
+									</Card.Content>
+								</Card.Root>
+							)}
 						</Stack>
 
-						<Text render={<p/>} variant="body-sm" className="searcio-connection-hint" data-tour="connect-email">
-							{effectiveEmail
-								? sprintf(
-									/* translators: %s: the email address used to connect. */
-									__("You'll connect using %s. A new Searcio account is created if it doesn't have one yet; otherwise this site connects to its existing account.", 'searcio'),
-									effectiveEmail
-								)
-								: __('An admin email is required to connect.', 'searcio')}
-						</Text>
-
-						<Stack direction="row" gap="lg" justify="center" align="center" wrap="wrap">
+						{/* One group: the button and, close under it, what pressing it
+						    accepts and starts. */}
+						<Stack direction="column" align="center" gap="md">
 							<Button
-								variant="link"
-								className="searcio-email-override-toggle"
-								data-tour="connect-change-email"
-								aria-expanded={showEmailOverride}
-								onClick={() => setShowEmailOverride((open) => !open)}
+								__next40pxDefaultSize
+								accessibleWhenDisabled
+								variant="primary"
+								isBusy={isConnecting}
+								disabled={isConnecting}
+								onClick={() => void onConnect()}
+								className="searcio-connect-cta"
 							>
-								{showEmailOverride
-									? __('Use the default email instead', 'searcio')
-									: __('Not this email?', 'searcio')}
+								{connectLabel}
 							</Button>
-							<ConnectionExplainer legal={legalLinks}/>
+
+							<Stack direction="column" align="center" gap="xs">
+								<Text render={<p/>} variant="body-sm" className="searcio-connection-hint">
+									{acceptance}
+								</Text>
+								<Text render={<p/>} variant="body-sm" className="searcio-connection-hint">
+									{__('Your published content is then sent to Searcio so that it can be searched. You can disconnect at any time.', 'searcio')}
+								</Text>
+							</Stack>
 						</Stack>
 					</Stack>
-
-					{showEmailOverride && (
-						<Card.Root className="whsc-card whsc-card--dotted searcio-email-override">
-							<Card.Content className="whsc-card__content">
-								<Grid minColumnWidth={{base: 200, md: 220}} gap="var(--wpds-dimension-gap-md)" align="start">
-									<InputControl
-										type="email"
-										label={__('Email', 'searcio')}
-										value={overrideEmail}
-										onValueChange={setOverrideEmail}
-									/>
-									<InputControl
-										label={__('Your name (optional)', 'searcio')}
-										value={overrideAdminName}
-										onValueChange={setOverrideAdminName}
-									/>
-									<InputControl
-										label={__('Company name (optional)', 'searcio')}
-										description={__('Used as the Searcio account name.', 'searcio')}
-										value={overrideCompanyName}
-										onValueChange={setOverrideCompanyName}
-									/>
-								</Grid>
-							</Card.Content>
-						</Card.Root>
 					)}
 
 					{manualEntry}

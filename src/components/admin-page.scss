@@ -443,6 +443,16 @@
 	}
 }
 
+// A panel on its way out leaves at once. Base UI keeps the panel a switch
+// leaves in the document, marked `data-ending-style`, until its exit has run:
+// a frame in Chromium, several hundred milliseconds in WebKit. Drawn, it kept
+// its place, and the new panel was drawn below it, or in the column under a
+// section list at 240px with its text a word to a line, and then jumped.
+// Nothing here animates a panel out.
+.searcio-admin-page .searcio-admin-page__content [role="tabpanel"][data-ending-style] {
+	display: none;
+}
+
 // How the content of a tab arrives, on every screen alike: it comes in from the
 // side the strip is read from, and not at all under reduced motion. A screen
 // animates no tab of its own. Nothing is held once it has arrived: a transform

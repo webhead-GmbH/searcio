@@ -151,6 +151,44 @@ final class Plugin_Settings {
 	public const CONNECT_PENDING_EMAIL = 'connect_pending_email';
 
 	/**
+	 * The secret `/connect` handed out with `pending_claim`, with which this
+	 * site asks for its keys once the owner has confirmed by email. Stored
+	 * encrypted and emptied with the pending claim.
+	 */
+	#[Setting(
+		type: 'string',
+		default: '',
+		show_in_rest: false,
+		label: 'Connect claim token',
+		description: 'Secret with which the keys of a claim awaiting confirmation are asked for. Stored encrypted.',
+		sanitize_callback: 'encrypt_secret'
+	)]
+	public const CONNECT_CLAIM_TOKEN = 'connect_claim_token';
+
+	/**
+	 * The site address sent with that claim: the keys are asked for under the
+	 * same one, whatever `home_url()` is filtered to by then.
+	 */
+	#[Setting(
+		type: 'string',
+		default: '',
+		show_in_rest: false,
+		label: 'Connect claim site address',
+		description: 'The site address sent with the claim awaiting confirmation.',
+		schema: [ 'format' => 'text-field' ]
+	)]
+	public const CONNECT_CLAIM_SITE_URL = 'connect_claim_site_url';
+
+	#[Setting(
+		type: 'integer',
+		default: 0,
+		show_in_rest: false,
+		label: 'Connect claim deadline',
+		description: 'Unix time after which the keys of the claim can no longer be had.'
+	)]
+	public const CONNECT_CLAIM_DEADLINE = 'connect_claim_deadline';
+
+	/**
 	 * Per-post-type indexing configuration (see {@see \Webhead\WP\SearchCloud\Indexing\Index_Config}).
 	 * Kept out of REST (`show_in_rest: false`) because it is read/written through
 	 * the dedicated Indexing endpoint, not the generic settings screen.

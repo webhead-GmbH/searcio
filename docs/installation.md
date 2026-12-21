@@ -3,7 +3,7 @@
 ## Requirements
 
 - WordPress 6.8 or later
-- PHP 8.3 or later
+- PHP 8.2 or later
 - A [Searcio](https://searcio.com) account - one is created for you when you connect, if your email does not have one yet
 - WooCommerce 8.0 or later (optional, only needed to index and search products), tested up to WooCommerce 11.3
 - WPML or Polylang (optional, only needed for multilingual search scoping - see [`multilingual.md`](multilingual.md))
@@ -14,22 +14,19 @@ Install the package of a release, `searcio-<version>.zip`, with **Upload Plugin*
 
 ## 2. Connect to Searcio
 
-1. In WordPress, go to **Searcio**. A site that is not connected yet opens on the **Connection** tab.
-2. Tick **I accept the Terms of Service and Privacy Policy** (required) and, if you want it, **I accept the Data Processing Agreement**.
-3. Click **Connect to Searcio**.
+1. In WordPress, click **Set up Searcio** on the Plugins screen, or go to **Searcio**. A site that is not connected yet opens on the **Connection** tab.
+2. Click **Connect for free**. By connecting you accept the Terms of Service, the Privacy Policy and the Data Processing Agreement, which are linked under the button.
 
-The site connects with the email address of the site's admin, which the tab names before you click. **Not this email?** lets you enter another address, with your name and a company name; the company name becomes the name of the Searcio account. Connecting sends that email address and name, the site's name and address, and your two answers to the consent boxes to Searcio.
+The site connects with the email address of the site's admin, which the tab names before you click. **Not this email?** lets you enter another address, with your name and a company name; the company name becomes the name of the Searcio account. Connecting sends that email address and name, the site's name and address, and your acceptance of those three documents to Searcio.
 
 What happens next depends on the email address:
 
 - **It has no Searcio account yet.** One is created, the site is connected at once and its keys are stored for you. The tab shows *Connected* with your document count and this month's usage.
-- **It already has a Searcio account.** Nothing is created or changed. Searcio emails a confirmation link to that address; its owner clicks it and chooses which account the site belongs to. Then come back to the tab and paste the keys the dashboard shows under **Advanced: manual key entry**.
-
-A tour walks a site that is not connected yet through the tab: the email the site connects with, **Not this email?**, the terms, the button, the section for keys you already have, and the setup a paid plan includes. It starts by itself once on a new site, and **Show me around this tab** in WordPress's **Help** panel at the top of the screen shows it again.
+- **It already has a Searcio account.** Nothing is created or changed. Searcio emails a confirmation link to that address; its owner clicks it and chooses which account the site belongs to. The tab, which says that it is waiting, then connects by itself. It waits while it is open, for up to 30 minutes after the email and as long again after the link is pressed; **Send the email again** starts over. Searcio has to reach the site for this: it asks it to show that it is the one that asked before handing over the keys, which a site on your own computer or behind a password cannot do. Should it not connect, paste the keys the dashboard shows under **Advanced: manual key entry**.
 
 Would you rather not set it up yourself? On every paid plan, the Searcio team installs and sets up the plugin on your site free of charge: **Help with the setup** in the Help panel links to the contact page.
 
-When the site is connected, and has not saved an Indexing configuration yet, Searcio switches on your posts, and your products if WooCommerce is active, and opens the **Sync** tab. Nothing is sent before you click **Start sync**.
+When the site is connected, and has not saved an Indexing configuration yet, Searcio switches on your posts, and your products if WooCommerce is active. It then opens the **Sync** tab and starts the first sync by itself. A configuration saved before is kept, and only what it has switched on is sent.
 
 ### Entering keys by hand
 
@@ -39,7 +36,7 @@ The write key and secret are encrypted at rest and are never sent back to the br
 
 ## 3. Choose what to index
 
-You do not have to start here: connecting a site that has chosen nothing switches on posts, and products when WooCommerce is active and new enough, with the defaults of this tab, so the first sync below can go ahead. Come here to change what is sent.
+You do not have to start here: connecting a site that has chosen nothing switches on posts, and products when WooCommerce is active and new enough, with the defaults of this tab, and sends them. Come here to change what is sent.
 
 Go to **Searcio → Indexing** and turn on each post type (and WooCommerce products, if active) you want to be searchable. For each enabled type you can:
 
@@ -49,11 +46,11 @@ Go to **Searcio → Indexing** and turn on each post type (and WooCommerce produ
 
 Sending a field here makes its data available to Searcio. To let visitors actually search *by* a field, also enable it (with a weight) on the **Search Config** tab - see [`configuration.md`](configuration.md).
 
-## 4. Run the first sync
+## 4. The first sync
 
-The tab opens by itself right after connecting. It says which content will be sent and how many items there are of each type (*Content that will be sent: Posts (120), Products (340)*), with a link to the Indexing tab, and a short tour points at **Start sync** and at the Placement tab, which comes next. It starts by itself on a new site, and **Show me around this tab** under **Help** shows it again.
+The first sync starts by itself right after connecting. The **Sync** tab says which content is sent and how many items there are of each type (*Content sent to Searcio: Posts (120), Products (340)*), with a link to the Indexing tab, and shows the progress. The sync runs in the background in resumable batches; you can pause, resume, or cancel it. **Start sync** and **Re-sync everything** send the content again by hand. A short tour points at these parts; it starts by itself once on a new site, and **Show me around this tab** under **Help** shows it again.
 
-Go to **Searcio → Sync** and click **Start sync**. This sends your currently-enabled content to Searcio. The sync runs in the background in resumable batches; you can pause, resume, or cancel it, and watch live progress on the same screen.
+Once your content is in Searcio, the tab offers **Turn on the search**: Searcio takes over your theme's search boxes and adds a floating search button on every screen size. Section 5 has the other ways.
 
 After the first sync, a scheduled sync runs daily and an incremental sync pushes edits shortly after you save, trash, or delete content - you don't need to manually re-sync for day-to-day edits. "Shortly" is the next run of WordPress's own scheduler (WP-Cron), which a visit to the site starts: on a quiet site, or one that has WP-Cron turned off, run a real system cron every minute (`wp cron event run --due-now`) and the edit is sent within moments. See [`developers.md`](developers.md#wp-cli) if you're running WordPress on a real system cron and want to trigger syncs directly.
 

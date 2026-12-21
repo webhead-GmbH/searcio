@@ -104,7 +104,11 @@ function measure( slug ) {
 		return [ `No .${ slug }-admin-page__content on the screen: draw it with AdminPage.` ];
 	}
 
-	const containers = [ content, ...content.querySelectorAll( '[role="tabpanel"]' ) ].filter( shown );
+	// A panel on its way out is not on the screen any more, however long a
+	// browser keeps it drawn: WebKit keeps Base UI's, marked `data-ending-style`
+	// and `inert`, until its exit has run.
+	const leaving = ( element ) => null !== element.closest( '[inert], [data-ending-style]' );
+	const containers = [ content, ...content.querySelectorAll( '[role="tabpanel"]' ) ].filter( ( element ) => shown( element ) && ! leaving( element ) );
 	const rtl = 'rtl' === window.getComputedStyle( content ).direction;
 	// A grid belongs to the tab panel it is in, or to the page content.
 	const ownerOf = ( element ) => element.parentElement?.closest( '[role="tabpanel"]' ) || content;
@@ -128,7 +132,11 @@ function measure( slug ) {
 		// Space left on one side. A form is rows across the panel, or the
 		// space beside a column holds something: a second column, a preview,
 		// cards in a grid. A page of text is centred (AdminPage width).
-		if ( window.innerWidth >= 1200 ) {
+		// A panel of text alone is not measured: a line that says there is
+		// nothing to show is as wide as what it says, and leaves no column.
+		const working = regions.filter( draws );
+
+		if ( window.innerWidth >= 1200 && working.length > 0 ) {
 			const panel = container.getBoundingClientRect();
 			const style = window.getComputedStyle( container );
 			const left = panel.left + parseFloat( style.paddingLeft );
@@ -137,8 +145,7 @@ function measure( slug ) {
 			// A heading or a line of text is a block as wide as the panel, however
 			// short; the side is measured on what holds work, a form beside it
 			// capped at its left edge included.
-			const working = regions.filter( draws );
-			const boxes = ( working.length > 0 ? working : regions ).map( ( region ) => ( oneField( region ) ? region.parentElement : drawnBy( region ) ).getBoundingClientRect() );
+			const boxes = working.map( ( region ) => ( oneField( region ) ? region.parentElement : drawnBy( region ) ).getBoundingClientRect() );
 			const start = Math.min( ...boxes.map( ( box ) => box.left ) ) - left;
 			const end = right - Math.max( ...boxes.map( ( box ) => box.right ) );
 			const [ far, near ] = rtl ? [ start, end ] : [ end, start ];
@@ -203,10 +210,18 @@ function measure( slug ) {
  * @return {Promise<string[]>}
  */
 export async function layoutProblems( page ) {
-	// A screen still loading is measured once it has loaded, and a tab panel
-	// once it has arrived.
-	await expect( page.locator( `.${ SLUG }-admin-page__content [aria-busy="true"]` ) ).toHaveCount( 0, { timeout: 15000 } );
-	await page.waitForTimeout( 400 );
+	const content = `.${ SLUG }-admin-page__content`;
+
+	// A screen still loading is measured once it has loaded.
+	await expect( page.locator( `${ content } [aria-busy="true"]` ) ).toHaveCount( 0, { timeout: 15000 } );
+	// A tab panel once it has arrived and the one it replaced has gone: WebKit
+	// keeps the panel left in the document, `data-ending-style` and `inert`,
+	// for as long as its exit takes, which on a slow runner was longer than
+	// any fixed wait.
+	await expect( page.locator( `${ content } [role="tabpanel"][data-ending-style]` ) ).toHaveCount( 0, { timeout: 15000 } );
+	// Two frames for the panel clicked to be drawn. Its entrance needs no wait:
+	// it moves the panel, and everything is measured from the panel's edges.
+	await page.evaluate( () => new Promise( ( resolve ) => requestAnimationFrame( () => requestAnimationFrame( resolve ) ) ) );
 
 	return page.evaluate( measure, SLUG );
 }
@@ -227,7 +242,7 @@ export async function expectSoundLayout( page, { eachTab = false, said = '' } = 
 		// The strips at a depth: those of the page at 0, those in the panel a
 		// tab of theirs opens at 1, a section list in a tab, and so on.
 		const strips = ( depth ) =>
-			content.locator( `xpath=.//*[@role="tablist" and count(ancestor::*[@role="tabpanel"]) = ${ depth }]` );
+			content.locator( `xpath=.//*[@role="tablist" and count(ancestor::*[@role="tabpanel"]) = ${ depth } and not(ancestor-or-self::*[@inert or @data-ending-style])]` );
 		const visit = async ( depth ) => {
 			for ( const list of await strips( depth ).all() ) {
 				for ( const tab of await list.locator( '[role="tab"]' ).all() ) {

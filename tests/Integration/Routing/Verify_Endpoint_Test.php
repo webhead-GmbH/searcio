@@ -113,6 +113,51 @@ final class Verify_Endpoint_Test extends Integration_Test_Case {
 		$this->assertSame( 404, $this->server->dispatch( $this->verify_request( $code ) )->get_status() );
 	}
 
+	/**
+	 * The proof Searcio asks for before it hands a claim's keys out, worked out
+	 * here as Searcio works it out: it keeps the SHA-256 of the token only.
+	 */
+	public function test_searcio_gets_the_proof_of_a_waiting_claim_as_often_as_it_asks(): void {
+		wp_set_current_user( 0 );
+		$this->state()->keep_claim( 'claim-token-1', home_url() );
+		$code     = $this->state()->open_verification_window();
+		$expected = hash_hmac( 'sha256', 'a-challenge', hash( 'sha256', 'claim-token-1' ) );
+
+		foreach ( [ 1, 2 ] as $try ) {
+			$response = $this->server->dispatch( $this->challenge_request( $code, 'a-challenge' ) );
+
+			$this->assertSame( 200, $response->get_status(), "Try $try." );
+			$this->assertSame( [ 'claim_proof' => $expected ], $response->get_data() );
+		}
+
+		// The code is still good for the ownership ping.
+		$this->connect_client();
+		$this->assertSame( 200, $this->server->dispatch( $this->verify_request( $code ) )->get_status() );
+	}
+
+	public function test_no_proof_is_given_without_a_claim_that_is_waiting(): void {
+		wp_set_current_user( 0 );
+		$code = $this->state()->open_verification_window();
+
+		$this->assertSame( 404, $this->server->dispatch( $this->challenge_request( $code, 'a-challenge' ) )->get_status(), 'No claim.' );
+
+		$this->state()->keep_claim( 'claim-token-1', home_url() );
+
+		$response = $this->server->dispatch( $this->challenge_request( str_repeat( 'a', 32 ), 'a-challenge' ) );
+		$this->assertSame( 404, $response->get_status(), 'Another code.' );
+		$this->assertArrayNotHasKey( 'claim_proof', (array) $response->get_data() );
+
+		$this->settings()->set( Plugin_Settings::CONNECT_CLAIM_DEADLINE, time() - 1 );
+		$this->assertSame( 404, $this->server->dispatch( $this->challenge_request( $code, 'a-challenge' ) )->get_status(), 'A claim that ran out.' );
+	}
+
+	private function challenge_request( string $code, string $challenge ): WP_REST_Request {
+		$request = new WP_REST_Request( 'GET', '/search-cloud/v1/verify/' . $code );
+		$request->set_param( 'claim_challenge', $challenge );
+
+		return $request;
+	}
+
 	private function state(): \Webhead\WP\SearchCloud\Connection\Connection_State {
 		return $this->service( 'connection_state' );
 	}

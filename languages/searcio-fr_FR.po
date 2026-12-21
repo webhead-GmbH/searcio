@@ -19,12 +19,6 @@ msgstr "Searcio - Recherche de produits IA rapide pour WooCommerce"
 msgid "https://wordpress.org/plugins/searcio/"
 msgstr "https://wordpress.org/plugins/searcio/"
 
-#. Description of the plugin
-#: searcio.php
-#: includes/Admin/Settings_Page.php:259
-msgid "Connect WordPress and WooCommerce to Searcio."
-msgstr "Connectez WordPress et WooCommerce à Searcio."
-
 #. Author of the plugin
 #: searcio.php
 msgid "webhead GmbH"
@@ -3061,10 +3055,6 @@ msgstr "Si cette adresse e-mail n’a pas encore de compte Searcio, un compte es
 msgid "If that email already has a Searcio account, nothing is created or changed yet. Searcio emails a confirmation link to that address; once its owner clicks it, they choose which account to connect this site to. Come back here afterwards and paste the resulting keys into \"Advanced: manual key entry\" below."
 msgstr "Si cette adresse e-mail a déjà un compte Searcio, rien n’est créé ni modifié pour l’instant. Searcio envoie un lien de confirmation à cette adresse ; une fois que son propriétaire a cliqué dessus, il choisit le compte auquel connecter ce site. Revenez ensuite ici et collez les clés obtenues dans « Avancé : saisie manuelle des clés » ci-dessous."
 
-#: src/admin/settings/components/tabs/ConnectionExplainer.js:61
-msgid "Accepting the Terms of Service and Privacy Policy is required to continue. Accepting the Data Processing Agreement is optional."
-msgstr "L’acceptation des conditions d’utilisation et de la politique de confidentialité est requise pour continuer. L’acceptation de l’accord de traitement des données est facultative."
-
 #. translators: 1: used documents, 2: document limit.
 #: src/admin/settings/components/tabs/ConnectionResultNotice.js:98
 #, js-format
@@ -3118,10 +3108,6 @@ msgstr "Impossible de se déconnecter."
 msgid "Connecting…"
 msgstr "Connexion…"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:278
-msgid "Connect to Searcio"
-msgstr "Connecter à Searcio"
-
 #: src/admin/settings/components/tabs/ConnectionTab.js:291
 msgid "Advanced: manual key entry / rotate keys"
 msgstr "Avancé : saisie manuelle / renouvellement des clés"
@@ -3130,31 +3116,9 @@ msgstr "Avancé : saisie manuelle / renouvellement des clés"
 msgid "Advanced: manual key entry"
 msgstr "Avancé : saisie manuelle des clés"
 
-#: src/admin/settings/components/tabs/ConnectionTab.js:307
-msgid "Connect this site to Searcio to start syncing content and enable search."
-msgstr "Connectez ce site à Searcio pour commencer à synchroniser du contenu et activer la recherche."
-
 #: src/admin/settings/components/tabs/ConnectionTab.js:346
 msgid "Disconnect"
 msgstr "Déconnecter"
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:387
-msgid "Accept the Terms of Service and Privacy Policy to continue."
-msgstr "Acceptez les conditions d’utilisation et la politique de confidentialité pour continuer."
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:400
-msgid "I accept the Terms of Service and Privacy Policy (required)"
-msgstr "J’accepte les conditions d’utilisation et la politique de confidentialité (obligatoire)"
-
-#: src/admin/settings/components/tabs/ConnectionTab.js:413
-msgid "I accept the Data Processing Agreement (optional)"
-msgstr "J’accepte l’accord de traitement des données (facultatif)"
-
-#. translators: %s: the email address used to connect.
-#: src/admin/settings/components/tabs/ConnectionTab.js:430
-#, js-format
-msgid "You'll connect using %s. A new Searcio account is created if it doesn't have one yet; otherwise this site connects to its existing account."
-msgstr "Vous vous connecterez avec %s. Un nouveau compte Searcio est créé si cette adresse n’en a pas encore ; sinon, ce site se connecte à son compte existant."
 
 #: src/admin/settings/components/tabs/ConnectionTab.js:433
 msgid "An admin email is required to connect."
@@ -4950,14 +4914,6 @@ msgstr "Activé. Lancez la synchronisation quand vous le souhaitez."
 msgid "Full re-sync started."
 msgstr "Resynchronisation complète démarrée."
 
-#: src/admin/settings/components/tabs/SyncTab.js:229
-msgid "Send your content to Searcio. Only new and changed items are sent on each run, so repeat syncs are fast."
-msgstr "Envoyez votre contenu à Searcio. Seuls les éléments nouveaux et modifiés sont envoyés à chaque exécution, les synchronisations suivantes sont donc rapides."
-
-#: src/admin/settings/components/tabs/SyncTab.js:240
-msgid "Add and save your Searcio credentials first."
-msgstr "Ajoutez et enregistrez d’abord vos identifiants Searcio."
-
 #: src/admin/settings/components/tabs/SyncTab.js:244
 msgid "Go to Connection"
 msgstr "Aller à Connexion"
@@ -4977,12 +4933,6 @@ msgstr "Activer %1$s et %2$s"
 #: src/admin/settings/components/tabs/SyncTab.js:273
 msgid "Go to Indexing"
 msgstr "Aller à Indexation"
-
-#. translators: %s: the content types switched on for indexing, each with how many items it has, such as "Posts (120), Products (340)".
-#: src/admin/settings/components/tabs/SyncTab.js:284
-#, js-format
-msgid "Content that will be sent: %s."
-msgstr "Contenu qui sera envoyé : %s."
 
 #. translators: 1: a content type, such as Posts. 2: how many items of it there are.
 #: src/admin/settings/components/tabs/SyncTab.js:288
@@ -5144,69 +5094,13 @@ msgstr "Terminée"
 msgid "Cancelled"
 msgstr "Annulée"
 
-#: src/admin/settings/tours.js:28
-msgid "The email this site connects with"
-msgstr "L’adresse e-mail avec laquelle ce site se connecte"
-
-#: src/admin/settings/tours.js:29
-msgid "This address is used for your Searcio account. If it has no account yet, a free one is created for it at once. If it has, Searcio sends you a confirmation email first."
-msgstr "Cette adresse sert pour votre compte Searcio. Si elle n’a pas encore de compte, un compte gratuit est créé aussitôt. Si elle en a un, Searcio vous envoie d’abord un e-mail de confirmation."
-
-#: src/admin/settings/tours.js:34
-msgid "Not the right email?"
-msgstr "Ce n’est pas la bonne adresse e-mail ?"
-
-#: src/admin/settings/tours.js:35
-msgid "Click here to connect with another address instead. You can also enter your name and a company name, which becomes the name of the Searcio account."
-msgstr "Cliquez ici pour vous connecter avec une autre adresse. Vous pouvez aussi saisir votre nom et un nom d’entreprise, qui devient le nom du compte Searcio."
-
-#: src/admin/settings/tours.js:41
-msgid "Accept the terms"
-msgstr "Accepter les conditions"
-
-#: src/admin/settings/tours.js:42
-msgid "The Terms of Service and the Privacy Policy are needed to connect. The data processing agreement is optional."
-msgstr "Les Conditions d’utilisation et la Politique de confidentialité sont nécessaires pour se connecter. L’accord de traitement des données est facultatif."
-
-#: src/admin/settings/tours.js:47
-msgid "Connect with one click"
-msgstr "Se connecter en un clic"
-
-#: src/admin/settings/tours.js:48
-msgid "This connects the site in a few seconds. Searcio then switches on your posts, and your products if you run WooCommerce, and takes you to the Sync tab, where you start the first sync."
-msgstr "Le site est connecté en quelques secondes. Searcio active ensuite vos articles, et vos produits si vous utilisez WooCommerce, puis vous amène à l’onglet Synchronisation, où vous lancez la première synchronisation."
-
-#: src/admin/settings/tours.js:52
-msgid "Already have an account for this site?"
-msgstr "Vous avez déjà un compte pour ce site ?"
-
-#: src/admin/settings/tours.js:53
-msgid "If Searcio says this site is connected already, or sends a confirmation email, open this section and paste the keys from your Searcio dashboard."
-msgstr "Si Searcio indique que ce site est déjà connecté, ou envoie un e-mail de confirmation, ouvrez cette section et collez les clés de votre tableau de bord Searcio."
-
-#: src/admin/settings/tours.js:67
-msgid "What will be sent"
-msgstr "Ce qui sera envoyé"
-
 #: src/admin/settings/tours.js:68
 msgid "These are the content types that were switched on for you, with how many items each has. You can change them on the Indexing tab at any time."
 msgstr "Voici les types de contenu activés pour vous, avec le nombre d’éléments de chacun. Vous pouvez les modifier à tout moment dans l’onglet Indexation."
 
-#: src/admin/settings/tours.js:73
-msgid "Send your content to Searcio"
-msgstr "Envoyez votre contenu à Searcio"
-
-#: src/admin/settings/tours.js:74
-msgid "Click Start sync and confirm. Searcio reads your content in the background: about a minute for a small site, longer for a big one. You can leave this page, it keeps going. Later syncs only send what changed."
-msgstr "Cliquez sur Lancer la synchronisation et confirmez. Searcio lit votre contenu en arrière-plan : environ une minute pour un petit site, plus pour un grand. Vous pouvez quitter cette page, la synchronisation continue. Les synchronisations suivantes n’envoient que ce qui a changé."
-
 #: src/admin/settings/tours.js:79
 msgid "Then put the search on your site"
 msgstr "Puis placez la recherche sur votre site"
-
-#: src/admin/settings/tours.js:80
-msgid "When the sync has finished, open Placement to add the search to your header, a page or a menu. Until you do, your visitors still see the search WordPress comes with."
-msgstr "Une fois la synchronisation terminée, ouvrez Intégration pour ajouter la recherche à votre en-tête, à une page ou à un menu. D’ici là, vos visiteurs voient encore la recherche fournie par WordPress."
 
 #: src/admin/settings/upgradeAction.js:25
 msgid "Upgrade plan"
@@ -6053,10 +5947,6 @@ msgstr "Copié dans le presse-papiers"
 msgid "The changes on this tab since it was last saved are lost."
 msgstr "Les modifications de cet onglet depuis le dernier enregistrement sont perdues."
 
-#: includes/Admin/Settings_Page.php:142
-msgid "Put the search on your site: in place of your theme's search, as a floating button, or with the Searcio Search block, the Elementor widget or the [searcio] shortcode."
-msgstr "Placez la recherche sur votre site : à la place de la recherche de votre thème, comme bouton flottant, ou avec le bloc Recherche Searcio, le widget Elementor ou le shortcode [searcio]."
-
 #: includes/Admin/Settings_Page.php:173
 msgid "Ask us to set it up"
 msgstr "Demander l’installation"
@@ -6064,10 +5954,6 @@ msgstr "Demander l’installation"
 #: includes/Admin/Settings_Page.php:140
 msgid "Choose what is searched: products, posts, pages and the fields of each."
 msgstr "Choisissez ce qui est recherché : produits, articles, pages et les champs de chacun."
-
-#: includes/Admin/Settings_Page.php:139
-msgid "Connect this site with your email address. If the address has no Searcio account yet, a free one is created for it."
-msgstr "Connectez ce site avec votre adresse e-mail. Si l’adresse n’a pas encore de compte Searcio, un compte gratuit est créé pour elle."
 
 #: includes/Admin/Settings_Page.php:189
 msgid "Contact"
@@ -6121,10 +6007,6 @@ msgstr "Searcio se configure en quatre étapes, un onglet chacune :"
 msgid "See the plans"
 msgstr "Voir les forfaits"
 
-#: includes/Admin/Settings_Page.php:141
-msgid "Send your content to Searcio. After the first sync, every change is sent by itself."
-msgstr "Envoyez votre contenu à Searcio. Après la première synchronisation, chaque modification est envoyée d’elle-même."
-
 #: includes/Admin/Settings_Page.php:126
 msgid "Show me around this tab"
 msgstr "Faire le tour de cet onglet"
@@ -6140,3 +6022,190 @@ msgstr "Vous préférez ne pas installer Searcio vous-même ? Avec chaque forfa
 #: src/components/Tour.js:398
 msgid "Read more in the documentation"
 msgstr "En savoir plus dans la documentation"
+
+#: includes/Admin/Settings_Page.php:138
+msgid "Connect this site with your email address. If the address has no Searcio account yet, a free one is created for it. Your content is then sent to Searcio by itself."
+msgstr "Connectez ce site avec votre adresse e-mail. Si l’adresse n’a pas encore de compte Searcio, un compte gratuit est créé. Vos contenus sont ensuite envoyés à Searcio automatiquement."
+
+#: includes/Admin/Settings_Page.php:140
+msgid "See how the sending went. Every later change is sent by itself."
+msgstr "Voyez comment l’envoi s’est passé. Chaque modification ultérieure est envoyée automatiquement."
+
+#: includes/Admin/Settings_Page.php:141
+msgid "Put the search on your site: with one click on the Sync tab, or here, in place of your theme's search, as a floating button, or with the Searcio Search block, the Elementor widget or the [searcio] shortcode."
+msgstr "Placez la recherche sur votre site : en un clic dans l’onglet Synchronisation, ou ici, à la place de la recherche de votre thème, comme bouton flottant, ou avec le bloc Recherche Searcio, le widget Elementor ou le shortcode [searcio]."
+
+#: includes/Admin/Setup_Prompt.php:49
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/Admin/Setup_Prompt.php:50
+msgid "Set up"
+msgstr "Configurer"
+
+#: includes/Admin/Setup_Prompt.php:72
+msgid "Searcio is almost ready."
+msgstr "Searcio est presque prêt."
+
+#: includes/Admin/Setup_Prompt.php:73
+msgid "Connect this site to switch on the search. It takes about a minute, and the Free plan needs no payment details."
+msgstr "Connectez ce site pour activer la recherche. Cela prend environ une minute, et l’offre gratuite ne demande aucune donnée de paiement."
+
+#: includes/Admin/Setup_Prompt.php:75
+msgid "Set up Searcio"
+msgstr "Configurer Searcio"
+
+#: src/admin/settings/components/ConnectFirst.js:25
+msgid "Connect this site to Searcio first. It takes about a minute, and the Free plan needs no payment details."
+msgstr "Connectez d’abord ce site à Searcio. Cela prend environ une minute, et l’offre gratuite ne demande aucune donnée de paiement."
+
+#: src/admin/settings/components/ConnectFirst.js:26
+msgid "This site is not connected to Searcio yet. Ask an administrator to connect it."
+msgstr "Ce site n’est pas encore connecté à Searcio. Demandez à un administrateur de le connecter."
+
+#: src/admin/settings/components/ConnectFirst.js:31
+msgid "Connect this site"
+msgstr "Connecter ce site"
+
+#: src/admin/settings/components/SettingsPanel.js:226
+msgid "Connected. Your content is being sent to Searcio."
+msgstr "Connecté. Vos contenus sont en cours d’envoi à Searcio."
+
+#: src/admin/settings/components/SettingsPanel.js:406
+msgid "Sends your content to Searcio, so that your visitors can search it."
+msgstr "Envoie vos contenus à Searcio pour que vos visiteurs puissent les rechercher."
+
+#: src/admin/settings/components/SettingsPanel.js:424
+msgid "How Searcio ranks and filters your content: which fields it searches, what counts for more, filters, suggestions and synonyms."
+msgstr "Comment Searcio classe et filtre vos contenus : les champs parcourus, ce qui compte davantage, les filtres, les suggestions et les synonymes."
+
+#: src/admin/settings/components/SettingsPanel.js:437
+msgid "Quizzes ask shoppers a few questions and show the products that fit their answers."
+msgstr "Les quiz posent quelques questions aux clients et affichent les produits qui correspondent à leurs réponses."
+
+#: src/admin/settings/components/tabs/ConnectionExplainer.js:61
+msgid "Once the site is connected, its published content is sent to Searcio by itself, so that it can be searched: posts, and products if you use WooCommerce, unless you chose other content on the Indexing tab. Every later change follows."
+msgstr "Une fois le site connecté, ses contenus publiés sont envoyés à Searcio automatiquement pour pouvoir être recherchés : les articles, et les produits si vous utilisez WooCommerce, sauf si vous avez choisi d’autres contenus dans l’onglet Indexation. Chaque modification ultérieure suit."
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:323
+msgid "This site is connected to Searcio."
+msgstr "Ce site est connecté à Searcio."
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:129
+msgid "The search is on your site now."
+msgstr "La recherche est maintenant sur votre site."
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:178
+msgid "The search is on your site now"
+msgstr "La recherche est maintenant sur votre site"
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:179
+msgid "Next: show the search to your visitors"
+msgstr "Étape suivante : montrer la recherche à vos visiteurs"
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:186
+msgid "Searcio now stands in for your theme's search boxes, and a search button sits in the corner of every page. Open your site and try it."
+msgstr "Searcio remplace désormais les champs de recherche de votre thème, et un bouton de recherche se trouve dans le coin de chaque page. Ouvrez votre site et essayez-le."
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:187
+msgid "Your content is in Searcio, but your visitors still see the search WordPress comes with. Turn it on to replace your theme's search boxes and to add a search button in the corner of every page. You can change either at any time."
+msgstr "Vos contenus sont dans Searcio, mais vos visiteurs voient encore la recherche de WordPress. Activez-la pour remplacer les champs de recherche de votre thème et ajouter un bouton de recherche dans le coin de chaque page. Vous pouvez modifier l’un et l’autre à tout moment."
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:198
+msgid "View your site"
+msgstr "Voir votre site"
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:202
+msgid "Turn on the search"
+msgstr "Activer la recherche"
+
+#: src/admin/settings/components/tabs/ShowSearchCard.js:205
+msgid "Choose where it appears"
+msgstr "Choisir où elle apparaît"
+
+#: src/admin/settings/tours.js:33
+msgid "Sending your content"
+msgstr "Envoi de vos contenus"
+
+#: src/admin/settings/tours.js:34
+msgid "Connecting starts the first sync by itself. Searcio reads your content in the background: about a minute for a small site, longer for a big one. You can leave this page, it keeps going. Later changes are sent by themselves."
+msgstr "La connexion lance la première synchronisation automatiquement. Searcio lit vos contenus en arrière-plan : environ une minute pour un petit site, plus pour un grand. Vous pouvez quitter la page, cela continue. Les modifications ultérieures sont envoyées automatiquement."
+
+#: src/admin/settings/tours.js:40
+msgid "When your content is in Searcio, this tab offers to switch the search on in one click. Under Placement you choose exactly where it appears. Until then, your visitors still see the search WordPress comes with."
+msgstr "Quand vos contenus sont dans Searcio, cet onglet propose d’activer la recherche en un clic. Dans Intégration, vous choisissez précisément où elle apparaît. D’ici là, vos visiteurs voient encore la recherche de WordPress."
+
+#: src/admin/settings/components/tabs/SyncTab.js:232
+msgid "Your content is sent to Searcio when the site connects, and every later change follows by itself. The buttons here send it again by hand."
+msgstr "Vos contenus sont envoyés à Searcio à la connexion du site, et chaque modification ultérieure suit automatiquement. Les boutons ici permettent de les renvoyer à la main."
+
+#. translators: %s: the content types switched on for indexing, each with how many items it has, such as "Posts (120), Products (340)".
+#: src/admin/settings/components/tabs/SyncTab.js:289
+#, js-format
+msgid "Content sent to Searcio: %s."
+msgstr "Contenus envoyés à Searcio : %s."
+
+#. Description of the plugin
+#: searcio.php:5
+#: includes/Admin/Settings_Page.php:258
+msgid "Fast search for your site and your WooCommerce shop, with suggestions while visitors type."
+msgstr "Une recherche rapide pour votre site et votre boutique WooCommerce, avec des suggestions pendant la saisie."
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:460
+msgid "Your published content is then sent to Searcio so that it can be searched. You can disconnect at any time."
+msgstr "Vos contenus publiés sont ensuite envoyés à Searcio pour pouvoir être recherchés. Vous pouvez vous déconnecter à tout moment."
+
+#. translators: the tags wrap the names of the three legal documents, which link to them.
+#: src/admin/settings/components/tabs/ConnectionTab.js:276
+msgid "By connecting, you accept the <terms>Terms of Service</terms>, <privacy>Privacy Policy</privacy> and <dpa>Data Processing Agreement</dpa>."
+msgstr "En vous connectant, vous acceptez les <terms>conditions d’utilisation</terms>, la <privacy>politique de confidentialité</privacy> et l’<dpa>accord de traitement des données</dpa>."
+
+#: src/admin/settings/components/tabs/ConnectionExplainer.js:67
+msgid "Clicking Connect also accepts the Terms of Service, the Privacy Policy and the Data Processing Agreement."
+msgstr "Un clic sur Connecter vaut aussi acceptation des conditions d’utilisation, de la politique de confidentialité et de l’accord de traitement des données."
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:286
+msgid "Connect for free"
+msgstr "Connecter gratuitement"
+
+#. translators: %s: the email address used to connect.
+#: src/admin/settings/components/tabs/ConnectionTab.js:388
+#, js-format
+msgid "You'll connect using %s. An account is created if it has none yet."
+msgstr "Vous vous connecterez avec %s. Un compte est créé si cette adresse n’en a pas encore."
+
+#. translators: %s: the email address a confirmation link was sent to.
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:21
+#, js-format
+msgid "%s already has a Searcio account. Open the email we sent there and press the link. This page then connects by itself."
+msgstr "%s a déjà un compte Searcio. Ouvrez l’e-mail que nous y avons envoyé et cliquez sur le lien. Cette page se connecte ensuite toute seule."
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:31
+msgid "Check your email"
+msgstr "Consultez vos e-mails"
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:37
+msgid "Waiting for your confirmation…"
+msgstr "En attente de votre confirmation…"
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:50
+msgid "Send the email again"
+msgstr "Renvoyer l’e-mail"
+
+#: src/admin/settings/components/tabs/AwaitingConfirmation.js:53
+msgid "Use another email"
+msgstr "Utiliser une autre adresse e-mail"
+
+#. translators: %s: the email address a confirmation link was sent to.
+#: src/admin/settings/components/tabs/ConnectionTab.js:396
+#, js-format
+msgid "The time to connect by itself has run out. Press Connect for free to get a new email at %s, or paste the keys from your Searcio dashboard below."
+msgstr "Le délai de connexion automatique est dépassé. Cliquez sur « Connecter gratuitement » pour recevoir un nouvel e-mail à %s, ou collez ci-dessous les clés de votre tableau de bord Searcio."
+
+#: src/admin/settings/components/tabs/ConnectionTab.js:409
+msgid "Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below."
+msgstr "Searcio n’a pas pu joindre ce site pour le vérifier. Copiez les clés du site depuis votre tableau de bord Searcio et collez-les ci-dessous."
+
+#: src/components/AdminPage.js:222
+msgid "Help"
+msgstr "Aide"

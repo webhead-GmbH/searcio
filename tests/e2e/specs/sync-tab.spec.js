@@ -9,13 +9,22 @@
  * (`Sync_Retry_Test`); this pins what the tab says about them.
  */
 
-import { test, expect, touchingInShell } from '../utils';
+import { test, expect, setConnected, touchingInShell } from '../utils';
 
 const SETTINGS_URL = '/wp-admin/admin.php?page=searcio&tab=sync';
 
 // A notice is also read out, through a live region that holds the same words
 // outside the screen. What is asserted is what is drawn on it.
 const RUN_CARD = '#searcio-root .whsc-sync-run';
+
+// A site that is not connected has no Sync tab to show, only the way to connect.
+test.beforeAll( () => {
+	setConnected( true );
+} );
+
+test.afterAll( () => {
+	setConnected( false );
+} );
 
 const RUN = {
 	id: 41,
@@ -249,5 +258,92 @@ test.describe( 'Sync tab', () => {
 			// Noon in UTC is the same day in whatever time zone the site is set to.
 			await expect( row ).toContainText( /October 5, 2026 \d{1,2}:\d{2} [ap]m/ );
 		} );
+	} );
+} );
+
+/**
+ * Connecting and syncing changes nothing a visitor sees, so the tab offers to
+ * switch the search on once there is something to find. The status, the health
+ * and the placement are answered here: nothing is sent to Searcio, and nothing
+ * on the test site is switched on.
+ */
+test.describe( 'offering to show the search', () => {
+	const json = ( body ) => ( { status: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( body ) } );
+	const OFF = { takeover: false, openers: false, selectors: [], shortcut: false, floating: { enabled: false, position: 'right' } };
+
+	/**
+	 * @param {import('@playwright/test').Page} page
+	 * @param {Object}                          placement What the site has switched on.
+	 * @param {number}                          indexed   How many documents Searcio holds.
+	 * @return {Object[]} What was saved.
+	 */
+	const answer = async ( page, placement, indexed ) => {
+		const saved = [];
+		const on = ( part, handler ) => page.route( ( url ) => decodeURIComponent( url.href ).includes( part ), handler );
+
+		await on( '/searcio/v1/sync/status', ( route ) => route.fulfill( json( { configured: true, indexable: [ 'post' ], active: null } ) ) );
+		await on( '/searcio/v1/connection/test', ( route ) => route.fulfill( json( { ok: true, status: 200, documents: { indexed }, usage: {}, plan: {} } ) ) );
+		await on( '/searcio/v1/placement', ( route ) => {
+			if ( 'GET' === route.request().method() ) {
+				return route.fulfill( json( { placement } ) );
+			}
+
+			saved.push( route.request().postDataJSON() );
+
+			return route.fulfill( json( { saved: true, placement } ) );
+		} );
+
+		return saved;
+	};
+
+	const card = ( page ) => page.locator( '.searcio-show-search' );
+
+	// The offer is made to the browser that connected the site.
+	const connectedHere = async ( page ) => {
+		await page.goto( SETTINGS_URL );
+		await page.evaluate( () => window.localStorage.setItem( `searcio-show-search:${ window.searcioData.site.homeUrl }`, '1' ) );
+		await page.reload();
+	};
+
+	test( 'switches it on in one press, keeping what else was chosen', async ( { page } ) => {
+		const saved = await answer( page, OFF, 12 );
+
+		await connectedHere( page );
+		await card( page ).getByRole( 'button', { name: 'Turn on the search' } ).click();
+
+		await expect( card( page ) ).toContainText( 'The search is on your site now' );
+		// One primary button on the screen, the next step's.
+		await expect( page.locator( '.whsc-sync-start .is-primary' ) ).toHaveCount( 0 );
+		await expect( card( page ).getByRole( 'link', { name: 'View your site' } ) ).toBeVisible();
+		// On every screen, not on phones alone: a theme without a search box would
+		// otherwise leave a desktop visitor with nothing new.
+		expect( saved ).toEqual( [ { placement: { ...OFF, takeover: true, floating: { enabled: true, position: 'right', devices: 'all' } } } ] );
+		expect( await touchingInShell( page ) ).toEqual( [] );
+	} );
+
+	test( 'waits for something to find, and says nothing on a site that shows it already', async ( { page } ) => {
+		await answer( page, OFF, 0 );
+		await connectedHere( page );
+
+		await expect( page.getByRole( 'button', { name: 'Start sync' } ) ).toBeVisible( { timeout: 30000 } );
+		await page.waitForTimeout( 1000 );
+		await expect( card( page ) ).toHaveCount( 0 );
+
+		await page.unrouteAll();
+		await answer( page, { ...OFF, takeover: true }, 12 );
+		await page.reload();
+
+		await expect( page.getByRole( 'button', { name: 'Start sync' } ) ).toBeVisible( { timeout: 30000 } );
+		await page.waitForTimeout( 1000 );
+		await expect( card( page ) ).toHaveCount( 0 );
+	} );
+
+	test( 'says nothing on a site that was connected before', async ( { page } ) => {
+		await answer( page, OFF, 12 );
+		await page.goto( SETTINGS_URL );
+
+		await expect( page.getByRole( 'button', { name: 'Start sync' } ) ).toBeVisible( { timeout: 30000 } );
+		await page.waitForTimeout( 1000 );
+		await expect( card( page ) ).toHaveCount( 0 );
 	} );
 } );

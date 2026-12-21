@@ -15,8 +15,8 @@ Every rule here comes from admin screens an agent built that their owner rejecte
 - a field for three digits as wide as the page.
 
 Each looked acceptable in the code. **`tests/e2e/layout.js` measures four of them in a browser;
-copy the `follows the layout rules on every tab` test of `tests/e2e/specs/settings-page.spec.js`
-for every page you add**, and fix what it names before you show the screen to anyone.
+copy the `follows the layout rules on every tab` tests of `tests/e2e/specs/settings-page.spec.js`
+for every page you add**, and fix what they name before you show the screen to anyone.
 
 ## 1. Pages first: what goes in the admin menu
 
@@ -256,9 +256,10 @@ cards" and wrapped the only thing of every tab in one. `layout.js` fails it.
 
 ## 9. Check it before anyone sees it
 
-1. **Copy `follows the layout rules on every tab`** from `tests/e2e/specs/settings-page.spec.js` for
-   the page, with its `PAGE_QUERY` and its bundle in the guard. It measures every tab and every
-   section at 1280, 1920 and 2560 pixels and on a phone, and names each rule a panel breaks.
+1. **Copy the `follows the layout rules on every tab` tests** from
+   `tests/e2e/specs/settings-page.spec.js` for the page, with its `PAGE_QUERY` and its bundle in the
+   guard. They measure every tab and every section at 1280, 1920 and 2560 pixels and on a phone, a
+   test per width, and name each rule a panel breaks.
 2. **Look at it at 1440 and 2560 pixels**, and ask of every panel:
    - Is any empty area larger than a card?
    - Does every tab start at the same edge, or does one jump to the middle?
