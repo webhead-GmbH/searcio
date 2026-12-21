@@ -5,8 +5,9 @@ import { docsUrl } from './docs';
 /**
  * The guided tours of the settings screen, by the name the framework keeps
  * them under: one per tab, `settings.<tab>`. The shell draws a tour with the
- * framework's `Tour`, which starts it once for each person on a site that
- * began using the plugin with tours, and the link under Help starts it again.
+ * framework's `Tour`. The tour of the Sync tab is for a person who has just
+ * connected and is watching the first sync, so it never starts by itself
+ * (`autoStart: false`): the link under Help starts it.
  *
  * A step names the part it is about by the `data-tour` that part carries. It
  * may link to the page of the documentation it is about (`docs`), and say on

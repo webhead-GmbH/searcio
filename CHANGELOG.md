@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **An email that already has an account no longer means copying keys.** The Connection tab says where the confirmation link went and connects by itself once it is pressed, after Searcio has checked with the site that it is the one that asked; pasting the keys stays as the way out, as on a site Searcio cannot reach.
+- **The tour of the Sync tab no longer opens by itself** over the first sync, which is what that tab is for right after connecting. It is under Help.
 - **Connecting starts the first sync.** The Connection tab says so before the button, and the Sync tab shows the progress.
 - **A simpler Connection tab.** There are no boxes to tick: a line under the button names the Terms of Service, the Privacy Policy and the Data Processing Agreement, and pressing the button, now **Connect for free**, accepts them. It says that the Free plan needs no payment details, its texts are shorter and the button stands apart from the rest. Its guided tour is gone.
 - The plugin framework is updated to 1.18.0.

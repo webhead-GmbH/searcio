@@ -2,16 +2,17 @@
  * The guided tours of the settings screen, which are the framework's: how to
  * connect, for a site that is not connected yet, and what to do next, on the
  * Sync tab of a site that is. Each note points at the part of the tab it is
- * about. A tour starts by itself once for each person on a site that started
- * using the plugin with tours, and the Help panel at the top of the screen
- * starts it again; the Help panel also says how the plugin is set up and offers
- * help with the setup.
+ * about. The tour of the Sync tab is offered under Help and never starts by
+ * itself, since the tab is reached right after connecting, with the first sync
+ * running; the Help panel at the top of the screen starts it, and also says how
+ * the plugin is set up and offers help with the setup.
  *
  * The link that starts a tour is in the Help panel's sidebar, and on a screen up
  * to 782px wide, where WordPress hides the sidebar, at the end of the tab.
  *
  * The suite runs on a site where no tour starts by itself (`global-setup.js`):
- * the tests that need one offer the tours, and put the site back afterwards.
+ * the tests that offer the tours, to show that none starts, put the site back
+ * afterwards.
  *
  * The connect itself is answered here and not by Searcio, and the screen is told
  * the keys are empty until it has been: the site stays connected on its side, so
@@ -159,6 +160,18 @@ test.describe( 'the tour of the first sync', () => {
 		await walk( page, SYNC_TOUR );
 	} );
 
+	/** The tab is reached with the first sync running, and a note that opened by itself would cover it. */
+	test( 'does not start by itself on a site that offers tours, and is under Help', async ( { page } ) => {
+		await page.goto( SYNC_URL );
+
+		await expect( page.locator( '[data-tour="sync-start"]' ) ).toBeVisible( LOADED );
+		await page.waitForTimeout( 1500 );
+		await expect( note( page ) ).toHaveCount( 0 );
+
+		await openHelp( page );
+		await expect( tourLink( page ) ).toBeVisible();
+	} );
+
 	test( 'says what will be sent, with how many items there are of each', async ( { page } ) => {
 		await page.goto( SYNC_URL );
 
@@ -230,7 +243,7 @@ test.describe( 'right after a site has been connected', () => {
 		withdrawTours();
 	} );
 
-	test( 'switches on the posts, starts the first sync, opens the Sync tab and starts its tour', async ( { page, requestUtils } ) => {
+	test( 'switches on the posts, starts the first sync and opens the Sync tab, over which no note opens', async ( { page, requestUtils } ) => {
 		offerTours();
 		await requestUtils.rest( { path: '/searcio/v1/indexing/config', method: 'POST', data: { config: {} } } );
 
@@ -293,8 +306,9 @@ test.describe( 'right after a site has been connected', () => {
 		// What the site was given to send, and the tab where it is sent.
 		await expect( page ).toHaveURL( /tab=sync/, LOADED );
 		expect( started ).toEqual( [ { force: false } ] );
-		await expect( title( page ) ).toHaveText( 'What is sent', LOADED );
-		await expect( page.locator( '.whsc-sync-content' ) ).toContainText( /Posts \(\d+\)/ );
+		await expect( page.locator( '.whsc-sync-content' ) ).toContainText( /Posts \(\d+\)/, LOADED );
+		await page.waitForTimeout( 1500 );
+		await expect( note( page ) ).toHaveCount( 0 );
 
 		const summary = await requestUtils.rest( { path: '/searcio/v1/indexing/summary' } );
 

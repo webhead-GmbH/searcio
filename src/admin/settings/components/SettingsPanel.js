@@ -97,11 +97,12 @@ const SettingsPanel = () => {
 	const upgradeAction = useUpgradeAction();
 	const statisticsAction = useStatisticsAction();
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
-	// The guided tour of the tab in front, which the shell draws: the framework
-	// starts it once for each person on a site that began with tours, and the
-	// link under Help starts it again.
+	// The guided tour of the tab in front, which the shell draws. The Sync tab is
+	// reached right after connecting, with the first sync running, and a note that
+	// opened by itself would cover it: the tour is offered under Help, and starts
+	// when it is asked for.
 	const tourName = tourFor(activeTab, isConnected);
-	const tour = useMemo(() => (tourName ? {name: tourName, steps: tours()[tourName]} : null), [tourName]);
+	const tour = useMemo(() => (tourName ? {name: tourName, steps: tours()[tourName], autoStart: false} : null), [tourName]);
 	// Every tab links to its own page in its intro; this one is the front page, for
 	// a person who wants more than the tab in front of them.
 	const docsAction = {
