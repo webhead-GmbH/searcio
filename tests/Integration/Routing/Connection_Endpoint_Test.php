@@ -810,6 +810,26 @@ final class Connection_Endpoint_Test extends Integration_Test_Case {
 		$this->assertSame( 'manual', $this->ask_about_the_claim()['flow'], 'There is nothing left to ask about.' );
 	}
 
+	/**
+	 * "Send the email again" ends the claim before it at Searcio, which says so
+	 * to a poll that was already on its way; that must not take the new claim
+	 * down with it.
+	 */
+	public function test_a_poll_about_an_earlier_claim_leaves_the_one_that_replaced_it(): void {
+		$this->login_admin();
+		$this->start_a_claim();
+		$state = $this->service( 'connection_state' );
+		$this->fake_http( function () use ( $state ): array {
+			$state->set_pending_claim( 'owner@example.com' );
+			$state->keep_claim( 'claim-token-2', home_url() );
+
+			return $this->http_ok( [ 'status' => 'expired' ], 410 );
+		} );
+
+		$this->assertSame( 'waiting', $this->ask_about_the_claim()['flow'] );
+		$this->assertSame( 'claim-token-2', $state->claim()['token'] );
+	}
+
 	/** The `verify_url` a connect sends is the address that proves its claim. */
 	public function test_a_connect_that_left_a_claim_answers_its_challenge(): void {
 		$this->login_admin();

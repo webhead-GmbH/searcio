@@ -171,6 +171,25 @@ final class Connection_State {
 		return hash_hmac( 'sha256', $challenge, hash( 'sha256', $claim['token'] ) );
 	}
 
+	/**
+	 * Forgets the claim with this token, unless another has taken its place
+	 * since: asking Searcio takes a while, and a new email sent in the meantime
+	 * starts a claim that ends the earlier one at Searcio.
+	 *
+	 * @return bool Whether it was that claim that was forgotten.
+	 */
+	public function forget_claim_of( string $token ): bool {
+		$claim = $this->claim();
+
+		if ( null === $claim || ! hash_equals( $claim['token'], $token ) ) {
+			return false;
+		}
+
+		$this->forget_claim();
+
+		return true;
+	}
+
 	public function forget_claim(): void {
 		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_TOKEN, '' );
 		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_SITE_URL, '' );

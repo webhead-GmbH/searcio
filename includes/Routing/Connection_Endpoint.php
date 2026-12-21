@@ -202,7 +202,11 @@ final class Connection_Endpoint extends Rest_API {
 		// Gone for good: the claim ran out, Searcio could not get this site's
 		// proof, or it knows nothing to hand out.
 		if ( in_array( $response->status, [ 404, 410, 422 ], true ) ) {
-			$this->connection_state->forget_claim();
+			// A new email sent while Searcio was asked ended this claim there,
+			// and started one that is still waiting.
+			if ( ! $this->connection_state->forget_claim_of( $claim['token'] ) ) {
+				return new WP_REST_Response( [ 'ok' => true, 'flow' => 'waiting' ] );
+			}
 
 			$flow = 'manual';
 
