@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T17:12:20+00:00\n"
+"POT-Creation-Date: 2026-12-21T11:38:06+00:00\n"
 "Project-Id-Version: Searcio - Fast AI Product Search for WooCommerce 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/searcio\n"
 "X-Domain: searcio\n"
@@ -45,7 +45,7 @@ msgstr ""
 #: includes/Admin/Settings_Page.php:46
 #: includes/Admin/Settings_Page.php:258
 #: includes/Plugin.php:627
-#: src/admin/settings/components/SettingsPanel.js:340
+#: src/admin/settings/components/SettingsPanel.js:341
 msgid "Searcio"
 msgstr ""
 
@@ -79,7 +79,7 @@ msgid "Show me around this tab"
 msgstr ""
 
 #: includes/Admin/Settings_Page.php:138
-#: src/admin/settings/components/SettingsPanel.js:160
+#: src/admin/settings/components/SettingsPanel.js:161
 msgid "Connection"
 msgstr ""
 
@@ -88,7 +88,7 @@ msgid "Connect this site with your email address. If the address has no Searcio 
 msgstr ""
 
 #: includes/Admin/Settings_Page.php:139
-#: src/admin/settings/components/SettingsPanel.js:144
+#: src/admin/settings/components/SettingsPanel.js:145
 msgid "Indexing"
 msgstr ""
 
@@ -97,8 +97,8 @@ msgid "Choose what is searched: products, posts, pages and the fields of each."
 msgstr ""
 
 #: includes/Admin/Settings_Page.php:140
-#: src/admin/settings/components/SettingsPanel.js:139
-#: src/admin/settings/components/SettingsPanel.js:408
+#: src/admin/settings/components/SettingsPanel.js:140
+#: src/admin/settings/components/SettingsPanel.js:409
 #: src/admin/settings/components/tabs/SyncTab.js:229
 msgid "Sync"
 msgstr ""
@@ -108,7 +108,7 @@ msgid "See how the sending went. Every later change is sent by itself."
 msgstr ""
 
 #: includes/Admin/Settings_Page.php:141
-#: src/admin/settings/components/SettingsPanel.js:156
+#: src/admin/settings/components/SettingsPanel.js:157
 #: src/admin/settings/components/tabs/PlacementTab.js:932
 msgid "Placement"
 msgstr ""
@@ -166,7 +166,7 @@ msgid "For more information:"
 msgstr ""
 
 #: includes/Admin/Settings_Page.php:187
-#: src/admin/settings/components/SettingsPanel.js:109
+#: src/admin/settings/components/SettingsPanel.js:110
 msgid "Documentation"
 msgstr ""
 
@@ -1856,49 +1856,49 @@ msgstr ""
 msgid "You must accept the Terms of Service and Privacy Policy to connect."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:266
+#: includes/Routing/Connection_Endpoint.php:270
 #: includes/Routing/Diagnostics_Endpoint.php:56
 msgid "Could not reach Searcio. Try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:273
+#: includes/Routing/Connection_Endpoint.php:277
 msgid "Could not disconnect from Searcio. Try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:300
-#: includes/Routing/Connection_Endpoint.php:469
+#: includes/Routing/Connection_Endpoint.php:304
+#: includes/Routing/Connection_Endpoint.php:473
 #: includes/Routing/Quizzes_Endpoint.php:172
 #: includes/Routing/Search_Config_Endpoint.php:139
 msgid "Could not reach Searcio."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:522
+#: includes/Routing/Connection_Endpoint.php:526
 msgid "This domain is already connected. Log into the Searcio dashboard to retrieve your keys and paste them below."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:526
+#: includes/Routing/Connection_Endpoint.php:530
 msgid "Too many connect attempts. Wait a while and try again."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:530
+#: includes/Routing/Connection_Endpoint.php:534
 msgid "Searcio cannot provision new accounts right now. Try again later."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:538
-#: includes/Routing/Connection_Endpoint.php:577
+#: includes/Routing/Connection_Endpoint.php:542
+#: includes/Routing/Connection_Endpoint.php:581
 #: src/admin/settings/components/tabs/ConnectionResultNotice.js:84
 msgid "Connection failed."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:574
+#: includes/Routing/Connection_Endpoint.php:578
 msgid "Invalid write credentials. Check the write key and secret."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:575
+#: includes/Routing/Connection_Endpoint.php:579
 msgid "Site is disabled in Searcio."
 msgstr ""
 
-#: includes/Routing/Connection_Endpoint.php:576
+#: includes/Routing/Connection_Endpoint.php:580
 msgid "No site found for these credentials."
 msgstr ""
 
@@ -2404,8 +2404,8 @@ msgstr ""
 #: src/admin/settings/components/quiz/QuizEditor.js:208
 #: src/admin/settings/components/quiz/QuizEditor.js:400
 #: src/admin/settings/components/quiz/QuizList.js:345
-#: src/admin/settings/components/SettingsPanel.js:325
-#: src/admin/settings/components/SettingsPanel.js:378
+#: src/admin/settings/components/SettingsPanel.js:326
+#: src/admin/settings/components/SettingsPanel.js:379
 #: src/admin/settings/components/tabs/IndexingTab.js:680
 #: src/admin/settings/components/tabs/IndexingTab.js:718
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:157
@@ -2438,7 +2438,7 @@ msgid "All parts"
 msgstr ""
 
 #: src/admin/settings/components/look/LookEditor.js:319
-#: src/components/Tour.js:425
+#: src/components/Tour.js:432
 #: src/frontend/search/components/SearchModal.js:1815
 msgid "Done"
 msgstr ""
@@ -2921,17 +2921,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/admin/settings/components/quiz/QuizEditor.js:453
-#: src/admin/settings/components/SettingsPanel.js:486
+#: src/admin/settings/components/SettingsPanel.js:487
 msgid "Leave without saving?"
 msgstr ""
 
 #: src/admin/settings/components/quiz/QuizEditor.js:459
-#: src/admin/settings/components/SettingsPanel.js:492
+#: src/admin/settings/components/SettingsPanel.js:493
 msgid "Keep editing"
 msgstr ""
 
 #: src/admin/settings/components/quiz/QuizEditor.js:460
-#: src/admin/settings/components/SettingsPanel.js:494
+#: src/admin/settings/components/SettingsPanel.js:495
 msgid "Leave without saving"
 msgstr ""
 
@@ -3070,72 +3070,72 @@ msgstr ""
 msgid "A quiz asks shoppers a few questions and shows the products that fit their answers."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:148
+#: src/admin/settings/components/SettingsPanel.js:149
 msgid "Search Config"
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:152
-#: src/admin/settings/components/SettingsPanel.js:439
+#: src/admin/settings/components/SettingsPanel.js:153
+#: src/admin/settings/components/SettingsPanel.js:440
 #: src/admin/settings/components/tabs/QuizzesTab.js:65
 #: src/frontend/search/components/SearchModal.js:1961
 msgid "Product finder"
 msgstr ""
 
 #. translators: %s: reason the settings request failed.
-#: src/admin/settings/components/SettingsPanel.js:205
-#: src/admin/settings/components/SettingsPanel.js:372
+#: src/admin/settings/components/SettingsPanel.js:206
+#: src/admin/settings/components/SettingsPanel.js:373
 #, js-format
 msgid "The settings could not be loaded: %s"
 msgstr ""
 
 #. translators: %s: reason the settings could not be saved, as reported by the REST API.
-#: src/admin/settings/components/SettingsPanel.js:210
-#: src/admin/settings/components/SettingsPanel.js:319
+#: src/admin/settings/components/SettingsPanel.js:211
+#: src/admin/settings/components/SettingsPanel.js:320
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:133
 #: src/admin/settings/components/tabs/ManualConnectionEntry.js:151
 #, js-format
 msgid "The settings could not be saved: %s"
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:229
+#: src/admin/settings/components/SettingsPanel.js:230
 msgid "Connected. Your content is being sent to Searcio."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:288
+#: src/admin/settings/components/SettingsPanel.js:289
 msgid "Settings saved successfully."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:303
+#: src/admin/settings/components/SettingsPanel.js:304
 msgid "Saving..."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:304
+#: src/admin/settings/components/SettingsPanel.js:305
 msgid "Save Settings"
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:341
+#: src/admin/settings/components/SettingsPanel.js:342
 msgid "Configure the plugin settings from one shared admin surface."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:409
+#: src/admin/settings/components/SettingsPanel.js:410
 msgid "Sends your content to Searcio, so that your visitors can search it."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:426
+#: src/admin/settings/components/SettingsPanel.js:427
 #: src/admin/settings/components/tabs/SearchConfigTab.js:1709
 #: src/admin/settings/components/tabs/SearchConfigTab.js:1747
 msgid "Search configuration"
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:427
+#: src/admin/settings/components/SettingsPanel.js:428
 msgid "How Searcio ranks and filters your content: which fields it searches, what counts for more, filters, suggestions and synonyms."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:440
+#: src/admin/settings/components/SettingsPanel.js:441
 msgid "Quizzes ask shoppers a few questions and show the products that fit their answers."
 msgstr ""
 
-#: src/admin/settings/components/SettingsPanel.js:504
+#: src/admin/settings/components/SettingsPanel.js:505
 msgid "The changes on this tab since it was last saved are lost."
 msgstr ""
 
@@ -3404,7 +3404,7 @@ msgid "Send technical diagnostics"
 msgstr ""
 
 #: src/admin/settings/components/tabs/DiagnosticsCard.js:94
-#: src/admin/settings/tours.js:27
+#: src/admin/settings/tours.js:28
 msgid "What is sent"
 msgstr ""
 
@@ -5350,31 +5350,31 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
-#: src/admin/settings/tours.js:28
+#: src/admin/settings/tours.js:29
 msgid "These are the content types that were switched on for you, with how many items each has. You can change them on the Indexing tab at any time."
 msgstr ""
 
-#: src/admin/settings/tours.js:33
+#: src/admin/settings/tours.js:34
 msgid "Sending your content"
 msgstr ""
 
-#: src/admin/settings/tours.js:34
+#: src/admin/settings/tours.js:35
 msgid "Connecting starts the first sync by itself. Searcio reads your content in the background: about a minute for a small site, longer for a big one. You can leave this page, it keeps going. Later changes are sent by themselves."
 msgstr ""
 
-#: src/admin/settings/tours.js:39
+#: src/admin/settings/tours.js:40
 msgid "Then put the search on your site"
 msgstr ""
 
-#: src/admin/settings/tours.js:40
+#: src/admin/settings/tours.js:41
 msgid "When your content is in Searcio, this tab offers to switch the search on in one click. Under Placement you choose exactly where it appears. Until then, your visitors still see the search WordPress comes with."
 msgstr ""
 
-#: src/admin/settings/tours.js:45
+#: src/admin/settings/tours.js:46
 msgid "Rather not set it up yourself?"
 msgstr ""
 
-#: src/admin/settings/tours.js:46
+#: src/admin/settings/tours.js:47
 msgid "On every paid plan, we install and set up Searcio on your site for you, free of charge. Help, at the top of this screen, says how to ask us."
 msgstr ""
 
@@ -5684,35 +5684,39 @@ msgstr ""
 msgid "Searcio - search icon"
 msgstr ""
 
-#: src/components/AdminPage.js:166
+#: src/components/AdminPage.js:173
 msgid "More actions"
+msgstr ""
+
+#: src/components/AdminPage.js:222
+msgid "Help"
 msgstr ""
 
 #: src/components/Modal.js:251
 msgid "Close"
 msgstr ""
 
-#: src/components/Tour.js:398
+#: src/components/Tour.js:405
 msgid "Read more in the documentation"
 msgstr ""
 
 #. translators: 1: which step of a tour this is, 2: how many steps the tour has.
-#: src/components/Tour.js:406
+#: src/components/Tour.js:413
 #, js-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: src/components/Tour.js:414
+#: src/components/Tour.js:421
 msgid "Skip the tour"
 msgstr ""
 
-#: src/components/Tour.js:420
+#: src/components/Tour.js:427
 #: src/frontend/search/components/QuizPane.js:343
 #: src/frontend/search/components/QuizPane.js:401
 msgid "Back"
 msgstr ""
 
-#: src/components/Tour.js:425
+#: src/components/Tour.js:432
 #: src/frontend/search/components/Carousel.js:216
 msgid "Next"
 msgstr ""

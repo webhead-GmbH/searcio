@@ -226,6 +226,10 @@ for labels that explain themselves.
   under Help, remember who has seen it, and start it by itself once per person on a site that
   started using the plugin with tours. Without it the tour starts only from `?tour=1` and is
   remembered nowhere.
+- **A screen reached in the middle of a task starts no tour by itself.** Right after connecting,
+  during an import, a sync or a scan, a note would cover what the person came to watch. Pass
+  `autoStart: false` (`tour={ { name: 'sync', steps, autoStart: false } }`): the tour is under
+  Help and behind `?tour=1`, and never starts by itself.
 - **A tour per tab**, named `screen.tab` (`settings.general`), so the link under Help starts the
   tour of what is showing. A name is lowercase letters, digits, `.`, `_` and `-`, at most 40.
   `has_tour()` is the page's: on a screen of it that passes no `tour`, another view or a tab

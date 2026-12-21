@@ -9,7 +9,7 @@ Use this file as the top-level operating manual for AI-assisted work in this rep
 - Scaffold preset: `Existing Plugin`
 - Plugin slug: `searcio`
 - Namespace root: `Webhead\WP\SearchCloud`
-- Description: `Connect WordPress and WooCommerce to Searcio.`
+- Description: `Fast search for your site and your WooCommerce shop, with suggestions while visitors type.`
 - Minimum WordPress version: `6.8`
 - Minimum PHP version: `8.3`
 - Required plugin slugs: `none`

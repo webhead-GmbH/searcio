@@ -6238,3 +6238,7 @@ msgstr "Czas na automatyczne połączenie minął. Kliknij „Połącz za darmo�
 #: src/admin/settings/components/tabs/ConnectionTab.js:409
 msgid "Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below."
 msgstr "Searcio nie mogło połączyć się z tą witryną, aby ją potwierdzić. Skopiuj klucze witryny z panelu Searcio i wklej je poniżej."
+
+#: src/components/AdminPage.js:222
+msgid "Help"
+msgstr "Pomoc"

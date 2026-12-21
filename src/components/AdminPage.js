@@ -34,8 +34,15 @@
  * then centred on the surface. Never cap a column at its left edge yourself.
  * Every tab panel arrives with the same short movement, which the shell draws.
  *
+ * A screen the plugin's documentation from Central is written for passes
+ * `help`, the keys Central's pages carry for it, the most precise first:
+ * `help={ [ `settings.${ tab }`, 'settings' ] }` for a tab of the settings
+ * screen. The shell adds a Help action that opens the page in a new tab, and
+ * only while the site holds a page with one of those keys.
+ *
  * A screen with a guided tour passes `tour`, its name and its steps, and the
- * page's PHP class says `has_tour()`. A screen with tabs names a tour per tab
+ * page's PHP class says `has_tour()`. `autoStart: false` offers it under Help
+ * and by `tour=1` only, for a screen reached in the middle of a task. A screen with tabs names a tour per tab
  * (`settings.general`, `settings.mail`): `Tour.js` says the rest.
  *
  * The shell is a *surface* and takes the `xl` radius; the cards inside it are
@@ -45,7 +52,7 @@
  */
 import { Button, Dropdown, MenuGroup, MenuItem } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { moreVertical, page as PageIcon } from '@wordpress/icons';
+import { help as HelpIcon, moreVertical, page as PageIcon } from '@wordpress/icons';
 import { Icon } from '@wordpress/ui';
 import { motion } from 'motion/react';
 
@@ -192,11 +199,45 @@ function HeaderActions( { actions } ) {
 	);
 }
 
-function AdminPage( { title, description, icon = PageIcon, actions, save = null, tabbed = false, width = 'full', tour = null, children, className = '' } ) {
+/**
+ * The Help action of a screen, or null: there is one only while the site holds
+ * a page of the documentation with one of the screen's keys, which the
+ * framework says on the plugin's own screens in `window.webheadDocs`.
+ *
+ * @param {string|string[]|null} help The screen's keys, the most precise first.
+ * @return {Object|null} An action descriptor.
+ */
+function helpAction( help ) {
+	const docs = window.webheadDocs?.[ 'searcio' ];
+	const keys = ( Array.isArray( help ) ? help : [ help ] ).filter( ( key ) => 'string' === typeof key && '' !== key );
+
+	if ( ! docs?.url || ! Array.isArray( docs.keys ) || ! keys.some( ( key ) => docs.keys.includes( key ) ) ) {
+		return null;
+	}
+
+	const url = `${ docs.url }${ docs.url.includes( '?' ) ? '&' : '?' }help=${ encodeURIComponent( keys.join( ',' ) ) }`;
+
+	return {
+		key: 'help',
+		label: __( 'Help', 'searcio' ),
+		icon: HelpIcon,
+		// In a tab of its own: what was being done on this screen stays.
+		onClick: () => window.open( url, '_blank', 'noopener' ),
+	};
+}
+
+function AdminPage( { title, description, icon = PageIcon, actions, save = null, tabbed = false, width = 'full', tour = null, help = null, children, className = '' } ) {
 	// Both collapse to the finished state when the visitor has asked their
 	// system for reduced motion.
 	const headerMotion = useFadeInUpProps( 0, -12 );
 	const contentMotion = useFadeInUpProps( 0.08 );
+	const helpDescriptor = helpAction( help );
+	const listed = Array.isArray( actions ) ? actions : [];
+	// Last, so it is the first to go under More when the header is full. A
+	// screen that draws its own action elements draws its help itself.
+	const headerActions = helpDescriptor && ( ! actions || listed.length > 0 ) && listed.every( ( action ) => action && 'object' === typeof action && 'label' in action )
+		? [ ...listed, helpDescriptor ]
+		: actions;
 
 	// The link under Help is the page's; this screen of it may draw no tour.
 	useTourLink( Boolean( tour?.name ) );
@@ -227,7 +268,7 @@ function AdminPage( { title, description, icon = PageIcon, actions, save = null,
 							) : null }
 						</div>
 					</div>
-					<HeaderActions actions={ actions } />
+					<HeaderActions actions={ headerActions } />
 				</motion.div>
 				<motion.div
 					className={ [
@@ -267,7 +308,7 @@ function AdminPage( { title, description, icon = PageIcon, actions, save = null,
 			{ /* Beside the surface and not inside it: the surface clips what
 			     leaves it, and a note leaves it. A tour per name, so a tab
 			     chosen since starts its own. */ }
-			{ tour?.name ? <Tour key={ tour.name } name={ tour.name } steps={ tour.steps } /> : null }
+			{ tour?.name ? <Tour key={ tour.name } name={ tour.name } steps={ tour.steps } autoStart={ false !== tour.autoStart } /> : null }
 		</div>
 	);
 }

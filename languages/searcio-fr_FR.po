@@ -6205,3 +6205,7 @@ msgstr "Le délai de connexion automatique est dépassé. Cliquez sur « Connect
 #: src/admin/settings/components/tabs/ConnectionTab.js:409
 msgid "Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below."
 msgstr "Searcio n’a pas pu joindre ce site pour le vérifier. Copiez les clés du site depuis votre tableau de bord Searcio et collez-les ci-dessous."
+
+#: src/components/AdminPage.js:222
+msgid "Help"
+msgstr "Aide"

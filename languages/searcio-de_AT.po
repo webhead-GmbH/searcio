@@ -6205,3 +6205,7 @@ msgstr "Die Zeit für die automatische Verbindung ist abgelaufen. Klicke auf „
 #: src/admin/settings/components/tabs/ConnectionTab.js:409
 msgid "Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below."
 msgstr "Searcio konnte diese Website nicht erreichen, um sie zu bestätigen. Kopiere die Schlüssel der Website aus deinem Searcio-Dashboard und füge sie unten ein."
+
+#: src/components/AdminPage.js:222
+msgid "Help"
+msgstr "Hilfe"

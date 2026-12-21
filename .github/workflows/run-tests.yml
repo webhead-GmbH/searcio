@@ -43,7 +43,10 @@ jobs:
       # The PHP and the WordPress of wp-env's containers: without them the
       # integration suites run on wp-env's default PHP whatever the matrix says.
       WP_ENV_PHP_VERSION: ${{ matrix.php }}
-      WP_ENV_CORE: ${{ matrix.wp != 'latest' && format( 'https://wordpress.org/wordpress-{0}.zip', matrix.wp ) || '' }}
+      # `latest` is the newest release, whatever the plugin's .wp-env.json
+      # names: a `core` of WordPress/WordPress there made every leg called
+      # "WordPress latest" run the development branch, with nothing to say so.
+      WP_ENV_CORE: ${{ matrix.wp != 'latest' && format( 'https://wordpress.org/wordpress-{0}.zip', matrix.wp ) || 'https://wordpress.org/latest.zip' }}
 
     steps:
       - name: Checkout repository
@@ -242,6 +245,10 @@ jobs:
       run:
         working-directory: searcio
 
+    env:
+      # The newest release, as in the PHPUnit job's `latest` legs.
+      WP_ENV_CORE: https://wordpress.org/latest.zip
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -313,6 +320,11 @@ jobs:
       - name: Run E2E suite
         env:
           PROJECTS: ${{ toJSON( matrix.projects ) }}
+          # Where the screenshots, traces and error contexts of a failure go,
+          # and the folder the upload below takes. Without it wp-scripts writes
+          # them to $GITHUB_WORKSPACE/artifacts, a folder above the checkout,
+          # and a failed run uploaded nothing.
+          WP_ARTIFACTS_PATH: ${{ github.workspace }}/searcio/artifacts
         run: |
           set -euo pipefail
           args=()

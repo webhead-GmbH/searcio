@@ -6205,3 +6205,7 @@ msgstr "Il tempo per il collegamento automatico è scaduto. Premi «Connetti gra
 #: src/admin/settings/components/tabs/ConnectionTab.js:409
 msgid "Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below."
 msgstr "Searcio non è riuscito a raggiungere questo sito per confermarlo. Copia le chiavi del sito dal tuo pannello Searcio e incollale qui sotto."
+
+#: src/components/AdminPage.js:222
+msgid "Help"
+msgstr "Aiuto"
