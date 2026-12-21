@@ -11,7 +11,7 @@ This repository is a framework-scaffolded WordPress plugin. Keep changes aligned
 - Namespace root: `Webhead\WP\SearchCloud`
 - Description: `Fast search for your site and your WooCommerce shop, with suggestions while visitors type.`
 - Minimum WordPress version: `6.8`
-- Minimum PHP version: `8.3`
+- Minimum PHP version: `8.2`
 - Required plugin slugs: `none`
 - Text domain: `searcio`
 - Hook prefix: `searcio`

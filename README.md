@@ -79,7 +79,7 @@ The AI Assistant, search by photo and the quiz appear when your Searcio plan and
 ## Requirements
 
 - WordPress 6.8 or later
-- PHP 8.3 or later
+- PHP 8.2 or later
 - A [Searcio](https://searcio.com) account - one is created for you when you connect, if your email does
   not have one yet
 - WooCommerce 8.0+ (optional - only needed to index and search products), tested up to 11.3

@@ -29,7 +29,7 @@ jobs:
 
     strategy:
       matrix:
-        php: [ "8.3", "8.4" ]
+        php: [ "8.2", "8.4" ]
         # The newest WordPress, and the oldest the plugin says it supports
         # (Requires at least).
         wp: [ "latest", "6.8" ]
@@ -263,7 +263,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.2'
           extensions: mbstring, intl
           coverage: none
 

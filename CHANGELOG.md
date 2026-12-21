@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **The tour of the Sync tab no longer opens by itself** over the first sync, which is what that tab is for right after connecting. It is under Help.
 - **Connecting starts the first sync.** The Connection tab says so before the button, and the Sync tab shows the progress.
 - **A simpler Connection tab.** There are no boxes to tick: a line under the button names the Terms of Service, the Privacy Policy and the Data Processing Agreement, and pressing the button, now **Connect for free**, accepts them. It says that the Free plan needs no payment details, its texts are shorter and the button stands apart from the rest. Its guided tour is gone.
+- **The plugin runs on PHP 8.2.** It needed PHP 8.3; it now runs on 8.2 and later.
 - The plugin framework is updated to 1.18.0.
 - The Sync, Search Config and Product finder tabs of a site that is not connected ask to connect first.
 - The plugin's description says what it does: fast search for the site and the WooCommerce shop.
