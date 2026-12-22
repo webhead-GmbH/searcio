@@ -148,6 +148,30 @@ final class Search_Cloud_Client {
 	}
 
 	/**
+	 * `POST /connect/claim-status` - whether the owner of the email has
+	 * confirmed the claim this site started, and, once, its keys. Never tried
+	 * again by itself: the keys are handed out a single time.
+	 */
+	public function claim_status( string $claim_token, string $site_url ): Api_Response {
+		$response = $this->request(
+			'POST',
+			'/connect/claim-status',
+			[
+				'claim_token' => $claim_token,
+				'site_url'    => $site_url,
+			],
+			authenticated: false,
+			retry: false
+		);
+
+		if ( isset( $response->body['write_key'] ) ) {
+			$this->forget_reads();
+		}
+
+		return $response;
+	}
+
+	/**
 	 * `DELETE /disconnect` - the mirror of {@see self::connect()}. Permanently
 	 * deletes the site and its index on Searcio's side; the caller is
 	 * responsible for clearing local credentials once this succeeds (see

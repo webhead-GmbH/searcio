@@ -45,11 +45,11 @@ if ( container ) {
 ```
 
 The shell draws the snackbars `showToast()` raises; a screen draws none of its
-own. Then copy three tests of `tests/e2e/specs/settings-page.spec.js` for the new page:
+own. Then copy these tests of `tests/e2e/specs/settings-page.spec.js` for the new page:
 
-- `follows the layout rules on every tab` opens every tab and section at three
-  widths and on a phone, and names each place the screen breaks a rule of
-  `references/composition.md`;
+- the `follows the layout rules on every tab` tests open every tab and section,
+  one test at each of three widths and one on a phone, and name each place the
+  screen breaks a rule of `references/composition.md`;
 - `is drawn by the page shell and fills the frame it is given` measures the screen
   in a browser 2400px wide; two screens that both pass it start at the same place
   and are the same width;

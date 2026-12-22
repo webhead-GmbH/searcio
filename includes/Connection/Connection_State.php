@@ -108,14 +108,92 @@ final class Connection_State {
 		];
 	}
 
+	/**
+	 * A claim of its own replaces the one before it: its email is the one
+	 * whose link finishes the connection.
+	 */
 	public function set_pending_claim( string $email ): void {
+		$this->forget_claim();
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_CLAIM, true );
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_EMAIL, $email );
 	}
 
 	public function clear_pending_claim(): void {
+		$this->forget_claim();
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_CLAIM, false );
 		$this->settings->set( Plugin_Settings::CONNECT_PENDING_EMAIL, '' );
+	}
+
+	/**
+	 * Keeps what asking for the keys of a claim needs, for as long as they can
+	 * be had: the link in the email works for half an hour, and the keys wait
+	 * half an hour after it was pressed. Counted on this server's clock, so a
+	 * clock that differs from Searcio's changes nothing.
+	 */
+	public function keep_claim( string $token, string $site_url ): void {
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_TOKEN, $token );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_SITE_URL, $site_url );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_DEADLINE, time() + HOUR_IN_SECONDS );
+	}
+
+	/**
+	 * The claim this site can still ask about, or null when it keeps none.
+	 *
+	 * @return array{token:string,site_url:string,expired:bool}|null
+	 */
+	public function claim(): ?array {
+		$token = Plugin_Settings::decrypt_secret( (string) $this->settings->get( Plugin_Settings::CONNECT_CLAIM_TOKEN ) );
+
+		if ( '' === $token ) {
+			return null;
+		}
+
+		return [
+			'token'    => $token,
+			'site_url' => (string) $this->settings->get( Plugin_Settings::CONNECT_CLAIM_SITE_URL ),
+			'expired'  => time() >= (int) $this->settings->get( Plugin_Settings::CONNECT_CLAIM_DEADLINE ),
+		];
+	}
+
+	/**
+	 * The answer to the challenge Searcio puts to this site before it hands out
+	 * the keys of a claim: an HMAC of the challenge keyed with the SHA-256 of
+	 * the claim's token, which Searcio keeps in place of the token. Null when
+	 * no claim is waiting.
+	 */
+	public function claim_proof( string $challenge ): ?string {
+		$claim = $this->claim();
+
+		if ( null === $claim || $claim['expired'] ) {
+			return null;
+		}
+
+		return hash_hmac( 'sha256', $challenge, hash( 'sha256', $claim['token'] ) );
+	}
+
+	/**
+	 * Forgets the claim with this token, unless another has taken its place
+	 * since: asking Searcio takes a while, and a new email sent in the meantime
+	 * starts a claim that ends the earlier one at Searcio.
+	 *
+	 * @return bool Whether it was that claim that was forgotten.
+	 */
+	public function forget_claim_of( string $token ): bool {
+		$claim = $this->claim();
+
+		if ( null === $claim || ! hash_equals( $claim['token'], $token ) ) {
+			return false;
+		}
+
+		$this->forget_claim();
+
+		return true;
+	}
+
+	public function forget_claim(): void {
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_TOKEN, '' );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_SITE_URL, '' );
+		$this->settings->set( Plugin_Settings::CONNECT_CLAIM_DEADLINE, 0 );
 	}
 
 	/**

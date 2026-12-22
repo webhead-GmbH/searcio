@@ -13,6 +13,7 @@ import BillingNotice from '../BillingNotice';
 import {tabDocsUrl} from '../../docs';
 import SyncSkeleton from './SyncSkeleton';
 import SyncHistory from './SyncHistory';
+import ShowSearchCard from './ShowSearchCard';
 import {useAnnounce} from '../../../../utils/announce';
 
 const pluginData = window.searcioData || {};
@@ -61,6 +62,7 @@ const SyncTab = () => {
 	const [loading, setLoading] = useState(true);
 	const [busy, setBusy] = useState(false);
 	const [historyKey, setHistoryKey] = useState(0);
+	const [nextStepShown, setNextStepShown] = useState(false);
 	const [confirmAction, setConfirmAction] = useState(null);
 	// What a sync would send: the types switched on with how many items each has,
 	// and the names of the types a site with none on could be given.
@@ -226,18 +228,21 @@ const SyncTab = () => {
 				<TabIntro
 					title={__('Sync', 'searcio')}
 					docs={tabDocsUrl('sync')}
+					tour="sync-intro"
 					description={__(
-						'Send your content to Searcio. Only new and changed items are sent on each run, so repeat syncs are fast.',
+						'Your content is sent to Searcio when the site connects, and every later change follows by itself. The buttons here send it again by hand.',
 						'searcio'
 					)}
 				/>
 
 				<BillingNotice/>
 
+				{configured && CAN_MANAGE_SETTINGS && <ShowSearchCard signal={historyKey} onShown={setNextStepShown}/>}
+
 				{!configured && (
 					<Notice.Root intent="warning">
 						<Notice.Description>
-							{__('Add and save your Searcio credentials first.', 'searcio')}
+							{__('Connect this site to Searcio first.', 'searcio')}
 						</Notice.Description>
 						<Notice.Actions>
 							<Notice.ActionLink href={tabUrl('connection')}>
@@ -281,7 +286,7 @@ const SyncTab = () => {
 						<Text variant="body-md">
 							{sprintf(
 								/* translators: %s: the content types switched on for indexing, each with how many items it has, such as "Posts (120), Products (340)". */
-								__('Content that will be sent: %s.', 'searcio'),
+								__('Content sent to Searcio: %s.', 'searcio'),
 								summary.types
 									.map((type) => sprintf(
 										/* translators: 1: a content type, such as Posts. 2: how many items of it there are. */
@@ -297,7 +302,7 @@ const SyncTab = () => {
 				)}
 
 				{active ? (
-					<Card.Root className="whsc-card whsc-card--dotted whsc-sync-run">
+					<Card.Root className="whsc-card whsc-card--dotted whsc-sync-run" data-tour="sync-start">
 						<Card.Header className="whsc-card__header">
 							<Stack direction="row" gap="md" justify="space-between" align="center" wrap="wrap">
 								<Card.Title render={<h3/>}>{__('Current run', 'searcio')}</Card.Title>
@@ -396,7 +401,9 @@ const SyncTab = () => {
 				) : (
 					<Stack direction="row" gap="sm" align="center" wrap="wrap" className="whsc-sync-start" data-tour="sync-start">
 						<Button
-							variant="primary"
+							// The next step's own button is the primary one while
+							// it is offered: two would leave the choice to a guess.
+							variant={nextStepShown ? 'secondary' : 'primary'}
 							__next40pxDefaultSize
 							isBusy={busy}
 							disabled={busy || !configured || !hasTypes || !CAN_RUN_SYNC}

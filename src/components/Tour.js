@@ -37,7 +37,12 @@
  * It starts by itself once for each person, on a site that started using the
  * plugin with tours, and whenever it is asked for: by the link under Help,
  * which starts the tour of what is on the screen at that moment, or by
- * `tour=1` in the address. A step whose part is not on the screen is passed
+ * `tour=1` in the address. A screen somebody reaches in the middle of a task,
+ * where a note would cover what they came to watch, passes `autoStart: false`:
+ *
+ *     <AdminPage tour={ { name: 'sync', steps: tourSteps(), autoStart: false } }>
+ *
+ * Its tour is offered under Help and by `tour=1`, and never starts by itself. A step whose part is not on the screen is passed
  * over, so a tour never points at nothing. Finishing it and skipping it are
  * the same to the server: this person has been shown it.
  *
@@ -192,14 +197,16 @@ export function useTourLink( drawn ) {
 	}, [ drawn ] );
 }
 
-export default function Tour( { name, steps: given } ) {
+export default function Tour( { name, steps: given, autoStart = true } ) {
 	// Fixed for this tour: a screen that builds its steps on every render must
 	// not restart the search for the part a step is about.
 	const [ steps ] = useState( () => ( Array.isArray( given ) ? given : [] ) );
 	const [ state ] = useState( readState );
 	const [ asked ] = useState( askedFor );
 	const [ over, setOver ] = useState( () => {
-		const owed = Boolean( state?.offered ) && ! ( state?.seen || [] ).includes( name ) && ! seenHere.has( name );
+		// Owed once to whoever has not seen it, unless the screen offers it on
+		// request only.
+		const owed = autoStart && Boolean( state?.offered ) && ! ( state?.seen || [] ).includes( name ) && ! seenHere.has( name );
 
 		return 0 === steps.length || ! ( asked || owed );
 	} );

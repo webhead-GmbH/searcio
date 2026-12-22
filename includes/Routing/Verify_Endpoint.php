@@ -1,6 +1,6 @@
 <?php
 /**
- * Domain-ownership verification callback for the zero-friction connect flow.
+ * The calls Searcio makes back to this site while it is being connected.
  *
  * `Connection_Endpoint::connect()` sends this route's URL as `verify_url` on
  * `POST /connect`, with a one-time code in its path. After a new-account
@@ -15,8 +15,14 @@
  * still be answered ({@see Connection_State::open_verification_window()}),
  * and only once. Any other request is told the route does not exist. It is in
  * the path because Searcio replaces the query string of `verify_url` with its
- * own. The route only ever answers with the write key already stored locally
- * and never exposes the write secret.
+ * own. The ping is answered with the write key already stored locally, and the
+ * write secret is never exposed.
+ *
+ * An email that already has an account is connected by a claim instead, and
+ * before its keys are handed out Searcio asks this same address, with a
+ * `claim_challenge`, to prove that the site holds the claim's token
+ * ({@see Connection_State::claim_proof()}). It may ask several times, so a
+ * proof does not spend the code.
  *
  * Deliberately registered under `search-cloud/v1`, not this plugin's own
  * `searcio/v1` namespace, so the URL sent as `verify_url` stays
@@ -53,8 +59,19 @@ final class Verify_Endpoint extends Rest_API {
 		return 'search-cloud/v1';
 	}
 
-	#[Route( '/verify/(?P<code>[A-Za-z0-9]{32})', methods: 'GET', permission_callback: 'is_searcio', args: [ 'token' => [ 'type' => 'string' ] ] )]
+	#[Route( '/verify/(?P<code>[A-Za-z0-9]{32})', methods: 'GET', permission_callback: 'is_searcio', args: [ 'token' => [ 'type' => 'string' ], 'claim_challenge' => [ 'type' => 'string' ] ] )]
 	public function verify( WP_REST_Request $request ): WP_REST_Response {
+		$challenge = $request->get_param( 'claim_challenge' );
+
+		// Asked first: a site waiting for its keys is not connected yet.
+		if ( null !== $challenge ) {
+			$proof = $this->connection_state->claim_proof( (string) $challenge );
+
+			return null === $proof
+				? new WP_REST_Response( [ 'message' => __( 'Not connected.', 'searcio' ) ], 404 )
+				: new WP_REST_Response( [ 'claim_proof' => $proof ] );
+		}
+
 		if ( ! $this->client->is_configured() ) {
 			return new WP_REST_Response( [ 'message' => __( 'Not connected.', 'searcio' ) ], 404 );
 		}
@@ -65,8 +82,8 @@ final class Verify_Endpoint extends Rest_API {
 	}
 
 	/**
-	 * Whether the request is Searcio's ownership ping: it carries the code
-	 * this site sent with its last connection attempt, while that attempt can
+	 * Whether the request is one of Searcio's: it carries the code this site
+	 * sent with its last connection attempt, while that attempt can
 	 * still be answered. No user is signed in for it, so the code is what is
 	 * checked. Anything else is told the route does not exist.
 	 */

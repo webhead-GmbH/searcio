@@ -50,7 +50,7 @@ Run every command in these skills from the plugin's root folder, the one with `p
 
 On a fresh checkout, in this order:
 
-1. Docker running, PHP 8.3 or newer and Composer on the host, and the Node version that `engines` in `package.json` names.
+1. Docker running, PHP 8.2 or newer and Composer on the host, and the Node version that `engines` in `package.json` names.
 2. `composer install`. It installs the framework from the private `webhead/wp-plugin-framework` repository, so it needs a GitHub token that can read it; when Composer asks for credentials, ask the user, never invent one. It also runs Mozart, which writes the framework into this plugin's namespace.
 3. `npm install`. wp-env and Playwright are dev dependencies: before it, `npm run env:start` finds no `wp-env`.
 4. `npm run build`, when `package.json` has a `build` script. The end-to-end suite drives the built bundle.

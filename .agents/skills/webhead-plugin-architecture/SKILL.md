@@ -17,9 +17,9 @@ This plugin was scaffolded by the webhead WordPress Plugin Framework. Keep the g
 - Scaffold preset: `Existing Plugin`
 - Plugin slug: `searcio`
 - Namespace root: `Webhead\WP\SearchCloud`
-- Description: `Connect WordPress and WooCommerce to Searcio.`
+- Description: `Fast search for your site and your WooCommerce shop, with suggestions while visitors type.`
 - Minimum WordPress version: `6.8`
-- Minimum PHP version: `8.3`
+- Minimum PHP version: `8.2`
 - Required plugin slugs: `none`
 - Text domain: `searcio`
 - Hook prefix: `searcio`
@@ -95,6 +95,7 @@ This plugin was scaffolded by the webhead WordPress Plugin Framework. Keep the g
 - Central refuses a host it does not allow. For a package that goes only to sites holding a licence, it refuses a site it manages that has none, of its own or of its network, with `403 licence_required`. A refusal is cached for `cache_ttl` (an hour unless `central_update_options()` sets it), shown under the plugin on the Plugins screen, and returned by `Update_Manager::refusal()` for a screen of the plugin to show. The manager is in the container as `Update_Manager::class`.
 - Automatic updates stay off unless `central_auto_update_policy()` returns a policy: `Auto_Update_Policy::patch()`, `Auto_Update_Policy::minor()` or `Auto_Update_Policy::all()`, from `Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Updates`.
 - A plugin for WordPress.org does not use the trait. It lists `updates` under `extra.webhead.exclude-modules` in `composer.json`, as `webhead-plugin-quality` says.
+- **The plugin's documentation from Central.** Return `true` from `central_documentation()` beside the trait, translate the menu title in `get_documentation_menu_title()`, and run `wh-plugin components:add docs` once: it writes `src/admin/docs` and the `bundle.docs` entry. The framework fetches the space Central shows in the plugin twice a day, keeps it out of reach under the plugin's uploads, and adds a Documentation screen under the plugin's menu while there is something on it, for the readers Central named. Write nothing of your own for it: no route, no job, no option. A screen of the plugin passes `help` to `AdminPage`, its keys in Central, the most precise first (`help={ [ 'reports.export', 'reports' ] }`), and gets a Help action while the site holds a page with one of them. `vendor/webhead/wp-plugin-framework/docs/en/0018-central-updates.md` has the rest.
 
 ## DTOs, Value Objects, And Enums
 

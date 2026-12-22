@@ -216,14 +216,14 @@
  * Connection tab
  * ---------------------------------------------------------------------- */
 
-// The connect moment only (action, consents, hint): a narrow measure in the
+// The connect moment only (account, action, what it accepts): a narrow measure in the
 // middle of the tab. Every block it can reveal - another email, the pasted
 // keys - is outside it and as wide as the tab.
 .searcio-connect-hero {
   width: 100%;
   max-width: var(--wpds-dimension-surface-width-lg);
   margin-inline: auto;
-  padding-block-start: var(--wpds-dimension-padding-lg);
+  padding-block-end: var(--wpds-dimension-padding-2xl);
 }
 
 .searcio-connection-hint {
@@ -233,6 +233,15 @@
 
 .searcio-connect-hero .searcio-connection-hint {
   text-align: center;
+}
+
+// As wide as the column, for the fields of another address.
+.searcio-connect-account {
+  align-self: stretch;
+}
+
+.searcio-connect-hero .searcio-email-override {
+  align-self: stretch;
 }
 
 /* -------------------------------------------------------------------------

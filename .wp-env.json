@@ -10,7 +10,7 @@
 	},
 	"env": {
 		"tests": {
-			"phpVersion": "8.3"
+			"phpVersion": "8.2"
 		}
 	}
 }

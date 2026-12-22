@@ -24,15 +24,19 @@ import DiagnosticsCard from './tabs/DiagnosticsCard';
 import ConnectionTab from './tabs/ConnectionTab';
 import IndexingTab from './tabs/IndexingTab';
 import SyncTab from './tabs/SyncTab';
+import {offerSearch} from './tabs/ShowSearchCard';
 import SearchConfigTab from './tabs/SearchConfigTab';
 import QuizzesTab from './tabs/QuizzesTab';
 import PlacementTab from './tabs/PlacementTab';
+import ConnectFirst from './ConnectFirst';
 import {useAnnounce} from '../../../utils/announce';
 import {UnsavedChangesContext, useLeaveWarning} from '../unsavedChanges';
 
 const pluginData = window.searcioData || {};
 
 const STARTER_PATH = pluginData?.api?.indexingStarterPath || '/searcio/v1/indexing/starter';
+const SYNC_BASE = pluginData?.api?.syncBase || '/searcio/v1/sync';
+const CAN_RUN_SYNC = pluginData?.caps?.runSync !== false;
 
 const SYNC_TAB = 'sync';
 const INDEXING_TAB = 'indexing';
@@ -93,11 +97,12 @@ const SettingsPanel = () => {
 	const upgradeAction = useUpgradeAction();
 	const statisticsAction = useStatisticsAction();
 	const isConnected = Boolean(settings.write_key) && Boolean(settings.write_secret);
-	// The guided tour of the tab in front, which the shell draws: the framework
-	// starts it once for each person on a site that began with tours, and the
-	// link under Help starts it again.
+	// The guided tour of the tab in front, which the shell draws. The Sync tab is
+	// reached right after connecting, with the first sync running, and a note that
+	// opened by itself would cover it: the tour is offered under Help, and starts
+	// when it is asked for.
 	const tourName = tourFor(activeTab, isConnected);
-	const tour = useMemo(() => (tourName ? {name: tourName, steps: tours()[tourName]} : null), [tourName]);
+	const tour = useMemo(() => (tourName ? {name: tourName, steps: tours()[tourName], autoStart: false} : null), [tourName]);
 	// Every tab links to its own page in its intro; this one is the front page, for
 	// a person who wants more than the tab in front of them.
 	const docsAction = {
@@ -207,14 +212,23 @@ const SettingsPanel = () => {
 		saveError
 	) : '', 'assertive');
 
-	// The site was just connected. Posts, and products where WooCommerce is
-	// there, are switched on first, so that the Sync tab opens with something to
-	// send and its button ready, and then the tab opens with its tour. The
-	// starter is awaited: the tab reads what is switched on when it opens, and a
-	// failure of it is the tab's to say, with a button that tries again.
+	const openConnection = () => switchTab(CONNECTION_TAB);
+
+	// The site was just connected, and said before it was what comes now: posts,
+	// and products where WooCommerce is there, are switched on if nothing was
+	// chosen, the first sync starts, and the Sync tab opens to show it. Both are
+	// awaited, as the tab reads them when it opens; a failure of either is the
+	// tab's to say, with a button that tries again.
 	const handleConnected = useCallback(async () => {
+		offerSearch();
+
 		try {
 			await apiFetch({path: STARTER_PATH, method: 'POST'});
+
+			if (CAN_RUN_SYNC) {
+				await apiFetch({path: `${SYNC_BASE}/start`, method: 'POST', data: {force: false}});
+				showToast(__('Connected. Your content is being sent to Searcio.', 'searcio'), 'success');
+			}
 		} catch (error) {
 			// Said on the Sync tab.
 		}
@@ -389,7 +403,14 @@ const SettingsPanel = () => {
 					</Tabs.List>
 
 					<Tabs.Panel value={SYNC_TAB} className="tab-content">
-						<SyncTab/>
+						{isConnected ? <SyncTab/> : (
+							<ConnectFirst
+								tab={SYNC_TAB}
+								title={__('Sync', 'searcio')}
+								description={__('Sends your content to Searcio, so that your visitors can search it.', 'searcio')}
+								onConnect={canManageSettings ? openConnection : undefined}
+							/>
+						)}
 					</Tabs.Panel>
 
 					{canManageSettings && (
@@ -400,13 +421,27 @@ const SettingsPanel = () => {
 
 					{canManageSettings && (
 						<Tabs.Panel value={SEARCH_CONFIG_TAB} className="tab-content">
-							<SearchConfigTab/>
+							{isConnected ? <SearchConfigTab/> : (
+								<ConnectFirst
+									tab={SEARCH_CONFIG_TAB}
+									title={__('Search configuration', 'searcio')}
+									description={__('How Searcio ranks and filters your content: which fields it searches, what counts for more, filters, suggestions and synonyms.', 'searcio')}
+									onConnect={openConnection}
+								/>
+							)}
 						</Tabs.Panel>
 					)}
 
 					{canManageSettings && (
 						<Tabs.Panel value={QUIZZES_TAB} className="tab-content">
-							<QuizzesTab/>
+							{isConnected ? <QuizzesTab/> : (
+								<ConnectFirst
+									tab={QUIZZES_TAB}
+									title={__('Product finder', 'searcio')}
+									description={__('Quizzes ask shoppers a few questions and show the products that fit their answers.', 'searcio')}
+									onConnect={openConnection}
+								/>
+							)}
 						</Tabs.Panel>
 					)}
 

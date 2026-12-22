@@ -303,7 +303,7 @@ of your own. The rules are under Tabs in `references/patterns.md`.
 
 ## Verify by measuring, not by looking
 
-**Run the layout rules first**: copy `follows the layout rules on every tab` from
+**Run the layout rules first**: copy the `follows the layout rules on every tab` tests from
 `tests/e2e/specs/settings-page.spec.js` for each page. `tests/e2e/layout.js` measures every tab and
 section at three widths and on a phone.
 

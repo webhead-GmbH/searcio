@@ -30,7 +30,7 @@
         }
     ],
     "require": {
-        "php": ">=8.3"
+        "php": ">=8.2"
     },
     "require-dev": {
         "coenjacobs/mozart": "^1.2.3",
@@ -42,7 +42,7 @@
     "config": {
         "sort-packages": true,
         "platform": {
-            "php": "8.3"
+            "php": "8.2"
         },
         "process-timeout": 0
     },

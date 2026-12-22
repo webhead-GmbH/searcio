@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Foundation\Plugin as Base_Plugin;
 use Webhead\WP\SearchCloud\Dependencies\League\Container\Container;
+use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Admin\Admin_Notice_Manager;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Admin\Page_Registry;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Blocks\Blocks_Manager;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Capabilities\Capability_Manager;
@@ -45,6 +46,7 @@ use Webhead\WP\SearchCloud\Jobs\Change_Drain_Job;
 use Webhead\WP\SearchCloud\Jobs\Diagnostics_Report_Job;
 use Webhead\WP\SearchCloud\Admin\Deactivation_Feedback;
 use Webhead\WP\SearchCloud\Admin\Settings_Page;
+use Webhead\WP\SearchCloud\Admin\Setup_Prompt;
 use Webhead\WP\SearchCloud\Admin\Menu_Item;
 use Webhead\WP\SearchCloud\Settings\Plugin_Settings;
 use Webhead\WP\SearchCloud\Database\Tables\Sync_Runs_Table;
@@ -201,6 +203,12 @@ final class Plugin extends Base_Plugin {
 					$container->get( 'woo' ),
 					$container->get( 'feedback_sender' )
 				);
+			}
+		);
+		$container->add(
+			'setup_prompt',
+			static function () use ( $container ): Setup_Prompt {
+				return new Setup_Prompt( $container->get( 'search_cloud_client' ) );
 			}
 		);
 		$container->add(
@@ -590,6 +598,12 @@ final class Plugin extends Base_Plugin {
 		$hooks_manager->register( $container->get( 'widget_registrar' ) );
 		$hooks_manager->register( $container->get( 'menu_item' ) );
 		$hooks_manager->register( $container->get( 'resource_hints' ) );
+
+		$setup_prompt = $container->get( 'setup_prompt' );
+
+		$hooks_manager->register( $setup_prompt );
+		// Decided when notices are about to be drawn, not while the plugin boots.
+		$container->get( Admin_Notice_Manager::class )->add_deferred( $setup_prompt->notice( ... ) );
 	}
 
 	/**

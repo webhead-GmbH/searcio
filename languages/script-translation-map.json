@@ -6,6 +6,9 @@
         "public/bundle.deactivation.js",
         "public/bundle.settings.js"
     ],
+    "src/admin/settings/components/ConnectFirst.js": [
+        "public/bundle.settings.js"
+    ],
     "src/admin/settings/components/quiz/AnswerEditor.js": [
         "public/bundle.settings.js"
     ],
@@ -46,6 +49,9 @@
         "public/bundle.settings.js"
     ],
     "src/admin/settings/components/look/LookPreview.js": [
+        "public/bundle.settings.js"
+    ],
+    "src/admin/settings/components/tabs/AwaitingConfirmation.js": [
         "public/bundle.settings.js"
     ],
     "src/admin/settings/components/tabs/CacheClearCard.js": [
@@ -91,6 +97,9 @@
         "public/bundle.settings.js"
     ],
     "src/admin/settings/components/tabs/SyncSkeleton.js": [
+        "public/bundle.settings.js"
+    ],
+    "src/admin/settings/components/tabs/ShowSearchCard.js": [
         "public/bundle.settings.js"
     ],
     "src/admin/settings/components/tabs/SyncTab.js": [
