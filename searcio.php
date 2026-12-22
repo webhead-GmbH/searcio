@@ -3,7 +3,7 @@
  * Plugin Name: Searcio - Fast AI Product Search for WooCommerce
  * Plugin URI: https://wordpress.org/plugins/searcio/
  * Description: Fast search for your site and your WooCommerce shop, with suggestions while visitors type.
- * Version: 1.6.0
+ * Version: 1.7.0
  * Author: webhead GmbH
  * Author URI: https://webhead.at
  * Text Domain: searcio
@@ -11,7 +11,7 @@
  * Requires at least: 6.8
  * Requires PHP: 8.2
  * WC requires at least: 8.0
- * WC tested up to: 11.3
+ * WC tested up to: 11.4
 
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -31,7 +31,7 @@ require_once __DIR__ . '/includes/autoload.php';
 
 defined( 'Webhead\WP\SearchCloud\VERSION' ) || define(
 	'Webhead\WP\SearchCloud\VERSION',
-	'1.6.0'
+	'1.7.0'
 );
 defined( 'Webhead\WP\SearchCloud\PLUGIN_FILE' ) || define(
 	'Webhead\WP\SearchCloud\PLUGIN_FILE',
