@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+Compatible with WooCommerce 11.4.
+
 ### Added
 
 - **A way in from the Plugins screen.** A **Set up** link in the plugin's row and, while the site is not connected, a notice with **Set up Searcio**.
