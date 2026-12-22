@@ -4,7 +4,7 @@ Tags: search, woocommerce search, product search, ajax search, ai search
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -206,6 +206,14 @@ Data Processing Agreement: https://searcio.com/data-processing-agreement
 Legal notice: https://searcio.com/impressum
 
 == Changelog ==
+
+= 1.7.0 =
+- Compatible with WooCommerce 11.4. The plugin now runs on PHP 8.2 and later; it needed PHP 8.3.
+- Connecting is simpler: one "Connect for free" button with no boxes to tick, a line under it that names the Terms of Service, the Privacy Policy and the Data Processing Agreement, and the first sync starts by itself.
+- An email that already has a Searcio account no longer means copying keys: the Connection tab says where the confirmation link went and connects by itself once it is pressed. Pasting the keys stays as the way out.
+- New "Turn on the search" button on the Sync tab: once your content is in Searcio, it takes over the theme's search forms and adds a floating search button.
+- A "Set up" link in the plugin's row on the Plugins screen and, until the site is connected, a notice with the same link.
+- The Sync, Search Config and Product finder tabs of a site that is not connected ask to connect first, and the guided tour of the Sync tab no longer opens over the first sync: it is under Help.
 
 = 1.6.0 =
 - Compatible with WordPress 7.2 and PHP 8.6.
