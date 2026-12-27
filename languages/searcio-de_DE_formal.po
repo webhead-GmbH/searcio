@@ -1314,7 +1314,7 @@ msgstr "Kartenbreite"
 
 #: includes/Elementor/Widgets/Search_Widget.php:1360
 msgid "How wide each result card is, and so how many fit side by side. Set it per device with the responsive switch."
-msgstr "Wie breit jede Ergebniskarte ist und damit, wie viele nebeneinander passen. Stelle sie mit dem Responsive-Schalter pro Gerät ein."
+msgstr "Wie breit jede Ergebniskarte ist und damit, wie viele nebeneinander passen. Stellen Sie sie mit dem Responsive-Schalter pro Gerät ein."
 
 #: includes/Elementor/Widgets/Search_Widget.php:1365
 #: includes/Frontend/Look_Schema.php:372
@@ -4281,7 +4281,7 @@ msgstr "KI-Bild-Tagging"
 
 #: src/admin/settings/components/tabs/SearchConfigTab.js:480
 msgid "A vision model describes each product image and adds the tags to the document, so sparsely-described products still turn up. Applied as you sync - re-sync to tag products already indexed."
-msgstr "Ein Bildmodell beschreibt jedes Produktbild und fügt die Tags dem Dokument hinzu, damit auch knapp beschriebene Produkte gefunden werden. Wird beim Synchronisieren angewendet - synchronisiere erneut, um bereits indexierte Produkte zu taggen."
+msgstr "Ein Bildmodell beschreibt jedes Produktbild und fügt die Tags dem Dokument hinzu, damit auch knapp beschriebene Produkte gefunden werden. Wird beim Synchronisieren angewendet - synchronisieren Sie erneut, um bereits indexierte Produkte zu taggen."
 
 #: src/admin/settings/components/tabs/SearchConfigTab.js:492
 #: src/frontend/search/components/VisualSearchButton.js:43

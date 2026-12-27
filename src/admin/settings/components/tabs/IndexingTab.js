@@ -361,7 +361,7 @@ export const WooSection = ({woo, block, onChange}) => {
 	);
 };
 
-const PostTypeCard = ({postType, sources, woo, block, onChange}) => {
+export const PostTypeCard = ({postType, sources, woo, block, onChange}) => {
 	const [showAdvanced, setShowAdvanced] = useState(
 		Boolean((block.fields && block.fields.length) || block.type !== postType.slug)
 	);
@@ -396,7 +396,7 @@ const PostTypeCard = ({postType, sources, woo, block, onChange}) => {
 						description={sprintf(
 							/* translators: %s: post type label. */
 							__('When on, your %s are sent to Searcio and appear in search results.', 'searcio'),
-							postType.label.toLowerCase()
+							postType.label
 						)}
 						checked={Boolean(block.enabled)}
 						onCheckedChange={(val) => set('enabled', val)}
