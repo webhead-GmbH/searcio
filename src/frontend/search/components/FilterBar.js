@@ -29,7 +29,7 @@ const BADGE_ROOM = 28;
  *
  * @param {Object}   props
  * @param {boolean}  props.narrow       The modal is under 640px wide.
- * @param {Array<{value: string, count: number}>} props.types
+ * @param {Array<{value: string, count: (number|undefined)}>} props.types Without a count where it is not known.
  * @param {string[]} props.activeTypes
  * @param {boolean}  props.showTypes
  * @param {(type: string) => void} props.onType '' for all types.

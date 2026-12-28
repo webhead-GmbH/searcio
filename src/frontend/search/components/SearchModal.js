@@ -5,9 +5,9 @@ import {chevronDown, closeSmall} from '@wordpress/icons';
 import {__, _n, sprintf} from '@wordpress/i18n';
 import Button from './Button';
 
-import {currentLangFilter, fetchCardTemplates, fetchHighlights, fetchPopularSearches, fetchStorefrontConfig, getConfig, isConfigured, isLanguageSupported, isPreview, search, suggest, trackClick, visualSearch} from '../../../utils/api';
+import {currentLangFilter, fetchCardTemplates, fetchHighlights, fetchPopularSearches, fetchStorefrontConfig, getConfig, isConfigured, isLanguageSupported, isPreview, productType, search, suggest, trackClick, visualSearch} from '../../../utils/api';
 import {addRecentSearch, clearRecentSearches, getRecentSearches, removeRecentSearch} from '../../../utils/storage';
-import {activeFilterCount, appendHits, buildFilterParams, buildRangeParams, buildTypeParam, detectFacetDisplay, extractFieldFacets, extractRangeFields, facetCoverage, facetValueLabel, filterButtonLabel, freezeValueOrder, hasBound, hasMorePages, humanizeFieldLabel, mergeFieldFacets, mergeRangeFields, orderFacetGroups, rangeLabel, selectType, summarizeSelection, toggleSelection, totalIsExact} from '../../../utils/facets';
+import {activeFilterCount, appendHits, buildFilterParams, buildRangeParams, buildTypeParam, countsKey, detectFacetDisplay, extractFieldFacets, extractRangeFields, facetCoverage, facetValueLabel, filterButtonLabel, freezeValueOrder, hasBound, hasMorePages, humanizeFieldLabel, mergeFieldFacets, mergeRangeFields, orderFacetGroups, rangeLabel, selectType, summarizeSelection, toggleSelection, totalIsExact, typeFacetsFor} from '../../../utils/facets';
 import {buildShareHash, restoreShareHash, shareWidget, writeShareHash} from '../../../utils/shareLink';
 import {formatPrice, PRICE_FIELDS} from '../../../utils/currency';
 import {redirectTarget} from '../../../utils/redirect';
@@ -42,6 +42,10 @@ const FILTER_DEBOUNCE = 250;
 // What a search or a pick changed reaches the address after this pause, so that
 // a word on its way ("jack" before "jacket") is not written on the way.
 const SHARE_DEBOUNCE = 400;
+// How long a search as you type has to stand before the other types are
+// counted for it: every count is a metered search.
+const COUNT_PAUSE = 400;
+const NO_TYPE_COUNTS = {key: null, words: '', types: []};
 // Under this width of the modal, the phone's layout: one scrolling row of
 // filters, and sheets from the bottom instead of popovers and a drawer. The
 // stylesheet's container queries use the same width.
@@ -323,7 +327,14 @@ const SearchModal = ({
 	// own answer arrives, and was titled and announced as a photo search.
 	const [pendingKind, setPendingKind] = useState('text');
 	const [isLoadingHighlights, setIsLoadingHighlights] = useState(true);
-	const [facets, setFacets] = useState([]);
+	// `facets.types` of the last answer that asked for no type, the words it was
+	// for and its `countsKey()`. The ref is what a request on its way reads.
+	const [typeCounts, setTypeCounts] = useState(NO_TYPE_COUNTS);
+	const typeCountsKey = useRef(null);
+	const keepTypeCounts = useCallback((key, words, types) => {
+		typeCountsKey.current = key;
+		setTypeCounts({key, words, types});
+	}, []);
 	const [isSearching, setIsSearching] = useState(false);
 	const [isLoadingMore, setIsLoadingMore] = useState(false);
 	const [error, setError] = useState('');
@@ -358,14 +369,6 @@ const SearchModal = ({
 	// would still write.
 	const highlightsSeq = useRef(0);
 
-	// Type filters only make sense when the placement isn't already locked to
-	// a single type, and when the search had more than one type to choose
-	// between. A pressed type keeps the switch, so the way back to all types
-	// stays. The types are the ones the search started with, each with its
-	// count now: a type a pick leaves empty stays, at 0, so the bar never moves.
-	const barTypes = bar.types.length > 0 ? bar.types : facets.map((facet) => facet.value);
-	const typeFacets = barTypes.map((value) => ({value, count: facets.find((facet) => facet.value === value)?.count ?? 0}));
-	const showTypes = '' === (scopeType || '') && (typeFacets.length > 1 || activeTypes.length > 0);
 	// The filters Search Config lists, in its order, with how each is drawn.
 	// Dynamic field facet groups (brand, color, ...) are orthogonal to a
 	// type-scope lock - they render whenever the site has any configured,
@@ -587,12 +590,14 @@ const SearchModal = ({
 				return;
 			}
 
-			// Only refresh the type chip list when this request had no type
-			// filter applied - confirmed live that this API's `facets.types`
-			// collapses to just the active selection otherwise, which would
-			// erase every other chip a multi-select needs to stay clickable.
+			// This row's types name the buttons of an unscoped window. Their
+			// counts are the catalogue's only where it asked for every type: a
+			// shop's row asks for its products, and a featured row for the
+			// featured ones.
 			if ('' === type) {
-				setFacets(response.facets?.types || []);
+				const everyType = '' === productType() && !('featured' === highlightsSource && getConfig().hasFeatured);
+
+				keepTypeCounts(everyType ? countsKey('', buildFilterParams(appliedFacets, currentLangFilter()), buildRangeParams(appliedRanges)) : null, '', response.facets?.types || []);
 			}
 			setFacetGroups((current) => mergeFieldFacets(current, extractFieldFacets(response.facets, hiddenFacets()), appliedFacets, matchAllFacets()));
 			setRangeFields((current) => mergeRangeFields(current, extractRangeFields(response.facets, response.hits, rangedFacets()), appliedRanges));
@@ -609,7 +614,7 @@ const SearchModal = ({
 				setIsLoadingHighlights(false);
 			}
 		}
-	}, [activeFacets, activeRanges, highlightsSource]);
+	}, [activeFacets, activeRanges, highlightsSource, keepTypeCounts]);
 
 	// What a link's filters are put on top of, when the link has no words: the
 	// highlights, whose response holds the types and the values of every filter.
@@ -653,6 +658,32 @@ const SearchModal = ({
 
 		return () => window.clearTimeout(suggestTimer.current);
 	}, [trimmedQuery, scopeType]);
+
+	/**
+	 * Count the types for a search that asked for one: the same search with no
+	 * type, for one result nobody sees. `live` keeps it out of the statistics.
+	 * The counts are used only where it ranked as the answer on screen did
+	 * (`total_exact`): a sorted search matches by words alone, as an exact
+	 * answer did.
+	 */
+	const countTypes = useCallback(async ({words, filters, ranges, key, answer, pause, signal, isLatest}) => {
+		await delay(pause);
+
+		if (signal.aborted || !isLatest()) {
+			return;
+		}
+
+		try {
+			const response = await search(words, {filters, ranges, perPage: 1, live: true, surface: 'overlay', sort: false === answer.total_exact ? undefined : 'newest', signal});
+			const types = response.facets?.types;
+
+			if (!signal.aborted && isLatest() && types && response.total_exact === answer.total_exact) {
+				keepTypeCounts(key, words, types);
+			}
+		} catch (e) {
+			// The counts stay unknown, and the buttons show no number.
+		}
+	}, [keepTypeCounts]);
 
 	/**
 	 * Search for `q` with the filters given, or the ones on screen.
@@ -756,6 +787,7 @@ const SearchModal = ({
 
 		const filters = buildFilterParams(appliedFacets, currentLangFilter());
 		const ranges = buildRangeParams(appliedRanges);
+		const key = countsKey(trimmed, filters, ranges);
 
 		try {
 			const response = await search(trimmed, {type, filters, ranges, live, origin, surface: 'overlay', signal: controller.signal});
@@ -791,16 +823,18 @@ const SearchModal = ({
 				return;
 			}
 
-			setResults({...response, pageCount: (response.hits || []).length, searchedQuery: trimmed});
+			setResults({...response, pageCount: (response.hits || []).length, searchedQuery: trimmed, askedType: type, countsKey: key});
 			// A typed search replaces whatever a photo put on screen.
 			setVisualTags([]);
 			setVisualActive(false);
 			setVisualPreview('');
 
-			// See the matching comment in `loadHighlights()` - only refresh the
-			// type chip list from an unfiltered-by-type request.
+			// Asked for a type, the answer counts that one alone: the others are
+			// asked for apart, unless the counts for this search are known.
 			if ('' === type) {
-				setFacets(response.facets?.types || []);
+				keepTypeCounts(key, trimmed, response.facets?.types || []);
+			} else if (!scopeType && showCount && typeCountsKey.current !== key) {
+				void countTypes({words: trimmed, filters, ranges, key, answer: response, pause: live ? COUNT_PAUSE : 0, signal: controller.signal, isLatest});
 			}
 
 			setFacetGroups((current) => mergeFieldFacets(current, extractFieldFacets(response.facets, hiddenFacets()), appliedFacets, matchAllFacets()));
@@ -836,7 +870,7 @@ const SearchModal = ({
 				}
 			}
 		}
-	}, [activeTypes, activeFacets, activeRanges, editorPreview, i18n.error, scopeType]);
+	}, [activeTypes, activeFacets, activeRanges, countTypes, editorPreview, i18n.error, keepTypeCounts, scopeType, showCount]);
 
 	/**
 	 * Search by photo. A vision model turns the image into tags and runs those
@@ -888,7 +922,7 @@ const SearchModal = ({
 		// selection would sit invisible and silently narrow the next search.
 		setActiveFacets({});
 		setActiveTypes([]);
-		setFacets([]);
+		keepTypeCounts(null, '', []);
 		// `/search/visual` takes no filters at all, so an applied bound would
 		// sit on screen describing a narrowing that is not being applied.
 		setActiveRanges({});
@@ -940,7 +974,7 @@ const SearchModal = ({
 				setIsSearching(false);
 			}
 		}
-	}, [loadHighlights, scopeType]);
+	}, [keepTypeCounts, loadHighlights, scopeType]);
 
 	// Only in `type` mode does typing itself trigger the metered `/search`
 	// call, and only once the query is long enough to be meaningful.
@@ -1187,7 +1221,7 @@ const SearchModal = ({
 
 				// The types too: a pick that leaves one type must not take the
 				// switch out from under the bar.
-				return {key, order, displays: Object.fromEntries(order.map((field) => [field, display(field)])), types: facets.map((facet) => facet.value)};
+				return {key, order, displays: Object.fromEntries(order.map((field) => [field, display(field)])), types: typeCounts.types.map((facet) => facet.value)};
 			}
 
 			const added = fields.filter((field) => !current.order.includes(field));
@@ -1444,6 +1478,8 @@ const SearchModal = ({
 				// Clicks on every page attribute to the search that started it.
 				search_id: current?.search_id || response.search_id,
 				searchedQuery: current?.searchedQuery,
+				askedType: current?.askedType,
+				countsKey: current?.countsKey,
 				hits: appendHits(current?.hits, response.hits),
 			}));
 		} catch (e) {
@@ -1576,6 +1612,28 @@ const SearchModal = ({
 	// A pick keeps the results it narrows on screen while the new ones load,
 	// so they change behind an open popover instead of turning into a skeleton.
 	const updating = isSearching && 'filter' === pendingKind && null !== results;
+
+	// Type filters only make sense when the placement isn't already locked to
+	// a single type, and when the search had more than one type to choose
+	// between. A pressed type keeps the switch, so the way back to all types
+	// stays. The types are the ones the search started with, and any a later
+	// answer adds: a type a pick leaves empty stays, at 0, so the bar never
+	// moves. Their counts are those of what is on screen, the highlights or the
+	// results, and a button has none where that is not known.
+	const highlightsOnScreen = showEmptyState || (!isSearching && !results);
+	const screenKey = highlightsOnScreen ? countsKey('', currentLangFilter(), {}) : results?.countsKey;
+	const otherCounts = typeCounts.key === screenKey ? typeCounts.types : null;
+	const barTypes = [...new Set([
+		...(bar.types.length > 0 ? bar.types : typeCounts.types.map((facet) => facet.value)),
+		...(otherCounts || []).map((facet) => facet.value),
+		...activeTypes,
+	])];
+	const typeFacets = typeFacetsFor(barTypes, {
+		own: results?.facets?.types || [],
+		asked: !highlightsOnScreen && results?.askedType ? results.askedType.split(',') : [],
+		others: otherCounts,
+	});
+	const showTypes = '' === (scopeType || '') && (typeFacets.length > 1 || activeTypes.length > 0);
 
 	// The main slot inside the browse layout swaps between highlights (idle),
 	// a skeleton (loading), and the results carousel / empty message. Recent
@@ -2067,7 +2125,8 @@ const SearchModal = ({
 							popoverId={popoverId}
 							activeCount={activeCount}
 							limit={facetBarLimit}
-							fitKey={`${bar.key}|${modalWidth}|${fontsVersion}`}
+							// Counts that arrive for new words widen the type buttons.
+							fitKey={`${bar.key}|${typeCounts.words}|${modalWidth}|${fontsVersion}`}
 							onGroup={onGroup}
 							onAll={(button) => openPanel({kind: 'all', anchor: button})}
 						/>

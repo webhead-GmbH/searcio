@@ -4,6 +4,12 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Fixed
+
+- **The numbers on the type buttons belong to the search on screen.** With a type pressed, a new search or a changed filter kept the numbers of the search before. The search window now counts again, at the cost of one more search request each time, and the buttons show no number until the answer is there.
+
 ## [1.7.0] - 2026-12-22
 
 Compatible with WooCommerce 11.4.
