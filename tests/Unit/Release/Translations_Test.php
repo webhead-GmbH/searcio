@@ -107,6 +107,38 @@ final class Translations_Test extends TestCase {
 	}
 
 	/**
+	 * `make-json` puts a string in the bundle of each script its entry names, and
+	 * `make-mo` leaves out a string whose entry names scripts only. So an entry
+	 * that lacks one of the template's `#:` files loses the string, in a bundle
+	 * or for PHP, at the next rebuild.
+	 *
+	 * @dataProvider locales
+	 */
+	public function test_every_entry_names_the_files_the_template_names( string $locale ): void {
+		$template = [];
+
+		foreach ( $this->entries( 'languages/searcio.pot' ) as $entry ) {
+			$template[ $this->key( $entry ) ] = $entry['files'];
+		}
+
+		$missing = [];
+		$checked = 0;
+
+		foreach ( $this->entries( 'languages/searcio-' . $locale . '.po' ) as $entry ) {
+			foreach ( $template[ $this->key( $entry ) ] ?? [] as $file ) {
+				++$checked;
+
+				if ( ! in_array( $file, $entry['files'], true ) ) {
+					$missing[] = sprintf( '"%s" lacks "#: %s"', $entry['msgid'], $file );
+				}
+			}
+		}
+
+		$this->assertGreaterThan( 0, $checked );
+		$this->assertSame( [], array_values( array_unique( $missing ) ), $locale . ' lacks references the template has.' );
+	}
+
+	/**
 	 * WordPress reads the compiled file, and the scripts read one JSON file
 	 * per built bundle, named after the bundle's path.
 	 *
@@ -175,9 +207,9 @@ final class Translations_Test extends TestCase {
 	}
 
 	/**
-	 * The entries of a PO or POT file.
+	 * The entries of a PO or POT file, each with the files its `#:` lines name.
 	 *
-	 * @return list<array{msgctxt: ?string, msgid: string, msgid_plural: ?string, msgstr: array<int, string>}>
+	 * @return list<array{msgctxt: ?string, msgid: string, msgid_plural: ?string, msgstr: array<int, string>, files: list<string>}>
 	 */
 	private function entries( string $file, bool $with_header = false ): array {
 		$path = dirname( __DIR__, 3 ) . '/' . $file;
@@ -187,7 +219,7 @@ final class Translations_Test extends TestCase {
 		$entries = [];
 
 		foreach ( preg_split( '/\n\s*\n/', trim( str_replace( "\r\n", "\n", (string) file_get_contents( $path ) ) ) ) as $block ) {
-			$entry = [ 'msgctxt' => null, 'msgid' => null, 'msgid_plural' => null, 'msgstr' => [] ];
+			$entry = [ 'msgctxt' => null, 'msgid' => null, 'msgid_plural' => null, 'msgstr' => [], 'files' => [] ];
 			$field = null;
 
 			foreach ( explode( "\n", $block ) as $line ) {
@@ -200,6 +232,11 @@ final class Translations_Test extends TestCase {
 					} else {
 						$field           = $match[1];
 						$entry[ $field ] = $value;
+					}
+				} elseif ( str_starts_with( $line, '#:' ) ) {
+					foreach ( preg_split( '/\s+/', substr( $line, 2 ), -1, PREG_SPLIT_NO_EMPTY ) as $reference ) {
+						// The line number moves with every edit of the file.
+						$entry['files'][] = preg_replace( '/:\d+$/', '', $reference );
 					}
 				} elseif ( str_starts_with( $line, '"' ) && null !== $field ) {
 					$value = stripcslashes( substr( $line, 1, -1 ) );

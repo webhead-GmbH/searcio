@@ -1767,6 +1767,7 @@ msgid "No site found for these credentials."
 msgstr "Für diese Zugangsdaten wurde keine Website gefunden."
 
 #: includes/Routing/Diagnostics_Endpoint.php:50
+#: src/admin/settings/components/tabs/SyncTab.js:245
 msgid "Connect this site to Searcio first."
 msgstr "Verbinde diese Website zuerst mit Searcio."
 
@@ -3193,6 +3194,7 @@ msgid "Send technical diagnostics"
 msgstr "Technische Diagnose senden"
 
 #: src/admin/settings/components/tabs/DiagnosticsCard.js:94
+#: src/admin/settings/tours.js:28
 msgid "What is sent"
 msgstr "Was gesendet wird"
 
@@ -4732,6 +4734,7 @@ msgid_plural "%d redirects"
 msgstr[0] "%d Weiterleitung"
 msgstr[1] "%d Weiterleitungen"
 
+#: src/admin/settings/components/SettingsPanel.js:427
 #: src/admin/settings/components/tabs/SearchConfigTab.js:1706
 #: src/admin/settings/components/tabs/SearchConfigTab.js:1744
 msgid "Search configuration"
@@ -4901,6 +4904,7 @@ msgstr "Dadurch wird der aktuelle Lauf gestoppt. Der bisherige Fortschritt bleib
 msgid "Cancel sync"
 msgstr "Synchronisierung abbrechen"
 
+#: src/admin/settings/components/tabs/ShowSearchCard.js:188
 #: src/admin/settings/components/tabs/SyncTab.js:142
 #: src/admin/settings/components/tabs/SyncTab.js:167
 msgid "That action could not be completed."
@@ -4990,6 +4994,7 @@ msgstr "Pausieren"
 msgid "Resume"
 msgstr "Fortsetzen"
 
+#: src/admin/settings/components/tabs/ShowSearchCard.js:238
 #: src/admin/settings/components/tabs/SyncTab.js:431
 msgid "Not now"
 msgstr "Nicht jetzt"
@@ -6048,6 +6053,7 @@ msgid "Searcio is almost ready."
 msgstr "Searcio ist fast startklar."
 
 #: includes/Admin/Setup_Prompt.php:73
+#: src/admin/settings/components/tabs/ConnectionTab.js:332
 msgid "Connect this site to switch on the search. It takes about a minute, and the Free plan needs no payment details."
 msgstr "Verbinde diese Website, um die Suche einzuschalten. Das dauert etwa eine Minute, und der Free-Plan braucht keine Zahlungsdaten."
 
