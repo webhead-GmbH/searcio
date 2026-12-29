@@ -4,6 +4,13 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Fixed
+
+- **How connecting works.** The explanation on the Connection tab names everything that is sent when you connect, and no longer says that an email with an account means pasting keys: the tab connects by itself once the emailed link is used, and pasting them is only needed if it does not.
+- **Screen readers.** While the Connection tab waits for that link, they read out to open the email and press it, instead of asking for pasted keys. The notices that do ask for them are read out as they appear.
+
 ## [1.7.0] - 2026-12-22
 
 Compatible with WooCommerce 11.4.
@@ -392,6 +399,7 @@ Compatible with WordPress 7.2 and PHP 8.6.
 - Language restriction for indexing and search with WPML and Polylang.
 - WP-CLI commands for running and monitoring syncs.
 
+[Unreleased]: https://github.com/webhead-GmbH/searcio/compare/1.7.0...1.x
 [1.7.0]: https://github.com/webhead-GmbH/searcio/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/webhead-GmbH/searcio/compare/1.5.2...1.6.0
 [1.5.2]: https://github.com/webhead-GmbH/searcio/compare/1.5.1...1.5.2
