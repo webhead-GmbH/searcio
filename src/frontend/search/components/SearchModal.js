@@ -694,13 +694,15 @@ const SearchModal = ({
 			}
 		};
 
-		setQuery(q);
-
 		// A committed search (Enter, suggestion/chip/popular
-		// click, voice) closes the autocomplete dropdown and tells the typing
-		// effect to skip its next re-open. A live "while typing" search leaves
-		// the dropdown alone so suggestions keep tracking the query.
+		// click, voice) puts its words in the field, closes the autocomplete
+		// dropdown and tells the typing effect to skip its next re-open. A live
+		// "while typing" search leaves the dropdown alone so suggestions keep
+		// tracking the query. Neither it nor any other uncommitted search writes
+		// the field: its words came from there, and the visitor may have typed
+		// on since (a space before the next word).
 		if (commit) {
+			setQuery(q);
 			setSuggestions([]);
 			setSuggestionsDismissed(true);
 			skipSuggestRef.current = trimmed;
@@ -957,7 +959,7 @@ const SearchModal = ({
 		}
 
 		liveSearchTimer.current = window.setTimeout(() => {
-			void runSearch(query, {commit: false, live: true});
+			void runSearch(queryRef.current, {commit: false, live: true});
 		}, LIVE_SEARCH_DEBOUNCE);
 
 		return () => window.clearTimeout(liveSearchTimer.current);
