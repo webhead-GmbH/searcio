@@ -4,6 +4,12 @@ All notable changes to Searcio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plugin's page on WordPress.org carries the same release notes in shorter form.
 
+## [Unreleased]
+
+### Fixed
+
+- **Product finder.** An answer could be given a second range on the same field, such as the price, and only the last one applied. A new range now takes a field the answer does not range yet, and each field can have one.
+
 ## [1.7.0] - 2026-12-22
 
 Compatible with WooCommerce 11.4.
@@ -392,6 +398,7 @@ Compatible with WordPress 7.2 and PHP 8.6.
 - Language restriction for indexing and search with WPML and Polylang.
 - WP-CLI commands for running and monitoring syncs.
 
+[Unreleased]: https://github.com/webhead-GmbH/searcio/compare/1.7.0...1.x
 [1.7.0]: https://github.com/webhead-GmbH/searcio/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/webhead-GmbH/searcio/compare/1.5.2...1.6.0
 [1.5.2]: https://github.com/webhead-GmbH/searcio/compare/1.5.1...1.5.2

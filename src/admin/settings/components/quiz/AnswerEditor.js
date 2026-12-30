@@ -72,6 +72,8 @@ const AnswerEditor = ( { option, index, question, questions, facetValues, listPr
 	const fieldItems = fields.map( ( field ) => ( { value: field, label: humanizeFieldLabel( field ) } ) );
 	// A range is on a number: the price, or a facet whose values are numbers.
 	const rangeFields = fields.filter( ( field ) => 'price' === field || ( facetValues[ field ].length > 0 && facetValues[ field ].every( ( entry ) => Number.isFinite( Number( entry.value ) ) ) ) );
+	// One range to a field: of two on the same field only the last applies.
+	const freeRangeFields = rangeFields.filter( ( field ) => option.ranges_matched.every( ( range ) => range.field !== field ) );
 	const nextItems = [
 		{ value: null, label: __( 'Show the products', 'searcio' ) },
 		...questions
@@ -183,7 +185,10 @@ const AnswerEditor = ( { option, index, question, questions, facetValues, listPr
 										<SelectControl
 											label={ __( 'Range on', 'searcio' ) }
 											{ ...selectProps(
-												rangeFields.map( ( field ) => ( { value: field, label: humanizeFieldLabel( field ) } ) ),
+												// Its own field stays, so two saved ranges on one field both name it.
+												rangeFields
+													.filter( ( field ) => field === range.field || freeRangeFields.includes( field ) )
+													.map( ( field ) => ( { value: field, label: humanizeFieldLabel( field ) } ) ),
 												range.field,
 												( field ) => setRange( at, { ...range, field: field || '' } )
 											) }
@@ -228,8 +233,10 @@ const AnswerEditor = ( { option, index, question, questions, facetValues, listPr
 								<Button
 									__next40pxDefaultSize
 									variant="secondary"
-									disabled={ 0 === rangeFields.length }
-									onClick={ () => set( { ranges_matched: [ ...option.ranges_matched, { field: rangeFields[ 0 ] || '', min: null, max: null } ] } ) }
+									disabled={ 0 === freeRangeFields.length }
+									// Taking the last free field must not drop the focus.
+									accessibleWhenDisabled
+									onClick={ () => set( { ranges_matched: [ ...option.ranges_matched, { field: freeRangeFields[ 0 ], min: null, max: null } ] } ) }
 								>
 									{ __( 'Add a range', 'searcio' ) }
 								</Button>
