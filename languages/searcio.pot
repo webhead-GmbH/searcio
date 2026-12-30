@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T11:38:06+00:00\n"
+"POT-Creation-Date: 2026-12-30T06:48:06+00:00\n"
 "Project-Id-Version: Searcio - Fast AI Product Search for WooCommerce 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/searcio\n"
 "X-Domain: searcio\n"
@@ -2512,102 +2512,102 @@ msgstr ""
 msgid "No product has this value."
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:76
+#: src/admin/settings/components/quiz/AnswerEditor.js:77
 msgid "Show the products"
 msgstr ""
 
 #. translators: %s: the text of the next question, or its place in the quiz.
-#: src/admin/settings/components/quiz/AnswerEditor.js:84
+#: src/admin/settings/components/quiz/AnswerEditor.js:85
 #, js-format
 msgid "Ask: %s"
 msgstr ""
 
 #. translators: %d: the answer's position in its question.
-#: src/admin/settings/components/quiz/AnswerEditor.js:98
+#: src/admin/settings/components/quiz/AnswerEditor.js:99
 #, js-format
 msgid "Answer %d"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:107
+#: src/admin/settings/components/quiz/AnswerEditor.js:108
 msgid "Remove answer"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:116
+#: src/admin/settings/components/quiz/AnswerEditor.js:117
 msgid "Answer"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:121
+#: src/admin/settings/components/quiz/AnswerEditor.js:122
 msgid "Then"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:127
+#: src/admin/settings/components/quiz/AnswerEditor.js:128
 msgid "Products this answer shows"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:131
-msgid "A product has to match every condition of the answer."
+#: src/admin/settings/components/quiz/AnswerEditor.js:132
+msgid "A product has to match every condition of the answer. Of several values of one filter it needs only one, unless Search Config sets that filter to All (AND)."
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:132
+#: src/admin/settings/components/quiz/AnswerEditor.js:133
 msgid "Without a condition the answer narrows nothing."
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:139
+#: src/admin/settings/components/quiz/AnswerEditor.js:140
 msgid "Filter"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:143
+#: src/admin/settings/components/quiz/AnswerEditor.js:144
 #: src/admin/settings/components/tabs/IndexingTab.js:181
 #: src/admin/settings/components/tabs/SearchConfigTab.js:664
 msgid "Value"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:154
+#: src/admin/settings/components/quiz/AnswerEditor.js:155
 msgid "Remove the filter"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:164
+#: src/admin/settings/components/quiz/AnswerEditor.js:165
 msgid "Name contains"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:165
+#: src/admin/settings/components/quiz/AnswerEditor.js:166
 msgid "e.g. waterproof, rain jacket"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:166
+#: src/admin/settings/components/quiz/AnswerEditor.js:167
 msgid "Separate alternatives with commas: the product name needs one of them. A word also finds longer words that start with it."
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:174
+#: src/admin/settings/components/quiz/AnswerEditor.js:175
 msgid "Remove the words"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:184
+#: src/admin/settings/components/quiz/AnswerEditor.js:185
 msgid "Range on"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:193
-#: src/admin/settings/components/tabs/IndexingTab.js:235
+#: src/admin/settings/components/quiz/AnswerEditor.js:194
+msgctxt "lower end of a range"
 msgid "From"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:199
+#: src/admin/settings/components/quiz/AnswerEditor.js:200
 msgid "To"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:208
+#: src/admin/settings/components/quiz/AnswerEditor.js:209
 msgid "Remove the range"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:221
+#: src/admin/settings/components/quiz/AnswerEditor.js:222
 msgid "Add a filter"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:225
+#: src/admin/settings/components/quiz/AnswerEditor.js:226
 msgid "Add name words"
 msgstr ""
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:234
+#: src/admin/settings/components/quiz/AnswerEditor.js:235
 msgid "Add a range"
 msgstr ""
 
@@ -3489,6 +3489,11 @@ msgstr ""
 
 #: src/admin/settings/components/tabs/IndexingTab.js:229
 msgid "Send as"
+msgstr ""
+
+#: src/admin/settings/components/tabs/IndexingTab.js:235
+msgctxt "source of a field value"
+msgid "From"
 msgstr ""
 
 #: src/admin/settings/components/tabs/IndexingTab.js:239

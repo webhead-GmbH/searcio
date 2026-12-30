@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **German.** The formal translations (Germany and Switzerland) no longer switch to the informal "du" in two descriptions, on the AI visual tagging and result card width settings.
 - **Indexing tab.** The name of a post type is no longer lowercased inside the description of its switch, which wrote German nouns in lower case.
+- **Product finder.** The lower end of a range in an answer was labelled with the translation of "source", such as "Quelle" in German. Every language now has its own word for it ("Von").
+- **Product finder.** The hint under an answer's conditions now says that of several values of one filter a product needs only one, unless Search Config sets that filter to All (AND).
 
 ## [1.7.0] - 2026-12-22
 

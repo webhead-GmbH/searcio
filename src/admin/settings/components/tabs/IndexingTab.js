@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from '@wordpress/element';
 import {Button} from '@wordpress/components';
 import {CheckboxControl, CollapsibleCard, InputControl, Notice, SelectControl, Stack, Text} from '@wordpress/ui';
-import {__, _n, sprintf} from '@wordpress/i18n';
+import {__, _n, _x, sprintf} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
 import {Grid} from '../../../../components/Layout';
@@ -232,7 +232,7 @@ export const CustomFieldRow = ({field, taxonomies, onChange, onRemove}) => {
 				onValueChange={(next) => onChange({...field, as: next})}
 			/>
 			<SelectControl
-				label={__('From', 'searcio')}
+				label={_x('From', 'source of a field value', 'searcio')}
 				{...selectProps(KIND_OPTIONS, kind, setKind)}
 			/>
 			{renderValue()}

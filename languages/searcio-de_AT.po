@@ -2377,9 +2377,9 @@ msgstr "Danach"
 msgid "Products this answer shows"
 msgstr "Produkte, die diese Antwort zeigt"
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:131
-msgid "A product has to match every condition of the answer."
-msgstr "Ein Produkt muss alle Bedingungen der Antwort erfüllen."
+#: src/admin/settings/components/quiz/AnswerEditor.js:132
+msgid "A product has to match every condition of the answer. Of several values of one filter it needs only one, unless Search Config sets that filter to All (AND)."
+msgstr "Ein Produkt muss alle Bedingungen der Antwort erfüllen. Von mehreren Werten eines Filters genügt einer, es sei denn, der Filter steht in den Sucheinstellungen auf „Alle (UND)“."
 
 #: src/admin/settings/components/quiz/AnswerEditor.js:132
 msgid "Without a condition the answer narrows nothing."
@@ -2419,8 +2419,13 @@ msgstr "Wörter entfernen"
 msgid "Range on"
 msgstr "Bereich für"
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:193
-#: src/admin/settings/components/tabs/IndexingTab.js:234
+#: src/admin/settings/components/quiz/AnswerEditor.js:194
+msgctxt "lower end of a range"
+msgid "From"
+msgstr "Von"
+
+#: src/admin/settings/components/tabs/IndexingTab.js:235
+msgctxt "source of a field value"
 msgid "From"
 msgstr "Quelle"
 
