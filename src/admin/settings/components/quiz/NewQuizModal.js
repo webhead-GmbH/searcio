@@ -18,14 +18,19 @@ import { forget } from '../../remote';
  * @param {Function}      props.onClose
  * @param {Function}      props.onCreated Called with the new quiz's id.
  * @param {Array<Object>} props.languages The site's languages, `{ code, name }`.
+ * @param {boolean}       props.isLoading Whether the languages are still being read. No quiz is added
+ *                                        until then: it would be one for every language.
  * @param {?string}       props.defaultLanguage The language the admin works in, which a new quiz starts in.
  *                                              "Every language" is a choice to make, not the start: a German
  *                                              quiz was shown on the English pages too.
  */
-const NewQuizModal = ( { isOpen, onClose, onCreated, languages, defaultLanguage = null } ) => {
+const NewQuizModal = ( { isOpen, onClose, onCreated, languages, isLoading = false, defaultLanguage = null } ) => {
 	const start = languages.some( ( language ) => language.code === defaultLanguage ) ? defaultLanguage : null;
 	const [ name, setName ] = useState( '' );
-	const [ lang, setLang ] = useState( start );
+	// The language picked in the dialog; `null` is a pick, "Every language".
+	// Until there is one the start applies, which may arrive after the dialog.
+	const [ picked, setPicked ] = useState( undefined );
+	const lang = undefined === picked ? start : picked;
 	const [ isCreating, setIsCreating ] = useState( false );
 	const [ error, setError ] = useState( '' );
 
@@ -34,13 +39,16 @@ const NewQuizModal = ( { isOpen, onClose, onCreated, languages, defaultLanguage 
 	useEffect( () => {
 		if ( isOpen ) {
 			setName( '' );
-			setLang( start );
+			setPicked( undefined );
 			setError( '' );
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ isOpen ] );
 
 	const create = async () => {
+		if ( isLoading ) {
+			return;
+		}
+
 		if ( '' === name.trim() ) {
 			setError( __( 'Give the quiz a name, such as "Gift finder".', 'searcio' ) );
 
@@ -80,7 +88,7 @@ const NewQuizModal = ( { isOpen, onClose, onCreated, languages, defaultLanguage 
 					label: isCreating ? __( 'Adding…', 'searcio' ) : __( 'Add the quiz', 'searcio' ),
 					variant: 'primary',
 					onClick: create,
-					disabled: isCreating,
+					disabled: isCreating || isLoading,
 					closeOnClick: false,
 				},
 			] }
@@ -118,7 +126,7 @@ const NewQuizModal = ( { isOpen, onClose, onCreated, languages, defaultLanguage 
 						<SelectControl
 							label={ __( 'Language', 'searcio' ) }
 							description={ __( 'The quiz is offered only on pages in this language.', 'searcio' ) }
-							{ ...selectProps( languageItems, lang, setLang ) }
+							{ ...selectProps( languageItems, lang, setPicked ) }
 						/>
 					) }
 					{ '' !== error && (
