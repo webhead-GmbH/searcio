@@ -89,6 +89,7 @@ const NewQuizModal = ( { isOpen, onClose, onCreated, languages, isLoading = fals
 					variant: 'primary',
 					onClick: create,
 					disabled: isCreating || isLoading,
+					buttonProps: { isBusy: isCreating || isLoading },
 					closeOnClick: false,
 				},
 			] }

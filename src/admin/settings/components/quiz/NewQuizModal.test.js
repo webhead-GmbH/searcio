@@ -19,7 +19,7 @@ jest.mock( '../../../../components/Modal', () => ( { isOpen, children, actions }
 		<div role="dialog">
 			{ children }
 			{ actions.map( ( action ) => (
-				<button type="button" key={ action.label } disabled={ action.disabled } onClick={ action.onClick }>
+				<button type="button" key={ action.label } disabled={ action.disabled } aria-busy={ action.buttonProps?.isBusy } onClick={ action.onClick }>
 					{ action.label }
 				</button>
 			) ) }
@@ -127,6 +127,7 @@ describe( 'NewQuizModal', () => {
 		await render( { isOpen: true, languages: [], isLoading: true } );
 
 		expect( button( 'Add the quiz' ).disabled ).toBe( true );
+		expect( button( 'Add the quiz' ).getAttribute( 'aria-busy' ) ).toBe( 'true' );
 
 		// Enter in the name asks for the same, without the button.
 		await addTheQuiz();
