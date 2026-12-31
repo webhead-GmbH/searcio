@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Screen readers.** While the Connection tab waits for that link, they read out to open the email and press it, instead of asking for pasted keys. The notices that do ask for them are read out as they appear.
 - **The numbers on the type buttons belong to the search on screen.** With a type pressed, a new search or a changed filter kept the numbers of the search before. The search window now counts again, at the cost of one more search request each time, and the buttons show no number until the answer is there.
 - With "When to search: While typing", a space typed soon after a word stays in the search field. The search that runs as the visitor types wrote the words back without it, so "Jacke Damen" typed quickly became "JackeDamen".
+- **Product finder.** A quiz added before the site's languages had arrived was offered in every language instead of the one you work in. "Add the quiz" now waits for them.
 
 ## [1.7.0] - 2026-12-22
 
