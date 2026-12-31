@@ -41,7 +41,8 @@ const GENERIC_CONNECT_ERROR = __('The connection request failed.', 'searcio');
 /**
  * Connection tab: zero-friction Connect (docs/api/building-a-plugin.md
  * "Zero-friction connect") as the primary path, with manual key entry
- * collapsed underneath for the `pending_claim` follow-up and key rotation.
+ * collapsed underneath for key rotation and for a `pending_claim` the tab
+ * cannot finish by itself.
  *
  * @param {Object}   props
  * @param {Function} [props.onConnected] Called once when this page has taken a site that was not connected to one that is, by either path.
@@ -147,17 +148,8 @@ const ConnectionTab = ({onConnected}) => {
 		}
 	};
 
-	// A connect that failed, and one that found an account for the email,
-	// are read out as their notices appear.
+	// A connect that failed is read out as its notice appears.
 	useAnnounce(connectError ? String(connectError) : '', 'assertive');
-	useAnnounce(pendingClaim ? sprintf(
-		/* translators: %s: the email address a confirmation link was sent to. */
-		__(
-			'An account already exists for %s. Check that inbox for a confirmation link, finish connecting on the Searcio dashboard, then paste the resulting keys below.',
-			'searcio'
-		),
-		pendingClaimEmail
-	) : '');
 
 	// Live Searcio-configured legal links (GET /connect), fetched here
 	// rather than localized on page load so an unreachable Searcio never
@@ -227,6 +219,37 @@ const ConnectionTab = ({onConnected}) => {
 			setManualEntryExpanded(true);
 		}
 	}, [pasteNeeded]);
+
+	// Why the keys have to be pasted in, printed and read out as it appears.
+	// While the tab still waits for the link, AwaitingConfirmation speaks.
+	let claimNotice = '';
+
+	if ('manual' === claim) {
+		claimNotice = sprintf(
+			/* translators: %s: the email address a confirmation link was sent to. */
+			__(
+				'An account already exists for %s. Check that inbox for a confirmation link, finish connecting on the Searcio dashboard, then paste the resulting keys below.',
+				'searcio'
+			),
+			pendingClaimEmail
+		);
+	} else if ('expired' === claim) {
+		claimNotice = sprintf(
+			/* translators: %s: the email address a confirmation link was sent to. */
+			__(
+				'The time to connect by itself has run out. Press Connect for free to get a new email at %s, or paste the keys from your Searcio dashboard below.',
+				'searcio'
+			),
+			pendingClaimEmail
+		);
+	} else if ('unproven' === claim) {
+		claimNotice = __(
+			'Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below.',
+			'searcio'
+		);
+	}
+
+	useAnnounce(claimNotice);
 
 	// Another email goes to the address the last one went to.
 	const onConnect = async (sameEmail) => {
@@ -373,44 +396,9 @@ const ConnectionTab = ({onConnected}) => {
 				</>
 			) : (
 				<>
-					{'manual' === claim && (
-						<Notice.Root intent="info">
-							<Notice.Description>
-								{sprintf(
-									/* translators: %s: the email address a confirmation link was sent to. */
-									__(
-										'An account already exists for %s. Check that inbox for a confirmation link, finish connecting on the Searcio dashboard, then paste the resulting keys below.',
-										'searcio'
-									),
-									pendingClaimEmail
-								)}
-							</Notice.Description>
-						</Notice.Root>
-					)}
-
-					{'expired' === claim && (
-						<Notice.Root intent="warning">
-							<Notice.Description>
-								{sprintf(
-									/* translators: %s: the email address a confirmation link was sent to. */
-									__(
-										'The time to connect by itself has run out. Press Connect for free to get a new email at %s, or paste the keys from your Searcio dashboard below.',
-										'searcio'
-									),
-									pendingClaimEmail
-								)}
-							</Notice.Description>
-						</Notice.Root>
-					)}
-
-					{'unproven' === claim && (
-						<Notice.Root intent="warning">
-							<Notice.Description>
-								{__(
-									'Searcio could not reach this site to confirm it. Copy the keys of the site from your Searcio dashboard and paste them below.',
-									'searcio'
-								)}
-							</Notice.Description>
+					{claimNotice && (
+						<Notice.Root intent={'manual' === claim ? 'info' : 'warning'}>
+							<Notice.Description>{claimNotice}</Notice.Description>
 						</Notice.Root>
 					)}
 

@@ -3050,16 +3050,16 @@ msgid "How connecting to Searcio works"
 msgstr "Cómo funciona la conexión con Searcio"
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:43
-msgid "Clicking Connect sends the email address shown on the Connection tab (or the one you enter under \"Not this email?\") to Searcio, along with this site's address."
-msgstr "Al hacer clic en Conectar se envía a Searcio la dirección de correo electrónico que se muestra en la pestaña Conexión (o la que introduzcas en \"¿No es este correo?\"), junto con la dirección de este sitio."
+msgid "Clicking Connect sends Searcio this site's name and address, whether it runs WooCommerce, the email address shown on the Connection tab (or the one you enter under \"Not this email?\"), your name, which agreements you accept and an address on this site with a one-time code. Searcio uses them to create your account, or to find the one you have, and calls that address to confirm that the site is yours."
+msgstr "Al hacer clic en Conectar se envían a Searcio el nombre y la dirección de este sitio, si usa WooCommerce, la dirección de correo electrónico que se muestra en la pestaña Conexión (o la que introduzcas en \"¿No es este correo?\"), tu nombre, los acuerdos que aceptas y una dirección de este sitio con un código de un solo uso. Searcio los utiliza para crear tu cuenta, o para encontrar la que ya tienes, y llama a esa dirección para confirmar que el sitio es tuyo."
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:49
 msgid "If that email has no Searcio account yet, one is created automatically and this site is connected right away - no further steps."
 msgstr "Si ese correo electrónico aún no tiene una cuenta de Searcio, se crea una automáticamente y este sitio se conecta enseguida, sin más pasos."
 
 #: src/admin/settings/components/tabs/ConnectionExplainer.js:55
-msgid "If that email already has a Searcio account, nothing is created or changed yet. Searcio emails a confirmation link to that address; once its owner clicks it, they choose which account to connect this site to. Come back here afterwards and paste the resulting keys into \"Advanced: manual key entry\" below."
-msgstr "Si ese correo electrónico ya tiene una cuenta de Searcio, todavía no se crea ni se cambia nada. Searcio envía un enlace de confirmación a esa dirección; cuando su propietario hace clic en él, elige a qué cuenta conectar este sitio. Vuelve aquí después y pega las claves resultantes en \"Avanzado: introducción manual de claves\", más abajo."
+msgid "If that email already has a Searcio account, nothing is created or changed yet. Searcio emails a confirmation link to that address; once its owner opens it and chooses which account to connect this site to, the Connection tab finishes connecting by itself. Should it not, paste the keys from your Searcio dashboard into \"Advanced: manual key entry\" below."
+msgstr "Si ese correo electrónico ya tiene una cuenta de Searcio, todavía no se crea ni se cambia nada. Searcio envía un enlace de confirmación a esa dirección; cuando su propietario lo abre y elige a qué cuenta conectar este sitio, la pestaña Conexión termina de conectar sola. Si no lo hace, pega las claves de tu panel de Searcio en \"Avanzado: introducción manual de claves\", más abajo."
 
 #. translators: 1: used documents, 2: document limit.
 #: src/admin/settings/components/tabs/ConnectionResultNotice.js:98

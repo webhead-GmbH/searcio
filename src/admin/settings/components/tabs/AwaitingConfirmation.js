@@ -1,8 +1,8 @@
+import {speak} from '@wordpress/a11y';
 import {Button} from '@wordpress/components';
+import {useEffect} from '@wordpress/element';
 import {Stack, Text} from '@wordpress/ui';
 import {__, sprintf} from '@wordpress/i18n';
-
-import {useAnnounce} from '../../../../utils/announce';
 
 /**
  * What the Connection tab shows while the link sent to an email that already
@@ -22,7 +22,12 @@ const AwaitingConfirmation = ({email, isBusy, onResend, onChange}) => {
 		email
 	);
 
-	useAnnounce(instruction);
+	// Drawn only once Searcio has answered that the link is waited for, so it
+	// is news when it appears. `useAnnounce` would stay quiet: it says nothing
+	// for what a component is first drawn with.
+	useEffect(() => {
+		speak(instruction, 'polite');
+	}, [instruction]);
 
 	return (
 		<Stack direction="column" align="center" gap="3xl" className="searcio-connect-hero">
