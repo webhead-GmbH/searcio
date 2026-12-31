@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Indexing tab.** The name of a post type is no longer lowercased inside the description of its switch, which wrote German nouns in lower case.
 - **Product finder.** The lower end of a range in an answer was labelled with the translation of "source", such as "Quelle" in German. Every language now has its own word for it ("Von").
 - **Product finder.** The hint under an answer's conditions now says that of several values of one filter a product needs only one, unless Search Config sets that filter to All (AND).
+- **How connecting works.** The explanation on the Connection tab names everything that is sent when you connect, and no longer says that an email with an account means pasting keys: the tab connects by itself once the emailed link is used, and pasting them is only needed if it does not.
+- **Screen readers.** While the Connection tab waits for that link, they read out to open the email and press it, instead of asking for pasted keys. The notices that do ask for them are read out as they appear.
+- **The numbers on the type buttons belong to the search on screen.** With a type pressed, a new search or a changed filter kept the numbers of the search before. The search window now counts again, at the cost of one more search request each time, and the buttons show no number until the answer is there.
+- With "When to search: While typing", a space typed soon after a word stays in the search field. The search that runs as the visitor types wrote the words back without it, so "Jacke Damen" typed quickly became "JackeDamen".
+- **Product finder.** A quiz added before the site's languages had arrived was offered in every language instead of the one you work in. "Add the quiz" now waits for them.
+- **Product finder.** An answer could be given a second range on the same field, such as the price, and only the last one applied. A new range now takes a field the answer does not range yet, and each field can have one.
 
 ## [1.7.0] - 2026-12-22
 

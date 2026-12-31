@@ -79,7 +79,7 @@ The quizzes of the search window's product finder (see *Storefront modes* below)
 - **Answers** - each has its text and **Then**: *Show the products* ends the quiz there, *Ask: …* goes on to the question it names. Under **Products this answer shows** are its conditions, and a product has to match every condition of the answer, together with those of the answers given before it:
   - a **filter**: a facet field and one of its values, with the number of products that have that value;
   - **name words**: comma-separated alternatives, one of which the product's name has to contain; a word also finds longer words that start with it;
-  - a **range** on a numeric field such as the price, from and to.
+  - a **range** on a numeric field such as the price, from and to, one per field in an answer.
 
   Several values of one filter in one answer are alternatives - a product needs only one of them - unless Search Config sets that filter to *All (AND)* (see *When a shopper picks several values of one filter* above). A filter or a range of a later answer replaces an earlier answer's on the same field. An answer without a condition narrows nothing.
 - **Where the quiz ends** - *Check the endings* lists every way through the quiz and how many products each one ends with, and names an ending that shows no products and a filter that is not one of this site's. Publishing a quiz with an ending that shows nothing asks first.

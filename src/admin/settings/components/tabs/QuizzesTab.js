@@ -26,6 +26,7 @@ const QuizzesTab = () => {
 	const [ isAdding, setIsAdding ] = useState( false );
 	const [ languages, setLanguages ] = useState( [] );
 	const [ currentLanguage, setCurrentLanguage ] = useState( null );
+	const [ isReadingLanguages, setIsReadingLanguages ] = useState( true );
 	const [ reload, setReload ] = useState( 0 );
 
 	// The site's languages, as the Search Config tab lists them; none on a
@@ -36,7 +37,8 @@ const QuizzesTab = () => {
 				setLanguages( catalog?.languages?.active && Array.isArray( catalog.languages.available ) ? catalog.languages.available : [] );
 				setCurrentLanguage( catalog?.languages?.current || null );
 			} )
-			.catch( () => setLanguages( [] ) );
+			.catch( () => setLanguages( [] ) )
+			.finally( () => setIsReadingLanguages( false ) );
 	}, [] );
 
 	// The editor's sections are its own; the list has none.
@@ -80,6 +82,7 @@ const QuizzesTab = () => {
 				isOpen={ isAdding }
 				onClose={ closeAdding }
 				languages={ languages }
+				isLoading={ isReadingLanguages }
 				defaultLanguage={ currentLanguage }
 				onCreated={ ( id ) => {
 					setIsAdding( false );

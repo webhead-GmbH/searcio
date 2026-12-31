@@ -16,10 +16,10 @@ const SECRET_PLACEHOLDER = '••••••••••••';
 
 /**
  * Manual credential entry: paste the site's write key/secret/search key
- * directly instead of using the zero-friction Connect button. Needed for the
- * `pending_claim` flow (the owner finishes on the Searcio dashboard and
- * copies the resulting keys back here) and for key rotation. Collapsed by
- * default; the parent expands it automatically on `pending_claim` or a `409`.
+ * directly instead of using the zero-friction Connect button. Needed for key
+ * rotation and for a `pending_claim` the tab cannot finish by itself (see
+ * `useClaimPickup`). Collapsed by default; the parent expands it when the keys
+ * have to be pasted in, and on a `409`.
  */
 const ManualConnectionEntry = ({pendingClaim, onSaved}) => {
 	const {settings, updateSetting, saveSettings, saveError, clearSaveError, isSaving, isLoading, hasUnsavedChanges} =
