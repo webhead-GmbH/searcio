@@ -1,6 +1,6 @@
 import { Button } from '@wordpress/components';
 import { Card, Fieldset, InputControl, SelectControl, Stack, Text } from '@wordpress/ui';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
 import { closeSmall, trash } from '@wordpress/icons';
 
 import { Grid } from '../../../../components/Layout';
@@ -52,7 +52,8 @@ const valueNote = ( status, onRespell ) => {
  * One answer of a question: its label, the question that follows it or the
  * products it ends on, and what it narrows the products to - a filter value,
  * words in the product name, a range such as a budget. Several conditions on
- * one answer all have to match.
+ * one answer all have to match; several values of one filter are alternatives,
+ * unless Search Config asks for all of them.
  *
  * @param {Object}        props
  * @param {Object}        props.option      The answer.
@@ -128,7 +129,7 @@ const AnswerEditor = ( { option, index, question, questions, facetValues, listPr
 						<Stack direction="column" gap="md">
 							<Text render={ <p /> } variant="body-sm" className="whsc-quiz-conditions__hint">
 								{ hasConditions
-									? __( 'A product has to match every condition of the answer.', 'searcio' )
+									? __( 'A product has to match every condition of the answer. Of several values of one filter it needs only one, unless Search Config sets that filter to All (AND).', 'searcio' )
 									: __( 'Without a condition the answer narrows nothing.', 'searcio' ) }
 							</Text>
 
@@ -190,7 +191,7 @@ const AnswerEditor = ( { option, index, question, questions, facetValues, listPr
 										/>
 										<InputControl
 											type="number"
-											label={ __( 'From', 'searcio' ) }
+											label={ _x( 'From', 'lower end of a range', 'searcio' ) }
 											value={ null === range.min ? '' : String( range.min ) }
 											onValueChange={ ( min ) => setRange( at, { ...range, min: '' === min ? null : min } ) }
 										/>

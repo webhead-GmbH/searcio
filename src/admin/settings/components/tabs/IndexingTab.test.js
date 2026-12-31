@@ -11,7 +11,7 @@
 import { act } from 'react';
 import { createRoot, useState } from '@wordpress/element';
 
-import { CustomFieldRow, ResultSourceField, sourceOptions, WooSection } from './IndexingTab';
+import { CustomFieldRow, PostTypeCard, ResultSourceField, sourceOptions, WooSection } from './IndexingTab';
 
 // `@wordpress/components` loads packages that ship as ES modules only, which
 // this suite does not run through Babel. The row takes only its remove button
@@ -266,5 +266,18 @@ describe( 'WooSection', () => {
 		} );
 
 		expect( stored.woo ).toEqual( { price: true, cost_price: true, cost_meta: '_wc_cog_cost' } );
+	} );
+} );
+
+describe( 'PostTypeCard', () => {
+	// German capitalizes its nouns: the post type's name goes into the sentence
+	// as WordPress hands it over.
+	it( 'writes the post type name into its sentences as it is', async () => {
+		const postType = { slug: 'post', label: 'Beiträge', taxonomies: [], is_product: false };
+
+		await act( () => root.render( <PostTypeCard postType={ postType } sources={ [] } block={ { enabled: false } } onChange={ () => {} } /> ) );
+		await act( async () => container.querySelector( '[aria-expanded]' ).click() );
+
+		expect( container.textContent ).toContain( 'When on, your Beiträge are sent to Searcio' );
 	} );
 } );

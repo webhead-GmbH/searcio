@@ -1314,7 +1314,7 @@ msgstr "Kartenbreite"
 
 #: includes/Elementor/Widgets/Search_Widget.php:1360
 msgid "How wide each result card is, and so how many fit side by side. Set it per device with the responsive switch."
-msgstr "Wie breit jede Ergebniskarte ist und damit, wie viele nebeneinander passen. Stelle sie mit dem Responsive-Schalter pro Gerät ein."
+msgstr "Wie breit jede Ergebniskarte ist und damit, wie viele nebeneinander passen. Stellen Sie sie mit dem Responsive-Schalter pro Gerät ein."
 
 #: includes/Elementor/Widgets/Search_Widget.php:1365
 #: includes/Frontend/Look_Schema.php:372
@@ -2378,9 +2378,9 @@ msgstr "Danach"
 msgid "Products this answer shows"
 msgstr "Produkte, die diese Antwort zeigt"
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:131
-msgid "A product has to match every condition of the answer."
-msgstr "Ein Produkt muss alle Bedingungen der Antwort erfüllen."
+#: src/admin/settings/components/quiz/AnswerEditor.js:132
+msgid "A product has to match every condition of the answer. Of several values of one filter it needs only one, unless Search Config sets that filter to All (AND)."
+msgstr "Ein Produkt muss alle Bedingungen der Antwort erfüllen. Von mehreren Werten eines Filters genügt einer, es sei denn, der Filter steht in den Sucheinstellungen auf „Alle (UND)“."
 
 #: src/admin/settings/components/quiz/AnswerEditor.js:132
 msgid "Without a condition the answer narrows nothing."
@@ -2420,8 +2420,13 @@ msgstr "Wörter entfernen"
 msgid "Range on"
 msgstr "Bereich für"
 
-#: src/admin/settings/components/quiz/AnswerEditor.js:193
-#: src/admin/settings/components/tabs/IndexingTab.js:234
+#: src/admin/settings/components/quiz/AnswerEditor.js:194
+msgctxt "lower end of a range"
+msgid "From"
+msgstr "Von"
+
+#: src/admin/settings/components/tabs/IndexingTab.js:235
+msgctxt "source of a field value"
 msgid "From"
 msgstr "Quelle"
 
@@ -4283,7 +4288,7 @@ msgstr "KI-Bild-Tagging"
 
 #: src/admin/settings/components/tabs/SearchConfigTab.js:480
 msgid "A vision model describes each product image and adds the tags to the document, so sparsely-described products still turn up. Applied as you sync - re-sync to tag products already indexed."
-msgstr "Ein Bildmodell beschreibt jedes Produktbild und fügt die Tags dem Dokument hinzu, damit auch knapp beschriebene Produkte gefunden werden. Wird beim Synchronisieren angewendet - synchronisiere erneut, um bereits indexierte Produkte zu taggen."
+msgstr "Ein Bildmodell beschreibt jedes Produktbild und fügt die Tags dem Dokument hinzu, damit auch knapp beschriebene Produkte gefunden werden. Wird beim Synchronisieren angewendet - synchronisieren Sie erneut, um bereits indexierte Produkte zu taggen."
 
 #: src/admin/settings/components/tabs/SearchConfigTab.js:492
 #: src/frontend/search/components/VisualSearchButton.js:43
