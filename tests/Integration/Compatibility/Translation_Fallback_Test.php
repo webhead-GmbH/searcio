@@ -9,6 +9,9 @@
  * framework's (`Support\Translation_Fallback`, attached as the plugin boots),
  * which took the place of the plugin's own; this holds the plugin to it.
  *
+ * The strings asked for are ones PHP looks up: a MO file holds no string that
+ * only the scripts use.
+ *
  * @author    Mir Mohammad Hosseini <mh@webhead.dev>
  * @copyright 2026 webhead GmbH
  */
@@ -22,7 +25,9 @@ use Webhead\WP\SearchCloud\Tests\Integration\Integration_Test_Case;
 final class Translation_Fallback_Test extends Integration_Test_Case {
 	private const SEARCH_BY = 'Search by %s (opens in a new tab)';
 
-	private const MATCHES = 'Your matches';
+	private const SUSPENDED = 'Your Searcio account is suspended';
+
+	private const CLOSE = 'Close search';
 
 	/** The storefront bundle's translations are named after its path. */
 	private const SEARCH_BUNDLE = 'public/bundle.search.js';
@@ -39,7 +44,7 @@ final class Translation_Fallback_Test extends Integration_Test_Case {
 	}
 
 	public function test_a_language_it_does_not_speak_stays_english(): void {
-		$this->assertSame( self::MATCHES, $this->translated( 'pt_BR', self::MATCHES ) );
+		$this->assertSame( self::SUSPENDED, $this->translated( 'pt_BR', self::SUSPENDED ) );
 	}
 
 	/**
@@ -48,12 +53,14 @@ final class Translation_Fallback_Test extends Integration_Test_Case {
 	 * de_DE_formal and de_CH "Sie"; Swiss German writes ss for ß.
 	 */
 	public function test_each_german_locale_speaks_in_its_own_form(): void {
-		$this->assertSame( 'Deine Treffer', $this->translated( 'de_DE', self::MATCHES ) );
-		$this->assertSame( 'Ihre Treffer', $this->translated( 'de_DE_formal', self::MATCHES ) );
-		$this->assertSame( 'Deine Treffer', $this->translated( 'de_AT', self::MATCHES ) );
-		$this->assertSame( 'Ihre Treffer', $this->translated( 'de_CH', self::MATCHES ) );
-		$this->assertSame( 'Deine Treffer', $this->translated( 'de_CH_informal', self::MATCHES ) );
-		$this->assertSame( 'Wie auf einem grösseren Bildschirm, bis Sie es hier ändern.', $this->translated( 'de_CH', 'The same as on a larger screen, until you change it here.' ) );
+		$this->assertSame( 'Dein Searcio-Konto ist gesperrt', $this->translated( 'de_DE', self::SUSPENDED ) );
+		$this->assertSame( 'Ihr Searcio-Konto ist gesperrt', $this->translated( 'de_DE_formal', self::SUSPENDED ) );
+		$this->assertSame( 'Dein Searcio-Konto ist gesperrt', $this->translated( 'de_AT', self::SUSPENDED ) );
+		$this->assertSame( 'Ihr Searcio-Konto ist gesperrt', $this->translated( 'de_CH', self::SUSPENDED ) );
+		$this->assertSame( 'Dein Searcio-Konto ist gesperrt', $this->translated( 'de_CH_informal', self::SUSPENDED ) );
+		$this->assertSame( 'Suche schließen', $this->translated( 'de_DE', self::CLOSE ) );
+		$this->assertSame( 'Suche schliessen', $this->translated( 'de_CH', self::CLOSE ) );
+		$this->assertSame( 'Suche schliessen', $this->translated( 'de_CH_informal', self::CLOSE ) );
 	}
 
 	public function test_the_scripts_read_the_same_stand_in(): void {
