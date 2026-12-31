@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **The numbers on the type buttons belong to the search on screen.** With a type pressed, a new search or a changed filter kept the numbers of the search before. The search window now counts again, at the cost of one more search request each time, and the buttons show no number until the answer is there.
 - With "When to search: While typing", a space typed soon after a word stays in the search field. The search that runs as the visitor types wrote the words back without it, so "Jacke Damen" typed quickly became "JackeDamen".
 - **Product finder.** A quiz added before the site's languages had arrived was offered in every language instead of the one you work in. "Add the quiz" now waits for them.
+- **Product finder.** An answer could be given a second range on the same field, such as the price, and only the last one applied. A new range now takes a field the answer does not range yet, and each field can have one.
 
 ## [1.7.0] - 2026-12-22
 
@@ -407,7 +408,6 @@ Compatible with WordPress 7.2 and PHP 8.6.
 - WP-CLI commands for running and monitoring syncs.
 
 [Unreleased]: https://github.com/webhead-GmbH/searcio/compare/1.7.0...1.x
-[Unreleased]: https://github.com/webhead-GmbH/searcio/compare/1.7.0...HEAD
 [1.7.0]: https://github.com/webhead-GmbH/searcio/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/webhead-GmbH/searcio/compare/1.5.2...1.6.0
 [1.5.2]: https://github.com/webhead-GmbH/searcio/compare/1.5.1...1.5.2
