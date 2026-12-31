@@ -34,6 +34,37 @@ export const buildTypeParam = ( scopeType, activeTypes ) =>
 	scopeType || ( ( activeTypes || [] ).length > 0 ? activeTypes.join( ',' ) : '' );
 
 /**
+ * What the type buttons were counted for: everything of a search but its type.
+ *
+ * @param {string} words
+ * @param {Object} filters The `filter[...]` values sent.
+ * @param {Object} ranges  The `range[...]` values sent.
+ * @return {string}
+ */
+export const countsKey = ( words, filters, ranges ) => JSON.stringify( [ words, filters, ranges ] );
+
+/**
+ * The type buttons of the search on screen, each with its count there.
+ *
+ * Asked for a type, the service counts that type alone (`facets.types`), so a
+ * count comes from one of two answers: the one on screen for a type it asked
+ * for, and one that asked for no type for the others. Without the latter the
+ * others have no count.
+ *
+ * @param {string[]} values        The types with a button.
+ * @param {Object}   counts
+ * @param {Array}    counts.own    `facets.types` of the answer on screen.
+ * @param {string[]} counts.asked  The types that answer was asked for.
+ * @param {?Array}   counts.others `facets.types` of the same search with no type, if known.
+ * @return {Array<{value: string, count: (number|undefined)}>}
+ */
+export const typeFacetsFor = ( values, { own, asked, others } ) => values.map( ( value ) => {
+	const counts = asked.includes( value ) ? own : others;
+
+	return { value, count: counts ? counts.find( ( entry ) => entry.value === value )?.count ?? 0 : undefined };
+} );
+
+/**
  * Every facet key in a `/search` response other than the built-in `types`,
  * which type-filter chips already render separately, and the fields the
  * storefront config marks `hidden`.

@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Product finder.** The hint under an answer's conditions now says that of several values of one filter a product needs only one, unless Search Config sets that filter to All (AND).
 - **How connecting works.** The explanation on the Connection tab names everything that is sent when you connect, and no longer says that an email with an account means pasting keys: the tab connects by itself once the emailed link is used, and pasting them is only needed if it does not.
 - **Screen readers.** While the Connection tab waits for that link, they read out to open the email and press it, instead of asking for pasted keys. The notices that do ask for them are read out as they appear.
+- **The numbers on the type buttons belong to the search on screen.** With a type pressed, a new search or a changed filter kept the numbers of the search before. The search window now counts again, at the cost of one more search request each time, and the buttons show no number until the answer is there.
 
 ## [1.7.0] - 2026-12-22
 
