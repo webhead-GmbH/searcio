@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- **Translated admin.** The lists on the Product finder and Sync tabs showed and read out some of their controls in English. They now use WordPress's own translations, as far as the site's version of WordPress has them.
+- **Save bar.** The choice buttons and sliders of a field no longer show through the bar while the page scrolls.
 - **German.** The formal translations (Germany and Switzerland) no longer switch to the informal "du" in two descriptions, on the AI visual tagging and result card width settings.
 - **Indexing tab.** The name of a post type is no longer lowercased inside the description of its switch, which wrote German nouns in lower case.
 - **Product finder.** The lower end of a range in an answer was labelled with the translation of "source", such as "Quelle" in German. Every language now has its own word for it ("Von").

@@ -261,6 +261,14 @@ the component's own shape. Three things that go wrong when a screen styles its o
 The rule leaves a vertical list alone: a `SectionList` is a column beside what it opens, not a
 strip above it.
 
+## Orders on a page with a Save bar
+
+The shell's Save bar has `z-index: 1001`, above every control a form is made of and below what opens
+over the page. Anything of your own that sits in the page, a sticky heading or a badge on a
+picture, takes a small number (1 to 10) and scrolls under the bar like the rest. A higher one shows
+through the bar. A menu, a dialog or a popover needs none: take the package's, which opens above
+all of it.
+
 ## Sticky inside a clipped container
 
 `overflow: hidden` on an ancestor makes it a scroll container, and `position: sticky` then sticks

@@ -4,11 +4,16 @@ Loaded from `webhead-design-system` when the question is *which* component, or w
 looks right does nothing. `componentStatus` moves between releases — re-extract it from the
 Storybook rather than trusting this list once it is more than a release old.
 
-Snapshot: 2026-12-04, from the Storybook of Gutenberg's trunk (`@wordpress/components` 45.1,
-`@wordpress/ui` 0.28), while this plugin pins components 43 and ui 0.28; nothing moved between the
+Snapshot: 2026-12-30, from the stories of Gutenberg's trunk (`@wordpress/components` 45.2,
+`@wordpress/ui` 0.29), while this plugin pins components 43 and ui 0.29; nothing moved between the
 lists since 2026-12-02, when `CustomSelectControl` left the "keep" list. `ToggleControl`, `RadioControl` and `ProgressBar` were on it two snapshots earlier, and `Notice`,
 `InputControl`, `SelectControl`, `CheckboxControl`, `Text` and `Flex` the snapshot before that, so
 code written before then may still import them from `@wordpress/components`.
+
+The design system recommends its "WordPress Design System MCP Server" to AI agents (still
+experimental). When it is connected, ask it for a component's status before opening a browser.
+Setting it up is the developer's call: `claude mcp add wordpress-design-system -- npx -y
+--ignore-scripts --min-release-age=2 @wordpress/design-system-mcp@latest`.
 
 ## Move these — not-recommended, and the replacement is green
 
@@ -58,11 +63,17 @@ imported under an `__experimental` name: see Props that look right, below.
 
 **Not yet, from `@wordpress/ui`:** `Button`, `ButtonLink`, `IconButton`, `AlertDialog`, `Dialog`,
 `Drawer`, `Popover`, `Menu`, `Breadcrumb`, `Avatar`, `Meter`, `Combobox`, `SearchableSelect`,
-`SearchInput` (new in 0.28; a search field is still `SearchControl`), and the `Validated*` controls.
+`SearchInput` (a search field is still `SearchControl`), `Item` and `Knob` (new in 0.29), and the
+`Validated*` controls.
 They are use-with-caution, nearly all because they are "not yet
 recommended for use alongside components from `@wordpress/components`". That is why a button is
 still `Button` from `@wordpress/components`. A switch is not: `SwitchControl`, `RadioGroupControl`
 and `Progress` are recommended since 2026-10-29.
+
+`Item` is a list of settings or connections, one row each with a label, a description, a state and
+actions. "API and design may change", so do not build on it yet; its guidelines hold for such a list
+however it is built. It is one list, not a card per row. The name of a control includes its row
+("Reset background color", not "Reset"). A description has about 150 characters at most.
 
 Many of the kept components carry "will be superseded by X in `@wordpress/ui`, but continue using
 for now". That is upstream saying the migration is not ready. Do not front-run it.
@@ -114,6 +125,12 @@ The Storybook documents Gutenberg's trunk; this plugin runs the version in its `
 `Progress`, and the package had `LinkButton`, `Notice.CloseIcon` and no `Progress`. A name the
 package does not export is `undefined`, which React reports only as the minified error #130. Take
 the rule from the Storybook and the name from `node_modules/@wordpress/ui/build-types/index.d.ts`.
+
+When a `@wordpress/*` version moves, read the breaking changes for every release in between in
+`https://github.com/WordPress/gutenberg/blob/trunk/packages/<package>/CHANGELOG.md`: the npm
+packages do not ship it. A changelog can name a release that does not have the change yet. In
+December 2026 it listed new shadow tokens under `@wordpress/theme` 5.2.0, and the published 5.2.1
+had the old ones. Look at the file in `node_modules` before you write for a change.
 
 ## `node_modules` is not what runs, for `@wordpress/components`
 

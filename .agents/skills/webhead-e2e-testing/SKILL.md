@@ -72,6 +72,7 @@ Use `wpEvalFile()` from `tests/e2e/utils.js` only for what REST cannot reach: cu
 ## Writing Specs That Do Not Flake
 
 - Assert with web-first assertions (`await expect( locator ).toBeVisible()`). They retry. `waitForTimeout` does not, and a fixed sleep is always either too short on CI or wasted locally.
+- Give a wait for what a request brings (the fields of a screen, a save, a reload, a new window: `waitForEvent( 'page', LOADED )`) `{ timeout: 60000 }`, as `LOADED` in the generated specs does. The default is 5 seconds, and one request to a wp-env site on a slow disk takes 5 to 17.
 - Never assert on a server-rendered placeholder that React later replaces. Wait for the hydrated control instead.
 - Prefer role and label locators (`getByRole`, `getByLabel`) over CSS. They survive markup changes and they fail loudly when accessible naming regresses — which is itself worth catching.
 - Each spec must set up its own state. Specs share one site and the run order is not guaranteed. If a spec changes a global setting, restore it in `afterAll`.

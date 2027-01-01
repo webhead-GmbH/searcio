@@ -53,18 +53,16 @@ For props, read the `.d.ts` under `node_modules/@wordpress/ui/build-types/`.
 **The Storybook documents Gutenberg's trunk; this plugin runs the packages in its
 `package.json`.** The two differ. Take the rule from the Storybook and the name of an export or a
 prop from `node_modules`, except for `@wordpress/components`, whose copy on the page is the
-site's own (`references/component-status.md`). When a `@wordpress/*` version moves, read the
-breaking changes for every release in between in
-`https://github.com/WordPress/gutenberg/blob/trunk/packages/<package>/CHANGELOG.md`: the npm
-packages do not ship it.
+site's own. When a `@wordpress/*` version moves, read its changelog first
+(`references/component-status.md` says where).
 
-The design system recommends its "WordPress Design System MCP Server" to AI agents (still
-experimental). When it is connected, ask it for a component's status before opening a browser.
-Setting it up is the developer's call: `claude mcp add wordpress-design-system -- npx -y
---ignore-scripts --min-release-age=2 @wordpress/design-system-mcp@latest`.
+**`@wordpress/ui` ships its own agent skill**, which matches the installed version:
+`node_modules/@wordpress/ui/skills/wp-package-ui/SKILL.md`. Read it for how components are composed
+and styled. Where the two differ, this one wins: `AdminPage` draws a screen, and a shortcoming goes
+to the developer, not to Gutenberg.
 
-These files were checked on 2026-12-04 against the Storybook and `@wordpress/components` 43,
-`@wordpress/ui` 0.28, `@wordpress/theme` 5.1, `@wordpress/icons` 21.1 and `@wordpress/dataviews` 22.2.
+These files were checked on 2026-12-30 against the Storybook and `@wordpress/components` 43,
+`@wordpress/ui` 0.29, `@wordpress/theme` 5.2, `@wordpress/icons` 21.2 and `@wordpress/dataviews` 22.3.
 
 ## When the design system falls short, stop and ask
 
@@ -290,8 +288,9 @@ rule beats a layered one however specific either is. `references/css-traps.md` h
 
 `CollapsibleCard` is the answer to a crowded card, opened by rule rather than habit:
 `defaultOpen={ items.length > 0 }`. One card left open among closed ones reads as the important
-one. Its whole header is one button: a short title, nothing interactive or rich in it, and a short
-static state in `HeaderDescription`; explanations go at the start of the content. The header is
+one. Its whole header is one button: a short title, nothing interactive or rich in it, and one
+static line in `HeaderDescription`, its state or what the section is for; anything longer goes at the
+start of the content. The header is
 not a heading unless given `role="heading"` and an `aria-level`; never `render={ <h3/> }`, since
 the trigger inside it is a `div` a native heading cannot hold.
 
