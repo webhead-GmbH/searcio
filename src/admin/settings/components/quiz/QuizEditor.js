@@ -17,7 +17,8 @@ import { MAX_QUESTIONS, endingCounts, graphForSave, newQuestion, normalizeQuiz, 
 import QuestionEditor from './QuestionEditor';
 import QuizEndings from './QuizEndings';
 import { QUIZZES_PATH, languageName, questionTitle, quizErrorMessage, quizErrors, statusLabel } from './quizApi';
-import { forget, readOnce } from '../../remote';
+import useFacetValues from './useFacetValues';
+import { forget } from '../../remote';
 
 const LIST_PREFIX = 'whsc-quiz-values';
 const NO_ENDINGS = { endings: null, truncated: false, isChecking: false, error: '', checkedForm: '' };
@@ -38,7 +39,6 @@ const sectionOf = ( question ) => `question-${ question.id }`;
 const QuizEditor = ( { id, languages, onClose } ) => {
 	const [ quiz, setQuiz ] = useState( null );
 	const [ saved, setSaved ] = useState( '' );
-	const [ facetValues, setFacetValues ] = useState( null );
 	const [ loadError, setLoadError ] = useState( '' );
 	const [ attempt, setAttempt ] = useState( 0 );
 	const [ isSaving, setIsSaving ] = useState( false );
@@ -53,6 +53,8 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 	const current = quiz ? savedForm( quiz ) : '';
 	const isDirty = null !== quiz && current !== saved;
 
+	const facetValues = useFacetValues( quiz?.lang );
+
 	useAnnounce( loadError, 'assertive' );
 	useAnnounce( saveErrors.join( ' ' ), 'assertive' );
 
@@ -60,12 +62,8 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 		let cancelled = false;
 
 		setLoadError( '' );
-		Promise.all( [
-			apiFetch( { path: `${ QUIZZES_PATH }/${ id }` } ),
-			// The values are a help for typing a filter; the editor works without them.
-			readOnce( { path: `${ QUIZZES_PATH }/facet-values` } ).catch( () => ( { values: {} } ) ),
-		] )
-			.then( ( [ raw, facets ] ) => {
+		apiFetch( { path: `${ QUIZZES_PATH }/${ id }` } )
+			.then( ( raw ) => {
 				if ( cancelled ) {
 					return;
 				}
@@ -79,7 +77,6 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 
 				setQuiz( loaded );
 				setSaved( savedForm( normalizeQuiz( raw ) ) );
-				setFacetValues( facets?.values && 'object' === typeof facets.values && ! Array.isArray( facets.values ) ? facets.values : {} );
 			} )
 			.catch( ( error ) => {
 				if ( ! cancelled ) {
@@ -213,7 +210,7 @@ const QuizEditor = ( { id, languages, onClose } ) => {
 		);
 	}
 
-	if ( null === quiz ) {
+	if ( null === quiz || null === facetValues ) {
 		return (
 			<div className="whsc-quiz-editor__loading" role="status" aria-busy="true" aria-label={ __( 'Loading the quiz', 'searcio' ) }>
 				<Stack direction="column" gap="lg">

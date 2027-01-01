@@ -15,7 +15,7 @@
  * database — wp-env's `tests-*` database — and never at a real site.
  *
  * @author    Mir Mohammad Hosseini <mh@webhead.dev>
- * @copyright 2026 webhead GmbH
+ * @copyright 2027 webhead GmbH
  */
 
 declare( strict_types=1 );

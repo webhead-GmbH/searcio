@@ -11,7 +11,7 @@
  * created during bootstrap does not.
  *
  * @author    Mir Mohammad Hosseini <mh@webhead.dev>
- * @copyright 2026 webhead GmbH
+ * @copyright 2027 webhead GmbH
  */
 
 declare( strict_types=1 );

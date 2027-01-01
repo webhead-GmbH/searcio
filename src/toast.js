@@ -6,12 +6,12 @@
  * `<Snackbars />`, which the AdminPage shell renders on every screen.
  *
  *     showToast( __( 'Settings saved.', 'text-domain' ) );
- *     showToast( __( 'The export could not be written.', 'text-domain' ), 'error' );
  *
- * A confirmation clears itself. An error or a warning stays until it is
- * closed, as the design system asks of anything that may need a decision; a
- * failure that has a place on the screen is a `Notice` there instead. Each
- * kind carries its icon, since a snackbar has no colour of its own, and the
+ * It is for a confirmation, which clears itself. An error is a `Notice` beside
+ * what failed, or at the top of the screen: the design system shows none in a
+ * snackbar, which appears far from the cause. The kinds `error` and `warning`
+ * are here for screens that already use them, and stay until they are closed.
+ * Each kind carries its icon, since a snackbar has no colour of its own, and the
  * snackbar speaks its message as a status, which does not cut into what a
  * screen reader is reading.
  *

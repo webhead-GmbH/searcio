@@ -280,7 +280,8 @@ test.describe( 'AI Assistant tab', () => {
 		const content = widget.modal.locator( '.components-modal__content' );
 		expect( await content.evaluate( ( el ) => el.scrollHeight > el.clientHeight ) ).toBe( true );
 		await content.evaluate( ( el ) => el.scrollTo( 0, 0 ) );
-		await expect( page.locator( '.whsc-assistant__composer' ) ).toBeInViewport( { ratio: 1 } );
+		// Not 1: a browser rounds a phone's pixels, and left a quarter of one out.
+		await expect( page.locator( '.whsc-assistant__composer' ) ).toBeInViewport( { ratio: 0.99 } );
 
 		// Focus moves back from the field into the products just above it.
 		await input.focus();

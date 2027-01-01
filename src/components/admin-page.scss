@@ -591,16 +591,31 @@
 // The page's one Save (`save`), at the end of the surface. It rests under the
 // content, and stays at the bottom of the window while the page is longer than
 // the window: sticky, which the surface's `overflow: clip` leaves working.
+//
+// Over everything the page draws in place. The controls of
+// `@wordpress/components` have orders of their own, from 2 for an option of a
+// ToggleGroupControl and 3 for the thumb of a RangeControl to 1000 for the size
+// beside a box being resized, and at 1 the bar had them showing through it.
+// Under everything that opens over the page: the lists of common libraries
+// (from 1051), the admin menu (9990), dialogs (100000) and popovers (1000000).
+// The content is not isolated instead: a dialog a panel draws in place would
+// then open under the bar.
 .searcio-admin-page__save {
 	position: sticky;
 	inset-block-end: 0;
-	z-index: 1;
+	z-index: 1001;
 	display: flex;
 	justify-content: flex-end;
 	padding-block: var(--wpds-dimension-padding-lg);
 	padding-inline: var(--wpds-dimension-padding-2xl);
 	background: var(--wpds-color-background-surface-neutral-strong);
 	border-block-start: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+}
+
+// The one control above that: the point of a FocalPointPicker has 10000, and
+// keeps it inside its picture only since WordPress 7.2.
+.searcio-admin-page__content .components-focal-point-picker-wrapper {
+	isolation: isolate;
 }
 
 // A field the keyboard moves to scrolls clear of the bar instead of under it.

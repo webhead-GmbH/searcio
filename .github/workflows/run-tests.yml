@@ -13,9 +13,22 @@ on:
   # The deploy workflow runs the tests before a release ships.
   workflow_call:
 
+# One pull request runs no tests: the one a release goes through, from this
+# repository's version branch (1.x) to the default branch. It is merged at once,
+# and the deploy workflow runs the whole suite on the tag, so it ran twice.
+# The `if` of php-tests, js-tests and e2e-engines says so, and e2e-tests waits
+# for the last. Everything else runs: a fork's branch of that name, one version branch
+# into the next, and a working branch (chore/merge-1.x). GitHub counts a skipped
+# job as passed, so do not make the condition wider.
 jobs:
   php-tests:
     name: PHPUnit (PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }})
+    if: >-
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.repository
+      || endsWith( github.base_ref, '.x' )
+      || contains( github.head_ref, '/' )
+      || ! endsWith( github.head_ref, '.x' )
     runs-on: ubuntu-latest
 
     # wp-env mounts a plugin under the name of the folder it is checked out in,
@@ -164,12 +177,71 @@ jobs:
         if: always()
         run: npx wp-env stop
 
+  # The plugin's JavaScript unit tests, where package.json has a `test:js`
+  # script, on whichever runner that starts. Without the script the job installs
+  # nothing and says so.
+  js-tests:
+    name: JavaScript unit tests
+    if: >-
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.repository
+      || endsWith( github.base_ref, '.x' )
+      || contains( github.head_ref, '/' )
+      || ! endsWith( github.head_ref, '.x' )
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: searcio
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          path: searcio
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # In a step and not in the job's `if`, which cannot read a file of the
+      # repository. A package.json nobody can read fails the job here.
+      - name: Look for a test:js script
+        id: script
+        run: |
+          node -p '"found=" + Boolean( require( "./package.json" ).scripts?.[ "test:js" ] )' >> "$GITHUB_OUTPUT"
+
+      - name: Say that there are none
+        if: steps.script.outputs.found != 'true'
+        run: echo "::notice::package.json has no test:js script, so no JavaScript unit test ran."
+
+      - name: Install NPM dependencies
+        if: steps.script.outputs.found == 'true'
+        run: npm ci
+
+      # Before the tests, because a test may read the built bundles. Skipped
+      # for plugins with no build step.
+      - name: Build assets
+        if: steps.script.outputs.found == 'true' && hashFiles( 'searcio/webpack.config.js' ) != ''
+        run: npm run build
+
+      - name: Run JavaScript unit tests
+        if: steps.script.outputs.found == 'true'
+        run: npm run test:js
+
   # The browser engines the projects of playwright.config.js use, each with
   # its projects: the end-to-end suite runs one job per engine, installing
   # that engine alone. A project added to the config is run, in its engine's
   # job, with no change here.
   e2e-engines:
     name: Playwright engines
+    if: >-
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.repository
+      || endsWith( github.base_ref, '.x' )
+      || contains( github.head_ref, '/' )
+      || ! endsWith( github.head_ref, '.x' )
     runs-on: ubuntu-latest
 
     defaults:

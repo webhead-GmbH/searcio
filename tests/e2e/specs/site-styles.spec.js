@@ -363,6 +363,9 @@ async function walk( page, url ) {
 	await keep( 'results, pointer on a filter' );
 	await away();
 	await widget.openGroup( 'Price' );
+	// The pointer is still where it opened Price, on that filter's button: one
+	// walk read it hovered and the other did not.
+	await away();
 	await reach( page.locator( '.whsc-price__input' ).first() );
 	await keep( 'results, focus in a price bound' );
 	await page.keyboard.press( 'Escape' );

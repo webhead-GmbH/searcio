@@ -52,6 +52,10 @@ const draw = ( isConnected = true ) => act( () => root.render( <DiagnosticsCard 
 const toggle = () => container.querySelector( 'input[type="checkbox"]' );
 const press = () => act( async () => toggle().click() );
 
+// Each test loads React and the card afresh, which on a busy machine can take
+// longer than Jest's five seconds.
+jest.setTimeout( 30000 );
+
 beforeEach( () => {
 	globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 } );

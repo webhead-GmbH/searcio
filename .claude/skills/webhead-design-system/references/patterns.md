@@ -154,9 +154,12 @@ Answer **what happened, why, and what now**, in a sentence or two.
 - Name the specific thing that failed, not "the server".
 - Always leave one thing to try.
 
-Where it goes: no decision needed → **snackbar**; a decision with a place on screen →
-**`<Notice.Root intent="error">` in that card or row**; whole screen → **`Notice` at the top**;
-must be resolved first → **modal**. Anything requiring a decision must not auto-dismiss.
+**An error is never a snackbar**, whose timer runs out and which appears far from what failed. A
+snackbar confirms. Where an error goes depends on how much it stops: a field → **below that field**;
+one part of the screen → **`<Notice.Root intent="error">` next to that part**, in its card or above
+its table; the whole screen → the **`Notice` at the top of the content**, where its other messages
+are; the whole task → a **modal**, only when nothing can go on without an answer, as when the session
+has expired. It stays until the problem is solved or the person closes it.
 
 `Notice` is the compound one from `@wordpress/ui`; its shape is in `component-status.md`.
 

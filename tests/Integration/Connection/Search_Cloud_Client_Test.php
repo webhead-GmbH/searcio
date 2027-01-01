@@ -149,6 +149,29 @@ final class Search_Cloud_Client_Test extends Integration_Test_Case {
 		$this->assertGreaterThan( $after_first, $calls );
 	}
 
+	public function test_the_values_of_each_language_and_type_are_kept_apart(): void {
+		$this->connect_client();
+		$urls = [];
+		$this->fake_http(
+			function ( string $url ) use ( &$urls ): array {
+				$urls[] = $url;
+
+				return $this->http_ok( [ 'values' => [] ] );
+			}
+		);
+
+		$this->client()->quiz_facet_values( 'de', 'product' );
+		$this->client()->quiz_facet_values( 'en', 'product' );
+		$this->client()->quiz_facet_values( 'de' );
+		$this->client()->quiz_facet_values();
+		$this->client()->quiz_facet_values( 'de', 'product' );
+
+		$this->assertSame(
+			[ '?lang=de&type=product', '?lang=en&type=product', '?lang=de', '' ],
+			array_map( static fn ( string $url ): string => substr( $url, strpos( $url, '/quiz-templates/facet-values' ) + 28 ), $urls )
+		);
+	}
+
 	/**
 	 * Searcio that does not answer used to hold a screen of the plugin for three
 	 * tries and the waits between them, longer than the time limit of many

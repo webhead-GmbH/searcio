@@ -224,6 +224,40 @@ final class Quizzes_Endpoint_Test extends Integration_Test_Case {
 	}
 
 	/**
+	 * The values an answer picks from were counted over every language and
+	 * content type of the site, so the editor showed more products than the
+	 * quiz could ever find. Both counts are asked for as the quiz searches.
+	 */
+	public function test_a_shop_counts_a_quiz_among_its_products_in_its_language(): void {
+		if ( ! post_type_exists( 'product' ) ) {
+			$this->markTestSkipped( 'WooCommerce is not loaded in this environment.' );
+		}
+
+		$this->as_admin();
+		$config = $this->service( 'index_config' );
+		$config->save( [ 'product' => array_merge( $config->defaults_for( 'product' ), [ 'enabled' => true, 'type' => 'produkt' ] ) ] );
+		$urls = [];
+		$sent = [];
+		$this->fake_http(
+			function ( string $url, array $args ) use ( &$urls, &$sent ): array {
+				$urls[] = $url;
+				$sent   = json_decode( (string) ( $args['body'] ?? 'null' ), true );
+
+				return $this->http_ok( [ 'values' => [], 'endings' => [], 'truncated' => false ] );
+			}
+		);
+
+		$this->get( self::ROUTE . '/facet-values', [ 'lang' => 'de' ] );
+		$this->assertStringEndsWith( '/quiz-templates/facet-values?lang=de&type=produkt', end( $urls ) );
+
+		$this->get( self::ROUTE . '/facet-values', [ 'lang' => 'not a language' ] );
+		$this->assertStringEndsWith( '/quiz-templates/facet-values?type=produkt', end( $urls ) );
+
+		$this->send( 'POST', self::ROUTE . '/endings', [ 'lang' => 'de', 'questions' => [] ] );
+		$this->assertSame( [ 'questions' => [], 'lang' => 'de', 'type' => 'produkt' ], $sent );
+	}
+
+	/**
 	 * A quiz published in the Product finder tab stayed out of a visit's
 	 * search window for ten minutes: the storefront keeps the list for the
 	 * visit, keyed by when the plugin last changed it.

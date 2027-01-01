@@ -461,7 +461,7 @@ final class Plugin extends Base_Plugin {
 		$container->add(
 			'quizzes_endpoint',
 			static function () use ( $container ): Quizzes_Endpoint {
-				return new Quizzes_Endpoint( $container->get( 'search_cloud_client' ) );
+				return new Quizzes_Endpoint( $container->get( 'search_cloud_client' ), $container->get( 'index_config' ) );
 			}
 		);
 		$container->add(

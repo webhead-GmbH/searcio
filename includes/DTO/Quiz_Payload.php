@@ -45,8 +45,7 @@ final class Quiz_Payload {
 		}
 
 		if ( array_key_exists( 'lang', $raw ) ) {
-			$lang           = is_string( $raw['lang'] ) ? trim( $raw['lang'] ) : '';
-			$values['lang'] = 1 === preg_match( self::LANGUAGE, $lang ) ? $lang : null;
+			$values['lang'] = self::language( $raw['lang'] );
 		}
 
 		$status = is_string( $raw['status'] ?? null ) ? Quiz_Status::tryFrom( $raw['status'] ) : null;
@@ -60,6 +59,15 @@ final class Quiz_Payload {
 		}
 
 		return new self( $values );
+	}
+
+	/**
+	 * The language code, or null for what is none: a quiz for every language.
+	 */
+	public static function language( mixed $raw ): ?string {
+		$lang = is_string( $raw ) ? trim( $raw ) : '';
+
+		return 1 === preg_match( self::LANGUAGE, $lang ) ? $lang : null;
 	}
 
 	/**

@@ -33,7 +33,7 @@
         "php": ">=8.2"
     },
     "require-dev": {
-        "coenjacobs/mozart": "^1.2.3",
+        "coenjacobs/mozart": "^1.2.4",
         "phpunit/phpunit": "^9.6",
         "webhead/wp-plugin-framework": "^1.0",
         "wp-phpunit/wp-phpunit": "^7.2",

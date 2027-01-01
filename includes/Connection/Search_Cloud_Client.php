@@ -335,10 +335,15 @@ final class Search_Cloud_Client {
 
 	/**
 	 * The values of every facet field with how many documents carry each, for
-	 * answers to tag values that exist.
+	 * answers to tag values that exist. Counted as the quiz searches
+	 * ({@see self::quiz_scope()}), and kept for each scope of its own.
 	 */
-	public function quiz_facet_values( bool $fresh = false ): Api_Response {
-		return $this->kept( 'quiz_facet_values', self::READ_TTL, fn (): Api_Response => $this->request( 'GET', '/quiz-templates/facet-values' ), $fresh );
+	public function quiz_facet_values( ?string $lang = null, string $type = '', bool $fresh = false ): Api_Response {
+		$scope = self::quiz_scope( $lang, $type );
+		$path  = add_query_arg( array_map( 'rawurlencode', $scope ), '/quiz-templates/facet-values' );
+		$name  = 'quiz_facet_values_' . substr( md5( (string) wp_json_encode( $scope ) ), 0, 8 );
+
+		return $this->kept( $name, self::READ_TTL, fn (): Api_Response => $this->request( 'GET', $path ), $fresh );
 	}
 
 	/**
@@ -404,15 +409,31 @@ final class Search_Cloud_Client {
 	}
 
 	/**
-	 * Every way a question graph can end, saved or not, with its product count.
-	 * A quiz in one language is offered on that language's pages alone, so its
-	 * products are counted in that language (`lang`, which a service before it
-	 * ignores).
+	 * Every way a question graph can end, saved or not, with its product count,
+	 * counted as the quiz searches ({@see self::quiz_scope()}).
 	 *
 	 * @param  array<int,array<string,mixed>>  $questions
 	 */
-	public function quiz_endings( array $questions, ?string $lang = null ): Api_Response {
-		return $this->request( 'POST', '/quiz-templates/endings', [ 'questions' => $questions ] + ( null !== $lang && '' !== $lang ? [ 'lang' => $lang ] : [] ) );
+	public function quiz_endings( array $questions, ?string $lang = null, string $type = '' ): Api_Response {
+		return $this->request( 'POST', '/quiz-templates/endings', [ 'questions' => $questions ] + self::quiz_scope( $lang, $type ) );
+	}
+
+	/**
+	 * What a quiz's counts are taken over. A quiz in one language is offered on
+	 * that language's pages alone (`lang`), and on a shop it finds products
+	 * alone (`type`). What is left out narrows nothing, and a service that does
+	 * not take one of them ignores it.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function quiz_scope( ?string $lang, string $type ): array {
+		return array_filter(
+			[
+				'lang' => (string) $lang,
+				'type' => $type,
+			],
+			static fn ( string $value ): bool => '' !== $value
+		);
 	}
 
 	/**

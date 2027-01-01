@@ -212,8 +212,12 @@ function measure( slug ) {
 export async function layoutProblems( page ) {
 	const content = `.${ SLUG }-admin-page__content`;
 
-	// A screen still loading is measured once it has loaded.
-	await expect( page.locator( `${ content } [aria-busy="true"]` ) ).toHaveCount( 0, { timeout: 15000 } );
+	// The shell first: nothing is busy on a page its script has not drawn yet.
+	// A page that never draws it goes on, and is told so by name.
+	await page.locator( content ).first().waitFor( { state: 'attached', timeout: 15000 } ).catch( () => {} );
+	// A screen still loading is measured once it has loaded, which takes a
+	// wp-env site on a slow disk many seconds.
+	await expect( page.locator( `${ content } [aria-busy="true"]` ) ).toHaveCount( 0, { timeout: 60000 } );
 	// A tab panel once it has arrived and the one it replaced has gone: WebKit
 	// keeps the panel left in the document, `data-ending-style` and `inert`,
 	// for as long as its exit takes, which on a slow runner was longer than

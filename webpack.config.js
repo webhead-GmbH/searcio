@@ -3,9 +3,10 @@ const path = require( 'path' );
 const DependencyExtractionWebpackPlugin = require( '@wordpress/dependency-extraction-webpack-plugin' );
 const defaults = require( '@wordpress/scripts/config/webpack.config' );
 
-// `@wordpress/private-apis` is bundled with the two packages that ask it for a
-// lock. `@wordpress/theme` and `@wordpress/ui` are bundled, and each opts in to
-// WordPress's private APIs under its own name when it loads. Taken from the
+// `@wordpress/private-apis` is bundled with the packages that ask it for a
+// lock. `@wordpress/theme` and `@wordpress/ui` are bundled, and up to ui 0.28
+// each opted in to WordPress's private APIs under its own name when it loaded;
+// what imports `privateApis` of `@wordpress/theme` still does. Taken from the
 // site, the lock is as old as its WordPress, and the list of names WordPress
 // 6.8 lets in has neither: the opt-in threw, and every admin screen of a plugin
 // that says it supports 6.8 stayed white there. Bundled, the lock knows the
@@ -192,6 +193,13 @@ module.exports = {
 			},
 		} ),
 		new SvgDataUrisAsBase64Plugin(),
+	],
+	// webpack 5.114 tells every large entry to set `optimization.runtimeChunk`.
+	// Do not: it writes the start of each bundle into a `runtime.js` of its own,
+	// which WordPress is told nothing about, and the screen stays empty.
+	ignoreWarnings: [
+		...( defaults.ignoreWarnings || [] ),
+		{ message: /optimization\.runtimeChunk/ },
 	],
 	externalsType: defaults.externalsType,
 	externals: {

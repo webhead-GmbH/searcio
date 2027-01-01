@@ -8,12 +8,18 @@
 // focus ring is green. There used to be a rule here that made the accent green
 // inside a table, which gave one screen two accents.
 
-// A long value in a table cell. DataViews lays a cell out as one line that does
-// not wrap, so a column given a width cuts its text off at the edge with
-// nothing to say there was more. Wrap the value in this class from the field's
-// `render` and it takes two lines and ends in an ellipsis:
+// A long value that a field draws with a `render` of its own. A field without
+// one needs nothing: since @wordpress/dataviews 22.3 its value takes three
+// lines in a table and ends in a "Show more" that opens it in place. Its column
+// grows to 80 characters first, unless `layout.styles` gives it a `maxWidth`.
+// What a `render` returns is laid out as one line that does not wrap, so a
+// column given a width cuts it off at the edge with nothing to say there was
+// more.
+// Wrap it in this class and it takes two lines and ends in an ellipsis:
 //
-//     render: ( { item } ) => <span className="searcio-cell-clamp">{ item.note }</span>
+//     render: ( { item } ) => <span className="searcio-cell-clamp">{ summarise( item ) }</span>
+//
+// The rest cannot be read in the table, so the item has to show it elsewhere.
 //
 // Clamping the cell itself does not work. DataViews makes the cell's wrapper a
 // flex row that does not wrap, through a selector more specific than a class of
@@ -25,6 +31,20 @@
 	overflow: hidden;
 	overflow-wrap: anywhere;
 	white-space: normal;
+}
+
+// The text DataViews cuts itself, in Safari. The package asks for three lines
+// twice, with `-webkit-line-clamp` and with `line-clamp`, and shows "Show more"
+// when the text is taller than its box. WebKit (27.2) takes the unprefixed one,
+// lays out nothing past the third line and reports no such height: the rest of
+// the text was gone, with no button and nothing to say so. Without it, WebKit
+// cuts the text as Chromium and Firefox do. `line-clamp` comes first: it sets
+// what `-webkit-line-clamp` sets as well. A class more than the package's rule,
+// so this one wins whichever of the two loads last. Agreed with the owner on
+// 2026-12-31; remove it when "Show more" comes in Safari without it.
+.dataviews-truncated-value .dataviews-truncated-value__text:not(.is-expanded) {
+	line-clamp: none;
+	-webkit-line-clamp: 3;
 }
 
 // The tick beside each property in View options. DataViews draws it with the

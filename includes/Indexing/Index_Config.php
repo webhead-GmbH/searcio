@@ -143,6 +143,16 @@ final class Index_Config {
 	}
 
 	/**
+	 * The type the shop's products carry in the index, or '' on a site that
+	 * indexes none. What is about products asks for this type, as the
+	 * storefront does (`productType()` in `src/utils/api.js`): the index holds
+	 * the posts and pages too.
+	 */
+	public function product_type(): string {
+		return $this->document_types()[ Woo::POST_TYPE ] ?? '';
+	}
+
+	/**
 	 * Document type => the plural label of its post type, so the search
 	 * window's type buttons name what the Searcio API's facets return: a
 	 * renamed type showed as "artikel" beside "Seiten".
