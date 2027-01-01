@@ -22,6 +22,7 @@ use Webhead\WP\SearchCloud\Connection\Api_Response;
 use Webhead\WP\SearchCloud\Connection\Search_Cloud_Client;
 use Webhead\WP\SearchCloud\DTO\Quiz_Payload;
 use Webhead\WP\SearchCloud\Enums\Quiz_Status;
+use Webhead\WP\SearchCloud\Indexing\Index_Config;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Attributes\Route;
 use Webhead\WP\SearchCloud\Dependencies\Webhead\WP\Framework\Routing\Rest_API;
 
@@ -52,7 +53,7 @@ final class Quizzes_Endpoint extends Rest_API {
 
 	private const ORDER_BY = [ 'name', 'status', 'lang', 'question_count', 'updated_at' ];
 
-	public function __construct( private Search_Cloud_Client $client ) {}
+	public function __construct( private Search_Cloud_Client $client, private Index_Config $index_config ) {}
 
 	protected function get_rest_namespace(): string {
 		return 'searcio/v1';
@@ -115,16 +116,17 @@ final class Quizzes_Endpoint extends Rest_API {
 		return $this->respond( $this->client->create_quiz( $this->payload( $request ) ) );
 	}
 
-	#[Route( '/quizzes/facet-values', methods: 'GET', permission_callback: 'can_manage' )]
-	public function facet_values(): WP_REST_Response {
-		return $this->respond( $this->client->quiz_facet_values() );
+	/** The values answers can filter on, counted in the language `lang` names. */
+	#[Route( '/quizzes/facet-values', methods: 'GET', permission_callback: 'can_manage', args: [ 'lang' => [ 'type' => 'string' ] ] )]
+	public function facet_values( WP_REST_Request $request ): WP_REST_Response {
+		return $this->respond( $this->client->quiz_facet_values( Quiz_Payload::language( $request->get_param( 'lang' ) ), $this->index_config->product_type() ) );
 	}
 
 	#[Route( '/quizzes/endings', methods: 'POST', permission_callback: 'can_manage', args: [ 'quiz' => [ 'type' => 'object' ] ] )]
 	public function endings( WP_REST_Request $request ): WP_REST_Response {
 		$quiz = $this->payload( $request );
 
-		return $this->respond( $this->client->quiz_endings( $quiz['questions'] ?? [], $quiz['lang'] ?? null ) );
+		return $this->respond( $this->client->quiz_endings( $quiz['questions'] ?? [], $quiz['lang'] ?? null, $this->index_config->product_type() ) );
 	}
 
 	#[Route( '/quizzes/(?P<id>\\d+)', methods: 'GET', permission_callback: 'can_manage', args: self::QUIZ_ARGS )]
